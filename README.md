@@ -22,6 +22,3 @@ Things you may want to cover:
 * Deployment instructions
 
 * ...
-
-## Created by:
-[Ariful Haque](ahaque3@sheffield.ac.uk)
