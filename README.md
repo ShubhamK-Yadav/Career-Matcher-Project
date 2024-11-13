@@ -22,3 +22,8 @@ Things you may want to cover:
 * Deployment instructions
 
 * ...
+
+
+## Authors
+
+[Ariful Haque](ahaque3@sheffield.ac.uk)
