@@ -27,3 +27,4 @@ Things you may want to cover:
 ## Authors
 
 [Ariful Haque](ahaque3@sheffield.ac.uk)
+[Dilichukwu Okoli](dokoli1@sheffield.ac.uk)
