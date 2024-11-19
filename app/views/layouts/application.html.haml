@@ -30,6 +30,12 @@
             = link_to '/', class: 'active nav-link' do
               %i.bi-house-fill
               Home
+            = link_to landing_page_product_service_path, class: 'active nav-link' do
+              %i.bi-house-fill
+              Our Service
+            = link_to landing_page_pricing_path, class: 'active nav-link' do
+              %i.bi-house-fill
+              Pricing
 
     - if flash.present?
       .container-fluid.flash-messages
