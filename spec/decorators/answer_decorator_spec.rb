@@ -1,4 +1,6 @@
+# frozen_string_literal: true
+
 require 'rails_helper'
 
-RSpec.describe AnswerDecorator do
-end
+# RSpec.describe AnswerDecorator do
+# end

@@ -1,3 +1,6 @@
+# frozen_string_literal: true
+
+# Question Decorator
 class QuestionDecorator < ApplicationDecorator
   delegate_all
 
@@ -9,5 +12,4 @@ class QuestionDecorator < ApplicationDecorator
   #       object.created_at.strftime("%a %m/%d/%y")
   #     end
   #   end
-
 end

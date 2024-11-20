@@ -1,12 +1,15 @@
+# frozen_string_literal: true
+
+# The Answers Controller
 class AnswersController < ApplicationController
   def create
     @question = Question.find(params[:question_id])
     @answer = @question.build_answer(answer_params)
     if @answer.save
-      @question.update(status: "answered")
-      redirect_to questions_path, notice: "Answer added successfully!"
+      @question.update(status: 'answered')
+      redirect_to questions_path, notice: 'Answer added successfully!'
     else
-      redirect_to questions_path, alert: "Failed to submit your answer. Please try again."
+      redirect_to questions_path, alert: 'Failed to submit your answer. Please try again.'
     end
   end
 

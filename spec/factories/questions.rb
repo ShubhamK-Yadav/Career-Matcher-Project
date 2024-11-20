@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # == Schema Information
 #
 # Table name: questions
@@ -11,8 +13,8 @@
 #
 FactoryBot.define do
   factory :question do
-    content { "MyText" }
-    email { "MyString" }
-    status { "MyString" }
+    content { 'MyText' }
+    email { 'MyString' }
+    status { 'MyString' }
   end
 end
