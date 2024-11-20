@@ -7,4 +7,8 @@ Rails.application.routes.draw do
 
   get 'landing_page/product_service', to: 'landing_page#product_service'
   get 'landing_page/pricing', to: 'landing_page#pricing'
+
+  resources :questions, only: [:index, :new, :create] do
+    resources :answers, only: [:new, :create]
+  end
 end

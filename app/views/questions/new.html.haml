@@ -1,0 +1,13 @@
+%h1 Ask a Question
+
+= form_with model: @question, local: true do |f|
+  %div
+    = f.label :content
+    = f.text_area :content, required: true
+
+  %div
+    = f.label :email, "Your Email"
+    = f.text_field :email, required: true
+
+  %div
+    = f.submit "Submit Question"

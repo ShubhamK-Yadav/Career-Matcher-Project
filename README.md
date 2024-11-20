@@ -30,3 +30,4 @@ Things you may want to cover:
 [Dilichukwu Okoli](dokoli1@sheffield.ac.uk)
 [Muhammad Shahzeb Mian](msamian1@sheffield.ac.uk)
 [Zhelin Wang](zwang360@sheffield.ac.uk)
+[Shubham K Yadav](skyadav1@sheffield.ac.uk)

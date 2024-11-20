@@ -36,6 +36,10 @@
             = link_to landing_page_pricing_path, class: 'active nav-link' do
               %i.bi-house-fill
               Pricing
+            = link_to questions_path, class: 'active nav-link' do
+              %i.bi-question-circle-fill
+              FAQ
+            
 
     - if flash.present?
       .container-fluid.flash-messages
