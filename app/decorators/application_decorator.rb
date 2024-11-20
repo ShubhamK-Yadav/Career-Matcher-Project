@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+# The base Application Decorator
 class ApplicationDecorator < Draper::Decorator
   delegate_all
 

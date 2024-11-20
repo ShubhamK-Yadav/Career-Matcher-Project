@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+# The Controller for the landing page
 class LandingPageController < ApplicationController
   def home; end
 

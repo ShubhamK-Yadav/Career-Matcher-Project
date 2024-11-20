@@ -25,7 +25,7 @@ require 'rspec/rails'
 # directory. Alternatively, in the individual `*_spec.rb` files, manually
 # require only the support files necessary.
 #
-Dir[Rails.root.join('spec', 'support', '**', '*.rb')].sort.each { |f| require f }
+Dir[Rails.root.join('spec', 'support', '**', '*.rb')].each { |f| require f }
 
 # Checks for pending migrations and applies them before tests are run.
 # If you are not using ActiveRecord, you can remove these lines.
@@ -35,6 +35,7 @@ rescue ActiveRecord::PendingMigrationError => e
   puts e.to_s.strip
   exit 1
 end
+# rubocop:disable Metrics/BlockLength
 RSpec.configure do |config|
   # Allows us to call FactoryBot methods without doing FactoryBot._
   config.include FactoryBot::Syntax::Methods
@@ -72,10 +73,12 @@ RSpec.configure do |config|
     DatabaseCleaner.clean
   end
 
+  # rubocop:disable Lint/Debugger
   # Help debug tests
   config.after(:each, screenshot_on_failure: true) do |example|
     save_and_open_screenshot if example.exception
   end
+  # rubocop:enable Lint/Debugger
 
   # Use this to test real error pages (e.g. epiSupport)
   config.around(:each, error_page: true) do |example|
@@ -117,6 +120,7 @@ RSpec.configure do |config|
 
   config.file_fixture_path = Rails.root.join('spec', 'factories', 'files')
 end
+# rubocop:enable Metrics/BlockLength
 
 Capybara.configure do |config|
   config.server = :puma, { Silent: true }
