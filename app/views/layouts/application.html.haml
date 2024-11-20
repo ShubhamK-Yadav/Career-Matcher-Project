@@ -33,21 +33,21 @@
                 Home
             .nav-item
               = link_to landing_page_product_service_path, class: 'active nav-link' do
-                %i.bi-house-fill
+                %i.bi-clipboard-data
                 Our Service
             .nav-item
               = link_to landing_page_pricing_path, class: 'active nav-link' do
-                %i.bi-house-fill
+                %i.bi-currency-pound
                 Pricing
             .nav-item
               = link_to questions_path, class: 'active nav-link' do
-                %i.bi-question-circle-fill
+                %i.bi-question-circle
                 FAQ
           %nav.navbar-nav.ms-auto
             - if can?(:read, User)
               .nav-item
-                = link_to users_path, class: 'nav-link' do
-                  %i.bi-box-seam-fill
+                = link_to users_path, class: 'active nav-link' do
+                  %i.bi-person-fill
                   Users
             .nav-item.dropdown
               - if user_signed_in?
