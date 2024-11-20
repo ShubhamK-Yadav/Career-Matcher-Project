@@ -4,6 +4,7 @@ AllCops:
     - 'bin/**/*'
     - 'config/**/*'
     - 'db/**/*'
+    - 'vendor/**/*'
 
 Bundler/DuplicatedGroup:
   Enabled: false
