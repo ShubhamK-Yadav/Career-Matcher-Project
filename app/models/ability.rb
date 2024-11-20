@@ -6,6 +6,9 @@ class Ability
   def initialize(user)
     user ||= User.new
 
+    can [:read], Question
+    can [:read], Answer
+
     can [:read], User if user.reporter?
 
     return unless user.product_owner?

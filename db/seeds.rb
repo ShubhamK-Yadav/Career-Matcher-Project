@@ -9,3 +9,5 @@
 #   Character.create(name: "Luke", movie: movies.first)
    
 User.where(email:'owner@sheffield.ac.uk').first_or_create(password:'Password1234', password_confirmation:'Password1234', role: 2)
+User.where(email:'reporter@sheffield.ac.uk').first_or_create(password:'Password1234', password_confirmation:'Password1234', role: 1)
+User.where(email:'normal@sheffield.ac.uk').first_or_create(password:'Password1234', password_confirmation:'Password1234', role: 0)
