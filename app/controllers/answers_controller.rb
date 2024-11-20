@@ -1,9 +1,4 @@
 class AnswersController < ApplicationController
-  def new
-    @question = Question.find(params[:question_id])
-    @answer = @question.build_answer
-  end
-
   def create
     @question = Question.find(params[:question_id])
     @answer = @question.build_answer(answer_params)
