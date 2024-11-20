@@ -102,8 +102,6 @@ rubocop:
     - bundler
     - yarn
   script:
-    - bundle config --local path 'vendor/gems'
-    - bundle check
     - bundle exec rubocop
 
 # jest:
