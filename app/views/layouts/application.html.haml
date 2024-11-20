@@ -44,10 +44,11 @@
               %i.bi-question-circle-fill
               FAQ
           %nav.navbar-nav.ms-auto
-            .nav-item
-              = link_to users_path, class: 'nav-link' do
-                %i.bi-box-seam-fill
-                Users
+            - if can?(:read, User)
+              .nav-item
+                = link_to users_path, class: 'nav-link' do
+                  %i.bi-box-seam-fill
+                  Users
             .nav-item.dropdown
               - if user_signed_in?
                 = link_to current_user.email, '#', class: 'nav-link dropdown-toggle', role: 'button', data: { bs_toggle: 'dropdown' }, aria: { expanded: 'false' }

@@ -19,6 +19,10 @@ class UsersController < ApplicationController
     @user = User.new
   end
 
+  def new_user
+    @new_user = User.new
+  end
+
   # GET /users/1/edit
   def edit; end
 
@@ -30,6 +34,17 @@ class UsersController < ApplicationController
       redirect_to users_path, notice: 'User was successfully created.'
     else
       render :new, status: :unprocessable_entity
+    end
+  end
+
+  # POST /users
+  def create_new_user
+    @new_user = User.new(user_params)
+
+    if @new_user.save
+      redirect_to users_path, notice: 'User was successfully created.'
+    else
+      render :new_user, status: :unprocessable_entity
     end
   end
 
@@ -51,7 +66,7 @@ class UsersController < ApplicationController
   # POST /users/search
   def search
     @users = User.all
-    @users = @users.where(category_id: params[:search][:email]) if params[:search][:email].present?
+    @users = @users.where(email: params[:search][:email]) if params[:search][:email].present?
 
     render :index
   end

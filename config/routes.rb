@@ -13,6 +13,10 @@ Rails.application.routes.draw do
     resources :answers, only: [:new, :create]
   end
   
-  get 'users/', to: 'users#index'
-  resources :users
+  get  'users/new_user' => 'users#new_user'
+  post 'users/create_user' => 'users#create_new_user'
+  
+  resources :users do
+    post :search, on: :collection
+  end
 end

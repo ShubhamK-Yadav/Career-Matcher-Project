@@ -1,0 +1,12 @@
+-# frozen_string_literal: true
+
+= simple_form_for(@new_user, url: users_create_user_path ) do |f|
+  .card-body
+    = f.input :email, required: true, wrapper_html: { class: 'mb-3' }
+    = f.input :password, required: true, wrapper_html: { class: 'mb-3' }
+    = f.input :role, collection: User.roles.keys, include_blank: false
+    
+  .card-footer.d-flex
+    %button.btn.btn-primary{ type: 'submit' }
+      Save
+    = link_to 'Back', users_path, class: 'btn btn-link ms-auto'
