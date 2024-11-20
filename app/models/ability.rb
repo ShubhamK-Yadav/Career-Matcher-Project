@@ -10,6 +10,7 @@ class Ability
 
     return unless user.product_owner?
 
+    can [:create], Answer
     can [:manage], User
   end
 end

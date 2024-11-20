@@ -12,9 +12,10 @@
           - if question.answer
             %strong Answer:
             %p.text-success= question.answer.content
-          - else
+          - elsif can?(:create, Answer)
             %p.text-muted No answer yet. Be the first to answer!
             
+          - if can?(:create, Answer)
             %div.mt-3
               = form_with model: [question, Answer.new], local: true, class: 'answer-form' do |f|
                 .form-group

@@ -2,6 +2,7 @@
 
 # Questions Controller
 class QuestionsController < ApplicationController
+  skip_before_action :authenticate_user!, only: %i[index new create]
   def index
     @questions = Question.includes(:answer).all
   end
