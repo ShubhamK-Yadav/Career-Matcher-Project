@@ -26,20 +26,35 @@
         %button.navbar-toggler{ type: :button, data: { bs_toggle: :collapse, bs_target: '#navbar-content' }, aria: { controls: 'navbar-content', expanded: 'false', label: 'Toggle navigation' } }
           %span.navbar-toggler-icon
         #navbar-content.navbar-collapse.collapse
-          %nav.navbar-nav
-            = link_to '/', class: 'active nav-link' do
-              %i.bi-house-fill
-              Home
-            = link_to landing_page_product_service_path, class: 'active nav-link' do
-              %i.bi-house-fill
-              Our Service
-            = link_to landing_page_pricing_path, class: 'active nav-link' do
-              %i.bi-house-fill
-              Pricing
-            = link_to questions_path, class: 'active nav-link' do
+          %nav.navbar-nav       
+            .nav-item
+              = link_to '/', class: 'active nav-link' do
+                %i.bi-house-fill
+                Home
+            .nav-item
+              = link_to landing_page_product_service_path, class: 'active nav-link' do
+                %i.bi-house-fill
+                Our Service
+            .nav-item
+              = link_to landing_page_pricing_path, class: 'active nav-link' do
+                %i.bi-house-fill
+                Pricing
+            .nav-item
+              = link_to questions_path, class: 'active nav-link' do
               %i.bi-question-circle-fill
               FAQ
-            
+          %nav.navbar-nav.ms-auto
+            .nav-item
+              = link_to users_path, class: 'nav-link' do
+                %i.bi-box-seam-fill
+                Users
+            .nav-item.dropdown
+              - if user_signed_in?
+                = link_to current_user.email, '#', class: 'nav-link dropdown-toggle', role: 'button', data: { bs_toggle: 'dropdown' }, aria: { expanded: 'false' }
+                %nav.dropdown-menu.dropdown-menu-md-end
+                  = link_to 'Log out', destroy_user_session_path, class: 'dropdown-item', method: :delete
+              - else
+                = link_to 'Log in', new_user_session_path, class: 'nav-link'
 
     - if flash.present?
       .container-fluid.flash-messages

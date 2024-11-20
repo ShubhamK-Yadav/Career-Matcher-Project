@@ -7,3 +7,5 @@
 #
 #   movies = Movie.create([{ name: "Star Wars" }, { name: "Lord of the Rings" }])
 #   Character.create(name: "Luke", movie: movies.first)
+   
+User.where(email:'owner@sheffield.ac.uk').first_or_create(password:'Password1234', password_confirmation:'Password1234', role: 2)
