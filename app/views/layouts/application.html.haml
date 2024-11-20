@@ -41,8 +41,8 @@
                 Pricing
             .nav-item
               = link_to questions_path, class: 'active nav-link' do
-              %i.bi-question-circle-fill
-              FAQ
+                %i.bi-question-circle-fill
+                FAQ
           %nav.navbar-nav.ms-auto
             - if can?(:read, User)
               .nav-item
