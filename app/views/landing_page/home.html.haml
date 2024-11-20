@@ -1,5 +1,13 @@
 %html
     %div.container
+        %form{action: "/", method: "post"}
+            %fieldset
+                %label{for: "email"} Email:
+                %input#email{name: "email", type: "email", required: true, placeholder: "Enter your email"}
+
+                %button{type: "submit"} Register Your Interest
+
+    %div.container
         %h1 Who are we?
         %p We are a student organisation that aims to offer holistic support for professionals and those who aims to be professionals. 
         
