@@ -66,6 +66,8 @@ gem 'shakapacker'
 
 gem 'cancancan'
 gem 'devise'
+gem 'devise-pwned_password'
+gem 'devise-security'
 
 gem 'daemons'
 gem 'delayed_job'
