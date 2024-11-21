@@ -1,4 +1,20 @@
-%div.container
-    %div.box    
-        %h1 Pricing
+%html
+%head
+= stylesheet_pack_tag 'styles', media: 'all'
+
+%body
+    %div.container
+        %div.box    
+            %h1 Pricing
+    %div.plans
+        %div.plan_card
+            %h1  Basic 
+            %h2 £10
+        %div.plan_card
+            %h1  Standard
+            %h2 £20
+        %div.plan_card
+            %h1 Premium Pro Max 
+            %h2 £1M 
+            = image_pack_tag 'images/1m.png'
 
