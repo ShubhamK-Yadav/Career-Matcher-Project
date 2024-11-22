@@ -6,7 +6,7 @@ class Ability
   def initialize(user)
     user ||= User.new
 
-    can [:read], Question
+    can %i[read new create], Question
     can [:read], Answer
 
     can [:read], User if user.reporter?
