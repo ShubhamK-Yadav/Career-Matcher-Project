@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require 'rails_helper'
 
 RSpec.feature 'Submitting an FAQ query as a visitor' do
@@ -9,6 +11,7 @@ RSpec.feature 'Submitting an FAQ query as a visitor' do
 
     expect(page).to have_content 'Add a Question'
   end
+
   specify 'After visiting the FAQ page, I can submit a FAQ question' do
     visit '/'
     within '.navbar', text: 'FAQ' do
