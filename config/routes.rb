@@ -10,7 +10,7 @@ Rails.application.routes.draw do
   get 'landing_page/pricing', to: 'landing_page#pricing'
 
   resources :questions, only: [:index, :new, :create] do
-    resources :answers, only: [:new, :create]
+    resources :answers, only: [:create, :edit, :update]
   end
   
   get  'users/new_user' => 'users#new_user'

@@ -3,7 +3,7 @@
 # Questions Controller
 class QuestionsController < ApplicationController
   skip_before_action :authenticate_user!, only: %i[index new create]
-  authorize_resource
+  # authorize_resource
   def index
     @questions = Question.includes(:answer).all
   end
