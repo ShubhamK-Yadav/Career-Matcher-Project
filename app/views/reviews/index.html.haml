@@ -1,0 +1,41 @@
+.card
+  .card-header
+    %span Listing Reviews
+
+    = link_to 'New Review', new_review_path, class: 'btn btn-outline-secondary ms-auto'
+
+    - if can?(:archive, Review)
+      = simple_form_for :sort, url: sort_reviews_path, method: :post do |f|
+        .row.p-3
+          .col-md-4
+            = f.input :type, collection: ["Stars", "Likes", "Dislikes"], selected: "Stars"
+          .col-md-4
+            = f.input :order, collection: ["Asc", "Desc"], selected: "Desc"
+          .col-md-2.mt-auto
+            = f.submit 'Sort', class: 'btn btn-outline-secondary'
+            = link_to 'Reset', users_path, class: 'btn btn-outline-secondary'
+
+    %div.card-group.pt-3
+      %div
+        - @reviews.each do |review|
+          %div.card
+            %div.card-body
+              %h5.card-title A review by #{review.name}
+              %p.card-text= review.content
+              - if can?(:archive, Review)
+                %p.card-text Archive status = #{review.archived}
+
+            %div.card-footer
+              
+              %p #{review.stars} stars
+              %a.btn.btn-outline-secondary.btn-sm{href: review_like_path(review)}
+                %p= review.likes
+                %i.bi-hand-thumbs-up
+              %a.btn.btn-outline-secondary.btn-sm{href: review_dislike_path(review)}
+                %p= review.dislikes
+                %i.bi-hand-thumbs-down
+              - if can?(:archive, Review)
+                %a.btn.btn-outline-secondary.btn-sm{href: review_archive_path(review)}
+                  %i.bi-archive
+                  
+            

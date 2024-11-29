@@ -33,6 +33,10 @@
                 %i.bi-house-fill
                 Home
             .nav-item
+              = link_to reviews_path, class: 'active nav-link' do
+                %i.bi-stars
+                Reviews
+            .nav-item
               = link_to landing_page_pricing_path, class: 'active nav-link' do
                 %i.bi-currency-pound
                 Pricing

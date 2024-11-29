@@ -1,0 +1,22 @@
+.row.justify-content-center
+  .col-sm-8.col-lg-6
+    .card
+      .card-header
+        Review details
+      .card-body
+        %dl.row.mb-0
+          %dt.col-md-3 Content:
+          %dd.col-md-9= @review.content
+          %dt.col-md-3 Name:
+          %dd.col-md-9= @review.name
+          %dt.col-md-3 Stars:
+          %dd.col-md-9= @review.stars
+          %dt.col-md-3 Likes:
+          %dd.col-md-9= @review.likes
+          %dt.col-md-3 Dislikes:
+          %dd.col-md-9= @review.dislikes
+          %dt.col-md-3 Archived:
+          %dd.col-md-9= @review.archived
+      .card-footer.d-flex
+        = link_to 'Edit', edit_review_path(@review), class: 'btn btn-link'
+        = link_to 'Back', reviews_path, class: 'btn btn-link ms-auto'
