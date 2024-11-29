@@ -12,6 +12,14 @@ Rails.application.routes.draw do
   resources :questions, only: [:index, :new, :create] do
     resources :answers, only: [:new, :create]
   end
+
+  resources :reviews do
+    get 'like' => 'reviews#like'
+    get 'dislike' => 'reviews#dislike'
+    get 'archive' => 'reviews#archive'
+    post :sort, on: :collection
+
+  end
   
   get  'users/new_user' => 'users#new_user'
   post 'users/create_user' => 'users#create_new_user'

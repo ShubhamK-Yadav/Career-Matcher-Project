@@ -8,12 +8,14 @@ class Ability
 
     can %i[read new create], Question
     can [:read], Answer
+    can %i[read new create like dislike], Review, archived: false
 
     can [:read], User if user.reporter?
 
     return unless user.product_owner?
 
     can [:create], Answer
+    can [:manage], Review
     can [:manage], User
   end
 end

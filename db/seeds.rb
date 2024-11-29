@@ -8,6 +8,6 @@
 #   movies = Movie.create([{ name: "Star Wars" }, { name: "Lord of the Rings" }])
 #   Character.create(name: "Luke", movie: movies.first)
    
-User.where(email:'owner@sheffield.ac.uk').first_or_create(password:'Password1234', password_confirmation:'Password1234', role: 2)
-User.where(email:'reporter@sheffield.ac.uk').first_or_create(password:'Password1234', password_confirmation:'Password1234', role: 1)
-User.where(email:'normal@sheffield.ac.uk').first_or_create(password:'Password1234', password_confirmation:'Password1234', role: 0)
+User.where(email:'owner@sheffield.ac.uk').first_or_create!(password:'GenesysPassword1234', password_confirmation:'GenesysPassword1234', role: 2)
+User.where(email:'reporter@sheffield.ac.uk').first_or_create!(password:'GenesysPassword1234', password_confirmation:'GenesysPassword1234', role: 1)
+User.where(email:'normal@sheffield.ac.uk').first_or_create!(password:'GenesysPassword1234', password_confirmation:'GenesysPassword1234', role: 0)
