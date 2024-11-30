@@ -3,7 +3,7 @@
 # Review Controller
 class ReviewsController < ApplicationController
   before_action :set_review, only: %i[show edit update destroy]
-  before_action :set_review_like_dislike, only: %i[like dislike]
+  before_action :set_review_like_dislike, only: %i[like dislike archive]
   skip_before_action :authenticate_user!, only: %i[index new create like dislike]
   authorize_resource
 
@@ -47,7 +47,6 @@ class ReviewsController < ApplicationController
   end
 
   def like
-    puts 'Like'
     @review.likes += 1
     if @review.save
       redirect_to reviews_path, notice: 'Review was successfully liked.'
@@ -57,7 +56,6 @@ class ReviewsController < ApplicationController
   end
 
   def dislike
-    puts 'Disike'
     @review.dislikes += 1
     if @review.save
       redirect_to reviews_path, notice: 'Review was successfully disliked.'
@@ -67,7 +65,6 @@ class ReviewsController < ApplicationController
   end
 
   def archive
-    puts 'Archive'
     @review.archived = !@review.archived
     if @review.save
       redirect_to reviews_path, notice: 'Review was successfully archived toggled.'
