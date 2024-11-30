@@ -263,6 +263,7 @@ RSpec.feature 'Looking at a review as a Owner' do # rubocop:disable Metrics/Bloc
 
       select('Likes', from: 'sort_type')
       pending 'Figure out how to select sorting'
+      raise
     end
   end
 end
