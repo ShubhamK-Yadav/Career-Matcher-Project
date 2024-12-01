@@ -16,11 +16,11 @@
 #
 FactoryBot.define do
   factory :review do
-    content { 'MyText' }
-    name { 'MyString' }
-    stars { 1 }
-    likes { 1 }
-    dislikes { 1 }
+    content { 'A cool product' }
+    name { 'Team 01' }
+    stars { 5 }
+    likes { 0 }
+    dislikes { 0 }
     archived { false }
   end
 end

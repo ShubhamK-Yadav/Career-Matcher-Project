@@ -28,8 +28,12 @@
 #  index_users_on_reset_password_token  (reset_password_token) UNIQUE
 #
 FactoryBot.define do
-  # factory :user do
-  # end
+  factory :user do
+    email { 'my.email.address@sheffield.ac.uk' }
+    password { 'GenesysPassword1234' }
+    password_confirmation { 'GenesysPassword1234' }
+    role { 0 }
+  end
 
   after(:build) do |user, _evaluator|
     user.define_singleton_method(:password_pwned?) { |_password| false }
