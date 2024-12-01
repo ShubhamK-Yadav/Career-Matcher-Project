@@ -11,3 +11,7 @@
 User.where(email:'owner@sheffield.ac.uk').first_or_create!(password:'GenesysPassword1234', password_confirmation:'GenesysPassword1234', role: 2)
 User.where(email:'reporter@sheffield.ac.uk').first_or_create!(password:'GenesysPassword1234', password_confirmation:'GenesysPassword1234', role: 1)
 User.where(email:'normal@sheffield.ac.uk').first_or_create!(password:'GenesysPassword1234', password_confirmation:'GenesysPassword1234', role: 0)
+
+Plan.create(name: 'Basic', cost_per_month: 5, max_users: 1)
+Plan.create(name: 'Classic', cost_per_month: 10, max_users: 10)
+Plan.create(name: 'Premium', cost_per_month: 20, max_users: 50)

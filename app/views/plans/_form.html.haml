@@ -1,0 +1,11 @@
+-# frozen_string_literal: true
+= simple_form_for(@plan) do |f|
+  .card-body
+    = f.input :name, wrapper_html: { class: 'mb-3' }
+    = f.input :cost_per_month, wrapper_html: { class: 'mb-3' }
+    = f.input :max_users, wrapper_html: { class: 'mb-3' }
+
+  .card-footer.d-flex
+    %button.btn.btn-primary{ type: 'submit' }
+      Save
+    = link_to 'Back', plans_path, class: 'btn btn-link ms-auto'

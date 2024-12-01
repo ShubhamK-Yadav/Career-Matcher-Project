@@ -7,5 +7,7 @@ class LandingPageController < ApplicationController
 
   def product_service; end
 
-  def pricing; end
+  def pricing
+    @plans = Plan.all
+  end
 end
