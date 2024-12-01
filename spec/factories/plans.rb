@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # == Schema Information
 #
 # Table name: plans
@@ -11,7 +13,7 @@
 #
 FactoryBot.define do
   factory :plan do
-    name { "MyString" }
+    name { 'MyString' }
     cost_per_month { 1 }
     max_users { 1 }
   end
