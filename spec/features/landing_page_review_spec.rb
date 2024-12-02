@@ -34,6 +34,21 @@ RSpec.feature 'Submitting a Review as a visitor' do # rubocop:disable Metrics/Bl
     expect(page).to have_content '5 stars'
   end
 
+  specify 'If submitting submitted review fails it tells me' do
+    allow_any_instance_of(Review).to receive(:valid?).and_return(false)
+
+    visit '/'
+    click_on 'Reviews'
+    click_on 'New Review'
+
+    fill_in 'Content', with: 'A cool product'
+    fill_in 'Name', with: 'Team 01'
+    select '5', from: 'Stars'
+    click_on 'Save'
+
+    expect(page).to have_content 'New Review'
+  end
+
   context 'If there is an already submitted review' do # rubocop:disable Metrics/BlockLength
     let!(:review) { FactoryBot.create(:review) }
 
@@ -241,6 +256,39 @@ RSpec.feature 'Looking at a review as a Owner' do # rubocop:disable Metrics/Bloc
       expect(page).to have_content 'Archive status = false'
     end
 
+    specify 'If liking a submitted review fails it tells me' do
+      allow_any_instance_of(Review).to receive(:valid?).and_return(false)
+
+      visit '/'
+      click_on 'Reviews'
+
+      click_link(href: review_like_path(review1))
+
+      expect(page).to have_content 'Error occurred. Try later.'
+    end
+
+    specify 'If disliking a submitted review fails it tells me' do
+      allow_any_instance_of(Review).to receive(:valid?).and_return(false)
+
+      visit '/'
+      click_on 'Reviews'
+
+      click_link(href: review_dislike_path(review1))
+
+      expect(page).to have_content 'Error occurred. Try later.'
+    end
+
+    specify 'If archiving a submitted review fails it tells me' do
+      allow_any_instance_of(Review).to receive(:valid?).and_return(false)
+
+      visit '/'
+      click_on 'Reviews'
+
+      click_link(href: review_archive_path(review1))
+
+      expect(page).to have_content 'Error occurred. Try later.'
+    end
+
     specify 'If I can see the sort drop downs' do
       visit '/'
       click_on 'Reviews'
@@ -316,7 +364,6 @@ RSpec.feature 'Looking at a review as a Owner' do # rubocop:disable Metrics/Bloc
       expect(page.all('div.card.review')[0]).to have_content('R3')
       expect(page.all('div.card.review')[1]).to have_content('R2')
       expect(page.all('div.card.review')[2]).to have_content('R1')
-
     end
 
     specify 'If I can sort by Likes in Asc order ' do
@@ -376,8 +423,6 @@ RSpec.feature 'Looking at a review as a Owner' do # rubocop:disable Metrics/Bloc
       click_on 'Reset'
 
       expect(page).to have_selector('div.card.review', count: 3)
-
-      save_and_open_page
 
       expect(page.all('div.card.review')[0]).to have_content('R1')
       expect(page.all('div.card.review')[1]).to have_content('R2')
