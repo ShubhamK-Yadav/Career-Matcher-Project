@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-RSpec.feature 'Submitting an FAQ query as a visitor' do
+RSpec.feature 'Submitting an FAQ question as a visitor' do
   specify 'I can access the FAQ page from the home page' do
     visit '/'
     within '.navbar', text: 'FAQ' do
@@ -11,7 +11,7 @@ RSpec.feature 'Submitting an FAQ query as a visitor' do
 
     expect(page).to have_content 'Add a Question'
   end
-  specify 'After visiting the FAQ page, I can submit a FAQ question' do
+  specify 'After visiting the FAQ page, I can submit an FAQ question' do
     visit '/'
     within '.navbar', text: 'FAQ' do
       click_on 'FAQ'
@@ -26,5 +26,53 @@ RSpec.feature 'Submitting an FAQ query as a visitor' do
     click_on 'Submit Question'
 
     expect(page).to have_content 'Your question has been submitted!'
+    within(:css, 'li') do
+      expect(page).to_not have_button 'Submit Answer'
+    end
+  end
+end
+
+RSpec.feature 'Submit responses as the product owner' do # rubocop:disable Metrics/BlockLength
+  specify 'After visiting the FAQ page, I can submit a question' do
+    visit '/'
+    within '.navbar', text: 'FAQ' do
+      click_on 'FAQ'
+    end
+
+    login_as FactoryBot.create(:user, role: 2)
+
+    click_on 'Add a Question'
+
+    fill_in 'Content', with: 'MyContent'
+    fill_in 'Email', with: 'MyEmail@gmail.com'
+    click_on 'Submit Question'
+
+    expect(page).to have_content 'Your question has been submitted!'
+
+    within(:css, 'li') do
+      expect(page).to have_content 'MyContent'
+      expect(page).to have_button 'Submit Answer'
+    end
+  end
+
+  specify 'After visiting the FAQ page, I can submit responses to questions' do
+    visit '/'
+    within '.navbar', text: 'FAQ' do
+      click_on 'FAQ'
+    end
+
+    login_as FactoryBot.create(:user, role: 2)
+
+    click_on 'Add a Question'
+    fill_in 'Content', with: 'Test Content'
+    fill_in 'Email', with: 'Test Email'
+    click_on 'Submit Question'
+
+    within(:css, 'li') do
+      fill_in 'Write your answer here...', with: 'TestAnswer'
+      click_on 'Submit Answer'
+    end
+
+    expect(page).to have_content 'Answer added successfully'
   end
 end
