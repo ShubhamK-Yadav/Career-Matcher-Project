@@ -2,7 +2,7 @@
 
 # Review Controller
 class ReviewsController < ApplicationController
-  before_action :set_review, only: %i[show edit update destroy]
+  # before_action :set_review, only: %i[show edit update destroy]
   before_action :set_review_like_dislike, only: %i[like dislike archive]
   skip_before_action :authenticate_user!, only: %i[index new create like dislike]
   authorize_resource
@@ -20,8 +20,8 @@ class ReviewsController < ApplicationController
     @review = Review.new
   end
 
-  # GET /reviews/1/edit
-  def edit; end
+  # # GET /reviews/1/edit
+  # def edit; end
 
   # POST /reviews
   def create
@@ -37,14 +37,14 @@ class ReviewsController < ApplicationController
     end
   end
 
-  # PATCH/PUT /reviews/1
-  def update
-    if @review.update(review_params)
-      redirect_to @review, notice: 'Review was successfully updated.', status: :see_other
-    else
-      render :edit, status: :unprocessable_entity
-    end
-  end
+  # # PATCH/PUT /reviews/1
+  # def update
+  #   if @review.update(review_params)
+  #     redirect_to @review, notice: 'Review was successfully updated.', status: :see_other
+  #   else
+  #     render :edit, status: :unprocessable_entity
+  #   end
+  # end
 
   def like
     @review.likes += 1
@@ -73,11 +73,11 @@ class ReviewsController < ApplicationController
     end
   end
 
-  # DELETE /reviews/1
-  def destroy
-    @review.destroy
-    redirect_to reviews_url, notice: 'Review was successfully destroyed.', status: :see_other
-  end
+  # # DELETE /reviews/1
+  # def destroy
+  #   @review.destroy
+  #   redirect_to reviews_url, notice: 'Review was successfully destroyed.', status: :see_other
+  # end
 
   def sort # rubocop:disable Metrics/MethodLength
     @reviews = Review.accessible_by(current_ability)
@@ -98,10 +98,10 @@ class ReviewsController < ApplicationController
 
   private
 
-  # Use callbacks to share common setup or constraints between actions.
-  def set_review
-    @review = Review.find(params[:id])
-  end
+  # # Use callbacks to share common setup or constraints between actions.
+  # def set_review
+  #   @review = Review.find(params[:id])
+  # end
 
   def set_review_like_dislike
     @review = Review.find(params[:review_id])

@@ -16,26 +16,25 @@
             = link_to 'Reset', reviews_path, class: 'btn btn-outline-secondary'
 
     %div.card-group.pt-3
-      %div
-        - @reviews.each do |review|
-          %div.card[review]
-            %div.card-body
-              %h5.card-title A review by #{review.name}
-              %p.card-text= review.content
-              - if can?(:archive, Review)
-                %p.card-text Archive status = #{review.archived}
+      - @reviews.each do |review|
+        %div.card[review]
+          %div.card-body
+            %h5.card-title A review by #{review.name}
+            %p.card-text= review.content
+            - if can?(:archive, Review)
+              %p.card-text Archive status = #{review.archived}
 
-            %div.card-footer
-              
-              %p #{review.stars} stars
-              %a.btn.btn-outline-secondary.btn-sm{href: review_like_path(review)}
-                %p= review.likes
-                %i.bi-hand-thumbs-up
-              %a.btn.btn-outline-secondary.btn-sm{href: review_dislike_path(review)}
-                %p= review.dislikes
-                %i.bi-hand-thumbs-down
-              - if can?(:archive, Review)
-                %a.btn.btn-outline-secondary.btn-sm{href: review_archive_path(review)}
-                  %i.bi-archive
-                  
+          %div.card-footer
             
+            %p #{review.stars} stars
+            %a.btn.btn-outline-secondary.btn-sm{href: review_like_path(review)}
+              %p= review.likes
+              %i.bi-hand-thumbs-up
+            %a.btn.btn-outline-secondary.btn-sm{href: review_dislike_path(review)}
+              %p= review.dislikes
+              %i.bi-hand-thumbs-down
+            - if can?(:archive, Review)
+              %a.btn.btn-outline-secondary.btn-sm{href: review_archive_path(review)}
+                %i.bi-archive
+                
+          
