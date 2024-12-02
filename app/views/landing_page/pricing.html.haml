@@ -15,7 +15,13 @@
               %hr
               %p.lead.text-muted.mb-4
                 Maximum #{pluralize plan.max_users, 'user'}
+                .br
+                Features:
+              %ul.lead.list-unstyled.mb-4
+                - plan.features.each do |feature|
+                  %li - #{feature.name}
             .card-footer.text-center.bg-transparent.border-0
               %a.btn.btn-outline-primary.btn-lg{ href: "#" } Choose Plan
+
 
 

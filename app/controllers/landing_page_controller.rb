@@ -3,7 +3,9 @@
 # The Controller for the landing page
 class LandingPageController < ApplicationController
   skip_before_action :authenticate_user!, only: %i[home product_service pricing]
-  def home; end
+  def home
+    @features = Feature.all
+  end
 
   def product_service; end
 
