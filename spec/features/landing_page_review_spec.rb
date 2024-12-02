@@ -183,9 +183,9 @@ RSpec.feature 'Looking at a review as a Owner' do # rubocop:disable Metrics/Bloc
   end
 
   context 'If there is an already submitted review' do # rubocop:disable Metrics/BlockLength
-    let!(:review1) { FactoryBot.create(:review, stars: 5, likes: 1, dislikes: 3) }
-    let!(:review2) { FactoryBot.create(:review, stars: 3, likes: 5, dislikes: 1) }
-    let!(:review3) { FactoryBot.create(:review, stars: 1, likes: 3, dislikes: 5) }
+    let!(:review1) { FactoryBot.create(:review, stars: 5, likes: 1, dislikes: 3, content: 'R1') }
+    let!(:review2) { FactoryBot.create(:review, stars: 3, likes: 5, dislikes: 1, content: 'R2') }
+    let!(:review3) { FactoryBot.create(:review, stars: 1, likes: 3, dislikes: 5, content: 'R3') }
 
     specify 'I can see the already submitted review' do
       visit '/'
@@ -261,9 +261,127 @@ RSpec.feature 'Looking at a review as a Owner' do # rubocop:disable Metrics/Bloc
       visit '/'
       click_on 'Reviews'
 
-      select('Likes', from: 'sort_type')
-      pending 'Figure out how to select sorting'
-      raise
+      select 'Stars', from: 'sort[type]'
+
+      click_on 'Sort'
+
+      expect(page).to have_selector('div.card.review', count: 3)
+
+      expect(page.all('div.card.review')[0]).to have_content('R1')
+      expect(page.all('div.card.review')[1]).to have_content('R2')
+      expect(page.all('div.card.review')[2]).to have_content('R3')
+    end
+
+    specify 'If I can sort by Likes in Desc order ' do
+      visit '/'
+      click_on 'Reviews'
+
+      select 'Likes', from: 'sort[type]'
+
+      click_on 'Sort'
+
+      expect(page).to have_selector('div.card.review', count: 3)
+
+      expect(page.all('div.card.review')[0]).to have_content('R2')
+      expect(page.all('div.card.review')[1]).to have_content('R3')
+      expect(page.all('div.card.review')[2]).to have_content('R1')
+    end
+
+    specify 'If I can sort by Likes in Desc order ' do
+      visit '/'
+      click_on 'Reviews'
+
+      select 'Dislikes', from: 'sort[type]'
+
+      click_on 'Sort'
+
+      expect(page).to have_selector('div.card.review', count: 3)
+
+      expect(page.all('div.card.review')[0]).to have_content('R3')
+      expect(page.all('div.card.review')[1]).to have_content('R1')
+      expect(page.all('div.card.review')[2]).to have_content('R2')
+    end
+
+    specify 'If I can sort by Stars in Asc order ' do
+      visit '/'
+      click_on 'Reviews'
+
+      select 'Stars', from: 'sort[type]'
+      select 'Asc', from: 'sort[order]'
+
+      click_on 'Sort'
+
+      expect(page).to have_selector('div.card.review', count: 3)
+
+      expect(page.all('div.card.review')[0]).to have_content('R3')
+      expect(page.all('div.card.review')[1]).to have_content('R2')
+      expect(page.all('div.card.review')[2]).to have_content('R1')
+
+    end
+
+    specify 'If I can sort by Likes in Asc order ' do
+      visit '/'
+      click_on 'Reviews'
+
+      select 'Likes', from: 'sort[type]'
+      select 'Asc', from: 'sort[order]'
+
+      click_on 'Sort'
+
+      expect(page).to have_selector('div.card.review', count: 3)
+
+      expect(page.all('div.card.review')[0]).to have_content('R1')
+      expect(page.all('div.card.review')[1]).to have_content('R3')
+      expect(page.all('div.card.review')[2]).to have_content('R2')
+    end
+
+    specify 'If I can sort by Dislikes in Asc order ' do
+      visit '/'
+      click_on 'Reviews'
+
+      select 'Dislikes', from: 'sort[type]'
+      select 'Asc', from: 'sort[order]'
+
+      click_on 'Sort'
+
+      expect(page).to have_selector('div.card.review', count: 3)
+
+      expect(page.all('div.card.review')[0]).to have_content('R2')
+      expect(page.all('div.card.review')[1]).to have_content('R1')
+      expect(page.all('div.card.review')[2]).to have_content('R3')
+    end
+
+    specify 'If I reset it should be in normal order ' do
+      visit '/'
+      click_on 'Reviews'
+
+      click_on 'Reset'
+
+      expect(page).to have_selector('div.card.review', count: 3)
+
+      expect(page.all('div.card.review')[0]).to have_content('R1')
+      expect(page.all('div.card.review')[1]).to have_content('R2')
+      expect(page.all('div.card.review')[2]).to have_content('R3')
+    end
+
+    specify 'If I sort and then reset it should be in normal order ' do
+      visit '/'
+      click_on 'Reviews'
+
+      select 'Likes', from: 'sort[type]'
+      select 'Asc', from: 'sort[order]'
+
+      click_on 'Sort'
+
+      click_on 'Reset'
+
+      expect(page).to have_selector('div.card.review', count: 3)
+
+      save_and_open_page
+
+      expect(page.all('div.card.review')[0]).to have_content('R1')
+      expect(page.all('div.card.review')[1]).to have_content('R2')
+      expect(page.all('div.card.review')[2]).to have_content('R3')
     end
   end
 end
