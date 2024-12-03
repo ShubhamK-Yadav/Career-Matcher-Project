@@ -23,10 +23,10 @@
           
           - if can?(:create, Answer)
             %div.mt-3
-              = form_with model: [question, Answer.new], local: true, class: 'answer-form' do |f|
+              = form_with model: [question, Answer.new], local: true, class: 'answer-form', id: 'forms' do |f|
                 .form-group
-                  = f.label :content, "Your Answer", class: 'form-label'
-                  = f.text_area :content, class: 'form-control', rows: 2, required: true, placeholder: "Write your answer here..."
+                  = f.label :content, placeholder: "Your Answer", class: 'form-label'
+                  = f.text_area :content, class: 'form-control', id: 'ans', rows: 2, required: true, placeholder: "Write your answer here..."
                 .form-group.mt-2
                   = f.submit "Submit Answer", class: 'btn btn-primary btn-sm'
 

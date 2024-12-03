@@ -40,3 +40,23 @@
     
 }
 
+.d-inline-block {
+    display: inline-block;
+  }
+  
+  .mx-2 {
+    margin-left: 0.5rem;
+    margin-right: 0.5rem;
+  }
+.features{
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+.feature{
+    margin-right: 4em;
+    margin-left: 4em;
+    text-align: center;
+}
+
