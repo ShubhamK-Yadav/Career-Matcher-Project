@@ -1,36 +1,84 @@
+-# .container.mt-5
+-#   %h1.text-center.mb-4 Frequently Asked Questions
+
+-#   %ul.list-group
+-#     - @questions.each do |question|
+-#       %li.list-group-item.mb-4
+-#         %div
+-#           %h5.mb-2
+-#             %strong Question:
+-#             = question.content
+
+-#         - if can?(:archive, question)
+-#           %div.mt-2
+-#             = link_to question.archived ? 'Unarchive' : 'Archive', question_archive_path(question), method: :get, class: 'btn btn-warning btn-sm'
+
+-#         %div.mt-3
+-#           - if question.answer
+-#             %strong Answer:
+-#             %p.text-success= question.answer.content
+-#           - elsif can?(:create, Answer)
+-#             %p.text-muted No answer yet. Be the first to answer!
+            
+-#           - if can?(:edit, question.answer)
+-#             %div.mt-2
+-#               = link_to edit_question_answer_path(question, question.answer), class: 'btn btn-secondary btn-sm' do
+-#                 %i.bi-pencil-fill
+-#                 Edit Answer
+          
+-#           - if can?(:create, Answer)
+-#             %div.mt-3
+-#               = form_with model: [question, Answer.new], local: true, class: 'answer-form', id: 'forms' do |f|
+-#                 .form-group
+-#                   = f.label :content, placeholder: "Your Answer", class: 'form-label'
+-#                   = f.text_area :content, class: 'form-control', id: 'ans', rows: 2, required: true, placeholder: "Write your answer here..."
+-#                 .form-group.mt-2
+-#                   = f.submit "Submit Answer", class: 'btn btn-primary btn-sm'
+
+-#   .text-center.mt-4
+-#     = link_to new_question_path, class: 'btn btn-success' do
+-#       %i.bi-plus-circle-fill
+-#       Add a Question
+
 .container.mt-5
-  %h1.text-center.mb-4 Frequently Asked Questions
+  %h1.text-center.mb-5.font-weight-bold Frequently Asked Questions
 
   %ul.list-group
     - @questions.each do |question|
-      %li.list-group-item.mb-4
-        %div
-          %h5.mb-2
-            %strong Question:
-            = question.content
+      %li.list-group-item.mb-5.p-4.shadow-sm.bg-light
+        .row
+          .col-md-10
+            %h5.mb-3.font-weight-bold
+              = question.content
+            %p.text-muted.mb-2.d-inline
+              Question by: #{question.email}
+          .col-md-2.text-right
+            - if can?(:archive, question)
+              = link_to question.archived ? 'Unarchive' : 'Archive', question_archive_path(question), method: :get, class: 'btn btn-warning btn-sm'
+
         %div.mt-3
           - if question.answer
             %strong Answer:
             %p.text-success= question.answer.content
           - elsif can?(:create, Answer)
             %p.text-muted No answer yet. Be the first to answer!
-            
-          - if can?(:edit, question.answer)
-            %div.mt-2
-              = link_to edit_question_answer_path(question, question.answer), class: 'btn btn-secondary btn-sm' do
-                %i.bi-pencil-fill
-                Edit Answer
-          
-          - if can?(:create, Answer)
-            %div.mt-3
-              = form_with model: [question, Answer.new], local: true, class: 'answer-form', id: 'forms' do |f|
-                .form-group
-                  = f.label :content, placeholder: "Your Answer", class: 'form-label'
-                  = f.text_area :content, class: 'form-control', id: 'ans', rows: 2, required: true, placeholder: "Write your answer here..."
-                .form-group.mt-2
-                  = f.submit "Submit Answer", class: 'btn btn-primary btn-sm'
 
-  .text-center.mt-4
-    = link_to new_question_path, class: 'btn btn-success' do
+        - if can?(:edit, question.answer)
+          %div.mt-2
+            = link_to edit_question_answer_path(question, question.answer), class: 'btn btn-secondary btn-sm' do
+              %i.bi-pencil-fill
+              Edit Answer
+
+        - if can?(:create, Answer)
+          %div.mt-3
+            = form_with model: [question, Answer.new], local: true, class: 'answer-form', id: 'forms' do |f|
+              .form-group
+                = f.label :content, placeholder: "Your Answer", class: 'form-label'
+                = f.text_area :content, class: 'form-control', id: 'ans', rows: 3, required: true, placeholder: "Write your answer here..."
+              .form-group.mt-3
+                = f.submit "Submit Answer", class: 'btn btn-primary btn-sm'
+
+  .text-center.mt-5
+    = link_to new_question_path, class: 'btn btn-success btn-lg' do
       %i.bi-plus-circle-fill
       Add a Question

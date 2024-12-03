@@ -14,6 +14,7 @@ class Ability
 
     return unless user.product_owner?
 
+    can [:archive], Question
     can [:create], Answer
     can [:edit, :update], Answer
     can [:manage], Review

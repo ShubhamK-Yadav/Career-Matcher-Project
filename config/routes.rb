@@ -11,6 +11,7 @@ Rails.application.routes.draw do
   get 'landing_page/pricing', to: 'landing_page#pricing'
 
   resources :questions, only: [:index, :new, :create] do
+    get 'archive' => 'questions#archive'
     resources :answers, only: [:create, :edit, :update]
   end
 

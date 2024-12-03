@@ -5,6 +5,7 @@
 # Table name: questions
 #
 #  id         :bigint           not null, primary key
+#  archived   :boolean
 #  content    :text
 #  email      :string
 #  status     :string

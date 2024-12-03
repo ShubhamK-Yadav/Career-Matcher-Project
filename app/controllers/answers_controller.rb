@@ -2,7 +2,9 @@
 
 # The Answers Controller
 class AnswersController < ApplicationController
+  before_action :set_answer, only: %i[like dislike archive]
   authorize_resource
+  
   def create
     @question = Question.find(params[:question_id])
     @answer = @question.build_answer(answer_params)

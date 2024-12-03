@@ -1,5 +1,5 @@
 = simple_form_for [@answer.question, @answer], method: :patch do |f|
   .form-group
     = f.input :content, label: 'Edit your answer:', as: :text
-  .form-group
+  .form-group.mt-4
     = f.button :submit, 'Update Answer', class: 'btn btn-primary'

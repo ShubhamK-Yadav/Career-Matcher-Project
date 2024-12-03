@@ -1,13 +1,12 @@
-%h1 Provide an Answer
+%h1.text-center.mb-4.font-weight-bold Provide an Answer
 
 %p
   Question:
   = @question.title
 
-= form_with model: [@question, @answer], local: true do |f|
-  %div
-    = f.label :content
-    = f.text_area :content, required: true
+= simple_form_for [@question, @answer], local: true do |f|
+  .form-group
+    = f.input :content, as: :text, label: 'Your Answer', required: true, input_html: { rows: 4, class: 'form-control' }
 
-  %div
-    = f.submit "Submit Answer"
+  .form-group.text-center.mt-4
+    = f.button :submit, 'Submit Answer', class: 'btn btn-primary btn-lg'
