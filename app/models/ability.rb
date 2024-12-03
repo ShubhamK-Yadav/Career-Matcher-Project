@@ -6,7 +6,7 @@ class Ability
   def initialize(user)
     user ||= User.new
 
-    can %i[read new create], Question
+    can %i[read new create like dislike star], Question
     can [:read], Answer
     can %i[read new create like dislike], Review, archived: false
 

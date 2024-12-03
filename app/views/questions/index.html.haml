@@ -54,7 +54,7 @@
               Question by: #{question.email}
           .col-md-2.text-right
             - if can?(:archive, question)
-              = link_to question.archived ? 'Unarchive' : 'Archive', question_archive_path(question), method: :get, class: 'btn btn-warning btn-sm'
+              = link_to question.archived ? 'Unarchive' : 'Archive', archive_question_path(question), method: :get, class: 'btn btn-warning btn-sm'
 
         %div.mt-3
           - if question.answer
@@ -77,6 +77,24 @@
                 = f.text_area :content, class: 'form-control', id: 'ans', rows: 3, required: true, placeholder: "Write your answer here..."
               .form-group.mt-3
                 = f.submit "Submit Answer", class: 'btn btn-primary btn-sm'
+
+        %div.mt-4.d-flex.align-items-center
+          %p.mb-0.mr-3
+            %span
+              = "#{question.likes} Likes | #{question.dislikes} Dislikes | #{question.stars} Stars"
+          %div.btn-group.mx-auto
+            = link_to like_question_path(question), method: :get, class: 'btn btn-outline-primary btn-sm' do
+              %i.bi-hand-thumbs-up-fill
+              Thumbs Up
+            = link_to dislike_question_path(question), method: :get, class: 'btn btn-outline-danger btn-sm' do
+              %i.bi-hand-thumbs-down-fill
+              Thumbs Down
+
+            = form_for question, url: star_question_path(question), method: :get do |f|
+              %div.star-rating.d-flex.align-items-center.mx-auto
+                %label.mr-2 Rate:
+                = f.select :stars, options_for_select([1, 2, 3, 4, 5], selected: question.stars), {}, class: 'star-rating-select form-control w-auto'
+                = f.submit 'Submit', class: 'btn btn-outline-warning btn-sm ml-3'
 
   .text-center.mt-5
     = link_to new_question_path, class: 'btn btn-success btn-lg' do

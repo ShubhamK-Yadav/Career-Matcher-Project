@@ -144,3 +144,21 @@ h1 {
 .text-center.mt-4 {
   margin-top: 50px;
 }
+
+.star-rating {
+  display: flex;
+  align-items: center;
+}
+
+.star-rating .star-rating-select {
+  width: auto;
+  margin-left: 10px;
+}
+
+.btn-outline-primary, .btn-outline-danger, .btn-outline-warning {
+  font-size: 1rem;
+}
+
+.bi-hand-thumbs-up-fill, .bi-hand-thumbs-down-fill {
+  font-size: 1.5rem;
+}

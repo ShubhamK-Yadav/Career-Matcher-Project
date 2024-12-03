@@ -2,8 +2,8 @@
 
 # Questions Controller
 class QuestionsController < ApplicationController
-  before_action :set_question, only: [:archive]
-  skip_before_action :authenticate_user!, only: %i[index new create]
+  before_action :set_question, only: %i[like dislike star archive]
+  skip_before_action :authenticate_user!, only: %i[index new create like dislike star]
   authorize_resource
   
   def index
@@ -12,6 +12,47 @@ class QuestionsController < ApplicationController
 
   def new
     @question = Question.new
+  end
+
+  def create
+    @question = Question.new(question_params)
+    @question.likes = 0
+    @question.dislikes = 0
+    @question.stars = 0
+    @question.archived = false
+
+    if @question.save
+      redirect_to questions_path, notice: 'Your question has been submitted!'
+    else
+      render :new
+    end
+  end
+
+  def like
+    @question.likes += 1
+    if @question.save
+      redirect_to questions_path, notice: 'Question was successfully liked.'
+    else
+      redirect_to questions_path, notice: 'Error occurred. Try later.'
+    end
+  end
+
+  def dislike
+    @question.dislikes += 1
+    if @question.save
+      redirect_to questions_path, notice: 'Question was successfully disliked.'
+    else
+      redirect_to questions_path, notice: 'Error occurred. Try later.'
+    end
+  end
+
+  def star
+    @question.stars = params[:question][:stars].to_i    
+    if @question.save
+      redirect_to questions_path, notice: 'Question was successfully rated.'
+    else
+      redirect_to questions_path, notice: 'Error occurred. Try later.'
+    end
   end
 
   def archive
@@ -23,19 +64,15 @@ class QuestionsController < ApplicationController
     end
   end
 
-  def create
-    @question = Question.new(question_params)
-    if @question.save
-      redirect_to questions_path, notice: 'Your question has been submitted!'
-    else
-      render :new
-    end
-  end
-
   private
 
   def set_question
-    @question = Question.find(params[:question_id])
+    Rails.logger.debug "Params ID: #{params[:id]}"
+    Rails.logger.debug "Question: #{@question.inspect}"
+    @question = Question.find_by(id: params[:id])
+    unless @question
+      redirect_to questions_path, notice: 'Question not found.'
+    end
   end
 
   def question_params
