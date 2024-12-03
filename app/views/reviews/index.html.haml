@@ -19,8 +19,8 @@
       - @reviews.each do |review|
         %div.card[review]
           %div.card-body
-            %h5.card-title A review by #{review.name}
-            %p.card-text= review.content
+            %h5.card-title A review by #{sanitize review.name}
+            %p.card-text= sanitize review.content
             - if can?(:archive, Review)
               %p.card-text Archive status = #{review.archived}
 

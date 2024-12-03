@@ -3,20 +3,24 @@
 # The class to use with cancancan gem
 class Ability
   include CanCan::Ability
-  def initialize(user)
+  def initialize(user) # rubocop:disable Metrics/MethodLength
     user ||= User.new
 
     can %i[read new create like dislike star], Question
-    can [:read], Answer
+    can %i[read], Answer
     can %i[read new create like dislike], Review, archived: false
 
-    can [:read], User if user.reporter?
+    if user.reporter?
+      can [:read], Plan
+      can [:read], User
+    end
 
     return unless user.product_owner?
 
     can [:archive], Question
     can [:manage], Answer
     can [:manage], Review
+    can [:manage], Plan
     can [:manage], User
   end
 end

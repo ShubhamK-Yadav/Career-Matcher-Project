@@ -2,7 +2,7 @@
 
 %p
   Question:
-  = @question.title
+  = sanitize @question.title
 
 = simple_form_for [@question, @answer], local: true do |f|
   .form-group

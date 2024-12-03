@@ -4,9 +4,10 @@
     = f.input :content, wrapper_html: { class: 'mb-3' }
     = f.input :name, wrapper_html: { class: 'mb-3' }
     = f.input :stars, collection: 1..5, selected: 5, wrapper_html: { class: 'mb-3' }
-    -# = f.input :likes, wrapper_html: { class: 'mb-3' }
-    -# = f.input :dislikes, wrapper_html: { class: 'mb-3' }
-    -# = f.input :archived, wrapper_html: { class: 'mb-3' }
+    - if can?(:archive, Review)
+      = f.input :likes, wrapper_html: { class: 'mb-3' }
+      = f.input :dislikes, wrapper_html: { class: 'mb-3' }
+      = f.input :archived, wrapper_html: { class: 'mb-3' }
 
   .card-footer.d-flex
     %button.btn.btn-primary{ type: 'submit' }

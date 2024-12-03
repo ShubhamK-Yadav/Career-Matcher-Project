@@ -34,6 +34,29 @@ RSpec.feature 'Submitting a Review as a visitor' do # rubocop:disable Metrics/Bl
     expect(page).to have_content '5 stars'
   end
 
+  specify 'I can submit a new review that can not be attacked by XSS' do
+    visit '/'
+    click_on 'Reviews'
+    click_on 'New Review'
+
+    expected_current_host = current_host
+
+    fill_in 'Content', with: "<h1>A cool product</h1>
+    <script>
+      (function() {
+        window.location.replace('http://api.rubyonrails.org/classes/ActionView/Helpers/SanitizeHelper.html');
+      })();
+    </script>"
+    fill_in 'Name', with: 'Team 01'
+    select '5', from: 'Stars'
+    click_on 'Save'
+
+    expect(current_host).to eq expected_current_host
+    expect(page).to have_content 'A review by Team 01'
+    expect(page).to have_content 'A cool product'
+    expect(page).to have_content '5 stars'
+  end
+
   specify 'If submitting submitted review fails it tells me' do
     allow_any_instance_of(Review).to receive(:valid?).and_return(false)
 

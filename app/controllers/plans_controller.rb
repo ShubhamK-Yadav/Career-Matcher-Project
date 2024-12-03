@@ -3,6 +3,7 @@
 # The pricing Plans controller
 class PlansController < ApplicationController
   before_action :set_plan, only: %i[show edit update destroy]
+  authorize_resource
 
   # GET /plans
   def index

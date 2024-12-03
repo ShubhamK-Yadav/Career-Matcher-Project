@@ -29,8 +29,8 @@
             - @features.each do |feature|
                 %div.feature
                     .col-auto.text-center.mx-3
-                    %h5.text-primary.mb-1= feature.name
-                    %p.text-muted.mb-0= feature.description
+                    %h5.text-primary.mb-1= sanitize feature.name
+                    %p.text-muted.mb-0= sanitize feature.description
         %h3 Choose Your Path
         %p CareerTree offers a broad range of career for you to explore. Find one that suits you and start a plan to reach your target career.
 
