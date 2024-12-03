@@ -21,8 +21,8 @@ RSpec.feature 'Submitting an FAQ question as a visitor' do # rubocop:disable Met
 
     click_on 'Add a Question'
 
-    fill_in 'Content', with: 'MyContent'
-    fill_in 'Email', with: 'MyEmail@gmail.com'
+    fill_in 'Your Question', with: 'MyContent'
+    fill_in 'Your Email', with: 'MyEmail@gmail.com'
     click_on 'Submit Question'
 
     expect(page).to have_content 'Your question has been submitted!'
@@ -35,8 +35,8 @@ RSpec.feature 'Submitting an FAQ question as a visitor' do # rubocop:disable Met
 
     click_on 'Add a Question'
 
-    fill_in 'Content', with: 'MyContent'
-    fill_in 'Email', with: 'MyEmail@gmail.com'
+    fill_in 'Your Question', with: 'MyContent'
+    fill_in 'Your Email', with: 'MyEmail@gmail.com'
     click_on 'Submit Question'
 
     visit questions_path
@@ -57,8 +57,8 @@ RSpec.feature 'Submit responses as the product owner' do # rubocop:disable Metri
 
     click_on 'Add a Question'
 
-    fill_in 'Content', with: 'MyContent'
-    fill_in 'Email', with: 'MyEmail@gmail.com'
+    fill_in 'Your Question', with: 'MyContent'
+    fill_in 'Your Email', with: 'MyEmail@gmail.com'
     click_on 'Submit Question'
 
     expect(page).to have_content 'Your question has been submitted!'
@@ -78,8 +78,8 @@ RSpec.feature 'Submit responses as the product owner' do # rubocop:disable Metri
     login_as FactoryBot.create(:user, role: 2)
 
     click_on 'Add a Question'
-    fill_in 'Content', with: 'Test Content'
-    fill_in 'Email', with: 'Test Email'
+    fill_in 'Your Question', with: 'Test Content'
+    fill_in 'Your Email', with: 'Test Email'
     click_on 'Submit Question'
 
     within(:css, 'li') do
