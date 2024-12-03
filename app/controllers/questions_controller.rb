@@ -5,7 +5,7 @@ class QuestionsController < ApplicationController
   before_action :set_question, only: %i[like dislike star archive]
   skip_before_action :authenticate_user!, only: %i[index new create like dislike star]
   authorize_resource
-  
+
   def index
     @questions = Question.accessible_by(current_ability)
   end
@@ -47,7 +47,7 @@ class QuestionsController < ApplicationController
   end
 
   def star
-    @question.stars = params[:question][:stars].to_i    
+    @question.stars = params[:question][:stars].to_i
     if @question.save
       redirect_to questions_path, notice: 'Question was successfully rated.'
     else
@@ -58,7 +58,8 @@ class QuestionsController < ApplicationController
   def archive
     @question.archived = !@question.archived
     if @question.save
-      redirect_to questions_path, notice: @question.archived ? 'Question archived successfully.' : 'Question unarchived successfully.'
+      redirect_to questions_path,
+                  notice: @question.archived ? 'Question archived successfully.' : 'Question unarchived successfully.'
     else
       redirect_to questions_path, notice: 'Error occurred. Could not toggle archive.'
     end
@@ -70,9 +71,9 @@ class QuestionsController < ApplicationController
     Rails.logger.debug "Params ID: #{params[:id]}"
     Rails.logger.debug "Question: #{@question.inspect}"
     @question = Question.find_by(id: params[:id])
-    unless @question
-      redirect_to questions_path, notice: 'Question not found.'
-    end
+    return if @question
+
+    redirect_to questions_path, notice: 'Question not found.'
   end
 
   def question_params
