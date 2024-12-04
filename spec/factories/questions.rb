@@ -17,8 +17,8 @@
 #
 FactoryBot.define do
   factory :question do
-    content { 'MyText' }
-    email { 'MyString' }
+    content { 'Test Question' }
+    email { 'Test Email' }
     status { 'MyString' }
   end
 end

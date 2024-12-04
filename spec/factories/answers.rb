@@ -20,7 +20,7 @@
 #
 FactoryBot.define do
   factory :answer do
-    content { 'MyText' }
-    question { nil }
+    content { 'Test Answer' }
+    association :question
   end
 end
