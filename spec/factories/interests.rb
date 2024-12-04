@@ -22,8 +22,9 @@
 #
 FactoryBot.define do
   factory :interest do
-    name { 'MyString' }
-    email { 'MyString' }
-    plan { nil }
+    name { 'Test Interest Name' }
+    email { 'TestInterestEmail@gmail.com' }
+    country { 'GB' }
+    association :plan
   end
 end

@@ -12,7 +12,7 @@
 #
 FactoryBot.define do
   factory :feature do
-    name { 'MyString' }
-    description { 'MyString' }
+    name { 'Test Feature' }
+    description { 'Test Description' }
   end
 end

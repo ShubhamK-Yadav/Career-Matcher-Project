@@ -13,7 +13,7 @@
 #
 FactoryBot.define do
   factory :plan do
-    name { 'MyString' }
+    name { 'Test Plan' }
     cost_per_month { 1 }
     max_users { 1 }
   end
