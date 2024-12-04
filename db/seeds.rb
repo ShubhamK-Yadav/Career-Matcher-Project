@@ -27,9 +27,11 @@ last_week = current_datetime - 1.weeks
 last_six_months = current_datetime - 6.months
 last_twelve_months = current_datetime - 12.months + 1.day
 
-Interest.create!(name: 'AH', email: "ah@sheffield.ac.uk", country: "GB", plan: premium, created_at: current_datetime)
-Interest.create!(name: 'AA', email: "aa@sheffield.ac.uk", country: "GB", plan: basic, created_at: last_week)
-Interest.create!(name: 'CC', email: "cc@sheffield.ac.uk", country: "US", plan: classic, created_at: last_six_months)
-Interest.create!(name: 'ZZ', email: "zz@sheffield.ac.uk", country: "BD", plan: premium, created_at: last_twelve_months)
+journey = ["landing_page|home", "landing_page|home","reviews|index","landing_page|pricing","questions|index","landing_page|pricing"]
+
+Interest.create!(name: 'AH', email: "ah@sheffield.ac.uk", country: "GB", plan: premium, created_at: current_datetime, journey: journey)
+Interest.create!(name: 'AA', email: "aa@sheffield.ac.uk", country: "GB", plan: basic, created_at: last_week, journey: journey.drop(2))
+Interest.create!(name: 'CC', email: "cc@sheffield.ac.uk", country: "US", plan: classic, created_at: last_six_months, journey: journey.drop(3))
+Interest.create!(name: 'ZZ', email: "zz@sheffield.ac.uk", country: "BD", plan: premium, created_at: last_twelve_months, journey: journey.drop(4))
 
 puts "DB Seeded!"

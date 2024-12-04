@@ -24,4 +24,13 @@ class ApplicationController < ActionController::Base
     set_flash_message! :alert, :warn_pwned if resource.respond_to?(:pwned?) && resource.pwned?
     super
   end
+
+  def landing_page_journey
+    journey_path = "#{params[:controller]}|#{params[:action]}"
+    if session.to_h.key?('journey')
+      session[:journey].append(journey_path)
+    else
+      session[:journey] = [journey_path]
+    end
+  end
 end

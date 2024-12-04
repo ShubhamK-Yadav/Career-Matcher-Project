@@ -2,6 +2,7 @@
 
 # The pricing Plans controller
 class PlansController < ApplicationController
+  before_action :landing_page_journey
   before_action :set_plan, only: %i[show edit update destroy]
   authorize_resource
 

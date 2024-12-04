@@ -7,6 +7,7 @@
 #  id         :bigint           not null, primary key
 #  country    :string
 #  email      :string
+#  journey    :string           is an Array
 #  name       :string
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
@@ -26,5 +27,6 @@ FactoryBot.define do
     email { 'TestInterestEmail@gmail.com' }
     country { 'GB' }
     association :plan
+    journey { [] }
   end
 end

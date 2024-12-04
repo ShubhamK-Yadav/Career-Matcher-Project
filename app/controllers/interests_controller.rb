@@ -17,6 +17,7 @@ class InterestsController < ApplicationController
 
   def create
     @interest = Interest.new(interest_params)
+    @interest.journey = session.to_h.key?('journey') ? session[:journey] : []
     if @interest.save
       redirect_to root_path, notice: 'Thank you for registering your interest! We will contact you soon.'
     else

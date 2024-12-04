@@ -2,6 +2,7 @@
 
 # Questions Controller
 class QuestionsController < ApplicationController
+  before_action :landing_page_journey
   before_action :set_question, only: %i[like dislike star archive]
   skip_before_action :authenticate_user!, only: %i[index new create like dislike star]
   authorize_resource
