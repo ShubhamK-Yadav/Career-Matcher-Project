@@ -93,6 +93,7 @@ group :development do
   gem 'capistrano-yarn', require: false
 
   gem 'bcrypt_pbkdf', '>= 1.0', '< 2.0'
+  gem 'country_select', '~> 8.0'
   gem 'ed25519', '>= 1.2', '< 2.0'
   gem 'epi_deploy', git: 'https://github.com/epigenesys/epi_deploy.git'
 end

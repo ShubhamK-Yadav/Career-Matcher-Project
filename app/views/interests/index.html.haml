@@ -1,0 +1,22 @@
+%div.container
+  %h1.text-center.mb-4 Product Owners - Registered Interests
+
+  - if @interests.any?
+    %table.table.table-striped
+      %thead
+        %tr
+          %th Name
+          %th Email
+          %th Plan
+          %th Country
+          %th Registered At
+      %tbody
+        - @interests.each do |interest|
+          %tr
+            %td= interest.name
+            %td= interest.email
+            %td= interest.plan.name
+            %td= ISO3166::Country[interest.country].common_name
+            %td= l(interest.created_at, format: :long)
+  - else
+    %p.text-center No interests registered yet.

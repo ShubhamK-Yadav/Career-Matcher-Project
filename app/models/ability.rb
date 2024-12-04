@@ -9,6 +9,7 @@ class Ability
     can %i[read new create like dislike star], Question
     can %i[read], Answer
     can %i[read new create like dislike], Review, archived: false
+    can %i[new create], Interest
 
     if user.reporter?
       can [:read], Plan
@@ -17,6 +18,7 @@ class Ability
 
     return unless user.product_owner?
 
+    can [:read], Interest
     can [:archive], Question
     can [:manage], Answer
     can [:manage], Review

@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 Rails.application.routes.draw do
+  get 'interests/new'
+  get 'interests/create'
   resources :plans
   devise_for :users
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
@@ -25,7 +27,6 @@ Rails.application.routes.draw do
     get 'dislike' => 'reviews#dislike'
     get 'archive' => 'reviews#archive'
     post :sort, on: :collection
-
   end
   
   get  'users/new_user' => 'users#new_user'
@@ -34,4 +35,6 @@ Rails.application.routes.draw do
   resources :users do
     post :search, on: :collection
   end
+
+  resources :interests, only: [:index, :new, :create]
 end
