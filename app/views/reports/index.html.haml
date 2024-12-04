@@ -1,0 +1,38 @@
+%div.container
+  %h1 Reports
+
+  %h2 Registrations
+  %div
+    %p In the last week we had: #{@interests_last_week} registrations
+    %p In the last six months we had: #{@interests_last_six_months} registrations
+    %p In the last 12 months we had: #{@interests_last_twelve_months} registrations
+
+  %h2 Plans
+  %div
+    %table.table
+      %thead
+        %tr
+        %th Plans
+        %th Registration Count
+        %th
+      %tbody
+        - @interests_plans.each do |plan, count|
+          %tr
+            %td= plan.name
+            %td= count
+
+  %h2 Locations
+  %div
+    %table.table
+      %thead
+        %tr
+        %th Location
+        %th Registration Count
+        %th
+      %tbody
+        - @interests_counts.each do |country, count|
+          %tr
+            %td= ISO3166::Country.find_country_by_alpha2(country).common_name 
+            %td= count
+
+  

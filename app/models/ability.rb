@@ -14,6 +14,7 @@ class Ability
     if user.reporter?
       can [:read], Plan
       can [:read], User
+      can :index, :report
     end
 
     return unless user.product_owner?

@@ -43,12 +43,17 @@
               = link_to questions_path, class: 'active nav-link' do
                 %i.bi-question-circle
                 FAQ
-            .nav-item
-              - if can?(:read, Interest)
+          %nav.navbar-nav.ms-auto
+            - if can?(:index, :report)
+              .nav-item
+                = link_to reports_path, class: 'active nav-link' do
+                  %i.bi-file-earmark-text
+                  Reports
+            - if can?(:read, Interest)
+              .nav-item
                 = link_to interests_path, class: 'active nav-link' do
                   %i.bi-file-earmark-text
                   Interests
-          %nav.navbar-nav.ms-auto
             - if can?(:read, User)
               .nav-item
                 = link_to users_path, class: 'active nav-link' do

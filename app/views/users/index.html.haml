@@ -23,7 +23,7 @@
     %tbody
       - @users.each do |user|
         %tr
-          %td= sanitize sanitize user.email
+          %td= sanitize user.email
           %td= sanitize user.role 
           %td
             .btn-toolbar.float-end

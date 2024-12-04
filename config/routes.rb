@@ -37,4 +37,6 @@ Rails.application.routes.draw do
   end
 
   resources :interests, only: [:index, :new, :create]
+
+  get  'reports' => 'reports#index'
 end

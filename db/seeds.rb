@@ -12,12 +12,24 @@ User.where(email:'owner@sheffield.ac.uk').first_or_create!(password:'GenesysPass
 User.where(email:'reporter@sheffield.ac.uk').first_or_create!(password:'GenesysPassword1234', password_confirmation:'GenesysPassword1234', role: 1)
 User.where(email:'normal@sheffield.ac.uk').first_or_create!(password:'GenesysPassword1234', password_confirmation:'GenesysPassword1234', role: 0)
 
-features = Feature.create([{ name: 'Gamified Skill Path', description: 'Learn and grow through personalized, goal-driven paths that make skill-building interactive, engaging, and rewarding.' },
+features = Feature.create!([{ name: 'Gamified Skill Path', description: 'Learn and grow through personalized, goal-driven paths that make skill-building interactive, engaging, and rewarding.' },
                 { name: 'Career Guidance', description: 'Get expert-driven insights to identify needed skills, explore trends, and plan your next move, ensuring you\'re on track for career success.' }, 
                 { name: 'Expert Advice', description: 'Access practical advice to build standout portfolios, tackle impactful projects, and prepare for real-world expectations in your field.' }, 
                 { name: 'AI', description: 'Our AI offers 24/7 personalized support, guiding you with real-time answers, tailored advice, and next steps based on your progress and career goals.' }
             ])
 
-Plan.create(name: 'Basic', cost_per_month: 5, max_users: 1, features: [features[0]])
-Plan.create(name: 'Classic', cost_per_month: 10, max_users: 10, features: [features[0], features[1]])
-Plan.create(name: 'Premium', cost_per_month: 20, max_users: 50, features: [features[0], features[1], features[2], features[3]])
+basic = Plan.create!(name: 'Basic', cost_per_month: 5, max_users: 1, features: [features[0]])
+classic = Plan.create!(name: 'Classic', cost_per_month: 10, max_users: 10, features: [features[0], features[1]])
+premium = Plan.create!(name: 'Premium', cost_per_month: 20, max_users: 50, features: [features[0], features[1], features[2], features[3]])
+
+current_datetime = DateTime.now
+last_week = current_datetime - 1.weeks
+last_six_months = current_datetime - 6.months
+last_twelve_months = current_datetime - 12.months + 1.day
+
+Interest.create!(name: 'AH', email: "ah@sheffield.ac.uk", country: "GB", plan: premium, created_at: current_datetime)
+Interest.create!(name: 'AA', email: "aa@sheffield.ac.uk", country: "GB", plan: basic, created_at: last_week)
+Interest.create!(name: 'CC', email: "cc@sheffield.ac.uk", country: "US", plan: classic, created_at: last_six_months)
+Interest.create!(name: 'ZZ', email: "zz@sheffield.ac.uk", country: "BD", plan: premium, created_at: last_twelve_months)
+
+puts "DB Seeded!"
