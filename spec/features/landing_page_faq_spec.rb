@@ -6,7 +6,7 @@ RSpec.context 'Interacting with the page as a user -' do # rubocop:disable Metri
   let!(:question) { FactoryBot.create(:question) }
   let!(:answer) { FactoryBot.create(:answer) }
 
-  feature 'Submitting an FAQ question as a visitor' do # rubocop:disable Metrics/BlockLength
+  context 'Submitting an FAQ question as a visitor' do # rubocop:disable Metrics/BlockLength
     specify 'I can access the FAQ page from the home page' do
       visit '/'
       within '.navbar', text: 'FAQ' do
@@ -69,7 +69,7 @@ RSpec.context 'Interacting with the page as a user -' do # rubocop:disable Metri
     end
   end
 
-  feature 'Submit responses as the product owner:' do # rubocop:disable Metrics/BlockLength
+  context 'Submit responses as the product owner:' do # rubocop:disable Metrics/BlockLength
     specify 'After visiting the FAQ page, I can submit a question' do
       visit '/'
       within '.navbar', text: 'FAQ' do
@@ -140,7 +140,7 @@ RSpec.context 'Interacting with the page as a user -' do # rubocop:disable Metri
   end
 end
 
-RSpec.feature 'FAQ page security tests' do # rubocop:disable Metrics/BlockLength
+RSpec.context 'FAQ page security tests' do # rubocop:disable Metrics/BlockLength
   specify 'After visiting the FAQ page, the FAQ can not be attacked by XSS' do
     visit '/'
     within '.navbar', text: 'FAQ' do
