@@ -43,6 +43,10 @@
               = link_to questions_path, class: 'active nav-link' do
                 %i.bi-question-circle
                 FAQ
+            .nav-item
+              = link_to share_path, class: 'active nav-link' do
+                %i.bi-share
+                Share
           %nav.navbar-nav.ms-auto
             - if can?(:index, :report)
               .nav-item

@@ -21,8 +21,8 @@
                 - plan.features.each do |feature|
                   %li - #{sanitize feature.name}
             .card-footer.text-center.bg-transparent.border-0
-              %a.btn.btn-outline-primary.btn-lg{ href: new_interest_path(plan_id: plan.id) } Choose Plan 
-              -# might change the above to say "Register Interest"  instead of "Choose Plan"             
+              %a.btn.btn-primary.btn-lg{ href: new_interest_path(plan_id: plan.id) } Register Interest
+              -# %a.btn.btn-outline-primary.btn-lg{ href: share_path(selected: plan.features.pluck(:id)) } Share features        
 
 
 

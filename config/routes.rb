@@ -38,5 +38,7 @@ Rails.application.routes.draw do
 
   resources :interests, only: [:index, :new, :create]
 
-  get  'reports' => 'reports#index'
+  get 'reports' => 'reports#index'
+  get 'share' => 'features#share'
+  post 'share/new' => 'features#new_share'
 end

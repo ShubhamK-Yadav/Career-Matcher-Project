@@ -1,0 +1,20 @@
+%div.container
+  %h1 Sharing our solution !
+  %h2 Thank you
+  -if @features
+    %h3 Use the below to generate links to share our features
+    %div
+      = simple_form_for(:share, url: share_new_path ) do |f|
+        .card-body
+          = f.input :features, collection: @features, as: :check_boxes, include_blank: false, checked: @features, selected: @features
+      
+        .card-footer.d-flex
+          %button.btn.btn-primary{ type: 'submit' }
+            Share
+          = link_to 'Back', :root, class: 'btn btn-link ms-auto'
+
+  -if @chosen_features
+    %h3 Use the below links to share our features
+    %button
+      %a{href: "mailto:#{@mailto_email}?subject=#{@mailto_subject}&body=#{@mailto_body}"} Email these features
+
