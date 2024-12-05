@@ -26,7 +26,8 @@
             - @features.each do |feature|
                 %div.feature
                     .col-auto.text-center.mx-3
-                    %h5.text-primary.mb-1= sanitize feature.name
+                    %h5.text-primary.mb-1
+                        %a{href: fvisit_path(selected: feature.id)}= sanitize feature.name
                     %p.text-muted.mb-0= sanitize feature.description
                     
         %h3 Choose Your Path

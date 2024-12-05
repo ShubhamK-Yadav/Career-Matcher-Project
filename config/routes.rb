@@ -41,4 +41,5 @@ Rails.application.routes.draw do
   get 'reports' => 'reports#index'
   get 'share' => 'features#share'
   post 'share/new' => 'features#new_share'
+  get 'fvisit' => 'features#visit'
 end

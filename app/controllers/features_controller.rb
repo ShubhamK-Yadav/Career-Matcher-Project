@@ -3,11 +3,11 @@
 # The Features Controller
 class FeaturesController < ApplicationController
   # authorize_resource class: false
-  skip_before_action :authenticate_user!, only: %i[share new_share]
+  skip_before_action :authenticate_user!, only: %i[share new_share visit]
 
   def share
     authorize! :share, :feature
-    @features = Feature.all
+    @features = Feature.all_ordered
     @selected_features = params[:selected] || []
     @selected_features = Feature.find(@selected_features)
     @selected_features = @features.map { |feature|  }
@@ -35,5 +35,15 @@ class FeaturesController < ApplicationController
     @mailto_body += @chosen_features.join(' | ')
 
     render :share
+  end
+
+  def visit
+    authorize! :share, :feature
+    selected_feature = params[:selected]
+    feature = Feature.find(selected_feature)
+    feature.increment(:visits, 1)
+    feature.save
+
+    redirect_to :landing_page_pricing
   end
 end

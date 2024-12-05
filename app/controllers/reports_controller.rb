@@ -22,6 +22,6 @@ class ReportsController < ApplicationController
 
     @interests_plans = Interest.group(:plan).count.to_a.reverse.to_h
 
-    @features = Feature.all
+    @features = Feature.all_ordered
   end
 end
