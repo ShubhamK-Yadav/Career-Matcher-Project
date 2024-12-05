@@ -6,7 +6,7 @@ require 'date'
 class ReportsController < ApplicationController
   authorize_resource class: false
 
-  def index # rubocop:disable Metrics/AbcSize
+  def index # rubocop:disable Metrics/AbcSize,Metrics/MethodLength
     authorize! :index, :report
 
     current_datetime = DateTime.now

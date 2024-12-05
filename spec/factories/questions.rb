@@ -20,5 +20,9 @@ FactoryBot.define do
     content { 'Test Question' }
     email { 'Test Email' }
     status { 'MyString' }
+    archived { false }
+    dislikes { 0 }
+    likes { 0 }
+    stars { 5 }
   end
 end

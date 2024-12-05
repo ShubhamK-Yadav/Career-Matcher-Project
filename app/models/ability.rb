@@ -6,7 +6,7 @@ class Ability
   def initialize(user) # rubocop:disable Metrics/MethodLength,Metrics/AbcSize
     user ||= User.new
 
-    can %i[read new create like dislike star], Question
+    can %i[read new create like dislike star], Question, archived: false
     can %i[read], Answer
     can %i[read new create like dislike], Review, archived: false
     can %i[new create], Interest
@@ -21,7 +21,7 @@ class Ability
     return unless user.product_owner?
 
     can [:read], Interest
-    can [:archive], Question
+    can [:manage], Question
     can [:manage], Answer
     can [:manage], Review
     can [:manage], Plan

@@ -3,8 +3,9 @@
 require 'rails_helper'
 
 RSpec.context 'Interacting with the page as a user -' do # rubocop:disable Metrics/BlockLength
-  let!(:question) { FactoryBot.create(:question) }
+  let!(:question) { FactoryBot.create(:question, content: 'Factory Content') }
   let!(:answer) { FactoryBot.create(:answer) }
+  let!(:owner_user) { FactoryBot.create(:user, role: 2) }
 
   context 'Submitting an FAQ question as a visitor' do # rubocop:disable Metrics/BlockLength
     specify 'I can access the FAQ page from the home page' do
@@ -55,13 +56,12 @@ RSpec.context 'Interacting with the page as a user -' do # rubocop:disable Metri
   end
 
   context 'Interact with the page as the product owner:' do # rubocop:disable Metrics/BlockLength
+    before { login_as owner_user }
     specify 'I can submit a question' do
       visit '/'
       within '.navbar', text: 'FAQ' do
         click_on 'FAQ'
       end
-
-      login_as FactoryBot.create(:user, role: 2)
 
       click_on 'Add a Question'
 
@@ -75,9 +75,7 @@ RSpec.context 'Interacting with the page as a user -' do # rubocop:disable Metri
         click_on 'FAQ'
       end
 
-      within(:css, 'li') do
-        expect(page).to have_content 'Test Question'
-      end
+      expect(page).to have_content 'Test Question'
     end
 
     specify 'I can submit responses to questions' do
@@ -85,8 +83,6 @@ RSpec.context 'Interacting with the page as a user -' do # rubocop:disable Metri
       within '.navbar', text: 'FAQ' do
         click_on 'FAQ'
       end
-
-      login_as FactoryBot.create(:user, role: 2)
 
       click_on 'Add a Question'
       fill_in 'Your Question', with: 'Test Question'
@@ -106,9 +102,6 @@ RSpec.context 'Interacting with the page as a user -' do # rubocop:disable Metri
       within '.navbar', text: 'FAQ' do
         click_on 'FAQ'
       end
-      expect(page).to have_content(question.content)
-
-      login_as FactoryBot.create(:user, role: 2)
 
       visit edit_question_answer_path(question.id, answer.id)
 
@@ -123,12 +116,11 @@ RSpec.context 'Interacting with the page as a user -' do # rubocop:disable Metri
     end
 
     specify 'I can archive a question' do
-      login_as FactoryBot.create(:user, role: 2)
-
       visit questions_path
+
       expect(page).to have_content(question.content)
 
-      within(:css, 'li') do
+      within(:css, "#question_#{question.id}") do
         click_on 'Archive'
       end
 
@@ -137,22 +129,28 @@ RSpec.context 'Interacting with the page as a user -' do # rubocop:disable Metri
       logout
 
       visit questions_path
-      within(:css, 'li') do
-        expect(page).to_not have_content question.content
-      end
+
+      expect(page).to_not have_content question.content
     end
 
     specify 'I can unarchive a question' do
-      login_as FactoryBot.create(:user, role: 2)
       visit questions_path
-      within(:css, 'li') do
+
+      within(:css, "#question_#{question.id}") do
         click_on 'Archive'
       end
 
+      logout
+
+      visit questions_path
+
       expect(page).to_not have_content(question.content)
 
-      login_as FactoryBot.create(:user, role: 2)
-      within(:css, 'li') do
+      login_as owner_user
+
+      visit questions_path
+
+      within(:css, "#question_#{question.id}") do
         click_on 'Unarchive'
       end
 
@@ -161,7 +159,8 @@ RSpec.context 'Interacting with the page as a user -' do # rubocop:disable Metri
       logout
 
       visit questions_path
-      within(:css, 'li') do
+
+      within(:css, "#question_#{question.id}") do
         expect(page).to have_content question.content
       end
     end

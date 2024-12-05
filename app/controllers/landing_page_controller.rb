@@ -12,6 +12,5 @@ class LandingPageController < ApplicationController
 
   def pricing
     @plans = Plan.all.includes(:features)
-    puts @plans
   end
 end

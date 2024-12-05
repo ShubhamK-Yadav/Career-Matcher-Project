@@ -12,7 +12,7 @@ RSpec.context 'Interacting registration as a user -' do # rubocop:disable Metric
 
       expect(page).to have_content 'Pricing Plans'
 
-      click_on 'Choose Plan'
+      click_on 'Register Interest'
 
       within(:css, 'form') do
         fill_in id: 'interest_name', with: 'Test Full Name'

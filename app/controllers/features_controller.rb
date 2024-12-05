@@ -10,7 +10,6 @@ class FeaturesController < ApplicationController
     @features = Feature.all_ordered
     @selected_features = params[:selected] || []
     @selected_features = Feature.find(@selected_features)
-    @selected_features = @features.map { |feature|  }
 
     puts @selected_features
   end
@@ -44,6 +43,6 @@ class FeaturesController < ApplicationController
     feature.increment(:visits, 1)
     feature.save
 
-    redirect_to :landing_page_pricing
+    redirect_to :root
   end
 end
