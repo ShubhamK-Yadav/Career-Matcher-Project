@@ -35,4 +35,18 @@
             %td= ISO3166::Country.find_country_by_alpha2(country).common_name 
             %td= count
 
+  %h2 Feature Sharing
+  %div
+    %table.table
+      %thead
+        %tr
+        %th Feature Name
+        %th Share Count
+        %th
+      %tbody
+        - @features.each do |feature|
+          %tr
+            %td= feature.name
+            %td= feature.shares
+
   
