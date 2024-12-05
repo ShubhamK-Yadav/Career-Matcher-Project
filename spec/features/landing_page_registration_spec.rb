@@ -24,6 +24,11 @@ RSpec.context 'Interacting registration as a user -' do # rubocop:disable Metric
 
       expect(page).to have_content 'Thank you for registering your interest! We will contact you soon.'
     end
+
+    specify 'I cannot view the list of interests as visitors' do
+      visit interests_path
+      expect(page).to have_content 'You need to sign in'
+    end
   end
 
   context 'As a product owner' do
