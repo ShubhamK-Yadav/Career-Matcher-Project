@@ -32,7 +32,7 @@ RSpec.context 'Interacting with the page as a user -' do # rubocop:disable Metri
       expect(page).to have_content 'Your question has been submitted!'
     end
 
-    specify 'I cannot see the button to Submit Answer' do
+    specify 'I cannot see the Answer buttons without authorisations' do
       visit '/'
       within '.navbar', text: 'FAQ' do
         click_on 'FAQ'
@@ -47,30 +47,15 @@ RSpec.context 'Interacting with the page as a user -' do # rubocop:disable Metri
       visit questions_path
       within(:css, 'li') do
         expect(page).to_not have_button 'Submit Answer'
-      end
-    end
-
-    specify 'I cannot see the button to Edit Answer' do
-      visit '/'
-      within '.navbar', text: 'FAQ' do
-        click_on 'FAQ'
-      end
-
-      click_on 'Add a Question'
-
-      fill_in 'Your Question', with: 'MyContent'
-      fill_in 'Your Email', with: 'MyEmail@gmail.com'
-      click_on 'Submit Question'
-
-      visit questions_path
-      within(:css, 'li') do
         expect(page).to_not have_button 'Edit Answer'
+        expect(page).to_not have_button 'Archive'
+        expect(page).to_not have_button 'Unarchive'
       end
     end
   end
 
-  context 'Submit responses as the product owner:' do # rubocop:disable Metrics/BlockLength
-    specify 'After visiting the FAQ page, I can submit a question' do
+  context 'Interact with the page as the product owner:' do # rubocop:disable Metrics/BlockLength
+    specify 'I can submit a question' do
       visit '/'
       within '.navbar', text: 'FAQ' do
         click_on 'FAQ'
@@ -92,11 +77,10 @@ RSpec.context 'Interacting with the page as a user -' do # rubocop:disable Metri
 
       within(:css, 'li') do
         expect(page).to have_content 'Test Question'
-        expect(page).to have_button 'Submit Answer'
       end
     end
 
-    specify 'After visiting the FAQ page, I can submit responses to questions' do
+    specify 'I can submit responses to questions' do
       visit '/'
       within '.navbar', text: 'FAQ' do
         click_on 'FAQ'
@@ -117,7 +101,7 @@ RSpec.context 'Interacting with the page as a user -' do # rubocop:disable Metri
       expect(page).to have_content 'Answer added successfully'
     end
 
-    specify 'After visiting the FAQ page, I can edit my answer as a product owner' do
+    specify 'I can edit my answer as a product owner' do
       visit '/'
       within '.navbar', text: 'FAQ' do
         click_on 'FAQ'
@@ -136,6 +120,50 @@ RSpec.context 'Interacting with the page as a user -' do # rubocop:disable Metri
       click_on 'Update Answer'
 
       expect(page).to have_content('Updated Answer')
+    end
+
+    specify 'I can archive a question' do
+      login_as FactoryBot.create(:user, role: 2)
+
+      visit questions_path
+      expect(page).to have_content(question.content)
+
+      within(:css, 'li') do
+        click_on 'Archive'
+      end
+
+      expect(page).to have_content 'Unarchive'
+
+      logout
+
+      visit questions_path
+      within(:css, 'li') do
+        expect(page).to_not have_content question.content
+      end
+    end
+
+    specify 'I can unarchive a question' do
+      login_as FactoryBot.create(:user, role: 2)
+      visit questions_path
+      within(:css, 'li') do
+        click_on 'Archive'
+      end
+
+      expect(page).to_not have_content(question.content)
+
+      login_as FactoryBot.create(:user, role: 2)
+      within(:css, 'li') do
+        click_on 'Unarchive'
+      end
+
+      expect(page).to have_content 'Archive'
+
+      logout
+
+      visit questions_path
+      within(:css, 'li') do
+        expect(page).to have_content question.content
+      end
     end
   end
 end
