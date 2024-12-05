@@ -27,10 +27,7 @@ class ApplicationController < ActionController::Base
 
   def landing_page_journey
     journey_path = "#{params[:controller]}|#{params[:action]}"
-    if session.to_h.key?('journey')
-      session[:journey].append(journey_path)
-    else
-      session[:journey] = [journey_path]
-    end
+    session['journey'] ||= []
+    session[:journey].append(journey_path)
   end
 end
