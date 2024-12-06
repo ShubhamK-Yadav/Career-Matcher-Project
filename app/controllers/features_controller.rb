@@ -27,11 +27,23 @@ class FeaturesController < ApplicationController
 
     @chosen_features = Feature.find(features_chosen).pluck(:name)
 
-    @mailto_email = 'replaceme@example.org'
-    @mailto_subject = 'Check out Career Tree'
+    @subject = 'Check out Career Tree'
 
-    @mailto_body = 'Its got amazing features such as: '
-    @mailto_body += @chosen_features.join(' | ')
+    @body_start = 'Its got amazing features such as:'
+    @body_features = @chosen_features.join(' | ')
+
+    # Email
+    @email = 'replaceme@example.org'
+    @mailto_url = "mailto:#{@email}?" \
+                  "subject=#{@subject}" \
+                  "&body=#{URI.encode_uri_component @body_start}%0A" \
+                  "#{URI.encode_uri_component @body_features}"
+
+    # Twitter
+    @twitter_url = 'https://twitter.com/intent/tweet?' \
+                   "text=#{URI.encode_uri_component @subject}%0A" \
+                   "#{URI.encode_uri_component @body_start}%0A" \
+                   "#{URI.encode_uri_component @body_features}"
 
     render :share
   end

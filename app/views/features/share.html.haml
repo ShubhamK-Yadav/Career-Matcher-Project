@@ -16,5 +16,10 @@
   -if @chosen_features
     %h3 Use the below links to share our features
     %button
-      %a{href: "mailto:#{@mailto_email}?subject=#{@mailto_subject}&body=#{@mailto_body}"} Email these features
-
+      = link_to @mailto_url do
+        %i.bi.bi-envelope-at
+        Email
+      -# %a{href: @mailto_url} Email these features
+      = link_to @twitter_url do
+        %i.bi.bi-twitter
+        Twitter
