@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # == Schema Information
 #
 # Table name: geolocation_visits
@@ -10,7 +12,7 @@
 #
 FactoryBot.define do
   factory :geolocation_visit do
-    country { "MyString" }
+    country { 'MyString' }
     visits { 1 }
   end
 end
