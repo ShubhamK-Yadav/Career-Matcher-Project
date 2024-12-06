@@ -1,0 +1,12 @@
+# == Schema Information
+#
+# Table name: geolocation_visits
+#
+#  id         :bigint           not null, primary key
+#  country    :string
+#  visits     :integer
+#  created_at :datetime         not null
+#  updated_at :datetime         not null
+#
+class GeolocationVisit < ApplicationRecord
+end

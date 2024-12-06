@@ -63,4 +63,25 @@
             %td= feature.name
             %td= feature.visits
 
+  %h2 Landing Page Visits
+  %div
+    %p In the last week we had: #{@visits_last_week} visits
+    %p In the last six months we had: #{@visits_last_six_months} visits
+    %p In the last 12 months we had: #{@visits_last_twelve_months} visits
+
+
+  %h2 Geolocation Visits
+  %div
+    %table.table
+      %thead
+        %tr
+        %th Feature Name
+        %th Visit Count
+        %th
+      %tbody
+        - @geolocation_visit.each do |geolocation|
+          %tr
+            %td= ISO3166::Country.find_country_by_alpha2(geolocation.country ).common_name
+            %td= geolocation.visits
+
   

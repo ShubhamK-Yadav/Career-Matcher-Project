@@ -30,4 +30,15 @@ class ApplicationController < ActionController::Base
     session['journey'] ||= []
     session[:journey].append(journey_path)
   end
+
+  def landing_page_visit
+    result = Geocoder.search(request.remote_ip)
+    country = result.first.country
+
+    return if country.nil?
+
+    geolocation_record = GeolocationVisit.where(country: country).first_or_create(visits: 1)
+    geolocation_record.increment(:visits, 1)
+    geolocation_record.save
+  end
 end
