@@ -35,6 +35,19 @@ FactoryBot.define do
     role { 0 }
   end
 
+  factory :normal_user, parent: :user do
+    email { 'test_normal@sheffield.ac.uk' }
+    role { 0 }
+  end
+  factory :reporter, parent: :user do
+    email { 'test_reporter@sheffield.ac.uk' }
+    role { 1 }
+  end
+  factory :owner, parent: :user do
+    email { 'test_owner@sheffield.ac.uk' }
+    role { 2 }
+  end
+
   after(:build) do |user, _evaluator|
     user.define_singleton_method(:password_pwned?) { |_password| false }
   end
