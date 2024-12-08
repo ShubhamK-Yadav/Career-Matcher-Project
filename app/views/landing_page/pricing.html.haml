@@ -11,7 +11,14 @@
             .card-body.d-flex.flex-column.justify-content-between
               %h2.card-title.text-primary.fw-bold= plan.name
               .h3.text-dark.fw-light.mt-3.mb-4
-                £#{plan.cost_per_month} / month
+                - if plan.discount_positive?
+                  %s £#{plan.cost_per_month} / month
+                  .br
+                  \-#{plan.discount} %
+                  .br
+                  £#{plan.cost_per_month - (plan.cost_per_month * plan.discount / 100.0)} / month
+                - else
+                  £#{plan.cost_per_month} / month
               %hr
               %p.lead.text-muted.mb-4
                 Maximum #{pluralize plan.max_users, 'user'}
@@ -21,8 +28,16 @@
                 - plan.features.each do |feature|
                   %li - #{sanitize feature.name}
             .card-footer.text-center.bg-transparent.border-0
-              %a.btn.btn-primary.btn-lg{ href: new_interest_path(plan_id: plan.id) } Register Interest
-              -# %a.btn.btn-outline-primary.btn-lg{ href: share_path(selected: plan.features.pluck(:id)) } Share features        
+              %a.btn.btn-outline-primary.btn-lg{ href: new_interest_path(plan_id: plan.id) } Register Interest
+              -# might change the above to say "Register Interest"  instead of "Choose Plan"             
+    %br
+    %p We accept the following types of payments:
+    %div.d-flex.justify-content-between.align-items-center 
+      = image_pack_tag 'images/visa.jpg', class: 'img-fluid payment-icon' 
+      = image_pack_tag 'images/mastercard.png', class: 'img-fluid payment-icon' 
+      = image_pack_tag 'images/paypal.png', class: 'img-fluid payment-icon' 
+      = image_pack_tag 'images/gpay.png', class: 'img-fluid payment-icon' 
+      = image_pack_tag 'images/applepay.png', class: 'img-fluid payment-icon'
 
 
 

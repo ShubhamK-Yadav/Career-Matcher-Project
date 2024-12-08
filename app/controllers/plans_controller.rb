@@ -57,6 +57,6 @@ class PlansController < ApplicationController
 
   # Only allow a list of trusted parameters through.
   def plan_params
-    params.require(:plan).permit(:name, :cost_per_month, :max_users, feature_ids: [])
+    params.require(:plan).permit(:name, :cost_per_month, :max_users, :discount, feature_ids: [])
   end
 end
