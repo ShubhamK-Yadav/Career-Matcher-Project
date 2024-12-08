@@ -16,6 +16,6 @@ class Plan < ApplicationRecord
   has_and_belongs_to_many :features
 
   def discount_positive?
-    discount.present? && discount > 0
+    discount.present? && discount.positive?
   end
 end
