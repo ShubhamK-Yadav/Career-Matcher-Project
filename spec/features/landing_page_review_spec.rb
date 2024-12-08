@@ -74,6 +74,11 @@ RSpec.feature 'Submitting a Review as a visitor' do # rubocop:disable Metrics/Bl
 
   context 'If there is an already submitted review' do # rubocop:disable Metrics/BlockLength
     let!(:review) { FactoryBot.create(:review) }
+    let!(:review_archived) do
+      FactoryBot.create(:review,
+                        name: 'Bad guys', content: 'A terrible review that got archived',
+                        archived: true)
+    end
 
     specify 'I can see the already submitted review' do
       visit '/'
@@ -100,6 +105,14 @@ RSpec.feature 'Submitting a Review as a visitor' do # rubocop:disable Metrics/Bl
       click_link(href: review_dislike_path(review))
 
       expect(page).to have_content '1'
+    end
+
+    specify 'I can cannot see an archived review' do
+      visit '/'
+      click_on 'Reviews'
+
+      expect(page).to_not have_content "A review by #{review_archived.name}"
+      expect(page).to_not have_content review_archived.content
     end
 
     specify 'I can not archive submitted review' do
