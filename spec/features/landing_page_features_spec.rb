@@ -18,4 +18,21 @@ RSpec.context 'As any user' do
       expect(page).to have_content f.description
     end
   end
+
+  specify 'I can share any feature from the share feature page' do
+    visit share_path
+    expect(page).to have_content feature.name
+
+    within('form') do
+      check feature.name
+    end
+
+    click_on 'Share'
+    expect(page).to have_content 'Sharing our solution'
+
+    link = find('a')
+    link.click
+
+    expect(page).to have_content 'Career Tree'
+  end
 end
