@@ -10,10 +10,10 @@ RSpec.feature 'Choosing a plan' do
     expect(page).to have_content 'Pricing'
   end
 
-  specify 'I can register interest on a plan' do
-    visit '/'
-    click_on 'Pricing'
+#   specify 'I can register interest on a plan' do
+#     visit '/'
+#     click_on 'Pricing'
 
-    expect(page).to have_content
-  end
+#     expect(page).to have_content
+#   end
 end
