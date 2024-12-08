@@ -6,6 +6,7 @@
 #
 #  id             :bigint           not null, primary key
 #  cost_per_month :integer
+#  discount       :integer
 #  max_users      :integer
 #  name           :string
 #  created_at     :datetime         not null

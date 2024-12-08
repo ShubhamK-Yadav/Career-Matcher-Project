@@ -50,15 +50,27 @@
   }
 .features{
     display: flex;
-    align-items: center;
     margin-left: auto;
     margin-right: auto;
+    flex-wrap: auto;
 }
 .feature{
     margin-right: 4em;
     margin-left: 4em;
     text-align: center;
+    align-items: center;
 }
+
+@media screen and (max-width:1000px) {
+   .features{
+    display: block;
+   } 
+}
+.payment-icon {
+    max-width: 50px;  /* Adjust the size as needed */
+    height: auto;
+  }
+
 
 /* Container styling */
 .container.mt-5 {

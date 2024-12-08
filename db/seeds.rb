@@ -18,9 +18,9 @@ features = Feature.create!([{ name: 'Gamified Skill Path', description: 'Learn a
                 { name: 'AI', description: 'Our AI offers 24/7 personalized support, guiding you with real-time answers, tailored advice, and next steps based on your progress and career goals.', shares: 0, visits: 0  }
             ])
 
-basic = Plan.create!(name: 'Basic', cost_per_month: 5, max_users: 1, features: [features[0]])
-classic = Plan.create!(name: 'Classic', cost_per_month: 10, max_users: 10, features: [features[0], features[1]])
-premium = Plan.create!(name: 'Premium', cost_per_month: 20, max_users: 50, features: [features[0], features[1], features[2], features[3]])
+basic = Plan.create!(name: 'Basic', cost_per_month: 5, max_users: 1, features: [features[0]], discount: 0)
+classic = Plan.create!(name: 'Standard', cost_per_month: 10, max_users: 10, features: [features[0], features[1]], discount: 10)
+premium = Plan.create!(name: 'Premium', cost_per_month: 20, max_users: 50, features: [features[0], features[1], features[2], features[3]], discount: 25)
 
 current_datetime = DateTime.now
 last_week = current_datetime - 1.weeks
