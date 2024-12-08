@@ -15,6 +15,6 @@
 FactoryBot.define do
   factory :feature do
     name { 'Test Feature' }
-    description { 'Test Description' }
+    description { 'Test Feature Description' }
   end
 end

@@ -2,13 +2,15 @@
 
 require 'rails_helper'
 
-RSpec.context 'Interacting with the page as a user -' do # rubocop:disable Metrics/BlockLength
+RSpec.context 'Interacting with the FAQ page as a user -' do # rubocop:disable Metrics/BlockLength
   let!(:question) { FactoryBot.create(:question, content: 'Factory Content') }
   let!(:answer) { FactoryBot.create(:answer) }
   let!(:owner) { FactoryBot.create(:owner, role: 2) }
 
   after(:all) do
     User.delete_all
+    Answer.delete_all
+    Question.delete_all
   end
 
   context 'Submitting an FAQ question as a visitor' do # rubocop:disable Metrics/BlockLength
@@ -37,7 +39,7 @@ RSpec.context 'Interacting with the page as a user -' do # rubocop:disable Metri
       expect(page).to have_content 'Your question has been submitted!'
     end
 
-    specify 'I cannot see the Answer buttons without authorisations' do
+    specify 'I cannot access the edit answer page' do
       visit '/'
       within '.navbar', text: 'FAQ' do
         click_on 'FAQ'
@@ -56,10 +58,14 @@ RSpec.context 'Interacting with the page as a user -' do # rubocop:disable Metri
         expect(page).to_not have_button 'Archive'
         expect(page).to_not have_button 'Unarchive'
       end
+
+      visit edit_question_answer_path(question.id, answer.id)
+
+      expect(page).to_not have_content 'Edit your answer'
     end
   end
 
-  context 'Interact with the page as the product owner:' do # rubocop:disable Metrics/BlockLength
+  context 'Interact with the FAQ page as the product owner:' do # rubocop:disable Metrics/BlockLength
     before { login_as owner }
     specify 'I can submit a question' do
       visit '/'

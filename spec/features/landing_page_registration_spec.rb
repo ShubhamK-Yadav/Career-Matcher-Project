@@ -37,7 +37,7 @@ RSpec.context 'Interacting registration as a user -' do # rubocop:disable Metric
     end
   end
 
-  context 'When logged in as a product owner' do
+  context 'As a product owner' do
     let!(:owner) { FactoryBot.create(:owner) }
 
     before do
@@ -53,7 +53,7 @@ RSpec.context 'Interacting registration as a user -' do # rubocop:disable Metric
         expect(page).to have_content Plan.find(i.plan_id).name
       end
     end
-    specify 'I can see the journey for each registrations' do
+    specify 'I can see the journey for each registration' do
       Interest.all.each do |i|
         within('tr', text: i.email) do
           click_on 'Show Journey'
