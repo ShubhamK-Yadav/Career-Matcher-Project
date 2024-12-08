@@ -16,7 +16,7 @@ RSpec.context 'View Reports:' do # rubocop:disable Metrics/BlockLength
     let!(:normal_user) { FactoryBot.create(:normal_user) }
     let!(:owner) { FactoryBot.create(:owner) }
 
-    specify 'I cannot view the users information as a visitor' do
+    specify 'I cannot view the report information as a visitor' do
       visit '/'
 
       within('.navbar') do
@@ -31,13 +31,13 @@ RSpec.context 'View Reports:' do # rubocop:disable Metrics/BlockLength
       expect(page).to_not have_content 'User'
     end
 
-    specify 'I cannot view the users information as a product owner' do
+    specify 'I cannot view report users information as a product owner' do
       login_as owner
-
       visit '/'
-
-      visit reports_path
       expect(page).to_not have_content 'Reports'
+
+      expect { visit visit reports_path }.to raise_error(CanCan::AccessDenied)
+
     end
   end
 
