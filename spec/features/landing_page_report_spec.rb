@@ -5,6 +5,7 @@ require 'rails_helper'
 RSpec.context 'View Reports:' do # rubocop:disable Metrics/BlockLength
   let!(:plan) { FactoryBot.create(:plan) }
   let!(:interest1) { FactoryBot.create(:interest, plan: plan, country: 'GB') }
+
   after do
     Interest.delete_all
     Plan.delete_all
@@ -13,35 +14,35 @@ RSpec.context 'View Reports:' do # rubocop:disable Metrics/BlockLength
 
   context 'When having no permission' do
     let!(:normal_user) { FactoryBot.create(:normal_user) }
+    let!(:owner) { FactoryBot.create(:owner) }
+
     specify 'I cannot view the users information as a visitor' do
       visit '/'
 
       within('.navbar') do
-        expect(page).to_not have_content('Interests')
-        expect(page).to_not have_content('Users')
+        expect(page).to_not have_content 'Reports'
+        expect(page).to_not have_content 'Users'
       end
 
-      visit interests_path
+      visit reports_path
       expect(page).to_not have_content 'Registered Interests'
+
+      visit users_path
+      expect(page).to_not have_content 'User'
     end
-    specify 'I cannot view the users information as a visitor' do
-      login_as normal_user
+
+    specify 'I cannot view the users information as a product owner' do
+      login_as owner
 
       visit '/'
 
-      within('.navbar') do
-        expect(page).to_not have_content('Interests')
-        expect(page).to_not have_content('Users')
-      end
-
-      visit interests_path
-      expect(page).to_not have_content 'Registered Interests'
+      visit reports_path
+      expect(page).to_not have_content 'Reports'
     end
   end
 
   context 'When logged in as a reporter' do # rubocop:disable Metrics/BlockLength
     let!(:reporter) { FactoryBot.create(:reporter) }
-    let!(:owner) { FactoryBot.create(:owner) }
 
     before do
       login_as reporter

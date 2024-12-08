@@ -4,7 +4,13 @@ require 'rails_helper'
 
 RSpec.context 'Interacting registration as a user -' do # rubocop:disable Metrics/BlockLength
   let!(:plan) { FactoryBot.create(:plan) }
-  let!(:interest) { FactoryBot.create(:interest, plan: plan) }
+  let!(:interest) { FactoryBot.create(:interest, plan: plan, journey: %w[a b c]) }
+
+  after do
+    Interest.delete_all
+    Plan.delete_all
+    User.delete_all
+  end
 
   context 'As a visitor' do
     specify 'I can register my interest' do
@@ -31,16 +37,30 @@ RSpec.context 'Interacting registration as a user -' do # rubocop:disable Metric
     end
   end
 
-  context 'As a product owner' do
-    specify 'I can view interests of visitors' do
-      login_as FactoryBot.create(:user, role: 2)
+  context 'When logged in as a product owner' do
+    let!(:owner) { FactoryBot.create(:owner) }
 
+    before do
+      login_as owner
       visit interests_path
+    end
 
-      expect(page).to have_content 'Registered Interests'
-      expect(page).to have_content 'Test Interest Name'
-      expect(page).to have_content 'TestInterestEmail@gmail.com'
-      expect(page).to have_content plan.name
+    specify 'I can see the current registrations and their information' do
+      Interest.all.each do |i|
+        expect(page).to have_content i.name
+        expect(page).to have_content i.email
+        expect(page).to have_content ISO3166::Country[i.country].common_name
+        expect(page).to have_content Plan.find(i.plan_id).name
+      end
+    end
+    specify 'I can see the journey for each registrations' do
+      Interest.all.each do |i|
+        within('tr', text: i.email) do
+          click_on 'Show Journey'
+
+          expect(page).to have_content i.journey.join(' -> ')
+        end
+      end
     end
   end
 end
