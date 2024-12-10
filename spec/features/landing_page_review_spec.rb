@@ -466,5 +466,86 @@ RSpec.feature 'Looking at a review as a Owner' do # rubocop:disable Metrics/Bloc
       expect(page.all('div.card.review')[1]).to have_content('R2')
       expect(page.all('div.card.review')[2]).to have_content('R3')
     end
+
+    specify 'I can edit it' do
+      visit '/'
+      click_on 'Reviews'
+
+      visit review_path(review1)
+
+      click_on 'Edit'
+
+      fill_in 'Content', with: 'An edited review'
+
+      click_on 'Save'
+
+      expect(page).to have_content('An edited review')
+
+      click_on 'Reviews'
+
+      expect(page.all('div.card.review')[2]).to have_content('An edited review')
+      expect(page.all('div.card.review')[0]).to have_content('R2')
+      expect(page.all('div.card.review')[1]).to have_content('R3')
+    end
+
+    specify 'I can edit it' do
+      visit '/'
+      click_on 'Reviews'
+
+      visit review_path(review1)
+
+      click_on 'Edit'
+
+      fill_in 'Content', with: 'An edited review'
+
+      click_on 'Save'
+
+      expect(page).to have_content('An edited review')
+
+      click_on 'Reviews'
+
+      expect(page.all('div.card.review')[2]).to have_content('An edited review')
+      expect(page.all('div.card.review')[0]).to have_content('R2')
+      expect(page.all('div.card.review')[1]).to have_content('R3')
+    end
+
+    specify 'If I try to edit it and it fails it tells me' do
+      allow_any_instance_of(Review).to receive(:valid?).and_return(false)
+
+      visit '/'
+      click_on 'Reviews'
+
+      visit review_path(review1)
+
+      click_on 'Edit'
+
+      fill_in 'Content', with: 'An edited review'
+
+      click_on 'Save'
+
+      expect(page).to have_content('An edited review')
+
+      click_on 'Reviews'
+
+      expect(page).to_not have_content('An edited review')
+      expect(page).to have_content('R1')
+      expect(page).to have_content('R2')
+      expect(page).to have_content('R3')
+    end
+
+    specify 'I can delete it' do
+      visit '/'
+      click_on 'Reviews'
+
+      visit review_path(review1)
+
+      click_on 'Destroy'
+
+      click_on 'Reviews'
+
+      expect(page).to_not have_content('An edited review')
+      expect(page).to have_content('R2')
+      expect(page).to have_content('R3')
+    end
   end
 end
