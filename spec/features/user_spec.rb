@@ -63,8 +63,10 @@ RSpec.feature 'User Logout' do
   end
 end
 
-RSpec.feature 'Product Owner' do
+RSpec.feature 'Product Owner' do # rubocop:disable Metrics/BlockLength
   let!(:owner) { FactoryBot.create(:owner) }
+  let!(:normal_user1) { FactoryBot.create(:normal_user, email: 'aa@sheffield.ac.uk') }
+  let!(:normal_user2) { FactoryBot.create(:normal_user, email: 'zz@sheffield.ac.uk') }
 
   specify 'I can create a new normal user' do
     login_as owner
@@ -73,10 +75,25 @@ RSpec.feature 'Product Owner' do
 
     fill_in 'Email', with: 'testnormal@example.com'
     fill_in 'Password', with: 'passwordF123#'
-    select 'normal', from: "Role"
+    select 'normal', from: 'Role'
     click_button 'Save'
 
     expect(page).to have_content('User was successfully created.')
+  end
+
+  specify 'I can create a new normal user and if it fails it will tell me' do
+    allow_any_instance_of(User).to receive(:valid?).and_return(false)
+
+    login_as owner
+
+    visit 'users/new_user'
+
+    fill_in 'Email', with: 'testnormal@example.com'
+    fill_in 'Password', with: 'passwordF123#'
+    select 'normal', from: 'Role'
+    click_button 'Save'
+
+    expect(page).to_not have_content('User was successfully created.')
   end
 
   specify 'I can create a new reporter user' do
@@ -86,7 +103,7 @@ RSpec.feature 'Product Owner' do
 
     fill_in 'Email', with: 'testreporter@example.com'
     fill_in 'Password', with: 'passwordF123#'
-    select 'reporter', from: "Role"
+    select 'reporter', from: 'Role'
     click_button 'Save'
 
     expect(page).to have_content('User was successfully created.')
@@ -99,7 +116,7 @@ RSpec.feature 'Product Owner' do
 
     fill_in 'Email', with: 'testowner@example.com'
     fill_in 'Password', with: 'passwordF123#'
-    select 'product_owner', from: "Role"
+    select 'product_owner', from: 'Role'
     click_button 'Save'
 
     expect(page).to have_content('User was successfully created.')
@@ -112,21 +129,20 @@ RSpec.feature 'Product Owner' do
 
     fill_in 'Email', with: 'normal_user@example.com'
     fill_in 'Password', with: 'passwordF123#'
-    select 'normal', from: "Role"
+    select 'normal', from: 'Role'
     click_button 'Save'
 
     row = find('tr', text: 'normal_user@example.com')
     within(row) do
-      click_link "Edit"
+      click_link 'Edit'
     end
 
-    select 'reporter', from: "Role"
+    select 'reporter', from: 'Role'
     click_button 'Save'
 
     within(row) do
-      expect(page).to have_content("reporter")
+      expect(page).to have_content('reporter')
     end
-    
   end
 
   specify 'I can change a normal user to a product owner user' do
@@ -136,22 +152,45 @@ RSpec.feature 'Product Owner' do
 
     fill_in 'Email', with: 'normal_user@example.com'
     fill_in 'Password', with: 'passwordF123#'
-    select 'normal', from: "Role"
+    select 'normal', from: 'Role'
     click_button 'Save'
 
     row = find('tr', text: 'normal_user@example.com')
     within(row) do
-      click_link "Edit"
+      click_link 'Edit'
     end
 
-    select 'product_owner', from: "Role"
+    select 'product_owner', from: 'Role'
     click_button 'Save'
 
     within(row) do
-      expect(page).to have_content("product_owner")
+      expect(page).to have_content('product_owner')
     end
   end
-  
+
+  specify 'I can change a normal user to a product owner user and if it fails it tells me' do
+    login_as owner
+
+    visit 'users/new_user'
+
+    fill_in 'Email', with: 'normal_user@example.com'
+    fill_in 'Password', with: 'passwordF123#'
+    select 'normal', from: 'Role'
+    click_button 'Save'
+
+    allow_any_instance_of(User).to receive(:valid?).and_return(false)
+
+    row = find('tr', text: 'normal_user@example.com')
+    within(row) do
+      click_link 'Edit'
+    end
+
+    select 'product_owner', from: 'Role'
+    click_button 'Save'
+
+    expect(page).to have_content 'Editing User'
+  end
+
   specify 'I can delete a user', js: true do
     login_as owner
 
@@ -159,18 +198,30 @@ RSpec.feature 'Product Owner' do
 
     fill_in 'Email', with: 'normal_user@example.com'
     fill_in 'Password', with: 'passwordF123#'
-    select 'normal', from: "Role"
+    select 'normal', from: 'Role'
     click_button 'Save'
 
     expect(page).to have_content('normal_user@example.com')
 
     row = find('tr', text: 'normal_user@example.com')
     within(row) do
-      click_link "Destroy"
+      click_link 'Destroy'
     end
-    
+
     page.driver.browser.switch_to.alert.accept
 
-    expect(page).not_to have_content("normal_user@example.com")
+    expect(page).not_to have_content('normal_user@example.com')
+  end
+
+  specify 'I can delete a user', js: true do
+    login_as owner
+
+    visit users_path
+
+    fill_in 'Email', with: normal_user1.email
+    click_on 'Search'
+
+    expect(page).to have_content normal_user1.email
+    expect(page).to_not have_content normal_user2.email
   end
 end
