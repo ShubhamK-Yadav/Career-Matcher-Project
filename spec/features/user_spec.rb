@@ -62,3 +62,115 @@ RSpec.feature 'User Logout' do
     expect(page).to have_content('Signed out successfully.')
   end
 end
+
+RSpec.feature 'Product Owner' do
+  let!(:owner) { FactoryBot.create(:owner) }
+
+  specify 'I can create a new normal user' do
+    login_as owner
+
+    visit 'users/new_user'
+
+    fill_in 'Email', with: 'testnormal@example.com'
+    fill_in 'Password', with: 'passwordF123#'
+    select 'normal', from: "Role"
+    click_button 'Save'
+
+    expect(page).to have_content('User was successfully created.')
+  end
+
+  specify 'I can create a new reporter user' do
+    login_as owner
+
+    visit 'users/new_user'
+
+    fill_in 'Email', with: 'testreporter@example.com'
+    fill_in 'Password', with: 'passwordF123#'
+    select 'reporter', from: "Role"
+    click_button 'Save'
+
+    expect(page).to have_content('User was successfully created.')
+  end
+
+  specify 'I can create a new product owner user' do
+    login_as owner
+
+    visit 'users/new_user'
+
+    fill_in 'Email', with: 'testowner@example.com'
+    fill_in 'Password', with: 'passwordF123#'
+    select 'product_owner', from: "Role"
+    click_button 'Save'
+
+    expect(page).to have_content('User was successfully created.')
+  end
+
+  specify 'I can change a normal user to a reporter user' do
+    login_as owner
+
+    visit 'users/new_user'
+
+    fill_in 'Email', with: 'normal_user@example.com'
+    fill_in 'Password', with: 'passwordF123#'
+    select 'normal', from: "Role"
+    click_button 'Save'
+
+    row = find('tr', text: 'normal_user@example.com')
+    within(row) do
+      click_link "Edit"
+    end
+
+    select 'reporter', from: "Role"
+    click_button 'Save'
+
+    within(row) do
+      expect(page).to have_content("reporter")
+    end
+    
+  end
+
+  specify 'I can change a normal user to a product owner user' do
+    login_as owner
+
+    visit 'users/new_user'
+
+    fill_in 'Email', with: 'normal_user@example.com'
+    fill_in 'Password', with: 'passwordF123#'
+    select 'normal', from: "Role"
+    click_button 'Save'
+
+    row = find('tr', text: 'normal_user@example.com')
+    within(row) do
+      click_link "Edit"
+    end
+
+    select 'product_owner', from: "Role"
+    click_button 'Save'
+
+    within(row) do
+      expect(page).to have_content("product_owner")
+    end
+  end
+  
+  specify 'I can delete a user', js: true do
+    login_as owner
+
+    visit 'users/new_user'
+
+    fill_in 'Email', with: 'normal_user@example.com'
+    fill_in 'Password', with: 'passwordF123#'
+    select 'normal', from: "Role"
+    click_button 'Save'
+
+    expect(page).to have_content('normal_user@example.com')
+
+    row = find('tr', text: 'normal_user@example.com')
+    within(row) do
+      click_link "Destroy"
+    end
+    
+    page.driver.browser.switch_to.alert.accept
+
+    expect(page).not_to have_content("normal_user@example.com")
+  end
+end
