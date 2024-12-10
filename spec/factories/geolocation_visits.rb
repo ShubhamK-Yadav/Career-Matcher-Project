@@ -6,7 +6,6 @@
 #
 #  id         :bigint           not null, primary key
 #  country    :string
-#  visits     :integer
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
 #

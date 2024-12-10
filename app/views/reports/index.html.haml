@@ -79,9 +79,8 @@
         %th Visit Count
         %th
       %tbody
-        - @geolocation_visit.each do |geolocation|
+        - @geolocation_visit.each do |country, count|
           %tr
-            %td= ISO3166::Country.find_country_by_alpha2(geolocation.country ).common_name
-            %td= geolocation.visits
-
+            %td= ISO3166::Country.find_country_by_alpha2(country).common_name
+            %td= count
   

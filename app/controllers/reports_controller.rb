@@ -25,6 +25,6 @@ class ReportsController < ApplicationController
     @visits_last_six_months = GeolocationVisit.where('created_at >= ?', current_datetime - 6.months).size
     @visits_last_twelve_months = GeolocationVisit.where('created_at >= ?', current_datetime - 12.months).size
 
-    @geolocation_visit = GeolocationVisit.all
+    @geolocation_visit = GeolocationVisit.group(:country).size
   end
 end

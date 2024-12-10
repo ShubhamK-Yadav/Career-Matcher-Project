@@ -8,7 +8,7 @@
 #  archived   :boolean
 #  content    :text
 #  dislikes   :integer
-#  content      :string
+#  email      :string
 #  likes      :integer
 #  stars      :integer
 #  status     :string

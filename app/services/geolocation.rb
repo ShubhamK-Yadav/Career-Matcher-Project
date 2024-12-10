@@ -10,8 +10,6 @@ class Geolocation
   end
 
   def self.add_geolocation_visit(country)
-    geolocation_record = GeolocationVisit.where(country: country).first_or_create(visits: 0)
-    geolocation_record.increment(:visits, 1)
-    geolocation_record.save
+    GeolocationVisit.create(country: country)
   end
 end
