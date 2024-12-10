@@ -36,7 +36,9 @@ RSpec.context 'View Reports:' do # rubocop:disable Metrics/BlockLength
       visit '/'
       expect(page).to_not have_content 'Reports'
 
-      expect { visit visit reports_path }.to raise_error(CanCan::AccessDenied)
+      visit reports_path
+
+      expect(page).to have_content 'You are not authorized to access this page.'
     end
   end
 

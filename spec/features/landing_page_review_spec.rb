@@ -201,7 +201,9 @@ RSpec.feature 'Looking at a review as a Reporter' do # rubocop:disable Metrics/B
       visit '/'
       click_on 'Reviews'
 
-      expect { visit review_archive_path(review).to_s }.to raise_error(CanCan::AccessDenied)
+      visit review_archive_path(review)
+
+      expect(page).to have_content 'You are not authorized to access this page.'
     end
 
     specify 'I can not see the sort drop downs' do
