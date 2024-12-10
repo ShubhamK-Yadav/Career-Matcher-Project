@@ -16,5 +16,7 @@ FactoryBot.define do
   factory :feature do
     name { 'Test Feature' }
     description { 'Test Feature Description' }
+    shares { 0 }
+    visits { 0 }
   end
 end

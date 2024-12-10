@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-RSpec.context 'As any user' do
+RSpec.context 'As any user' do # rubocop:disable Metrics/BlockLength
   let!(:feature) { FactoryBot.create(:feature) }
   after do
     Feature.delete_all
@@ -23,16 +23,20 @@ RSpec.context 'As any user' do
     visit share_path
     expect(page).to have_content feature.name
 
-    within('form') do
-      check feature.name
-    end
+    check feature.name.to_s
 
-    click_on 'Share'
-    expect(page).to have_content 'Sharing our solution'
+    click_button 'Share'
+    expect(page).to have_content 'Use the below links to share our features'
+    expect(page).to have_content 'Email'
+    expect(page).to have_content 'Twitter'
+  end
 
-    link = find('a')
-    link.click
+  specify 'I can share any feature from the share feature page' do
+    visit '/'
 
-    expect(page).to have_content 'Career Tree'
+    click_on feature.name.to_s
+    visits = Feature.first.visits
+
+    expect(visits).to equal(1)
   end
 end

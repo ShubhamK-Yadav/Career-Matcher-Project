@@ -9,8 +9,7 @@
           = f.input :features, collection: @features, as: :check_boxes, include_blank: false, checked: @features, selected: @features
       
         .card-footer.d-flex
-          %button.btn.btn-primary{ type: 'submit' }
-            Share
+          %button.btn.btn-primary{ type: 'submit' } Share
           = link_to 'Back', :root, class: 'btn btn-link ms-auto'
 
   -if @chosen_features
