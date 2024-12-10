@@ -12,7 +12,7 @@ RSpec.context 'Interacting registration as a user -' do # rubocop:disable Metric
     User.delete_all
   end
 
-  context 'As a visitor' do
+  context 'As a visitor' do # rubocop:disable Metrics/BlockLength
     specify 'I can register my interest' do
       visit landing_page_pricing_path
 
@@ -29,6 +29,26 @@ RSpec.context 'Interacting registration as a user -' do # rubocop:disable Metric
       end
 
       expect(page).to have_content 'Thank you for registering your interest! We will contact you soon.'
+    end
+
+    specify 'If I register my interest and it fails it tells me' do
+      allow_any_instance_of(Interest).to receive(:valid?).and_return(false)
+
+      visit landing_page_pricing_path
+
+      expect(page).to have_content 'Pricing Plans'
+
+      click_on 'Register Interest'
+
+      within(:css, 'form') do
+        fill_in id: 'interest_name', with: 'Test Full Name'
+        fill_in id: 'interest_email', with: 'TestEmail@gmail.com'
+        select 'United Kingdom', from: 'interest[country]'
+
+        click_on 'Submit Interest'
+      end
+
+      expect(page).to_not have_content 'Thank you for registering your interest! We will contact you soon.'
     end
 
     specify 'I cannot view the list of interests as visitors' do

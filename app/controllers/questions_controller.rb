@@ -25,7 +25,7 @@ class QuestionsController < ApplicationController
     if @question.save
       redirect_to questions_path, notice: 'Your question has been submitted!'
     else
-      render :new
+      redirect_to questions_path, notice: 'Error in creating question. Try later.'
     end
   end
 
@@ -69,8 +69,6 @@ class QuestionsController < ApplicationController
   private
 
   def set_question
-    Rails.logger.debug "Params ID: #{params[:id]}"
-    Rails.logger.debug "Question: #{@question.inspect}"
     @question = Question.find_by(id: params[:id])
     return if @question
 

@@ -22,7 +22,8 @@ RSpec.context 'Interacting with the FAQ page as a user -' do # rubocop:disable M
 
       expect(page).to have_content 'Add a Question'
     end
-    specify 'After visiting the FAQ page, I can submit an FAQ question' do
+
+    specify 'After visiting the FAQ page, I can submit a FAQ question' do
       visit '/'
       within '.navbar', text: 'FAQ' do
         click_on 'FAQ'
@@ -37,6 +38,106 @@ RSpec.context 'Interacting with the FAQ page as a user -' do # rubocop:disable M
       click_on 'Submit Question'
 
       expect(page).to have_content 'Your question has been submitted!'
+    end
+
+    specify 'After visiting the FAQ page, I can submit a FAQ question and if it fails it tells me' do
+      allow_any_instance_of(Question).to receive(:valid?).and_return(false)
+
+      visit '/'
+      within '.navbar', text: 'FAQ' do
+        click_on 'FAQ'
+      end
+
+      expect(page).to have_content 'Add a Question'
+
+      click_on 'Add a Question'
+
+      fill_in 'Your Question', with: 'MyContent'
+      fill_in 'Your Email', with: 'MyEmail@gmail.com'
+      click_on 'Submit Question'
+
+      expect(page).to have_content 'Error in creating question. Try later.'
+    end
+
+    specify 'After visiting the FAQ page, I can like a FAQ question' do
+      visit '/'
+      within '.navbar', text: 'FAQ' do
+        click_on 'FAQ'
+      end
+
+      click_on 'Thumbs Up'
+
+      expect(page).to have_content 'Question was successfully liked.'
+
+      expect(page).to have_content '1 Likes'
+    end
+
+    specify 'After visiting the FAQ page, I can like a FAQ question and if it fails it tells me' do
+      allow_any_instance_of(Question).to receive(:valid?).and_return(false)
+
+      visit '/'
+      within '.navbar', text: 'FAQ' do
+        click_on 'FAQ'
+      end
+
+      click_on 'Thumbs Up'
+
+      expect(page).to have_content 'Error occurred. Try later.'
+    end
+
+    specify 'After visiting the FAQ page, I can dislike a FAQ question' do
+      visit '/'
+      within '.navbar', text: 'FAQ' do
+        click_on 'FAQ'
+      end
+
+      click_on 'Thumbs Down'
+
+      expect(page).to have_content 'Question was successfully disliked.'
+
+      expect(page).to have_content '1 Dislikes'
+    end
+
+    specify 'After visiting the FAQ page, I can dislike a FAQ question and if it fails it tells me' do
+      allow_any_instance_of(Question).to receive(:valid?).and_return(false)
+
+      visit '/'
+      within '.navbar', text: 'FAQ' do
+        click_on 'FAQ'
+      end
+
+      click_on 'Thumbs Down'
+
+      expect(page).to have_content 'Error occurred. Try later.'
+    end
+
+    specify 'After visiting the FAQ page, I can rate a FAQ question 3 stars' do
+      visit '/'
+      within '.navbar', text: 'FAQ' do
+        click_on 'FAQ'
+      end
+
+      select '3', from: 'question[stars]'
+
+      click_on 'Submit'
+
+      expect(page).to have_content 'Question was successfully rated.'
+      expect(page).to have_content '3 Stars'
+    end
+
+    specify 'After visiting the FAQ page, I can rate a FAQ question 3 stars' do
+      allow_any_instance_of(Question).to receive(:valid?).and_return(false)
+
+      visit '/'
+      within '.navbar', text: 'FAQ' do
+        click_on 'FAQ'
+      end
+
+      select '3', from: 'question[stars]'
+
+      click_on 'Submit'
+
+      expect(page).to have_content 'Error occurred. Try later.'
     end
 
     specify 'I cannot access the edit answer page' do
@@ -107,6 +208,27 @@ RSpec.context 'Interacting with the FAQ page as a user -' do # rubocop:disable M
       expect(page).to have_content 'Answer added successfully'
     end
 
+    specify 'I can submit responses to questions and if it fails it tells me' do
+      allow_any_instance_of(Answer).to receive(:valid?).and_return(false)
+
+      visit '/'
+      within '.navbar', text: 'FAQ' do
+        click_on 'FAQ'
+      end
+
+      click_on 'Add a Question'
+      fill_in 'Your Question', with: 'Test Question'
+      fill_in 'Your Email', with: 'Test Email'
+      click_on 'Submit Question'
+
+      within(:css, 'li') do
+        fill_in 'Write your answer here...', with: 'TestAnswer'
+        click_on 'Submit Answer'
+      end
+
+      expect(page).to have_content 'Failed to submit your answer. Please try again.'
+    end
+
     specify 'I can edit my answer as a product owner' do
       visit '/'
       within '.navbar', text: 'FAQ' do
@@ -123,6 +245,26 @@ RSpec.context 'Interacting with the FAQ page as a user -' do # rubocop:disable M
       click_on 'Update Answer'
 
       expect(page).to have_content('Updated Answer')
+    end
+
+    specify 'I can edit my answer as a product owner and if it fails it tells me' do
+      allow_any_instance_of(Answer).to receive(:valid?).and_return(false)
+
+      visit '/'
+      within '.navbar', text: 'FAQ' do
+        click_on 'FAQ'
+      end
+
+      visit edit_question_answer_path(question.id, answer.id)
+
+      within(:css, 'form') do
+        expect(page).to have_content('Edit your answer')
+      end
+
+      fill_in 'answer_content', with: 'Updated Answer'
+      click_on 'Update Answer'
+
+      expect(page).to have_content('Failed to update your answer. Please try again.')
     end
 
     specify 'I can archive a question' do
@@ -173,6 +315,25 @@ RSpec.context 'Interacting with the FAQ page as a user -' do # rubocop:disable M
       within(:css, "#question_#{question.id}") do
         expect(page).to have_content question.content
       end
+    end
+
+    specify 'I can archive a question and if it fails it tells me' do
+      allow_any_instance_of(Question).to receive(:valid?).and_return(false)
+
+      visit questions_path
+
+      expect(page).to have_content(question.content)
+
+      within(:css, "#question_#{question.id}") do
+        click_on 'Archive'
+      end
+
+      expect(page).to have_content 'Error occurred. Could not toggle archive.'
+    end
+
+    specify 'I can archive a question that does not exist, it will fails and it tells me' do
+      visit archive_question_path(99)
+      expect(page).to have_content 'Question not found.'
     end
   end
 end

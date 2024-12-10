@@ -18,5 +18,6 @@
           %dt.col-md-3 Archived:
           %dd.col-md-9= @review.archived
       .card-footer.d-flex
-        = link_to 'Edit', edit_review_path(@review), class: 'btn btn-link'
+        = link_to 'Edit', edit_review_path(@review), class: 'btn btn-warning m-1'
+        = link_to 'Destroy', @review, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-danger m-1'
         = link_to 'Back', reviews_path, class: 'btn btn-link ms-auto'
