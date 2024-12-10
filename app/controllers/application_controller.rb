@@ -39,13 +39,10 @@ class ApplicationController < ActionController::Base
   end
 
   def landing_page_visit
-    result = Geocoder.search(request.remote_ip)
-    country = result.first.country
+    country = Geolocation.get_location_with_ip(request.remote_ip)
 
     return if country.nil?
 
-    geolocation_record = GeolocationVisit.where(country: country).first_or_create(visits: 0)
-    geolocation_record.increment(:visits, 1)
-    geolocation_record.save
+    Geolocation.add_geolocation_visit(country)
   end
 end
