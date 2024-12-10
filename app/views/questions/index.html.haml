@@ -85,10 +85,10 @@
           %div.btn-group.mx-auto
             = link_to like_question_path(question), method: :get, class: 'btn btn-outline-primary btn-sm' do
               %i.bi-hand-thumbs-up-fill
-              Thumbs Up
+                Thumbs Up
             = link_to dislike_question_path(question), method: :get, class: 'btn btn-outline-danger btn-sm' do
               %i.bi-hand-thumbs-down-fill
-              Thumbs Down
+                Thumbs Down
 
             = form_for question, url: star_question_path(question), method: :get do |f|
               %div.star-rating.d-flex.align-items-center.mx-auto
