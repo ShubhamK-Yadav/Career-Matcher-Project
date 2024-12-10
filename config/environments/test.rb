@@ -71,4 +71,10 @@ Rails.application.configure do
 
   # Make sure we know about it if params haven't been whitelisted
   config.action_controller.action_on_unpermitted_parameters = :raise
+
+  class ActionDispatch::Request
+    def remote_ip
+     '90.203.7.227'
+    end
+  end
 end
