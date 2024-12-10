@@ -12,7 +12,7 @@ RSpec.context 'Interacting registration as a user -' do # rubocop:disable Metric
     User.delete_all
   end
 
-  context 'As a visitor' do
+  context 'As a visitor' do # rubocop:disable Metrics/BlockLength
     specify 'I can register my interest' do
       visit landing_page_pricing_path
 
