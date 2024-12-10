@@ -16,11 +16,6 @@ class AnswersController < ApplicationController
     end
   end
 
-  def new
-    @question = Question.find(params[:question_id])
-    @answer = @question.build_answer
-  end
-
   def edit
     @answer = Answer.find(params[:id])
   end

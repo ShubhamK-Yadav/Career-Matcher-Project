@@ -22,6 +22,7 @@ RSpec.context 'Interacting with the FAQ page as a user -' do # rubocop:disable M
 
       expect(page).to have_content 'Add a Question'
     end
+
     specify 'After visiting the FAQ page, I can submit an FAQ question' do
       visit '/'
       within '.navbar', text: 'FAQ' do
@@ -107,6 +108,27 @@ RSpec.context 'Interacting with the FAQ page as a user -' do # rubocop:disable M
       expect(page).to have_content 'Answer added successfully'
     end
 
+    specify 'I can submit responses to questions and if it fails it tells me' do
+      allow_any_instance_of(Answer).to receive(:valid?).and_return(false)
+
+      visit '/'
+      within '.navbar', text: 'FAQ' do
+        click_on 'FAQ'
+      end
+
+      click_on 'Add a Question'
+      fill_in 'Your Question', with: 'Test Question'
+      fill_in 'Your Email', with: 'Test Email'
+      click_on 'Submit Question'
+
+      within(:css, 'li') do
+        fill_in 'Write your answer here...', with: 'TestAnswer'
+        click_on 'Submit Answer'
+      end
+
+      expect(page).to have_content 'Failed to submit your answer. Please try again.'
+    end
+
     specify 'I can edit my answer as a product owner' do
       visit '/'
       within '.navbar', text: 'FAQ' do
@@ -123,6 +145,26 @@ RSpec.context 'Interacting with the FAQ page as a user -' do # rubocop:disable M
       click_on 'Update Answer'
 
       expect(page).to have_content('Updated Answer')
+    end
+
+    specify 'I can edit my answer as a product owner and if it fails it tells me' do
+      allow_any_instance_of(Answer).to receive(:valid?).and_return(false)
+
+      visit '/'
+      within '.navbar', text: 'FAQ' do
+        click_on 'FAQ'
+      end
+
+      visit edit_question_answer_path(question.id, answer.id)
+
+      within(:css, 'form') do
+        expect(page).to have_content('Edit your answer')
+      end
+
+      fill_in 'answer_content', with: 'Updated Answer'
+      click_on 'Update Answer'
+
+      expect(page).to have_content('Failed to update your answer. Please try again.')
     end
 
     specify 'I can archive a question' do
