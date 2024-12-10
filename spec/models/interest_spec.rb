@@ -23,6 +23,51 @@
 #
 require 'rails_helper'
 
-RSpec.describe Interest, type: :model do
-  pending "add some examples to (or delete) #{__FILE__}"
+RSpec.describe Interest, type: :model do # rubocop:disable Metrics/BlockLength
+  before do
+    @plan_name = 'Test Plan Name'
+    @new_plan = Plan.create!(name: @plan_name)
+
+    @name = 'Name LastName'
+  end
+
+  after do
+    Interest.delete_all
+    Plan.delete_all
+  end
+
+  it 'create answer' do
+    @new_interest = Interest.create!(name: @name, plan: @new_plan)
+    expect(Interest.all.count).to_not eq 0
+
+    saved = Interest.where(id: @new_plan.id).first
+    expect(saved).to_not eq nil
+
+    expect(saved.name).to eq @name
+  end
+
+  it 'edit answer' do
+    @new_interest = Interest.create!(name: @name, plan: @new_plan)
+
+    saved = Interest.where(id: @new_interest.id).first
+    expect(saved.name).to eq @name
+
+    new_name = 'NewName LastName'
+    saved.name = new_name
+    saved.save
+
+    new_saved = Interest.where(id: @new_interest.id).first
+    expect(new_saved.name).to eq new_name
+  end
+
+  it 'delete answer' do
+    @new_interest = Interest.create!(name: @name, plan: @new_plan)
+
+    saved = Interest.where(id: @new_interest.id).first
+    expect(saved).to_not eq nil
+    saved.destroy
+
+    saved = Interest.where(id: @new_interest.id).first
+    expect(saved).to eq nil
+  end
 end

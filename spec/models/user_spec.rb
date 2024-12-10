@@ -29,6 +29,53 @@
 #
 require 'rails_helper'
 
-RSpec.describe User, type: :model do
-  pending "add some examples to (or delete) #{__FILE__}"
+RSpec.describe User, type: :model do # rubocop:disable Metrics/BlockLength
+  before do
+    @email = '123@email.com'
+    @password = '!GenesysPassword1234'
+  end
+
+  after do
+    User.delete_all
+  end
+
+  it 'create user' do
+    @new_user = User.create!(email: @email, password: @password)
+    expect(User.all.count).to_not eq 0
+
+    saved_user = User.where(id: @new_user.id).first
+    expect(saved_user).to_not eq nil
+
+    expect(saved_user.email).to eq @email
+  end
+
+  it 'rejects create user if password is too simple' do
+    @new_user = User.create(email: @email, password: '12345678')
+    expect(User.all.count).to eq 0
+  end
+
+  it 'edit user' do
+    @new_user = User.create!(email: @email, password: @password)
+    expect(User.all.count).to_not eq 0
+
+    saved_user = User.where(id: @new_user.id).first
+    expect(saved_user.email).to eq @email
+
+    new_email = '321@email.com'
+    @new_user.email = new_email
+    @new_user.save
+
+    new_saved_user = User.where(id: @new_user.id).first
+    expect(new_saved_user.email).to eq new_email
+  end
+
+  it 'delete user' do
+    @new_user = User.create!(email: @email, password: @password)
+
+    saved_user = User.where(id: @new_user.id).first
+    expect(saved_user).to_not eq nil
+    saved_user.destroy
+    saved_user = User.where(id: @new_user.id).first
+    expect(saved_user).to eq nil
+  end
 end
