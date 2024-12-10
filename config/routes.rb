@@ -32,7 +32,7 @@ Rails.application.routes.draw do
   get  'users/new_user' => 'users#new_user'
   post 'users/create_user' => 'users#create_new_user'
   
-  resources :users do
+  resources :users, except: [:new, :create]  do
     post :search, on: :collection
   end
 

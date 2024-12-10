@@ -14,11 +14,7 @@ class UsersController < ApplicationController
   # GET /users/1
   def show; end
 
-  # GET /users/new
-  def new
-    @user = User.new
-  end
-
+  # GET /users/new_user
   def new_user
     @new_user = User.new
   end
@@ -26,18 +22,7 @@ class UsersController < ApplicationController
   # GET /users/1/edit
   def edit; end
 
-  # POST /users
-  def create
-    @user = User.new(user_params)
-
-    if @user.save
-      redirect_to users_path, notice: 'User was successfully created.'
-    else
-      render :new, status: :unprocessable_entity
-    end
-  end
-
-  # POST /users
+  # POST /users/new_user
   def create_new_user
     @new_user = User.new(user_params)
 
