@@ -15,7 +15,17 @@
 FactoryBot.define do
   factory :plan do
     name { 'Test Plan' }
-    cost_per_month { 1 }
+    cost_per_month { 10 }
     max_users { 1 }
+    discount { 10 }
+
+    trait :plan1 do
+      name { 'Test Plan 1' }
+    end
+
+    trait :plan2 do
+      name { 'Test Plan 2' }
+      discount { 0 }
+    end
   end
 end
