@@ -39,7 +39,9 @@ class ApplicationController < ActionController::Base
   end
 
   def landing_page_visit
+    puts "Log Geolocation: request.remote_ip#{request.remote_ip}"
     country = Geolocation.get_location_with_ip(request.remote_ip)
+    puts "Log Geolocation: country#{country}"
 
     return if country.nil?
 
