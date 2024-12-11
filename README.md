@@ -51,7 +51,7 @@ To change your role, do
 ### URLs
 
 If hosting locally, go to `http://localhost:3000/`  
-If deployed to demo site team 1 go to ``
+If deployed to demo site team 1 go to `team01.demo1.genesys.shefcompsci.org.uk`
 
 ### Testing
 

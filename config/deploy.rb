@@ -3,7 +3,7 @@
 ## Application configuration
 set :application,             'Project'
 set :branch,                  -> { fetch(:stage) }
-set :repo_url,                ''
+set :repo_url,                'git@git.shefcompsci.org.uk:com4525-2024-25/team01/project.git'
 set :linked_files,
     fetch(:linked_files, fetch(:env_links, [])).push('config/credentials.yml.enc', 'config/database.yml',
                                                      'config/master.key')
