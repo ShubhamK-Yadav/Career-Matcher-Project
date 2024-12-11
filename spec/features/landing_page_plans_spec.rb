@@ -12,8 +12,6 @@ RSpec.feature 'Choosing a plan' do # rubocop:disable Metrics/BlockLength
   specify 'I can access the plans page' do
     visit '/'
     click_on 'Pricing'
-    p plan1.discount
-    p plan2.discount
     expect(page).to have_content 'Pricing'
   end
 
