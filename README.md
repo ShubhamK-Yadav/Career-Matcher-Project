@@ -92,3 +92,4 @@ We also use Brakeman gem for any vulnerabilities.
 [Muhammad Shahzeb Mian](msamian1@sheffield.ac.uk)  
 [Zhelin Wang](zwang360@sheffield.ac.uk)  
 [Shubham K Yadav](skyadav1@sheffield.ac.uk)  
+[Sebastian A Southwell](sasouthwell1@sheffield.ac.uk)
