@@ -6,16 +6,33 @@ require 'date'
 class ReportsController < ApplicationController
   authorize_resource class: false
 
-  def index # rubocop:disable Metrics/AbcSize,Metrics/MethodLength
+  def index
     authorize! :index, :report
 
     report_service = ReportService.new
 
+    interest_reports_values(report_service)
+    geolocation_reports_values(report_service)
+
+    @features = report_service.features
+  end
+
+  private
+
+  def interest_reports_values(report_service)
     @interests_report = report_service.interests_report
     @interests_plans = @interests_report[:by_plan]
     @interests_counts = @interests_report[:by_country]
-    @features = report_service.features
-    @geolocation_report = report_service.geolocation_report
-    @geolocation_visit = @geolocation_report[:by_country]
+    @interests_last_week = @interests_report[:last_week]
+    @interests_last_six_months = @interests_report[:last_six_months]
+    @interests_last_twelve_months = @interests_report[:last_twelve_months]
+  end
+
+  def geolocation_reports_values(report_service)
+    geolocation_report = report_service.geolocation_report
+    @visits_last_week = geolocation_report[:last_week]
+    @visits_last_six_months = geolocation_report[:last_six_months]
+    @visits_last_twelve_months = geolocation_report[:last_twelve_months]
+    @geolocation_visit = geolocation_report[:by_country]
   end
 end

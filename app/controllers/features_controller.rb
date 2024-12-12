@@ -23,12 +23,15 @@ class FeaturesController < ApplicationController
     service.update_feature_shares(features_chosen)
     sharing_urls = service.prepare_sharing_urls(features_chosen)
 
+    set_instance_variables_for_sharing(features_chosen, sharing_urls)
+    render :share
+  end
+
+  def set_instance_variables_for_sharing(features_chosen, sharing_urls)
     @chosen_features = Feature.find(features_chosen).pluck(:name)
     @mailto_url = sharing_urls[:email_url]
     @twitter_url = sharing_urls[:twitter_url]
     @navigator_share = sharing_urls[:navigator_share]
-
-    render :share
   end
 
   def visit
