@@ -13,14 +13,15 @@ User.where(email:'reporter@sheffield.ac.uk').first_or_create!(password:'GenesysP
 User.where(email:'normal@sheffield.ac.uk').first_or_create!(password:'GenesysPassword1234', password_confirmation:'GenesysPassword1234', role: 0)
 
 features = Feature.create!([{ name: 'Gamified Skill Path', description: 'Learn and grow through personalized, goal-driven paths that make skill-building interactive, engaging, and rewarding.', shares: 0, visits: 0 },
-                { name: 'Career Guidance', description: 'Get expert-driven insights to identify needed skills, explore trends, and plan your next move, ensuring you\'re on track for career success.', shares: 0, visits: 0  }, 
+                { name: 'Pure Networking', description: 'Pure Networking is an innovative feature designed to enhance collaboration within the platform. It allows users to seamlessly engage with others in their professional fields.', shares: 0, visits: 0  },
+                { name: 'Career Guidance', description: 'Get expert-driven insights to identify needed skills, explore trends, and plan your next move, ensuring you\'re on track for career success.', shares: 0, visits: 0  },
                 { name: 'Expert Advice', description: 'Access practical advice to build standout portfolios, tackle impactful projects, and prepare for real-world expectations in your field.', shares: 0, visits: 0  }, 
                 { name: 'AI', description: 'Our AI offers 24/7 personalized support, guiding you with real-time answers, tailored advice, and next steps based on your progress and career goals.', shares: 0, visits: 0  }
             ])
 
-basic = Plan.create!(name: 'Basic', cost_per_month: 5, max_users: 1, features: [features[0]], discount: 0)
-classic = Plan.create!(name: 'Standard', cost_per_month: 10, max_users: 10, features: [features[0], features[1]], discount: 10)
-premium = Plan.create!(name: 'Premium', cost_per_month: 20, max_users: 50, features: [features[0], features[1], features[2], features[3]], discount: 25)
+basic = Plan.create!(name: 'Basic', cost_per_month: 5, max_users: 1, features: [features[0], features[1]], discount: 0)
+classic = Plan.create!(name: 'Standard', cost_per_month: 10, max_users: 10, features: [features[0], features[1], features[2]], discount: 10)
+premium = Plan.create!(name: 'Premium', cost_per_month: 20, max_users: 50, features: [features[0], features[1], features[2], features[3], features[4]], discount: 25)
 
 current_datetime = DateTime.now
 last_week = current_datetime - 1.weeks
