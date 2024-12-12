@@ -14,45 +14,19 @@ class FeaturesController < ApplicationController
     puts @selected_features
   end
 
-  def new_share # rubocop:disable Metrics/AbcSize,Metrics/MethodLength
+  def new_share
     authorize! :share, :feature
 
-    features_chosen = params[:share][:features]
-    features_chosen = features_chosen.reject { |feature| feature.strip.empty? }
-    features_chosen.each do |current_feature|
-      feature = Feature.find(current_feature)
-      feature.increment(:shares, 1)
-      feature.save
-    end
+    features_chosen = params[:share][:features].reject(&:blank?)
+    service = FeatureService.new(request.base_url)
+
+    service.update_feature_shares(features_chosen)
+    sharing_urls = service.prepare_sharing_urls(features_chosen)
 
     @chosen_features = Feature.find(features_chosen).pluck(:name)
-
-    @subject = 'Check out Career Tree'
-
-    @body_start = 'Its got amazing features such as:'
-    @body_features = @chosen_features.join(' | ')
-    @body_end = "Check it out at #{request.base_url}"
-    # Email
-    @email = 'replaceme@example.org'
-    @mailto_url = "mailto:#{@email}?" \
-                  "subject=#{@subject}" \
-                  "&body=#{URI.encode_uri_component @body_start}%0A" \
-                  "#{URI.encode_uri_component @body_features}%0A" \
-                  "#{URI.encode_uri_component @body_end}"
-
-    # Twitter
-    @twitter_url = 'https://twitter.com/intent/tweet?' \
-                   "text=#{URI.encode_uri_component @subject}%0A" \
-                   "#{URI.encode_uri_component @body_start}%0A" \
-                   "#{URI.encode_uri_component @body_features}%0A" \
-                   "#{URI.encode_uri_component @body_end}"
-
-    # We create a javascript array for the navigator.share API
-    @navigator_share = {
-      title: @subject,
-      text: "#{@body_start}\n#{@body_features}\n#{@body_end}",
-      url: request.base_url
-    }
+    @mailto_url = sharing_urls[:email_url]
+    @twitter_url = sharing_urls[:twitter_url]
+    @navigator_share = sharing_urls[:navigator_share]
 
     render :share
   end
