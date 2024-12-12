@@ -29,6 +29,9 @@ RSpec.context 'As any user' do # rubocop:disable Metrics/BlockLength
     expect(page).to have_content 'Use the below links to share our features'
     expect(page).to have_content 'Email'
     expect(page).to have_content 'Twitter'
+    
+    # This is before the javascript runs, needs DOM javascript wait checking, but timebased checking doesn't work
+    expect(page).to have_content 'Check out Career Tree'
   end
 
   specify 'I can share any feature from the share feature page' do

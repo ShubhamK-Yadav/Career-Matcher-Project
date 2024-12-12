@@ -1,3 +1,4 @@
+= append_javascript_pack_tag "share_features"
 %div.container
   %h1 Sharing our solution !
   %h2 Thank you
@@ -22,3 +23,8 @@
       = link_to @twitter_url do
         %i.bi.bi-twitter
         Twitter
+      // I'm gonna use some javascript to use navigator.share if it's available, this isn't a hyperlink and won't work without javascript
+      // For other platforms:
+      = link_to "javascript:void(0)", id: 'platformShare', class: 'btn btn-link d-none' do
+        %i.bi.bi-share-fill
+        = @navigatorShare.to_json
