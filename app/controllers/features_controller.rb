@@ -31,7 +31,7 @@ class FeaturesController < ApplicationController
 
     @body_start = 'Its got amazing features such as:'
     @body_features = @chosen_features.join(' | ')
-    @body_end = 'Check it out at ' + request.base_url
+    @body_end = "Check it out at #{request.base_url}"
     # Email
     @email = 'replaceme@example.org'
     @mailto_url = "mailto:#{@email}?" \
@@ -45,11 +45,10 @@ class FeaturesController < ApplicationController
                    "text=#{URI.encode_uri_component @subject}%0A" \
                    "#{URI.encode_uri_component @body_start}%0A" \
                    "#{URI.encode_uri_component @body_features}%0A" \
-                    "#{URI.encode_uri_component @body_end}"
+                   "#{URI.encode_uri_component @body_end}"
 
     # We create a javascript array for the navigator.share API
-    # 
-    @navigatorShare = {
+    @navigator_share = {
       title: @subject,
       text: "#{@body_start}\n#{@body_features}\n#{@body_end}",
       url: request.base_url
