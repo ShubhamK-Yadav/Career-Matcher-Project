@@ -28,7 +28,7 @@
         %th
     %tbody
       - @careers.each do |career|
-        %tr
+        %tr[career]
           %td= career.name
           %td= career.description
           %td= career.industry

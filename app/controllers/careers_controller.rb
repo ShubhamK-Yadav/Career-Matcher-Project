@@ -4,6 +4,8 @@
 class CareersController < ApplicationController
   before_action :set_career, only: %i[show edit update destroy]
 
+  authorize_resource
+
   # GET /careers
   def index
     @careers = Career.all

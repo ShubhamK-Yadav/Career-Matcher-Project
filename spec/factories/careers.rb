@@ -15,10 +15,24 @@
 #
 FactoryBot.define do
   factory :career do
-    name { 'MyString' }
-    description { 'MyText' }
-    industry { 'MyString' }
-    salaryUpper { 1 }
-    salaryLower { 1 }
+    name { 'Junior Software Engineer' }
+    description { 'A Junior Role' }
+    industry { 'Software Engineering' }
+    salary_upper { 30_000 }
+    salary_lower { 20_000 }
+  end
+
+  factory :mid_level_career, parent: :career do
+    name { 'Mid Level Software Engineer' }
+    description { 'A Mid Level Role' }
+    salary_upper { 40_000 }
+    salary_lower { 30_000 }
+  end
+
+  factory :senior_career, parent: :career do
+    name { 'Senior Software Engineer' }
+    description { 'A senior Role' }
+    salary_upper { 60_000 }
+    salary_lower { 40_000 }
   end
 end
