@@ -3,7 +3,7 @@
 # The class to use with cancancan gem
 class Ability
   include CanCan::Ability
-  def initialize(user) # rubocop:disable Metrics/MethodLength
+  def initialize(user) # rubocop:disable Metrics/MethodLength, Metrics/AbcSize
     user ||= User.new
 
     can %i[read new create like dislike star], Question, archived: false

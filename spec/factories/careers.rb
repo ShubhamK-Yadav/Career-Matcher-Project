@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # == Schema Information
 #
 # Table name: careers
@@ -13,9 +15,9 @@
 #
 FactoryBot.define do
   factory :career do
-    name { "MyString" }
-    description { "MyText" }
-    industry { "MyString" }
+    name { 'MyString' }
+    description { 'MyText' }
+    industry { 'MyString' }
     salaryUpper { 1 }
     salaryLower { 1 }
   end
