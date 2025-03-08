@@ -1,0 +1,19 @@
+.row.justify-content-center
+  .col-sm-8.col-lg-6
+    .card
+      .card-header
+        Career details
+      .card-body
+        %dl.row.mb-0
+          %dt.col-md-3 Name:
+          %dd.col-md-9= @career.name
+          %dt.col-md-3 Description:
+          %dd.col-md-9= @career.description
+          %dt.col-md-3 Industry:
+          %dd.col-md-9= @career.industry
+          %dt.col-md-3 Salary:
+          %dd.col-md-9= "£" + @career.salary_lower.to_s + " - " + "£" + @career.salary_upper.to_s
+      .card-footer.d-flex
+        - if can?(:manage, Career)
+          = link_to 'Edit', edit_career_path(@career), class: 'btn btn-link'
+        = link_to 'Back', careers_path, class: 'btn btn-link ms-auto'

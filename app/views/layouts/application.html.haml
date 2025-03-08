@@ -47,6 +47,10 @@
               = link_to share_path, class: 'active nav-link' do
                 %i.bi-share
                 Share
+            .nav-item
+              = link_to careers_path, class: 'active nav-link' do
+                %i.bi-search
+                Careers
           %nav.navbar-nav.ms-auto
             - if can?(:index, :report)
               .nav-item

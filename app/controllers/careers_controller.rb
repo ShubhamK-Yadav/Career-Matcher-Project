@@ -1,0 +1,67 @@
+class CareersController < ApplicationController
+  before_action :set_career, only: %i[ show edit update destroy ]
+
+  # GET /careers
+  def index
+    @careers = Career.all
+  end
+
+  def search
+    @careers = Career.all
+    @careers = @careers.where("name ILIKE ?", Career.sanitize_sql_like(params[:search][:name]) + "%") if params[:search][:name].present?
+    @careers = @careers.where("industry ILIKE ?", Career.sanitize_sql_like(params[:search][:industry]) + "%") if params[:search][:industry].present?
+    @careers = @careers.where("? BETWEEN salary_lower AND salary_upper", params[:search][:salary].to_i) if params[:search][:salary].present?
+    
+    render :index
+  end
+
+  # GET /careers/1
+  def show
+  end
+
+  # GET /careers/new
+  def new
+    @career = Career.new
+  end
+
+  # GET /careers/1/edit
+  def edit
+  end
+
+  # POST /careers
+  def create
+    @career = Career.new(career_params)
+
+    if @career.save
+      redirect_to @career, notice: "Career was successfully created."
+    else
+      render :new, status: :unprocessable_entity
+    end
+  end
+
+  # PATCH/PUT /careers/1
+  def update
+    if @career.update(career_params)
+      redirect_to @career, notice: "Career was successfully updated.", status: :see_other
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
+  # DELETE /careers/1
+  def destroy
+    @career.destroy
+    redirect_to careers_url, notice: "Career was successfully destroyed.", status: :see_other
+  end
+
+  private
+    # Use callbacks to share common setup or constraints between actions.
+    def set_career
+      @career = Career.find(params[:id])
+    end
+
+    # Only allow a list of trusted parameters through.
+    def career_params
+      params.require(:career).permit(:name, :description, :industry, :salary_upper, :salary_lower)
+    end
+end

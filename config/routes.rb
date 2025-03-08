@@ -42,4 +42,9 @@ Rails.application.routes.draw do
   get 'share' => 'features#share'
   post 'share/new' => 'features#new_share'
   get 'fvisit' => 'features#visit'
+
+  resources :careers do
+    post :search, on: :collection
+
+  end
 end

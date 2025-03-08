@@ -11,6 +11,7 @@ class Ability
     can %i[read new create like dislike], Review, archived: false
     can %i[new create], Interest
     can :share, :feature
+    can %i[read], Career
 
     if user.reporter?
       can [:read], Plan
@@ -25,5 +26,7 @@ class Ability
     can [:manage], Review
     can [:manage], Plan
     can [:manage], User
+
+    can [:manage], Career
   end
 end
