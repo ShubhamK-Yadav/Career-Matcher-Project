@@ -14,4 +14,6 @@
 #  updated_at   :datetime         not null
 #
 class Career < ApplicationRecord
+  validates :name, :description, :industry, :salary_lower, :salary_lower, presence: true
+  validates :salary_upper, comparison: { greater_than: :salary_lower }
 end

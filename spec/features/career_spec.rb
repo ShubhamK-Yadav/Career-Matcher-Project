@@ -209,7 +209,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
       expect(page).to have_content '£8 - £1337'
     end
 
-    specify 'I can create a new Career ' do
+    specify 'I can create a new Career' do
       visit '/'
       within '.navbar', text: 'Career' do
         click_on 'Career'
@@ -220,6 +220,42 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
       fill_in 'Name', with: 'A test career'
       fill_in 'Description', with: 'A test career you can\'t get'
       fill_in 'Industry', with: 'Imagination'
+      fill_in 'Salary upper', with: '1337'
+      fill_in 'Salary lower', with: '8'
+
+      click_on 'Save'
+
+      expect(page).to have_content 'Career was successfully created.'
+      expect(page).to have_content 'A test career'
+      expect(page).to have_content 'A test career you can\'t get'
+      expect(page).to have_content '£8 - £1337'
+    end
+
+    specify 'I can create a new Career with sensible values' do
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Career'
+      end
+
+      click_on 'New Career'
+
+      click_on 'Save'
+
+      expect(page).to have_content "Name can't be blank"
+      expect(page).to have_content "Description can't be blank"
+      expect(page).to have_content "Industry can't be blank"
+
+      fill_in 'Name', with: 'A test career'
+      fill_in 'Description', with: 'A test career you can\'t get'
+      fill_in 'Industry', with: 'Imagination'
+
+      fill_in 'Salary upper', with: '5'
+      fill_in 'Salary lower', with: '10'
+
+      click_on 'Save'
+
+      expect(page).to have_content 'Salary upper must be greater than 10'
+
       fill_in 'Salary upper', with: '1337'
       fill_in 'Salary lower', with: '8'
 
@@ -283,13 +319,12 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     end
 
     specify 'I cannot do sql injection' do
-
       visit '/'
       within '.navbar', text: 'Career' do
         click_on 'Career'
       end
 
-      fill_in 'Name', with: "#{career.name}"
+      fill_in 'Name', with: career.name.to_s
       click_on 'Search'
 
       expect(page).to have_content career.name.to_s
@@ -303,7 +338,6 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     end
 
     specify 'I cannot do xss scripting' do
-
       visit '/'
       within '.navbar', text: 'Career' do
         click_on 'Career'
