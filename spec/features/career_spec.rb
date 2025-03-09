@@ -272,4 +272,70 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
       expect(page).to_not have_content career.industry
     end
   end
+
+  context 'As normal user I cannot use security vulnerability' do # rubocop:disable Metrics/BlockLength
+    let!(:normal_user) { FactoryBot.create(:normal_user) }
+    let!(:career) { FactoryBot.create(:career) }
+    let!(:mid_level_career) { FactoryBot.create(:mid_level_career) }
+
+    before do
+      login_as normal_user
+    end
+
+    specify 'I cannot do sql injection' do
+
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Career'
+      end
+
+      fill_in 'Name', with: "#{career.name}"
+      click_on 'Search'
+
+      expect(page).to have_content career.name.to_s
+      expect(page).to_not have_content mid_level_career.name.to_s
+
+      fill_in 'Name', with: "#{career.name}') OR '1'--"
+      click_on 'Search'
+
+      expect(page).to_not have_content career.name.to_s
+      expect(page).to_not have_content mid_level_career.name.to_s
+    end
+
+    specify 'I cannot do xss scripting' do
+
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Career'
+      end
+
+      expected_current_host = current_host
+
+      fill_in 'Name', with: "<h1>MyContent</h1>
+                                <script>
+                                  (function() {
+                                    window.location.replace('http://api.rubyonrails.org/classes/ActionView/Helpers/SanitizeHelper.html');
+                                  })();
+                                </script>"
+
+      click_on 'Search'
+
+      expect(current_host).to eq expected_current_host
+
+      within '.navbar', text: 'Career' do
+        click_on 'Career'
+      end
+
+      fill_in 'Industry', with: "<h1>MyContent</h1>
+                                <script>
+                                  (function() {
+                                    window.location.replace('http://api.rubyonrails.org/classes/ActionView/Helpers/SanitizeHelper.html');
+                                  })();
+                                </script>"
+
+      click_on 'Search'
+
+      expect(current_host).to eq expected_current_host
+    end
+  end
 end
