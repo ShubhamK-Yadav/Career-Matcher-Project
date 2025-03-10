@@ -39,4 +39,8 @@ Career.where(name: 'Junior Software Engineer').first_or_create!(description: 'A 
 Career.where(name: 'Mid Level Software Engineer').first_or_create!(description: 'A role you can get with 3+ years of experiance', industry: 'Software Engineering', salary_lower: 30_000, salary_upper: 40_000)
 Career.where(name: 'Senior Software Engineer').first_or_create!(description: 'A role you can get with 5+ years of experiance', industry: 'Software Engineering', salary_lower: 40_000, salary_upper: 60_000)
 
+InterviewQuestion.create!(content: "How do you approach debugging a complex issue in a program?", field: "", answer: "answer 1")
+InterviewQuestion.create!(content: "Describe the differences between a stack and a queue. Provide examples of real-world scenarios where each data structure would be used.", field: "", answer: "answer 2")
+InterviewQuestion.create!(content: "What’s your process for debugging front-end issues?", field: "web front-end", answer: "answer 3")
+
 puts "DB Seeded!"
