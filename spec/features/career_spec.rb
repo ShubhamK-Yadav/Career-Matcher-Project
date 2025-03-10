@@ -19,6 +19,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     let!(:career) { FactoryBot.create(:career) }
     let!(:mid_level_career) { FactoryBot.create(:mid_level_career) }
     let!(:senior_career) { FactoryBot.create(:senior_career) }
+    let!(:special_career) { FactoryBot.create(:senior_career, name: 'Researcher', industry: 'Research') }
 
     before do
       login_as normal_user
@@ -70,6 +71,36 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
       expect(page).to have_content career.name.to_s
       expect(page).to_not have_content mid_level_career.name.to_s
       expect(page).to_not have_content senior_career.name.to_s
+    end
+
+    specify 'I can search by industry' do
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Career'
+      end
+
+      fill_in 'Industry', with: special_career.industry
+      click_on 'Search'
+
+      expect(page).to_not have_content career.name.to_s
+      expect(page).to_not have_content mid_level_career.name.to_s
+      expect(page).to_not have_content senior_career.name.to_s
+      expect(page).to have_content special_career.name.to_s
+    end
+
+    specify 'I can search by partial industry' do
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Career'
+      end
+
+      fill_in 'Industry', with: special_career.industry[0..2]
+      click_on 'Search'
+
+      expect(page).to_not have_content career.name.to_s
+      expect(page).to_not have_content mid_level_career.name.to_s
+      expect(page).to_not have_content senior_career.name.to_s
+      expect(page).to have_content special_career.name.to_s
     end
 
     specify 'I can search by salary' do
@@ -127,6 +158,218 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
       visit "/careers/#{career.id}/edit"
 
       expect(page).to have_content 'You are not authorized to access this page.'
+    end
+  end
+
+  context 'As a product owner' do # rubocop:disable Metrics/BlockLength
+    let!(:product_owner) { FactoryBot.create(:owner) }
+
+    before do
+      login_as product_owner
+    end
+
+    specify 'I can access the career page' do
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Career'
+      end
+
+      expect(page).to have_content 'Listing Careers'
+    end
+
+    specify 'I can view the create a new Career page' do
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Career'
+      end
+
+      click_on 'New Career'
+
+      expect(page).to have_content 'New Career'
+    end
+
+    specify 'I can create a new Career ' do
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Career'
+      end
+
+      click_on 'New Career'
+
+      fill_in 'Name', with: 'A test career'
+      fill_in 'Description', with: 'A test career you can\'t get'
+      fill_in 'Industry', with: 'Imagination'
+      fill_in 'Salary upper', with: '1337'
+      fill_in 'Salary lower', with: '8'
+
+      click_on 'Save'
+
+      expect(page).to have_content 'A test career'
+      expect(page).to have_content 'A test career you can\'t get'
+      expect(page).to have_content '£8 - £1337'
+    end
+
+    specify 'I can create a new Career' do
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Career'
+      end
+
+      click_on 'New Career'
+
+      fill_in 'Name', with: 'A test career'
+      fill_in 'Description', with: 'A test career you can\'t get'
+      fill_in 'Industry', with: 'Imagination'
+      fill_in 'Salary upper', with: '1337'
+      fill_in 'Salary lower', with: '8'
+
+      click_on 'Save'
+
+      expect(page).to have_content 'Career was successfully created.'
+      expect(page).to have_content 'A test career'
+      expect(page).to have_content 'A test career you can\'t get'
+      expect(page).to have_content '£8 - £1337'
+    end
+
+    specify 'I can create a new Career with sensible values' do
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Career'
+      end
+
+      click_on 'New Career'
+
+      click_on 'Save'
+
+      expect(page).to have_content "Name can't be blank"
+      expect(page).to have_content "Description can't be blank"
+      expect(page).to have_content "Industry can't be blank"
+
+      fill_in 'Name', with: 'A test career'
+      fill_in 'Description', with: 'A test career you can\'t get'
+      fill_in 'Industry', with: 'Imagination'
+
+      fill_in 'Salary upper', with: '5'
+      fill_in 'Salary lower', with: '10'
+
+      click_on 'Save'
+
+      expect(page).to have_content 'Salary upper must be greater than 10'
+
+      fill_in 'Salary upper', with: '1337'
+      fill_in 'Salary lower', with: '8'
+
+      click_on 'Save'
+
+      expect(page).to have_content 'Career was successfully created.'
+      expect(page).to have_content 'A test career'
+      expect(page).to have_content 'A test career you can\'t get'
+      expect(page).to have_content '£8 - £1337'
+    end
+
+    let!(:career) { FactoryBot.create(:career) }
+
+    specify 'I can edit a Career ' do
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Career'
+      end
+
+      within "#career_#{career.id}" do
+        click_on 'Edit'
+      end
+
+      fill_in 'Name', with: 'An edited test career'
+      fill_in 'Description', with: 'An edited test career you can\'t get'
+      fill_in 'Industry', with: 'Imagination 2'
+      fill_in 'Salary upper', with: '13370'
+      fill_in 'Salary lower', with: '80'
+
+      click_on 'Save'
+
+      expect(page).to have_content 'Career was successfully updated.'
+      expect(page).to have_content 'An edited test career'
+      expect(page).to have_content 'An edited test career you can\'t get'
+      expect(page).to have_content '£80 - £13370'
+    end
+
+    specify 'I can destroy a Career ' do
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Career'
+      end
+
+      within "#career_#{career.id}" do
+        click_on 'Destroy'
+      end
+
+      expect(page).to_not have_content career.name
+      expect(page).to_not have_content career.description
+      expect(page).to_not have_content career.industry
+    end
+  end
+
+  context 'As normal user I cannot use security vulnerability' do # rubocop:disable Metrics/BlockLength
+    let!(:normal_user) { FactoryBot.create(:normal_user) }
+    let!(:career) { FactoryBot.create(:career) }
+    let!(:mid_level_career) { FactoryBot.create(:mid_level_career) }
+
+    before do
+      login_as normal_user
+    end
+
+    specify 'I cannot do sql injection' do
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Career'
+      end
+
+      fill_in 'Name', with: career.name.to_s
+      click_on 'Search'
+
+      expect(page).to have_content career.name.to_s
+      expect(page).to_not have_content mid_level_career.name.to_s
+
+      fill_in 'Name', with: "#{career.name}') OR '1'--"
+      click_on 'Search'
+
+      expect(page).to_not have_content career.name.to_s
+      expect(page).to_not have_content mid_level_career.name.to_s
+    end
+
+    specify 'I cannot do xss scripting' do
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Career'
+      end
+
+      expected_current_host = current_host
+
+      fill_in 'Name', with: "<h1>MyContent</h1>
+                                <script>
+                                  (function() {
+                                    window.location.replace('http://api.rubyonrails.org/classes/ActionView/Helpers/SanitizeHelper.html');
+                                  })();
+                                </script>"
+
+      click_on 'Search'
+
+      expect(current_host).to eq expected_current_host
+
+      within '.navbar', text: 'Career' do
+        click_on 'Career'
+      end
+
+      fill_in 'Industry', with: "<h1>MyContent</h1>
+                                <script>
+                                  (function() {
+                                    window.location.replace('http://api.rubyonrails.org/classes/ActionView/Helpers/SanitizeHelper.html');
+                                  })();
+                                </script>"
+
+      click_on 'Search'
+
+      expect(current_host).to eq expected_current_host
     end
   end
 end
