@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # == Schema Information
 #
 # Table name: career_promotions
@@ -20,5 +22,5 @@
 #
 class CareerPromotion < ApplicationRecord
   belongs_to :career
-  belongs_to :successor, class_name: "Career"
+  belongs_to :successor, class_name: 'Career'
 end

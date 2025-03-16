@@ -3,3 +3,13 @@
     .card
       .card-header Editing Career
       = render 'form'
+    
+    %h3 Current Successors
+    - @career.successors.each do |successor|
+      %p.d-flex.align-items-center.justify-content-between.mb-1
+      = successor.name
+      = link_to 'Remove', career_career_promotion_path(@career, successor), method: :delete, data: { confirm: 'Are you sure?' }, class: 'link-danger text-decoration-none ms-2'
+    %h3.pt-4 Add a successor
+    = simple_form_for [@career, @career_promotion] do |f|
+      = f.input :successor_id, collection: @successor_careers, label: "Select Successor", prompt: "Choose a career"
+      = f.submit "Add Successor", wrapper_html: { class: 'btn btn-primary' }

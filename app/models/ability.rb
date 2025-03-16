@@ -31,6 +31,7 @@ class Ability
 
     can [:manage], Career
     can [:manage], Industry
+    can [:manage], CareerPromotion
     can [:manage], InterviewQuestion
   end
 end

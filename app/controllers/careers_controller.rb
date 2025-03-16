@@ -42,7 +42,10 @@ class CareersController < ApplicationController
   end
 
   # GET /careers/1/edit
-  def edit; end
+  def edit
+    @career_promotion = CareerPromotion.new
+    @successor_careers = Career.where.not(id: @career.id)
+  end
 
   # POST /careers
   def create
