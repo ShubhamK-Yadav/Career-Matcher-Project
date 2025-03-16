@@ -27,8 +27,8 @@ class Career < ApplicationRecord
   has_many :career_promotions, foreign_key: :career_id, class_name: 'CareerPromotion', dependent: :destroy
   has_many :successors, through: :career_promotions, source: :successor
 
-  has_many :reverse_career_promotion, foreign_key: :successor_id, class_name: 'CareerPromotion'
-  has_many :predecessor, through: :reverse_career_promotions
+  has_many :reverse_career_promotions, foreign_key: :successor_id, class_name: 'CareerPromotion'
+  has_many :predecessors, through: :reverse_career_promotions, source: :career
 
   has_many :career_adjacencies, foreign_key: :career_id, class_name: 'CareerAdjacency', dependent: :destroy
   has_many :adjacent_careers, through: :career_adjacencies, source: :adjacent
