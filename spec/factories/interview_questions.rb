@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # == Schema Information
 #
 # Table name: interview_questions
@@ -11,6 +13,8 @@
 #
 FactoryBot.define do
   factory :interview_question do
-    
+    content { 'Q1' }
+    answer { 'A1' }
+    field { '' }
   end
 end
