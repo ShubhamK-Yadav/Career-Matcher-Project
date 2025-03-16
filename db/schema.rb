@@ -22,6 +22,15 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_17_150348) do
     t.index ["question_id"], name: "index_answers_on_question_id"
   end
 
+  create_table "career_promotions", force: :cascade do |t|
+    t.bigint "career_id", null: false
+    t.bigint "successor_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["career_id"], name: "index_career_promotions_on_career_id"
+    t.index ["successor_id"], name: "index_career_promotions_on_successor_id"
+  end
+
   create_table "careers", force: :cascade do |t|
     t.string "name"
     t.text "description"
@@ -159,6 +168,8 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_17_150348) do
   end
 
   add_foreign_key "answers", "questions"
+  add_foreign_key "career_promotions", "careers"
+  add_foreign_key "career_promotions", "careers", column: "successor_id"
   add_foreign_key "careers", "industries"
   add_foreign_key "interests", "plans"
 end
