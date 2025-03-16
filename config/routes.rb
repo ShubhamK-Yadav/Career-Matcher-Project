@@ -46,6 +46,7 @@ Rails.application.routes.draw do
   resources :careers do
     get :search, on: :collection
     resources :career_promotions, only: [:create, :destroy]
+    resources :career_adjacencies, only: [:create, :destroy]
   end
 
   resources :industries do

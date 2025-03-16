@@ -44,7 +44,9 @@ class CareersController < ApplicationController
   # GET /careers/1/edit
   def edit
     @career_promotion = CareerPromotion.new
+    @career_adjacent = CareerAdjacency.new
     @successor_careers = Career.where.not(id: @career.id)
+    @adjacent_careers = Career.where.not(id: @career.id)
   end
 
   # POST /careers

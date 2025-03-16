@@ -36,3 +36,12 @@
         = link_to predecessor.name.to_s, career_path(predecessor), class: 'link-info link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover'
     - else
       No predecessors
+    
+    %h3.py-1 Adjacents
+    - if !@career.all_adjacent_careers.empty?
+      %p Check out adjacents below
+      - @career.all_adjacent_careers.each do |adjacent|
+        %p
+        = link_to adjacent.name.to_s, career_path(adjacent), class: 'link-info link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover'
+    - else
+      No adjacents

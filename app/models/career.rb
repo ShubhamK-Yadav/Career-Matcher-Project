@@ -24,14 +24,24 @@
 class Career < ApplicationRecord
   belongs_to :industry
 
-  has_many :career_promotions, foreign_key: :career_id, class_name: 'CareerPromotion'
+  has_many :career_promotions, foreign_key: :career_id, class_name: 'CareerPromotion', dependent: :destroy
   has_many :successors, through: :career_promotions, source: :successor
 
   has_many :reverse_career_promotion, foreign_key: :successor_id, class_name: 'CareerPromotion'
   has_many :predecessor, through: :reverse_career_promotions
 
+  has_many :career_adjacencies, foreign_key: :career_id, class_name: 'CareerAdjacency', dependent: :destroy
+  has_many :adjacent_careers, through: :career_adjacencies, source: :adjacent
+
+  has_many :reverse_career_adjacencies, foreign_key: :adjacent_id, class_name: 'CareerAdjacency', dependent: :destroy
+  has_many :reverse_adjacent_careers, through: :reverse_career_adjacencies, source: :career
+
   validates :name, :description, :salary_lower, :salary_upper, presence: true
   validates :salary_upper, comparison: { greater_than: :salary_lower }
+
+  def all_adjacent_careers
+    (adjacent_careers + reverse_adjacent_careers).uniq
+  end
 
   def self.ransackable_attributes(_auth_object = nil)
     %w[created_at description id industry name salary_lower salary_upper updated_at lower_name]
