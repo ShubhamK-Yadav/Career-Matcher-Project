@@ -17,3 +17,13 @@
         - if can?(:manage, Career)
           = link_to 'Edit', edit_career_path(@career), class: 'btn btn-link'
         = link_to 'Back', careers_path, class: 'btn btn-link ms-auto'
+
+    %h2.pt-4 More information
+    %h3 Successors
+    - if @career.successors.exists?
+      %p Check out successors below
+      - @career.successors.each do |successor|
+        %p
+        = link_to successor.name.to_s, career_path(successor), class: 'link-info link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover'
+    - else
+      No successors
