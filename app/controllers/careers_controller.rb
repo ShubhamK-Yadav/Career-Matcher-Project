@@ -8,7 +8,8 @@ class CareersController < ApplicationController
 
   # GET /careers
   def index
-    @careers = Career.all
+    @q = Career.ransack(params[:q])
+    @careers = @q.result(distinct: true)
   end
 
   def search # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
@@ -25,6 +26,9 @@ class CareersController < ApplicationController
       @careers = @careers.where('? BETWEEN salary_lower AND salary_upper',
                                 params[:search][:salary].to_i)
     end
+
+    @q = @careers.ransack(params[:q])
+    @careers = @q.result(distinct: true)
 
     render :index
   end

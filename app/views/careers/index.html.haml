@@ -21,10 +21,10 @@
   %table.table
     %thead
       %tr
-        %th Name
+        %th= sort_link(@q, :name, "Name", default_order: :asc)
         %th Description
         %th Industry
-        %th Salary
+        %th= sort_link(@q, :salary_upper, "Salary", default_order: :asc)
         %th
     %tbody
       - @careers.each do |career|
