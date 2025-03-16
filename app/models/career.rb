@@ -25,7 +25,7 @@ class Career < ApplicationRecord
   belongs_to :industry
 
   has_many :career_promotions, foreign_key: :career_id, class_name: 'CareerPromotion'
-  has_many :successors, through: :career_promotions
+  has_many :successors, through: :career_promotions, source: :successor
 
   has_many :reverse_career_promotion, foreign_key: :successor_id, class_name: 'CareerPromotion'
   has_many :predecessor, through: :reverse_career_promotions
