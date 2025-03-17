@@ -16,11 +16,11 @@ class CareersController < ApplicationController
     @careers = Career.all
     if params[:search][:name].present?
       @careers = @careers.where('name ILIKE ?',
-                                "#{Career.sanitize_sql_like(params[:search][:name])}%")
+                                "%#{Career.sanitize_sql_like(params[:search][:name])}%")
     end
     if params[:search][:industry].present?
       @careers = @careers.where('industry ILIKE ?',
-                                "#{Career.sanitize_sql_like(params[:search][:industry])}%")
+                                "%#{Career.sanitize_sql_like(params[:search][:industry])}%")
     end
     if params[:search][:salary].present?
       @careers = @careers.where('? BETWEEN salary_lower AND salary_upper',
