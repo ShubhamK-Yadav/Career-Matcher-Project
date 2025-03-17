@@ -47,10 +47,17 @@
               = link_to share_path, class: 'active nav-link' do
                 %i.bi-share
                 Share
-            .nav-item
-              = link_to careers_path, class: 'active nav-link' do
-                %i.bi-search
-                Careers
+            .nav-item.dropdown
+              %button.btn.dropdown-toggle{"aria-expanded" => "false", "data-bs-toggle" => "dropdown"}
+                %i.bi-briefcase-fill
+                Career
+              %ul.dropdown-menu
+                = link_to careers_path, class: 'active nav-link' do
+                  %i.bi-search
+                    Search Careers
+                = link_to bookmarks_path, class: 'active nav-link' do
+                  %i.bi-bookmark-fill
+                    Bookmarks
             .nav-item
               = link_to industries_path, class: 'active nav-link' do
                 %i.bi-search

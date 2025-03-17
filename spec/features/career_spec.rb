@@ -7,7 +7,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     specify 'I cannot access the career page' do
       visit '/'
       within '.navbar', text: 'Career' do
-        click_on 'Career'
+        click_on 'Search Careers'
       end
 
       expect(page).to have_content 'You need to sign in or sign up before continuing.'
@@ -35,7 +35,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     specify 'I can access the career page' do
       visit '/'
       within '.navbar', text: 'Career' do
-        click_on 'Career'
+        click_on 'Search Careers'
       end
 
       expect(page).to have_content 'Listing Careers'
@@ -44,7 +44,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     specify 'I can view all current careers' do
       visit '/'
       within '.navbar', text: 'Career' do
-        click_on 'Career'
+        click_on 'Search Careers'
       end
 
       expect(page).to have_content career.name.to_s
@@ -56,7 +56,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     specify 'I can search by career name' do
       visit '/'
       within '.navbar', text: 'Career' do
-        click_on 'Career'
+        click_on 'Search Careers'
       end
 
       fill_in 'Name', with: career.name
@@ -71,7 +71,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     specify 'I can search by partial career name' do
       visit '/'
       within '.navbar', text: 'Career' do
-        click_on 'Career'
+        click_on 'Search Careers'
       end
 
       fill_in 'Name', with: career.name[0..2]
@@ -83,10 +83,40 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
       expect(page).to_not have_content researcher.name.to_s
     end
 
+    specify 'I can search by industry' do
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Search Careers'
+      end
+
+      fill_in 'Industry', with: special_career.industry
+      click_on 'Search'
+
+      expect(page).to_not have_content career.name.to_s
+      expect(page).to_not have_content mid_level_career.name.to_s
+      expect(page).to_not have_content senior_career.name.to_s
+      expect(page).to have_content special_career.name.to_s
+    end
+
+    specify 'I can search by partial industry' do
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Search Careers'
+      end
+
+      fill_in 'Industry', with: special_career.industry[0..2]
+      click_on 'Search'
+
+      expect(page).to_not have_content career.name.to_s
+      expect(page).to_not have_content mid_level_career.name.to_s
+      expect(page).to_not have_content senior_career.name.to_s
+      expect(page).to have_content special_career.name.to_s
+    end
+
     specify 'I can search by salary' do
       visit '/'
       within '.navbar', text: 'Career' do
-        click_on 'Career'
+        click_on 'Search Careers'
       end
 
       fill_in 'Salary', with: ((mid_level_career.salary_lower + mid_level_career.salary_upper) / 2)
@@ -131,7 +161,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     specify 'I can see a specific career' do
       visit '/'
       within '.navbar', text: 'Career' do
-        click_on 'Career'
+        click_on 'Search Careers'
       end
 
       within "#career_#{career.id}" do
@@ -223,7 +253,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     specify 'I can not see Edit or Destroy button' do
       visit '/'
       within '.navbar', text: 'Career' do
-        click_on 'Career'
+        click_on 'Search Careers'
       end
 
       within "#career_#{career.id}" do
@@ -237,7 +267,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     specify 'I cannot go to an edit link' do
       visit '/'
       within '.navbar', text: 'Career' do
-        click_on 'Career'
+        click_on 'Search Careers'
       end
 
       visit "/careers/#{career.id}/edit"
@@ -307,7 +337,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     specify 'I can access the career page' do
       visit '/'
       within '.navbar', text: 'Career' do
-        click_on 'Career'
+        click_on 'Search Careers'
       end
 
       expect(page).to have_content 'Listing Careers'
@@ -316,7 +346,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     specify 'I can view the create a new Career page' do
       visit '/'
       within '.navbar', text: 'Career' do
-        click_on 'Career'
+        click_on 'Search Careers'
       end
 
       click_on 'New Career'
@@ -327,7 +357,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     specify 'I can create a new Career ' do
       visit '/'
       within '.navbar', text: 'Career' do
-        click_on 'Career'
+        click_on 'Search Careers'
       end
 
       click_on 'New Career'
@@ -348,7 +378,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     specify 'I can create a new Career' do
       visit '/'
       within '.navbar', text: 'Career' do
-        click_on 'Career'
+        click_on 'Search Careers'
       end
 
       click_on 'New Career'
@@ -370,7 +400,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     specify 'I can create a new Career with sensible values' do
       visit '/'
       within '.navbar', text: 'Career' do
-        click_on 'Career'
+        click_on 'Search Careers'
       end
 
       click_on 'New Career'
@@ -410,7 +440,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     specify 'I can edit a Career' do
       visit '/'
       within '.navbar', text: 'Career' do
-        click_on 'Career'
+        click_on 'Search Careers'
       end
 
       within "#career_#{career.id}" do
@@ -518,7 +548,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     specify 'I can destroy a Career ' do
       visit '/'
       within '.navbar', text: 'Career' do
-        click_on 'Career'
+        click_on 'Search Careers'
       end
 
       within "#career_#{career.id}" do
@@ -543,7 +573,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     specify 'I cannot do sql injection' do
       visit '/'
       within '.navbar', text: 'Career' do
-        click_on 'Career'
+        click_on 'Search Careers'
       end
 
       fill_in 'Name', with: career.name.to_s
@@ -562,7 +592,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     specify 'I cannot do xss scripting' do
       visit '/'
       within '.navbar', text: 'Career' do
-        click_on 'Career'
+        click_on 'Search Careers'
       end
 
       expected_current_host = current_host
@@ -579,7 +609,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
       expect(current_host).to eq expected_current_host
 
       within '.navbar', text: 'Career' do
-        click_on 'Career'
+        click_on 'Search Careers'
       end
       click_on 'Search'
 

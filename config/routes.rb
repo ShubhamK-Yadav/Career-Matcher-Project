@@ -47,11 +47,14 @@ Rails.application.routes.draw do
     get :search, on: :collection
     resources :career_promotions, only: [:create, :destroy]
     resources :career_adjacencies, only: [:create, :destroy]
+    resource :bookmark, only: [:create, :destroy]
   end
 
   resources :industries do
     post :search, on: :collection
   end
+
+  resources :bookmarks, only: [:index]
 
   resources :interview_questions, only: [:index, :new]
   get "next_interview_question" => "interview_questions#next"

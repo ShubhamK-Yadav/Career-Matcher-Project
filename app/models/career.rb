@@ -36,6 +36,9 @@ class Career < ApplicationRecord
   has_many :reverse_career_adjacencies, foreign_key: :adjacent_id, class_name: 'CareerAdjacency', dependent: :destroy
   has_many :reverse_adjacent_careers, through: :reverse_career_adjacencies, source: :career
 
+  has_many :bookmarks, dependent: :destroy
+  has_many :bookmarked_by_users, through: :bookmarks, source: :user
+
   validates :name, :description, :salary_lower, :salary_upper, presence: true
   validates :salary_upper, comparison: { greater_than: :salary_lower }
 

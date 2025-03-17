@@ -13,6 +13,7 @@ class Ability
     can :share, :feature
     can %i[read search], Career
     can %i[read search], Industry
+    can %i[read create destroy], Bookmark, user: user
     can %i[read], InterviewQuestion
     can %i[read create], MockInterview, user: user
     can %i[create], MockReply

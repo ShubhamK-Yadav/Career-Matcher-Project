@@ -22,6 +22,15 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_30_192402) do
     t.index ["question_id"], name: "index_answers_on_question_id"
   end
 
+  create_table "bookmarks", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "career_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["career_id"], name: "index_bookmarks_on_career_id"
+    t.index ["user_id"], name: "index_bookmarks_on_user_id"
+  end
+
   create_table "career_adjacencies", force: :cascade do |t|
     t.bigint "career_id", null: false
     t.bigint "adjacent_id", null: false
@@ -195,6 +204,8 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_30_192402) do
   end
 
   add_foreign_key "answers", "questions"
+  add_foreign_key "bookmarks", "careers"
+  add_foreign_key "bookmarks", "users"
   add_foreign_key "career_adjacencies", "careers"
   add_foreign_key "career_adjacencies", "careers", column: "adjacent_id"
   add_foreign_key "career_promotions", "careers"
