@@ -17,5 +17,5 @@ class Industry < ApplicationRecord
   has_many :careers, dependent: :restrict_with_error
   validates :name, presence: true, uniqueness: { case_sensitive: false }
 
-  scope :search_industry_by_name, ->(name) { where("name LIKE ?", "%#{name}%") }
+  scope :search_industry_by_name, ->(name) { where('name LIKE ?', "%#{name}%") }
 end

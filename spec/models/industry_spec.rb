@@ -15,7 +15,7 @@
 #
 require 'rails_helper'
 
-RSpec.describe Industry, type: :model do
+RSpec.describe Industry, type: :model do # rubocop:disable Metrics/BlockLength
   describe 'validations' do
     it 'is valid with a name' do
       industry = FactoryBot.build(:industry, name: 'Software Engineering')
