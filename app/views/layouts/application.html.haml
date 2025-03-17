@@ -51,6 +51,10 @@
               = link_to careers_path, class: 'active nav-link' do
                 %i.bi-search
                 Careers
+            .nav-item
+              = link_to industries_path, class: 'active nav-link' do
+                %i.bi-search
+                Industries
           %nav.navbar-nav.ms-auto
             - if can?(:index, :report)
               .nav-item

@@ -45,6 +45,9 @@ Rails.application.routes.draw do
 
   resources :careers do
     post :search, on: :collection
+  end
 
+  resources :industries do
+    post :search, on: :collection
   end
 end

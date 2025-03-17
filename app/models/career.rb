@@ -22,5 +22,5 @@
 #  fk_rails_...  (industry_id => industries.id)
 #
 class Career < ApplicationRecord
-    belongs_to :industry
+  belongs_to :industry
 end

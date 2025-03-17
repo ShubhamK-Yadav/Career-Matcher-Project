@@ -16,9 +16,12 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
 
   context 'As a normal user' do # rubocop:disable Metrics/BlockLength
     let!(:normal_user) { FactoryBot.create(:normal_user) }
-    let!(:career) { FactoryBot.create(:career) }
-    let!(:mid_level_career) { FactoryBot.create(:mid_level_career) }
-    let!(:senior_career) { FactoryBot.create(:senior_career) }
+    let!(:industry) { FactoryBot.create(:industry, name: 'Software Engineering') }
+    let!(:another_industry) { FactoryBot.create(:industry, name: 'Healthcare') }
+    let!(:career) { FactoryBot.create(:career, industry: industry) }
+    let!(:mid_level_career) { FactoryBot.create(:mid_level_career, industry: industry) }
+    let!(:senior_career) { FactoryBot.create(:senior_career, industry: industry) }
+    let!(:healthcare_career) { FactoryBot.create(:career, name: 'Healthcare Engineer', industry: another_industry) }
 
     before do
       login_as normal_user
@@ -42,6 +45,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
       expect(page).to have_content career.name.to_s
       expect(page).to have_content mid_level_career.name.to_s
       expect(page).to have_content senior_career.name.to_s
+      expect(page).to have_content healthcare_career.name.to_s
     end
 
     specify 'I can search by career name' do
@@ -56,6 +60,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
       expect(page).to have_content career.name.to_s
       expect(page).to_not have_content mid_level_career.name.to_s
       expect(page).to_not have_content senior_career.name.to_s
+      expect(page).to_not have_content healthcare_career.name.to_s
     end
 
     specify 'I can search by partial career name' do
@@ -70,6 +75,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
       expect(page).to have_content career.name.to_s
       expect(page).to_not have_content mid_level_career.name.to_s
       expect(page).to_not have_content senior_career.name.to_s
+      expect(page).to_not have_content healthcare_career.name.to_s
     end
 
     specify 'I can search by salary' do
@@ -83,6 +89,37 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
 
       expect(page).to_not have_content career.name.to_s
       expect(page).to have_content mid_level_career.name.to_s
+      expect(page).to_not have_content senior_career.name.to_s
+      expect(page).to_not have_content healthcare_career.name.to_s
+    end
+
+    specify 'I can filter by industry' do
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Career'
+      end
+
+      select 'Software Engineering', from: 'Industry'
+      click_on 'Search'
+
+      expect(page).to have_content career.name.to_s
+      expect(page).to have_content mid_level_career.name.to_s
+      expect(page).to have_content senior_career.name.to_s
+      expect(page).to_not have_content healthcare_career.name.to_s
+    end
+
+    specify 'I can filter by Healthcare industry' do
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Career'
+      end
+
+      select 'Healthcare', from: 'Industry'
+      click_on 'Search'
+
+      expect(page).to have_content healthcare_career.name.to_s
+      expect(page).to_not have_content career.name.to_s
+      expect(page).to_not have_content mid_level_career.name.to_s
       expect(page).to_not have_content senior_career.name.to_s
     end
 
@@ -98,7 +135,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
 
       expect(page).to have_content career.name.to_s
       expect(page).to have_content career.description.to_s
-      expect(page).to have_content career.industry.to_s
+      expect(page).to have_content career.industry.name.to_s
       expect(page).to have_content 'Back'
       expect(page).to_not have_content mid_level_career.name.to_s
       expect(page).to_not have_content senior_career.name.to_s
