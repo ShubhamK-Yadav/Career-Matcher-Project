@@ -159,6 +159,56 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
 
       expect(page).to have_content 'You are not authorized to access this page.'
     end
+
+    specify 'I can sort careers by salary ascendingly' do
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Career'
+      end
+
+      click_on 'Salary'
+
+      expect(page.body.index(career.name)).to be < page.body.index(mid_level_career.name)
+      expect(page.body.index(mid_level_career.name)).to be < page.body.index(senior_career.name)
+    end
+
+    specify 'I can sort careers by salary descendingly' do
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Career'
+      end
+
+      click_on 'Salary'
+      click_on 'Salary'
+
+      expect(page.body.index(senior_career.name)).to be < page.body.index(mid_level_career.name)
+      expect(page.body.index(mid_level_career.name)).to be < page.body.index(career.name)
+    end
+
+    specify 'I can sort careers by name ascendingly' do
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Career'
+      end
+
+      click_on 'Name'
+
+      expect(page.body.index(career.name)).to be < page.body.index(mid_level_career.name)
+      expect(page.body.index(mid_level_career.name)).to be < page.body.index(senior_career.name)
+    end
+
+    specify 'I can sort careers by name descendingly' do
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Career'
+      end
+
+      click_on 'Name'
+      click_on 'Name'
+
+      expect(page.body.index(senior_career.name)).to be < page.body.index(mid_level_career.name)
+      expect(page.body.index(mid_level_career.name)).to be < page.body.index(career.name)
+    end
   end
 
   context 'As a product owner' do # rubocop:disable Metrics/BlockLength
