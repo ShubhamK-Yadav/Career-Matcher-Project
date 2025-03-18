@@ -15,7 +15,7 @@ class IndustriesController < ApplicationController
     @industries = Industry.all
     if params[:search][:name].present?
       @industries = @industries.where('name ILIKE ?',
-                                      "#{Industry.sanitize_sql_like(params[:search][:name])}%")
+                                      "%#{Industry.sanitize_sql_like(params[:search][:name])}%")
     end
 
     render :index
