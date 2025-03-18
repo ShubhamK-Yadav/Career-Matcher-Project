@@ -16,7 +16,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
 
   context 'As a normal user' do # rubocop:disable Metrics/BlockLength
     let!(:normal_user) { FactoryBot.create(:normal_user) }
-
+    let!(:product_owner) { FactoryBot.create(:owner) }
     let!(:software_engineering_industry) { FactoryBot.create(:software_engineering_industry) }
     let!(:researcher_industry) { FactoryBot.create(:researcher_industry) }
 
@@ -24,6 +24,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     let!(:mid_level_career) { FactoryBot.create(:mid_level_career, industry: software_engineering_industry) }
     let!(:senior_career) { FactoryBot.create(:senior_career, industry: software_engineering_industry) }
     let!(:researcher) { FactoryBot.create(:researcher, industry: researcher_industry) }
+    let!(:special_career) { FactoryBot.create(:senior_career, name: 'Researcher') }
 
     let!(:career_with_successor) { FactoryBot.create(:career_with_successor) }
     let!(:career_with_adjacent) { FactoryBot.create(:career_with_adjacent) }
@@ -323,6 +324,95 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
 
       expect(page.body.index(senior_career.name)).to be < page.body.index(mid_level_career.name)
       expect(page.body.index(mid_level_career.name)).to be < page.body.index(career.name)
+    end
+    
+    specify 'I can bookmark a career' do
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Search Careers'
+      end
+
+      within "#career_#{career.id}" do
+        click_on 'Show'
+      end
+
+      click_on 'Bookmark Career'
+
+      expect(page).to have_content 'Career bookmarked.'
+      expect(page).to have_content 'Remove Bookmark'
+    end
+
+    specify 'I can view a career bookmark' do
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Search Careers'
+      end
+
+      within "#career_#{career.id}" do
+        click_on 'Show'
+      end
+
+      click_on 'Bookmark Career'
+
+      visit '/bookmarks'
+
+      expect(page).to have_content career.name
+    end
+
+    specify 'I can remove a career bookmark' do
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Search Careers'
+      end
+
+      within "#career_#{career.id}" do
+        click_on 'Show'
+      end
+
+      click_on 'Bookmark Career'
+
+      click_on 'Remove Bookmark'
+
+      expect(page).to have_content 'Career bookmarked destroyed.'
+      expect(page).to have_content 'Bookmark Career'
+    end
+
+    specify 'I cannot see a removed career bookmark if removed through book mark page' do
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Search Careers'
+      end
+
+      within "#career_#{career.id}" do
+        click_on 'Show'
+      end
+
+      click_on 'Bookmark Career'
+
+      visit '/bookmarks'
+
+      click_on 'Remove Bookmark'
+
+      expect(page).to_not have_content career.name
+    end
+
+    specify 'I cannot see a another users bookmark' do
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Search Careers'
+      end
+
+      within "#career_#{career.id}" do
+        click_on 'Show'
+      end
+
+      click_on 'Bookmark Career'
+
+      login_as product_owner
+
+      visit '/bookmarks'
+
+      expect(page).to_not have_content career.name
     end
   end
 

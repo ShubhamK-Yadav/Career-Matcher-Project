@@ -9,7 +9,7 @@ class BookmarksController < ApplicationController
     bookmark = Bookmark.create(user_id: current_user.id, career_id: career.id)
 
     if bookmark.save
-      redirect_to career, notice: 'Career bookmarked'
+      redirect_to career, notice: 'Career bookmarked.'
     else
       redirect_to career, notice: 'Career failed to be bookmarked'
     end
@@ -20,9 +20,9 @@ class BookmarksController < ApplicationController
     bookmark = Bookmark.find_by(user_id: current_user.id, career_id: career.id)
 
     if bookmark.destroy
-      redirect_to career, notice: 'Career bookmarked destroyed'
+      redirect_back fallback_location: bookmark, notice: 'Career bookmarked destroyed.'
     else
-      redirect_to career, notice: 'Career bookmark failed to be destroyed'
+      redirect_back fallback_location: bookmark, notice: 'Career bookmark failed to be destroyed.'
     end
   end
 end
