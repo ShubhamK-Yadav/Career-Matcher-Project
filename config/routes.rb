@@ -50,4 +50,7 @@ Rails.application.routes.draw do
   resources :industries do
     post :search, on: :collection
   end
+
+  resources :interview_questions, only: [:index, :new]
+  get "next_interview_question" => "interview_questions#next"
 end

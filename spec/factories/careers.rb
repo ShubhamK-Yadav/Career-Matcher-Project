@@ -25,7 +25,7 @@ FactoryBot.define do
   factory :career do
     name { 'Junior Software Engineer' }
     description { 'A Junior Role' }
-    industry { 'Software Engineering' }
+    industry { :software_engineering_industry }
     salary_upper { 30_000 }
     salary_lower { 20_000 }
   end
@@ -39,6 +39,13 @@ FactoryBot.define do
 
   factory :senior_career, parent: :career do
     name { 'Senior Software Engineer' }
+    description { 'A senior Role' }
+    salary_upper { 60_000 }
+    salary_lower { 40_000 }
+  end
+
+  factory :researcher, parent: :career do
+    name { 'Computer Science Research Associate' }
     description { 'A senior Role' }
     salary_upper { 60_000 }
     salary_lower { 40_000 }

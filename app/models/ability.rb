@@ -13,6 +13,7 @@ class Ability
     can :share, :feature
     can %i[read search], Career
     can %i[read search], Industry
+    can %i[read], InterviewQuestion
 
     if user.reporter?
       can [:read], Plan
@@ -30,5 +31,6 @@ class Ability
 
     can [:manage], Career
     can [:manage], Industry
+    can [:manage], InterviewQuestion
   end
 end

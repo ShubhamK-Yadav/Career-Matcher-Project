@@ -15,6 +15,14 @@
 #
 FactoryBot.define do
   factory :industry do
-    name { 'MyString' }
+    sequence(:name) { |n| "Industry #{n}" }
+  end
+
+  factory :software_engineering_industry, class: 'Industry' do
+    name { 'Software Engineering' }
+  end
+
+  factory :researcher_industry, class: 'Industry' do
+    name { 'Researcher' }
   end
 end

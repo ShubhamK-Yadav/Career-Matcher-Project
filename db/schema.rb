@@ -88,6 +88,14 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_17_150348) do
     t.index ["plan_id"], name: "index_interests_on_plan_id"
   end
 
+  create_table "interview_questions", force: :cascade do |t|
+    t.text "content"
+    t.text "answer"
+    t.string "field"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "plans", force: :cascade do |t|
     t.string "name"
     t.integer "cost_per_month"

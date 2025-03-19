@@ -23,4 +23,7 @@
 #
 class Career < ApplicationRecord
   belongs_to :industry
+
+  validates :name, :description, :salary_lower, :salary_upper, presence: true
+  validates :salary_upper, comparison: { greater_than: :salary_lower }
 end
