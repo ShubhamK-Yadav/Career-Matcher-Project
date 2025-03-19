@@ -21,7 +21,7 @@
   %table.table
     %thead
       %tr
-        %th= sort_link(@q, :name, "Name", default_order: :asc)
+        %th= sort_link(@q, 'lower_name', "Name", default_order: :asc)
         %th Description
         %th Industry
         %th= sort_link(@q, :salary_upper, "Salary", default_order: :asc)

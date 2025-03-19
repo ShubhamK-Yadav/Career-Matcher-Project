@@ -9,7 +9,7 @@ class CareersController < ApplicationController
   # GET /careers
   def index
     @q = Career.ransack(params[:q])
-    @careers = @q.result(distinct: true)
+    @careers = @q.result
   end
 
   def search # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
@@ -28,7 +28,7 @@ class CareersController < ApplicationController
     end
 
     @q = @careers.ransack(params[:q])
-    @careers = @q.result(distinct: true)
+    @careers = @q.result
 
     render :index
   end
