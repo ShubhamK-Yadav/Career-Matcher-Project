@@ -255,7 +255,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
       fill_in 'Name', with: 'A test career'
       fill_in 'Description', with: 'A test career you can\'t get'
       select 'Imagination', from: 'Industry'
-      
+
       fill_in 'Salary upper', with: '5'
       fill_in 'Salary lower', with: '10'
 
