@@ -18,9 +18,9 @@ class CareersController < ApplicationController
       @careers = @careers.where('name ILIKE ?',
                                 "%#{Career.sanitize_sql_like(params[:search][:name])}%")
     end
-    if params[:search][:industry].present?
-      @careers = @careers.where('industry ILIKE ?',
-                                "%#{Career.sanitize_sql_like(params[:search][:industry])}%")
+    if params[:search][:industry_id].present?
+      industry_id = params[:search][:industry_id].to_i
+      @careers = @careers.where(industry_id: industry_id)
     end
     if params[:search][:salary].present?
       @careers = @careers.where('? BETWEEN salary_lower AND salary_upper',
@@ -79,6 +79,6 @@ class CareersController < ApplicationController
 
   # Only allow a list of trusted parameters through.
   def career_params
-    params.require(:career).permit(:name, :description, :industry, :salary_upper, :salary_lower)
+    params.require(:career).permit(:name, :description, :industry_id, :salary_upper, :salary_lower)
   end
 end

@@ -35,9 +35,14 @@ Interest.create!(name: 'AA', email: "aa@sheffield.ac.uk", country: "GB", plan: b
 Interest.create!(name: 'CC', email: "cc@sheffield.ac.uk", country: "US", plan: classic, created_at: last_six_months, journey: journey.drop(3))
 Interest.create!(name: 'ZZ', email: "zz@sheffield.ac.uk", country: "BD", plan: premium, created_at: last_twelve_months, journey: journey.drop(4))
 
-Career.where(name: 'Junior Software Engineer').first_or_create!(description: 'A role you can get straight outside of Univeristy', industry: 'Software Engineering', salary_lower: 20_000, salary_upper: 30_000)
-Career.where(name: 'Mid Level Software Engineer').first_or_create!(description: 'A role you can get with 3+ years of experiance', industry: 'Software Engineering', salary_lower: 30_000, salary_upper: 40_000)
-Career.where(name: 'Senior Software Engineer').first_or_create!(description: 'A role you can get with 5+ years of experiance', industry: 'Software Engineering', salary_lower: 40_000, salary_upper: 60_000)
+software_engineering = Industry.find_or_create_by!(name: 'Software Engineering')
+research = Industry.find_or_create_by!(name: 'Research')
+cyber_security = Industry.find_or_create_by!(name: 'Cyber Security')
+
+Career.where(name: 'Junior Software Engineer').first_or_create!(description: 'A role you can get straight outside of Univeristy', industry: software_engineering, salary_lower: 20_000, salary_upper: 30_000)
+Career.where(name: 'Mid Level Software Engineer').first_or_create!(description: 'A role you can get with 3+ years of experiance', industry: software_engineering, salary_lower: 30_000, salary_upper: 40_000)
+Career.where(name: 'Senior Software Engineer').first_or_create!(description: 'A role you can get with 5+ years of experiance', industry: software_engineering, salary_lower: 40_000, salary_upper: 60_000)
+Career.where(name: 'Computer Forensic Analyst').first_or_create!(description: 'A computer forensic analyst is a professional who assesses devices and systems and finds methods for recovering data.', industry: cyber_security, salary_lower: 42_000, salary_upper: 82_000)
 
 InterviewQuestion.create!(content: "How do you approach debugging a complex issue in a program?", field: "", answer: "answer 1")
 InterviewQuestion.create!(content: "Describe the differences between a stack and a queue. Provide examples of real-world scenarios where each data structure would be used.", field: "", answer: "answer 2")

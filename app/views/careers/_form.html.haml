@@ -3,7 +3,7 @@
   .card-body
     = f.input :name, wrapper_html: { class: 'mb-3' }
     = f.input :description, wrapper_html: { class: 'mb-3' }
-    = f.input :industry, wrapper_html: { class: 'mb-3' }
+    = f.input :industry_id, collection: Industry.all, label_method: :name, value_method: :id, prompt: "Select an Industry", wrapper_html: { class: 'mb-3' }
     = f.input :salary_upper, wrapper_html: { class: 'mb-3' }
     = f.input :salary_lower, wrapper_html: { class: 'mb-3' }
 
