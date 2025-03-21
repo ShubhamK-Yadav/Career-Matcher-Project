@@ -12,7 +12,9 @@
       .col-md-3
         = f.input :industry_id, collection: Industry.all, label_method: :name, value_method: :id, prompt: "Select an Industry"
       .col-md-2
-        = f.input :salary, as: :integer
+        = f.input :min_salary, as: :integer, input_html: { min: 0 }
+      .col-md-2
+        = f.input :max_salary, as: :integer, input_html: { min: 0 }
       .col-md-4.d-flex.align-items-end
         .btn-group
           = f.submit 'Search', class: 'btn btn-outline-secondary'

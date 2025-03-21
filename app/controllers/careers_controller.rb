@@ -25,6 +25,20 @@ class CareersController < ApplicationController
       @careers = @careers.where('? BETWEEN salary_lower AND salary_upper',
                                 params[:search][:salary].to_i)
     end
+    if params[:search][:min_salary].present? && params[:search][:max_salary].present?
+      min_salary = params[:search][:min_salary].to_i
+      max_salary = params[:search][:max_salary].to_i
+      @careers = @careers.where('salary_lower <= ? AND salary_upper >= ?', max_salary, min_salary)
+
+    elsif params[:search][:min_salary].present?
+      min_salary = params[:search][:min_salary].to_i
+      @careers = @careers.where('salary_upper >= ?', min_salary)
+
+    elsif params[:search][:max_salary].present?
+      max_salary = params[:search][:max_salary].to_i
+      @careers = @careers.where('salary_lower <= ?', max_salary)
+    end
+
 
     render :index
   end

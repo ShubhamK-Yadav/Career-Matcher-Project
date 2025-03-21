@@ -78,21 +78,6 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
       expect(page).to_not have_content researcher.name.to_s
     end
 
-    specify 'I can search by salary' do
-      visit '/'
-      within '.navbar', text: 'Career' do
-        click_on 'Career'
-      end
-
-      fill_in 'Salary', with: ((mid_level_career.salary_lower + mid_level_career.salary_upper) / 2)
-      click_on 'Search'
-
-      expect(page).to_not have_content career.name.to_s
-      expect(page).to have_content mid_level_career.name.to_s
-      expect(page).to_not have_content senior_career.name.to_s
-      expect(page).to_not have_content researcher.name.to_s
-    end
-
     specify 'I can filter by industry' do
       visit '/'
       within '.navbar', text: 'Career' do
@@ -108,6 +93,21 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
       expect(page).to_not have_content researcher.name.to_s
     end
 
+    specify 'I can filter careers by salary range' do
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Career'
+      end
+      
+      # Enter salary range
+      fill_in 'Min salary', with: '35000'
+      fill_in 'Max salary', with: '39000'
+      
+      click_on 'Search'
+      
+      expect(page).to have_content mid_level_career.name.to_s
+      expect(page).to_not have_content senior_career.name.to_s
+    end
     specify 'I can filter by Researcher industry' do
       visit '/'
       within '.navbar', text: 'Career' do
