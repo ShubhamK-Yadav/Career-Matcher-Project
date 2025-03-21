@@ -10,12 +10,13 @@
       .col-md-4
         = f.input :name
       .col-md-3
-        = f.input :industry
+        = f.input :industry_id, collection: Industry.all, label_method: :name, value_method: :id, prompt: "Select an Industry"
       .col-md-2
         = f.input :salary, as: :integer
-      .col-md-2.mt-auto
-        = f.submit 'Search', class: 'btn btn-outline-secondary'
-        = link_to 'Reset', careers_path, class: 'btn btn-outline-secondary'
+      .col-md-4.d-flex.align-items-end
+        .btn-group
+          = f.submit 'Search', class: 'btn btn-outline-secondary'
+          = link_to 'Reset', careers_path, class: 'btn btn-outline-secondary'
 
 
   %table.table
@@ -31,7 +32,7 @@
         %tr[career]
           %td= career.name
           %td= career.description
-          %td= career.industry
+          %td= career.industry.name
           %td= "£" + career.salary_lower.to_s + " - " + "£" + career.salary_upper.to_s
           %td
             .btn-toolbar.float-end
