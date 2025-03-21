@@ -84,6 +84,8 @@ gem 'sentry-ruby'
 gem 'country_select', '~> 8.0'
 gem 'geocoder'
 
+gem 'ransack'
+
 group :development do
   gem 'annotate'
   gem 'brakeman'

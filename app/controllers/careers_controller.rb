@@ -8,14 +8,15 @@ class CareersController < ApplicationController
 
   # GET /careers
   def index
-    @careers = Career.all
+    @q = Career.ransack(params[:q])
+    @careers = @q.result
   end
 
   def search # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
     @careers = Career.all
     if params[:search][:name].present?
       @careers = @careers.where('name ILIKE ?',
-                                "#{Career.sanitize_sql_like(params[:search][:name])}%")
+                                "%#{Career.sanitize_sql_like(params[:search][:name])}%")
     end
     if params[:search][:industry_id].present?
       industry_id = params[:search][:industry_id].to_i
@@ -25,6 +26,9 @@ class CareersController < ApplicationController
       @careers = @careers.where('? BETWEEN salary_lower AND salary_upper',
                                 params[:search][:salary].to_i)
     end
+
+    @q = @careers.ransack(params[:q])
+    @careers = @q.result
 
     render :index
   end
