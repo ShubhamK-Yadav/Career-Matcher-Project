@@ -39,13 +39,13 @@ software_engineering = Industry.find_or_create_by!(name: 'Software Engineering')
 research = Industry.find_or_create_by!(name: 'Research')
 cyber_security = Industry.find_or_create_by!(name: 'Cyber Security')
 
-career1 = Career.where(name: 'Junior Software Engineer').first_or_create!(description: 'A role you can get straight outside of Univeristy', industry: software_engineering, salary_lower: 20_000, salary_upper: 30_000)
-career2 = Career.where(name: 'Mid Level Software Engineer').first_or_create!(description: 'A role you can get with 3+ years of experiance', industry: software_engineering, salary_lower: 30_000, salary_upper: 40_000)
-career3 = Career.where(name: 'Senior Software Engineer').first_or_create!(description: 'A role you can get with 5+ years of experiance', industry: software_engineering, salary_lower: 40_000, salary_upper: 60_000)
+career1 = Career.where(name: 'Junior Software Engineer').first_or_create!(description: 'A role you can get straight outside of University', industry: software_engineering, salary_lower: 20_000, salary_upper: 30_000)
+career2 = Career.where(name: 'Mid Level Software Engineer').first_or_create!(description: 'A role you can get with 3+ years of experience', industry: software_engineering, salary_lower: 30_000, salary_upper: 40_000)
+career3 = Career.where(name: 'Senior Software Engineer').first_or_create!(description: 'A role you can get with 5+ years of experience', industry: software_engineering, salary_lower: 40_000, salary_upper: 60_000)
 
-career4 = Career.where(name: 'Junior DevOps Engineer').first_or_create!(description: 'A role you can get straight outside of University', industry: 'Software Engineering', salary_lower: 20_000, salary_upper: 30_000)
-career5 = Career.where(name: 'Mid Level DevOps Engineer').first_or_create!(description: 'A role you can get with 3+ years of experience', industry: 'Software Engineering', salary_lower: 30_000, salary_upper: 40_000)
-career6 = Career.where(name: 'Senior DevOps Engineer').first_or_create!(description: 'A role you can get with 5+ years of experience', industry: 'Software Engineering', salary_lower: 40_000, salary_upper: 60_000)
+career4 = Career.where(name: 'Junior DevOps Engineer').first_or_create!(description: 'A role you can get straight outside of University', industry: software_engineering, salary_lower: 20_000, salary_upper: 30_000)
+career5 = Career.where(name: 'Mid Level DevOps Engineer').first_or_create!(description: 'A role you can get with 3+ years of experience', industry: software_engineering, salary_lower: 30_000, salary_upper: 40_000)
+career6 = Career.where(name: 'Senior DevOps Engineer').first_or_create!(description: 'A role you can get with 5+ years of experience', industry: software_engineering, salary_lower: 40_000, salary_upper: 60_000)
 
 career7 = Career.where(name: 'Computer Forensic Analyst').first_or_create!(description: 'A computer forensic analyst is a professional who assesses devices and systems and finds methods for recovering data.', industry: cyber_security, salary_lower: 42_000, salary_upper: 82_000)
 
