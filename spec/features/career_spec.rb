@@ -84,36 +84,6 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
       expect(page).to_not have_content researcher.name.to_s
     end
 
-    specify 'I can search by industry' do
-      visit '/'
-      within '.navbar', text: 'Career' do
-        click_on 'Search Careers'
-      end
-
-      fill_in 'Industry', with: special_career.industry
-      click_on 'Search'
-
-      expect(page).to_not have_content career.name.to_s
-      expect(page).to_not have_content mid_level_career.name.to_s
-      expect(page).to_not have_content senior_career.name.to_s
-      expect(page).to have_content special_career.name.to_s
-    end
-
-    specify 'I can search by partial industry' do
-      visit '/'
-      within '.navbar', text: 'Career' do
-        click_on 'Search Careers'
-      end
-
-      fill_in 'Industry', with: special_career.industry[0..2]
-      click_on 'Search'
-
-      expect(page).to_not have_content career.name.to_s
-      expect(page).to_not have_content mid_level_career.name.to_s
-      expect(page).to_not have_content senior_career.name.to_s
-      expect(page).to have_content special_career.name.to_s
-    end
-
     specify 'I can search by salary' do
       visit '/'
       within '.navbar', text: 'Career' do
@@ -132,7 +102,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     specify 'I can filter by industry' do
       visit '/'
       within '.navbar', text: 'Career' do
-        click_on 'Career'
+        click_on 'Search Careers'
       end
 
       select 'Software Engineering', from: 'Industry'
@@ -147,7 +117,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     specify 'I can filter by Researcher industry' do
       visit '/'
       within '.navbar', text: 'Career' do
-        click_on 'Career'
+        click_on 'Search Careers'
       end
 
       select 'Researcher', from: 'Industry'
@@ -279,7 +249,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     specify 'I can sort careers by salary ascendingly' do
       visit '/'
       within '.navbar', text: 'Career' do
-        click_on 'Career'
+        click_on 'Search Careers'
       end
 
       click_on 'Salary'
@@ -291,7 +261,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     specify 'I can sort careers by salary descendingly' do
       visit '/'
       within '.navbar', text: 'Career' do
-        click_on 'Career'
+        click_on 'Search Careers'
       end
 
       click_on 'Salary'
@@ -304,7 +274,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     specify 'I can sort careers by name ascendingly' do
       visit '/'
       within '.navbar', text: 'Career' do
-        click_on 'Career'
+        click_on 'Search Careers'
       end
 
       click_on 'Name'
@@ -316,7 +286,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     specify 'I can sort careers by name descendingly' do
       visit '/'
       within '.navbar', text: 'Career' do
-        click_on 'Career'
+        click_on 'Search Careers'
       end
 
       click_on 'Name'
@@ -325,7 +295,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
       expect(page.body.index(senior_career.name)).to be < page.body.index(mid_level_career.name)
       expect(page.body.index(mid_level_career.name)).to be < page.body.index(career.name)
     end
-    
+
     specify 'I can bookmark a career' do
       visit '/'
       within '.navbar', text: 'Career' do
