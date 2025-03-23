@@ -26,4 +26,33 @@ class Career < ApplicationRecord
 
   validates :name, :description, :salary_lower, :salary_upper, presence: true
   validates :salary_upper, comparison: { greater_than: :salary_lower }
+
+  scope :filter_by_name, lambda { |name|
+    where('name ILIKE ?', "#{sanitize_sql_like(name)}%") if name.present?
+  }
+
+  scope :filter_by_industry, lambda { |industry_id|
+    where(industry_id: industry_id.to_i) if industry_id.present?
+  }
+
+  scope :filter_by_salary, lambda { |salary|
+    where('? BETWEEN salary_lower AND salary_upper', salary.to_i) if salary.present?
+  }
+
+  scope :filter_by_salary_range, lambda { |min_salary, max_salary|
+    if min_salary.present? && max_salary.present?
+      where('salary_lower <= ? AND salary_upper >= ?', max_salary.to_i, min_salary.to_i)
+    elsif min_salary.present?
+      where('salary_upper >= ?', min_salary.to_i)
+    elsif max_salary.present?
+      where('salary_lower <= ?', max_salary.to_i)
+    end
+  }
+
+  def self.filtered_by(params)
+    filter_by_name(params[:name])
+      .filter_by_industry(params[:industry_id])
+      .filter_by_salary(params[:salary])
+      .filter_by_salary_range(params[:min_salary], params[:max_salary])
+  end
 end

@@ -11,35 +11,8 @@ class CareersController < ApplicationController
     @careers = Career.all
   end
 
-  def search # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
-    @careers = Career.all
-    if params[:search][:name].present?
-      @careers = @careers.where('name ILIKE ?',
-                                "#{Career.sanitize_sql_like(params[:search][:name])}%")
-    end
-    if params[:search][:industry_id].present?
-      industry_id = params[:search][:industry_id].to_i
-      @careers = @careers.where(industry_id: industry_id)
-    end
-    if params[:search][:salary].present?
-      @careers = @careers.where('? BETWEEN salary_lower AND salary_upper',
-                                params[:search][:salary].to_i)
-    end
-    if params[:search][:min_salary].present? && params[:search][:max_salary].present?
-      min_salary = params[:search][:min_salary].to_i
-      max_salary = params[:search][:max_salary].to_i
-      @careers = @careers.where('salary_lower <= ? AND salary_upper >= ?', max_salary, min_salary)
-
-    elsif params[:search][:min_salary].present?
-      min_salary = params[:search][:min_salary].to_i
-      @careers = @careers.where('salary_upper >= ?', min_salary)
-
-    elsif params[:search][:max_salary].present?
-      max_salary = params[:search][:max_salary].to_i
-      @careers = @careers.where('salary_lower <= ?', max_salary)
-    end
-
-
+  def search
+    @careers = Career.filtered_by(params[:search])
     render :index
   end
 
