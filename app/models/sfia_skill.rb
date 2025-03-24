@@ -1,0 +1,21 @@
+# == Schema Information
+#
+# Table name: sfia_skills
+#
+#  id          :bigint           not null, primary key
+#  acronym     :string
+#  description :text
+#  link        :string
+#  title       :string
+#
+# Indexes
+#
+#  index_sfia_skills_on_acronym  (acronym)
+#  index_sfia_skills_on_title    (title)
+#
+class SfiaSkill < ApplicationRecord
+    has_many :career_sfia_skills, dependent: :destroy
+    has_many :careers, through: :career_sfia_skills
+
+    validates :title, :acronym, presence: true
+end

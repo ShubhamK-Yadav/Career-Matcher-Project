@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_03_17_150348) do
+ActiveRecord::Schema[7.0].define(version: 2025_03_24_171108) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -22,6 +22,32 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_17_150348) do
     t.index ["question_id"], name: "index_answers_on_question_id"
   end
 
+  create_table "career_qualifications", force: :cascade do |t|
+    t.bigint "career_id", null: false
+    t.bigint "qualification_id", null: false
+    t.boolean "optional"
+    t.index ["career_id", "qualification_id"], name: "index_career_qualifications_on_career_id_and_qualification_id", unique: true
+    t.index ["career_id"], name: "index_career_qualifications_on_career_id"
+    t.index ["optional"], name: "index_career_qualifications_on_optional"
+    t.index ["qualification_id"], name: "index_career_qualifications_on_qualification_id"
+  end
+
+  create_table "career_sfia_skills", force: :cascade do |t|
+    t.bigint "career_id", null: false
+    t.bigint "sfia_skill_id", null: false
+    t.integer "sfia_level"
+    t.index ["career_id", "sfia_skill_id"], name: "index_career_sfia_skills_on_career_id_and_sfia_skill_id", unique: true
+    t.index ["career_id"], name: "index_career_sfia_skills_on_career_id"
+    t.index ["sfia_level"], name: "index_career_sfia_skills_on_sfia_level"
+    t.index ["sfia_skill_id"], name: "index_career_sfia_skills_on_sfia_skill_id"
+  end
+
+  create_table "career_types", force: :cascade do |t|
+    t.string "title"
+    t.text "description"
+    t.index ["title"], name: "index_career_types_on_title", unique: true
+  end
+
   create_table "careers", force: :cascade do |t|
     t.string "name"
     t.text "description"
@@ -30,7 +56,11 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_17_150348) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "industry_id", null: false
+    t.integer "level"
+    t.bigint "career_type_id", null: false
+    t.index ["career_type_id"], name: "index_careers_on_career_type_id"
     t.index ["industry_id"], name: "index_careers_on_industry_id"
+    t.index ["level"], name: "index_careers_on_level"
   end
 
   create_table "delayed_jobs", force: :cascade do |t|
@@ -105,6 +135,16 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_17_150348) do
     t.integer "discount"
   end
 
+  create_table "qualifications", force: :cascade do |t|
+    t.string "title"
+    t.string "prefix"
+    t.text "description"
+    t.integer "education_level"
+    t.index ["education_level"], name: "index_qualifications_on_education_level"
+    t.index ["prefix"], name: "index_qualifications_on_prefix"
+    t.index ["title"], name: "index_qualifications_on_title"
+  end
+
   create_table "questions", force: :cascade do |t|
     t.text "content"
     t.string "email"
@@ -137,6 +177,15 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_17_150348) do
     t.index ["updated_at"], name: "index_sessions_on_updated_at"
   end
 
+  create_table "sfia_skills", force: :cascade do |t|
+    t.string "title"
+    t.string "acronym"
+    t.text "description"
+    t.string "link"
+    t.index ["acronym"], name: "index_sfia_skills_on_acronym"
+    t.index ["title"], name: "index_sfia_skills_on_title"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
@@ -159,6 +208,11 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_17_150348) do
   end
 
   add_foreign_key "answers", "questions"
+  add_foreign_key "career_qualifications", "careers"
+  add_foreign_key "career_qualifications", "qualifications"
+  add_foreign_key "career_sfia_skills", "careers"
+  add_foreign_key "career_sfia_skills", "sfia_skills"
+  add_foreign_key "careers", "career_types"
   add_foreign_key "careers", "industries"
   add_foreign_key "interests", "plans"
 end
