@@ -7,10 +7,9 @@
       "check_name": "PermitAttributes",
       "message": "Potentially dangerous key allowed for mass assignment",
       "file": "app/controllers/users_controller.rb",
-      "line": 83,
+      "line": 68,
       "link": "https://brakemanscanner.org/docs/warning_types/mass_assignment/",
       "code": "params.require(:user).permit(:email, :password, :password_confirmation, :role)",
-      "render_path": null,
       "location": {
         "type": "method",
         "class": "UsersController",
@@ -21,9 +20,24 @@
       "cwe_id": [
         915
       ],
-      "note": "Allowed for product owner to change roles. Only they can mange a user."
+      "note": "Allowed for product owner to change roles. Only they can manage a user."
+    },
+    {
+      "warning_type": "Unmaintained Dependency",
+      "warning_code": 122,
+      "fingerprint": "98b26f60d776fd41ee6f088c833725145be9aac2d7c5b33780241c273622db42",
+      "check_name": "EOLRails",
+      "message": "Support for Rails 7.0.8.7 ends on 2025-04-01",
+      "file": "Gemfile.lock",
+      "line": 272,
+      "link": "https://brakemanscanner.org/docs/warning_types/unmaintained_dependency/",
+      "confidence": "Medium",
+      "cwe_id": [
+        1104
+      ],
+      "note": "Rails upgrade planned after 2025-04-01. Safe to ignore for now."
     }
   ],
-  "updated": "2024-11-20 19:34:37 +0000",
-  "brakeman_version": "6.1.2"
+  "updated": "2025-03-18 15:31:21 +0000",
+  "brakeman_version": "7.0.0"
 }

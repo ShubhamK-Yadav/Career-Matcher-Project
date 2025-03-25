@@ -44,8 +44,11 @@ Rails.application.routes.draw do
   get 'fvisit' => 'features#visit'
 
   resources :careers do
-    post :search, on: :collection
+    get :search, on: :collection
+  end
 
+  resources :industries do
+    post :search, on: :collection
   end
 
   get 'interview_questions', to: 'interview_questions#index'

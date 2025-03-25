@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_03_09_195046) do
+ActiveRecord::Schema[7.0].define(version: 2025_03_17_150348) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -25,11 +25,12 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_09_195046) do
   create_table "careers", force: :cascade do |t|
     t.string "name"
     t.text "description"
-    t.string "industry"
     t.integer "salary_upper"
     t.integer "salary_lower"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "industry_id", null: false
+    t.index ["industry_id"], name: "index_careers_on_industry_id"
   end
 
   create_table "delayed_jobs", force: :cascade do |t|
@@ -67,6 +68,13 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_09_195046) do
     t.string "country"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "industries", force: :cascade do |t|
+    t.string "name", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["name"], name: "index_industries_on_name", unique: true
   end
 
   create_table "interests", force: :cascade do |t|
@@ -151,5 +159,6 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_09_195046) do
   end
 
   add_foreign_key "answers", "questions"
+  add_foreign_key "careers", "industries"
   add_foreign_key "interests", "plans"
 end

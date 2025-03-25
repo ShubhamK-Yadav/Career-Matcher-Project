@@ -5,33 +5,34 @@
     - if can?(:manage, Career)
       = link_to 'New Career', new_career_path, class: 'btn btn-outline-secondary ms-auto'
 
-  = simple_form_for :search, url: search_careers_path, method: :post do |f|
+  = simple_form_for :search, url: search_careers_path, method: :get do |f|
     .row.p-3
       .col-md-4
         = f.input :name
       .col-md-3
-        = f.input :industry
+        = f.input :industry_id, collection: Industry.all, label_method: :name, value_method: :id, prompt: "Select an Industry"
       .col-md-2
         = f.input :salary, as: :integer
-      .col-md-2.mt-auto
-        = f.submit 'Search', class: 'btn btn-outline-secondary'
-        = link_to 'Reset', careers_path, class: 'btn btn-outline-secondary'
+      .col-md-4.d-flex.align-items-end
+        .btn-group
+          = f.submit 'Search', class: 'btn btn-outline-secondary'
+          = link_to 'Reset', careers_path, class: 'btn btn-outline-secondary'
 
 
   %table.table
     %thead
       %tr
-        %th Name
+        %th= sort_link(@q, 'lower_name', "Name", default_order: :asc)
         %th Description
         %th Industry
-        %th Salary
+        %th= sort_link(@q, :salary_upper, "Salary", default_order: :asc)
         %th
     %tbody
       - @careers.each do |career|
         %tr[career]
           %td= career.name
           %td= career.description
-          %td= career.industry
+          %td= career.industry.name
           %td= "£" + career.salary_lower.to_s + " - " + "£" + career.salary_upper.to_s
           %td
             .btn-toolbar.float-end

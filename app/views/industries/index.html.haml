@@ -1,0 +1,33 @@
+.card
+  .card-header.d-flex.align-items-center
+    %span Listing Industries
+    
+    - if can?(:manage, Industry)
+      = link_to 'New Industry', new_industry_path, class: 'btn btn-outline-secondary ms-auto'
+    
+  = simple_form_for :search, url: search_industries_path, method: :post do |f|
+    .row.p-3
+      .col-md-4
+        = f.input :name
+      .col-md-4.d-flex.align-items-end
+        .btn-group
+          = f.submit 'Search', class: 'btn btn-outline-secondary'
+          = link_to 'Reset', industries_path, class: 'btn btn-outline-secondary'
+
+  %table.table
+    %thead
+      %tr
+        %th Id
+        %th Name
+        %th
+    %tbody
+      - @industries.each do |industry|
+        %tr[industry]
+          %td= industry.id
+          %td= industry.name
+          %td
+            .btn-toolbar.float-end
+              = link_to 'Show', industry, class: 'btn btn-outline-secondary btn-sm'
+              - if can?(:manage, Career)
+                = link_to 'Edit', edit_industry_path(industry), class: 'btn btn-outline-secondary ms-1 btn-sm'
+                = link_to 'Destroy', industry, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'

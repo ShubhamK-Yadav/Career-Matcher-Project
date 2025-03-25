@@ -51,7 +51,10 @@ class UsersController < ApplicationController
   # POST /users/search
   def search
     @users = User.all
-    @users = @users.where(email: params[:search][:email]) if params[:search][:email].present?
+    if params[:search][:email].present?
+      @users = @users.where('email LIKE ?',
+                            "%#{User.sanitize_sql_like(params[:search][:email])}%")
+    end
 
     render :index
   end
