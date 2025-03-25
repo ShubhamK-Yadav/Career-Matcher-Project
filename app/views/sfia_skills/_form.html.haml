@@ -1,0 +1,13 @@
+-# frozen_string_literal: true
+= simple_form_for(sfia_skill) do |f|
+  .card
+    .card-body
+      = f.input :title, wrapper_html: { class: 'mb-3' }
+      = f.input :acronym, wrapper_html: { class: 'mb-3' }
+      = f.input :description, as: :text, wrapper_html: { class: 'mb-3' }
+      = f.input :link, wrapper_html: { class: 'mb-3' }
+
+    .card-footer.d-flex
+      %button.btn.btn-primary{ type: 'submit' }
+        Save
+      = link_to 'Cancel', sfia_skills_path, class: 'btn btn-link ms-auto'

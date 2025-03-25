@@ -1,0 +1,19 @@
+%h1 Career Types
+
+- if can?(:manage, CareerType)
+  = link_to 'New Career Type', new_career_type_path, class: 'btn btn-primary mb-3'
+
+%table.table
+  %thead
+    %tr
+      %th Title
+      %th Description
+      %th Industries
+      %th Actions
+  %tbody
+    - if @career_types.blank?
+      = no_record_tr(5, 'No career types found')
+    - else
+      = render partial: 'career_type', collection: @career_types
+
+= will_paginate @career_types

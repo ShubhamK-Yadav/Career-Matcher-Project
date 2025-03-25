@@ -9,11 +9,54 @@
           %dd.col-md-9= @career.name
           %dt.col-md-3 Description:
           %dd.col-md-9= @career.description
-          %dt.col-md-3 Industry:
-          %dd.col-md-9= @career.industry
+          %dt.col-md-3 Industries:
+          %dd.col-md-9= @career.industry_names.join(", ")
           %dt.col-md-3 Salary:
           %dd.col-md-9= "£" + @career.salary_lower.to_s + " - " + "£" + @career.salary_upper.to_s
+
+          - if @career.sfia_skills.any?
+            %dt.col-md-3 Skills:
+            %dd.col-md-9
+              %ul.mb-0
+                - @career.career_sfia_skills.includes(:sfia_skill).each do |css|
+                  %li
+                    = "#{css.sfia_skill.title} (Level #{css.sfia_level || 'N/A'})"
+          - else
+            %dt.col-md-3 Skills:
+            %dd.col-md-9.text-muted No skills assigned.
       .card-footer.d-flex
         - if can?(:manage, Career)
           = link_to 'Edit', edit_career_path(@career), class: 'btn btn-link'
+        - if !current_user.bookmarked_careers.include?(@career)
+          = button_to "Bookmark Career", career_bookmark_path(@career), method: :post, class: "btn btn-success"
+        - else
+          = button_to "Remove Bookmark", career_bookmark_path(@career), method: :delete, class: "btn btn-danger"
         = link_to 'Back', careers_path, class: 'btn btn-link ms-auto'
+
+    %h2.pt-4 More information
+    %h3.py-1 Successors
+    - if @career.successors.exists?
+      %p Check out successors below
+      - @career.successors.each do |successor|
+        %p
+        = link_to successor.name.to_s, career_path(successor), class: 'link-info link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover'
+    - else
+      No successors
+
+    %h3.py-1 Predecessors
+    - if @career.predecessors.exists?
+      %p Check out predecessors below
+      - @career.predecessors.each do |predecessor|
+        %p
+        = link_to predecessor.name.to_s, career_path(predecessor), class: 'link-info link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover'
+    - else
+      No predecessors
+    
+    %h3.py-1 Adjacents
+    - if !@career.similar_level_adjacent_careers.empty?
+      %p Check out adjacents below
+      - @career.similar_level_adjacent_careers.each do |adjacent|
+        %p
+        = link_to adjacent.name.to_s, career_path(adjacent), class: 'link-info link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover'
+    - else
+      No adjacents

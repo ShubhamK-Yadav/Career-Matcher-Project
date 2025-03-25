@@ -23,7 +23,7 @@
 #
 require 'rails_helper'
 
-RSpec.describe Interest, type: :model do # rubocop:disable Metrics/BlockLength
+RSpec.describe Interest, type: :model do
   before do
     @plan_name = 'Test Plan Name'
     @new_plan = Plan.create!(name: @plan_name)

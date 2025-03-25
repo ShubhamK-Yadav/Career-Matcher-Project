@@ -10,8 +10,6 @@ class FeaturesController < ApplicationController
     @features = Feature.all_ordered
     @selected_features = params[:selected] || []
     @selected_features = Feature.find(@selected_features)
-
-    puts @selected_features
   end
 
   def new_share

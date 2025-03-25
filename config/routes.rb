@@ -1,6 +1,16 @@
 # frozen_string_literal: true
 
 Rails.application.routes.draw do
+  get 'career_types/index'
+  get 'career_types/show'
+  get 'career_types/new'
+  get 'career_types/edit'
+  get 'career_types/create'
+  get 'career_types/update'
+  get 'career_types/destroy'
+  get 'profiles/show'
+  get 'profiles/edit'
+  get 'profiles/update'
   get 'interests/new'
   get 'interests/create'
   resources :plans
@@ -44,8 +54,11 @@ Rails.application.routes.draw do
   get 'fvisit' => 'features#visit'
 
   resources :careers do
-    post :search, on: :collection
-
+    get :search, on: :collection
+    get :match, on: :collection
+    resources :career_promotions, only: [:create, :destroy]
+    resources :career_adjacencies, only: [:create, :destroy]
+    resource :bookmark, only: [:create, :destroy]
   end
 
   get 'interview_questions', to: 'interview_questions#index'
@@ -58,4 +71,39 @@ Rails.application.routes.draw do
 
   get 'guides_pre_interview', to: 'guides#guides_pre_interview'
   get 'guides_in_interview', to: 'guides#guides_in_interview'
+  
+  resources :industries do
+    post :search, on: :collection
+  end
+
+  resources :bookmarks, only: [:index]
+
+  resources :interview_questions, only: [:index, :new]
+  get "next_interview_question" => "interview_questions#next"
+  
+  resources :career_types, only: [:index, :new, :create, :edit, :update, :destroy] do
+    resources :career_adjacencies, only: [:create, :destroy]
+  end
+  
+  resources :mock_interviews do
+    resources :mock_replies, only: [:create]
+  end
+  
+  scope :portfolios, controller: :portfolios  do
+    get :introduction
+    get :professional
+    get :industry_specific
+  end
+
+  resources :sfia_skills
+  
+  resource :profile, only: [:show, :edit, :update] do
+    get :edit_skills
+    patch :update_skills
+    get :edit_password
+    patch :update_password
+  end
+
+  resources :jobs
+
 end

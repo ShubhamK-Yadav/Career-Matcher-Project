@@ -17,7 +17,7 @@
 #
 require 'rails_helper'
 
-RSpec.describe Question, type: :model do # rubocop:disable Metrics/BlockLength
+RSpec.describe Question, type: :model do
   before do
     @email = '123@email.com'
     @content = 'Test Question Content'

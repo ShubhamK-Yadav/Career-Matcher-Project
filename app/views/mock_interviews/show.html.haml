@@ -1,0 +1,20 @@
+%h2.mb-3 Question:
+%p.lead= @mock_interview.question
+
+%h3.mb-3 Replies:
+- if @mock_interview.mock_replies.any?
+  %ul.list-group
+    - @mock_interview.mock_replies.each do |reply|
+      %li.list-group-item
+        %strong= reply.user.email
+        = ": #{reply.content}"
+- else
+  %p.text-muted No replies yet.
+
+%h3.mt-4 Add a Reply:
+= form_with model: [@mock_interview, MockReply.new], local: true do |f|
+  .mb-3
+    = f.text_area :content, placeholder: "Your reply...", class: "form-control"
+  = f.submit "Reply", class: "btn btn-success mt-2"
+
+= link_to "Back to My Interviews", mock_interviews_path, class: "btn btn-secondary mt-3"

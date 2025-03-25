@@ -10,7 +10,6 @@ class InterviewQuestionsController < ApplicationController
   end
 
   def show
-    puts "InterviewQuestionsController::show #{params[:field]}"
     @question = session[:current_interview_question]
     @show = params[:toggle] == 'true'
   end
