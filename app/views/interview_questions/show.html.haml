@@ -1,0 +1,15 @@
+.container.mt-5
+  .list-group-item.mb-5.p-4.shadow-sm.bg-light[@question]
+    .col-md-10
+      %h5.mb-3.font-weight-bold
+        = @question.content
+    - if !@show
+      .form-group.mt-3
+        = button_to "Show Example Answer", interview_question_show_path, method: :get, params: {toggle: 'true', fields: session[:current_interview_question_field]}, class: 'btn btn-message btn-sm'
+    - else 
+      .list-group-item.mb-5.p-4.shadow-sm.bg-light
+        = @question.answer
+      .form-group.mt-3
+        = button_to "Hide Example Answer", interview_question_show_path, method: :get, params: {toggle: 'false', fields: session[:current_interview_question_field]}, class: 'btn btn-message btn-sm'
+      .form-group.mt-3
+        = button_to "Next Question", next_interview_question_path, method: :get, params: {toggle: 'false', fields: session[:current_interview_question_field]}, class: 'btn btn-message btn-sm'

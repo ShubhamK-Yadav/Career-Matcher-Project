@@ -13,10 +13,16 @@
 #
 class InterviewQuestion < ApplicationRecord
   def self.random_question_in_field(field)
-    unless field.eql?('')
-      l = InterviewQuestion.where('field like ?', "%#{InterviewQuestion.sanitize_sql_like(params[:title])}%")
+    puts "InterviewQuestion::random_question_in_field #{field}"
+    unless field.eql?('') || field.nil?
+      l = InterviewQuestion.where('field like ?',
+                                  "%#{InterviewQuestion.sanitize_sql_like(field)}%")
     end
     l = InterviewQuestion.where(field: '') if l.blank?
     l.sample
+  end
+
+  def self.all_fields
+    InterviewQuestion.distinct.pluck(:field)
   end
 end
