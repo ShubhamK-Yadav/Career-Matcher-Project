@@ -50,9 +50,9 @@ Rails.application.routes.draw do
 
   get 'interview_questions', to: 'interview_questions#index'
   
-  get 'interview_questions_start', to: 'interview_questions#start'
-  get 'next_interview_question', to: 'interview_questions#next'
-  get 'interview_question_show', to: 'interview_questions#show'
+  get 'interview_questions/show', to: 'interview_questions#show', as: 'interview_question_show'
+  get 'interview_questions/next', to: 'interview_questions#next', as: 'interview_question_next'
+  get 'interview_questions/start', to: 'interview_questions#start', as: 'interview_questions_start'
   
   get 'guides', to: 'guides#index'
 

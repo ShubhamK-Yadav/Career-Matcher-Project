@@ -11,8 +11,6 @@ class InterviewQuestionsController < ApplicationController
 
   def show
     puts "InterviewQuestionsController::show #{params[:field]}"
-    session[:current_interview_question] =
-      InterviewQuestion.random_question_in_field(session[:current_interview_question_field])
     @question = session[:current_interview_question]
     @show = params[:toggle] == 'true'
   end
@@ -26,7 +24,7 @@ class InterviewQuestionsController < ApplicationController
   def start
     session[:current_interview_question_field] = params[:field]
     puts "InterviewQuestionsController::start #{params.inspect}"
-    self.next
+    redirect_to interview_question_next_path(field: params[:field])
   end
 
   private
