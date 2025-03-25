@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_03_24_171108) do
+ActiveRecord::Schema[7.0].define(version: 2025_03_24_182441) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -22,24 +22,24 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_24_171108) do
     t.index ["question_id"], name: "index_answers_on_question_id"
   end
 
-  create_table "career_qualifications", force: :cascade do |t|
+  create_table "career_qualifications", id: false, force: :cascade do |t|
     t.bigint "career_id", null: false
     t.bigint "qualification_id", null: false
+    t.integer "grade_format"
+    t.integer "min_grade"
     t.boolean "optional"
-    t.index ["career_id", "qualification_id"], name: "index_career_qualifications_on_career_id_and_qualification_id", unique: true
-    t.index ["career_id"], name: "index_career_qualifications_on_career_id"
+    t.index ["career_id", "qualification_id"], name: "index_career_qualifications_on_career_id_and_qualification_id"
+    t.index ["grade_format", "min_grade"], name: "index_career_qualifications_on_grade_format_and_min_grade"
+    t.index ["min_grade"], name: "index_career_qualifications_on_min_grade"
     t.index ["optional"], name: "index_career_qualifications_on_optional"
-    t.index ["qualification_id"], name: "index_career_qualifications_on_qualification_id"
   end
 
-  create_table "career_sfia_skills", force: :cascade do |t|
+  create_table "career_sfia_skills", id: false, force: :cascade do |t|
     t.bigint "career_id", null: false
     t.bigint "sfia_skill_id", null: false
     t.integer "sfia_level"
-    t.index ["career_id", "sfia_skill_id"], name: "index_career_sfia_skills_on_career_id_and_sfia_skill_id", unique: true
-    t.index ["career_id"], name: "index_career_sfia_skills_on_career_id"
+    t.index ["career_id", "sfia_skill_id"], name: "index_career_sfia_skills_on_career_id_and_sfia_skill_id"
     t.index ["sfia_level"], name: "index_career_sfia_skills_on_sfia_level"
-    t.index ["sfia_skill_id"], name: "index_career_sfia_skills_on_sfia_skill_id"
   end
 
   create_table "career_types", force: :cascade do |t|
@@ -55,11 +55,9 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_24_171108) do
     t.integer "salary_lower"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.bigint "industry_id", null: false
     t.integer "level"
     t.bigint "career_type_id", null: false
     t.index ["career_type_id"], name: "index_careers_on_career_type_id"
-    t.index ["industry_id"], name: "index_careers_on_industry_id"
     t.index ["level"], name: "index_careers_on_level"
   end
 
@@ -105,6 +103,12 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_24_171108) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["name"], name: "index_industries_on_name", unique: true
+  end
+
+  create_table "industry_careers", id: false, force: :cascade do |t|
+    t.bigint "industry_id", null: false
+    t.bigint "career_type_id", null: false
+    t.index ["industry_id", "career_type_id"], name: "index_industry_careers_on_industry_id_and_career_type_id"
   end
 
   create_table "interests", force: :cascade do |t|
@@ -208,11 +212,6 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_24_171108) do
   end
 
   add_foreign_key "answers", "questions"
-  add_foreign_key "career_qualifications", "careers"
-  add_foreign_key "career_qualifications", "qualifications"
-  add_foreign_key "career_sfia_skills", "careers"
-  add_foreign_key "career_sfia_skills", "sfia_skills"
   add_foreign_key "careers", "career_types"
-  add_foreign_key "careers", "industries"
   add_foreign_key "interests", "plans"
 end

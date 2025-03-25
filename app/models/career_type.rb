@@ -12,5 +12,6 @@
 #
 class CareerType < ApplicationRecord
     has_many :careers
+    has_many :industries, through: :industry_careers
     validates :title, presence: true, uniqueness: true
 end
