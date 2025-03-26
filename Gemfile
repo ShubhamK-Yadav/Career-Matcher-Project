@@ -86,6 +86,8 @@ gem 'geocoder'
 
 gem 'ransack'
 
+gem 'will_paginate'
+
 group :development do
   gem 'annotate'
   gem 'brakeman'

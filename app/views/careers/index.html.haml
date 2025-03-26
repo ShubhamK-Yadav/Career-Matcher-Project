@@ -24,19 +24,12 @@
       %tr
         %th= sort_link(@q, 'lower_name', "Name", default_order: :asc)
         %th Description
-        %th Industry
+        %th Industries
         %th= sort_link(@q, :salary_upper, "Salary", default_order: :asc)
         %th
     %tbody
-      - @careers.each do |career|
-        %tr[career]
-          %td= career.name
-          %td= career.description
-          %td= career.industry.name
-          %td= "£" + career.salary_lower.to_s + " - " + "£" + career.salary_upper.to_s
-          %td
-            .btn-toolbar.float-end
-              = link_to 'Show', career, class: 'btn btn-outline-secondary btn-sm'
-              - if can?(:manage, Career)
-                = link_to 'Edit', edit_career_path(career), class: 'btn btn-outline-secondary ms-1 btn-sm'
-                = link_to 'Destroy', career, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'
+      - if @careers.blank?
+        = no_record_tr(5)
+      - else
+        = render partial: 'career', collection: @careers        
+  = will_paginate @careers
