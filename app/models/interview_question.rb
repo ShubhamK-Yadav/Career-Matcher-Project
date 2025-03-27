@@ -13,7 +13,6 @@
 #
 class InterviewQuestion < ApplicationRecord
   def self.random_question_in_field(field)
-    puts "InterviewQuestion::random_question_in_field #{field}"
     unless field.eql?('') || field.nil?
       l = InterviewQuestion.where('field like ?',
                                   "%#{InterviewQuestion.sanitize_sql_like(field)}%")
