@@ -1,6 +1,9 @@
 # frozen_string_literal: true
 
 Rails.application.routes.draw do
+  get 'profiles/show'
+  get 'profiles/edit'
+  get 'profiles/update'
   get 'interests/new'
   get 'interests/create'
   resources :plans
@@ -53,4 +56,8 @@ Rails.application.routes.draw do
 
   resources :interview_questions, only: [:index, :new]
   get "next_interview_question" => "interview_questions#next"
+
+  resource :profile, only: [:show, :edit, :update]
+
+  resources :skills, only: [:index, :new, :create, :edit, :update, :destroy]
 end

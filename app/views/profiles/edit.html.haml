@@ -1,0 +1,41 @@
+%h2 Edit Profile
+
+= form_with model: @user, url: profile_path, method: :patch do |f|
+  .form-group
+    = f.label :name, "Full Name"
+    = f.text_field :name, required: true
+
+  .form-group
+    = f.label :location
+    = f.text_field :location
+
+  .form-group
+    = f.label :bio
+    = f.text_area :bio, rows: 3
+
+  .form-group
+    = f.label :skills, "Select Your Skills"
+    %select#user_skills{ name: "user[skill_ids][]", multiple: true }
+      - @skills.each do |skill|
+        %option{ value: skill.id, selected: (@user.skills.include?(skill) ? "selected" : nil) }
+          = skill.name
+
+  %button#select_all_skills{ type: "button" } Auto-select all my skills
+
+  = f.submit "Update Profile"
+
+:javascript
+  document.addEventListener("DOMContentLoaded", function() {
+    let skillDropdown = document.getElementById("user_skills");
+    let selectAllSkillsButton = document.getElementById("select_all_skills");
+
+    selectAllSkillsButton.addEventListener("click", function() {
+      let userSkills = #{ @user.skills.pluck(:id).to_json.html_safe };
+      for (let option of skillDropdown.options) {
+        if (userSkills.includes(parseInt(option.value))) {
+          option.selected = true;
+        }
+      }
+    });
+  });
+  
