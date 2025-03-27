@@ -22,7 +22,6 @@ class InterviewQuestionsController < ApplicationController
 
   def start
     session[:current_interview_question_field] = params[:field]
-    puts "InterviewQuestionsController::start #{params.inspect}"
     redirect_to interview_question_next_path(field: params[:field])
   end
 
