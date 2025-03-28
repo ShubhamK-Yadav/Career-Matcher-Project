@@ -1,0 +1,25 @@
+%h2= @job.title
+
+%p
+  %strong Industry:
+  = @job.industry.name
+
+- if @job.career_type
+  %p
+    %strong Career Type:
+    = @job.career_type.title
+
+%p
+  %strong Description:
+  = @job.description
+
+%p
+  %strong Required Skills:
+  - if @job.sfia_skills.any?
+    %ul
+      - @job.sfia_skills.each do |skill|
+        %li= skill.title
+  - else
+    %em No skills listed.
+
+= link_to 'Back to Jobs', jobs_path, class: 'btn btn-outline-secondary mt-3'

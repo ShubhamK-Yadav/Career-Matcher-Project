@@ -56,4 +56,5 @@ Rails.application.routes.draw do
   resource :profile, only: [:show, :edit, :update]
   
   resources :sfia_skills
+  resources :jobs
 end

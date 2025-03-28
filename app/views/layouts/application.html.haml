@@ -80,10 +80,15 @@
                 = link_to users_path, class: 'active nav-link' do
                   %i.bi-person-fill
                   Users
-            - if can?(:read, :profile)
+            - if current_user && can?(:read, Job)
               .nav-item
-                = link_to profile_path, class: 'active nav-link' do
-                  %i.bi-person-fill
+                = link_to jobs_path, class: 'nav-link' do
+                  %i.bi-briefcase.me-1
+                  Jobs
+            - if current_user&.normal? && can?(:read, :profile)
+              .nav-item
+                = link_to profile_path, class: 'nav-link' do
+                  %i.bi-person-circle
                   Profile
             .nav-item.dropdown
               - if user_signed_in?

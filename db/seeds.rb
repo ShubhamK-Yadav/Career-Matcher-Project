@@ -290,6 +290,37 @@ sfia_skills = SfiaSkill.create!([
 ])
 
 #skills_by_acronym = skills.index_by { |skill| skill[:acronym] }
+sfia_skills = SfiaSkill.all
+
+careers.each_with_index do |career, i|
+  career_type_title = career.career_type.title
+  valid_industries = industry_career_maps[career_type_title]
+  next if valid_industries.blank?
+
+  industry_name = valid_industries.sample
+  industry = Industry.find_by(name: industry_name)
+  next unless industry
+
+  title = "#{['Junior', 'Mid-Level', 'Senior'].sample} #{career_type_title} – #{industry.name}"
+  career_skills = career.sfia_skills.presence || sfia_skills
+  selected_skills = career_skills.sample([4, career_skills.count].min)
+
+  description = <<~TEXT
+    We're seeking a #{career_type_title.downcase} in the #{industry.name.downcase} sector.
+    You’ll contribute to our team’s success through:
+    - #{career.sfia_skills.limit(3).pluck(:title).join(', ')}
+  TEXT
+
+  job = Job.create!(
+    title: title,
+    description: description,
+    career: career,
+    career_type: career.career_type,
+    industry: industry
+  )
+
+  job.sfia_skills << selected_skills
+end
 
 
 Interest.create!(name: 'AH', email: "ah@sheffield.ac.uk", country: "GB", plan: plans[2], created_at: current_datetime, journey: journey)
@@ -297,11 +328,8 @@ Interest.create!(name: 'AA', email: "aa@sheffield.ac.uk", country: "GB", plan: p
 Interest.create!(name: 'CC', email: "cc@sheffield.ac.uk", country: "US", plan: plans[1], created_at: last_six_months, journey: journey.drop(3))
 Interest.create!(name: 'ZZ', email: "zz@sheffield.ac.uk", country: "BD", plan: plans[2], created_at: last_twelve_months, journey: journey.drop(4))
 
-
-
-
 InterviewQuestion.create!(content: "How do you approach debugging a complex issue in a program?", field: "", answer: "answer 1")
-  InterviewQuestion.create!(content: "Describe the differences between a stack and a queue. Provide examples of real-world scenarios where each data structure would be used.", field: "", answer: "answer 2")
-  InterviewQuestion.create!(content: "What’s your process for debugging front-end issues?", field: "web front-end", answer: "answer 3")
+InterviewQuestion.create!(content: "Describe the differences between a stack and a queue. Provide examples of real-world scenarios where each data structure would be used.", field: "", answer: "answer 2")
+InterviewQuestion.create!(content: "What’s your process for debugging front-end issues?", field: "web front-end", answer: "answer 3")
 
 puts "DB Seeded!"

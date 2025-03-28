@@ -1,0 +1,17 @@
+= simple_form_for @job do |f|
+  = f.input :title
+  = f.input :description
+  = f.association :industry, collection: @industries, label_method: :name
+  = f.association :career_type, collection: @career_types, label_method: :title
+
+  = f.input :sfia_skill_ids,
+            as: :select,
+            multiple: true,
+            collection: @sfia_skills,
+            label_method: :title,
+            value_method: :id,
+            input_html: { class: 'sfia-select' },
+            include_hidden: false,
+            label: 'Required Skills'
+
+  = f.button :submit, class: 'btn btn-primary'
