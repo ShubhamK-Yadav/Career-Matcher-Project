@@ -1,0 +1,35 @@
+= simple_form_for @user, url: profile_path, method: :put do |f|
+  .card.shadow-lg
+    .card-header.bg-primary.text-white
+      %h3.mb-0 Edit Profile
+
+    .card-body
+      = f.input :name, 
+                label: 'Name', 
+                input_html: { class: 'form-control' }, 
+                wrapper_html: { class: 'mb-3' }
+
+      = f.input :bio, 
+                label: 'Bio', 
+                as: :text, 
+                input_html: { rows: 4, class: 'form-control' }, 
+                wrapper_html: { class: 'mb-3' }
+
+      = f.input :location, 
+                label: 'Location', 
+                input_html: { class: 'form-control' }, 
+                wrapper_html: { class: 'mb-3' }
+
+      = f.input :sfia_skill_ids,
+                as: :select,
+                collection: @sfia_skills,
+                label_method: :title,
+                value_method: :id,
+                input_html: {multiple: true, class: 'sfia-select', data: { placeholder: 'Select your skills...' }},
+                include_hidden: false,
+                wrapper_html: { class: 'mb-3' },
+                label: 'Your Skills'
+
+    .card-footer.text-end
+      = f.submit 'Save Profile', class: 'btn btn-primary'
+      = link_to 'Cancel', profile_path, class: 'btn btn-outline-secondary ms-2'

@@ -35,34 +35,273 @@ features = Feature.create!([{ name: 'Gamified Skill Path', description: 'Learn a
                 { name: 'Expert Advice', description: 'Access practical advice to build standout portfolios, tackle impactful projects, and prepare for real-world expectations in your field.', shares: 0, visits: 0  }, 
                 { name: 'AI', description: 'Our AI offers 24/7 personalized support, guiding you with real-time answers, tailored advice, and next steps based on your progress and career goals.', shares: 0, visits: 0  }
             ])
+# Create plans
+plans = Plan.create!([
+  { name: 'Basic', cost_per_month: 5, max_users: 1, discount: 0 },
+  { name: 'Standard', cost_per_month: 10, max_users: 10, discount: 10 },
+  { name: 'Premium', cost_per_month: 20, max_users: 50, discount: 25 }
+])
 
-basic = Plan.create!(name: 'Basic', cost_per_month: 5, max_users: 1, features: [features[0], features[1]], discount: 0)
-classic = Plan.create!(name: 'Standard', cost_per_month: 10, max_users: 10, features: [features[0], features[1], features[2]], discount: 10)
-premium = Plan.create!(name: 'Premium', cost_per_month: 20, max_users: 50, features: [features[0], features[1], features[2], features[3], features[4]], discount: 25)
+# Associate features with plans
+feature_list = [features[0]]
+plans[0].features << feature_list
+feature_list << features[2]
+plans[1].features << feature_list
+feature_list << features[3] << features[4]
+plans[2].features << feature_list
 
 current_datetime = DateTime.now
 last_week = current_datetime - 1.weeks
 last_six_months = current_datetime - 6.months
 last_twelve_months = current_datetime - 12.months + 1.day
 
+
+
 journey = ["landing_page|home", "landing_page|home","reviews|index","landing_page|pricing","questions|index","landing_page|pricing"]
 
-Interest.create!(name: 'AH', email: "ah@sheffield.ac.uk", country: "GB", plan: premium, created_at: current_datetime, journey: journey)
-Interest.create!(name: 'AA', email: "aa@sheffield.ac.uk", country: "GB", plan: basic, created_at: last_week, journey: journey.drop(2))
-Interest.create!(name: 'CC', email: "cc@sheffield.ac.uk", country: "US", plan: classic, created_at: last_six_months, journey: journey.drop(3))
-Interest.create!(name: 'ZZ', email: "zz@sheffield.ac.uk", country: "BD", plan: premium, created_at: last_twelve_months, journey: journey.drop(4))
+career_types_objs = CareerType.create!([
+  { title: 'Recruiter', description: 'A recruiter is responsible for finding, attracting, and hiring talent for an organization' },
+  { title: 'Software Engineer', description: 'A software engineer designs, develops, and maintains software applications' },
+  { title: 'Data Scientist', description: 'A data scientist analyzes and interprets complex data to inform business decisions' },
+  { title: 'Project Manager', description: 'A project manager plans, executes, and oversees projects to ensure successful delivery' },
+  { title: 'Cybersecurity Engineer', description: 'Roles focused on information security and cybersecurity' },
+  { title: 'DevOps Engineer', description: 'Roles focused on software development and IT operations' },
+  { title: 'Business Consultant', description: 'Roles focused on business analysis and consulting' },
+  { title: 'Research Scientist', description: 'Roles focused on scientific research and innovation' },
+  { title: 'Business Analyst', description: 'Roles focused on business process analysis and improvement' },
+  { title: 'Secondary School Teacher', description: 'Roles focused on teaching and education' },
+  { title: 'University Professor', description: 'Roles focused on higher education teaching and research' },
+  { title: 'Electrical and Electronics Engineer', description: 'Roles focused on electrical and electronics engineering' },
+  { title: 'Mechanical Engineer', description: 'Roles focused on mechanical engineering and design' },
+  { title: 'Civil Engineer', description: 'Roles focused on civil engineering and infrastructure projects' },
+  { title: 'Systems Architect', description: 'Roles focused on system design and architecture' },
+  { title: 'Network Engineer', description: 'Roles focused on network design and administration' },
+  { title: 'Data Engineer', description: 'Roles focused on data management and engineering' },
+  { title: 'Data Analyst', description: 'Roles focused on data analysis and reporting' },
+  { title: "Computer Forensic Analyst", description: "Roles focused on digital forensics and cybercrime investigation" }
+])
 
-software_engineering = Industry.find_or_create_by!(name: 'Software Engineering')
-research = Industry.find_or_create_by!(name: 'Research')
-cyber_security = Industry.find_or_create_by!(name: 'Cyber Security')
+career_type_maps = career_types_objs.map { |career_type| [career_type.title, career_type] }.to_h
+industry_career_maps = {
+  'Recruiter' => ['Healthcare', 'Finance & Banking', 'Government', 'Education', 'Technology', 'Research', 'Manufacturing', 'Retail', 'Hospitality', 'Media & Entertainment', 'Transportation', 'Energy & Utilities', 'Telecommunications', 'Real Estate', 'Nonprofit', 'Other'],
+  'Software Engineer' => ['Healthcare', 'Finance & Banking', 'Government', 'Education', 'Technology', 'Manufacturing', 'Retail', 'Hospitality', 'Media & Entertainment', 'Transportation', 'Energy & Utilities', 'Telecommunications', 'Real Estate', 'Nonprofit', 'Other'],
+  'Data Scientist' => ['Healthcare', 'Finance & Banking', 'Education', 'Technology', 'Research', 'Manufacturing', 'Retail', 'Hospitality', 'Media & Entertainment', 'Transportation', 'Energy & Utilities', 'Telecommunications', 'Real Estate', 'Nonprofit', 'Other'],
+  'Project Manager' => ['Healthcare', 'Finance & Banking', 'Government', 'Technology', 'Manufacturing', 'Media & Entertainment', 'Transportation', 'Energy & Utilities', 'Telecommunications', 'Nonprofit', 'Other'],
+  'Cybersecurity Engineer' => ['Healthcare', 'Finance & Banking', 'Government', 'Technology', 'Manufacturing', 'Media & Entertainment', 'Transportation', 'Energy & Utilities', 'Telecommunications', 'Nonprofit', 'Other'],
+  'DevOps Engineer' => ['Healthcare', 'Finance & Banking', 'Government', 'Technology', 'Research', 'Manufacturing', 'Media & Entertainment', 'Transportation', 'Energy & Utilities', 'Telecommunications', 'Nonprofit', 'Other'],
+  'Business Consultant' => ['Healthcare', 'Finance & Banking', 'Government', 'Education', 'Technology', 'Research', 'Manufacturing', 'Retail', 'Hospitality', 'Media & Entertainment', 'Transportation', 'Energy & Utilities', 'Telecommunications', 'Real Estate', 'Nonprofit', 'Other'],
+  'Research Scientist' => ['Healthcare', 'Government', 'Technology', 'Research', 'Nonprofit', 'Other'],
+  'Business Analyst' => ['Healthcare', 'Finance & Banking', 'Government', 'Education', 'Technology', 'Research', 'Manufacturing', 'Retail', 'Hospitality', 'Media & Entertainment', 'Transportation', 'Energy & Utilities', 'Telecommunications', 'Real Estate', 'Nonprofit', 'Other'],
+  'Secondary School Teacher' => ['Education','Nonprofit', 'Other'],
+  'University Professor' => ['Education','Research', 'Other'],
+  'Electrical and Electronics Engineer' => ['Healthcare', 'Finance & Banking', 'Technology', 'Research', 'Manufacturing', 'Retail', 'Hospitality', 'Media & Entertainment', 'Transportation', 'Energy & Utilities', 'Nonprofit', 'Other'],
+  'Mechanical Engineer' => ['Healthcare', 'Finance & Banking', 'Technology', 'Research', 'Manufacturing', 'Retail', 'Hospitality', 'Media & Entertainment', 'Transportation', 'Energy & Utilities', 'Nonprofit', 'Other'],
+  'Civil Engineer' => ['Healthcare', 'Finance & Banking', 'Government', 'Technology', 'Research', 'Manufacturing', 'Retail','Transportation', 'Energy & Utilities', 'Nonprofit', 'Other'],
+  'Systems Architect' => ['Healthcare', 'Finance & Banking', 'Government', 'Technology', 'Manufacturing', 'Retail', 'Hospitality', 'Media & Entertainment', 'Transportation', 'Energy & Utilities', 'Telecommunications', 'Real Estate', 'Nonprofit', 'Other'],
+  'Network Engineer' => ['Healthcare', 'Finance & Banking', 'Government', 'Technology', 'Manufacturing', 'Retail', 'Hospitality', 'Media & Entertainment', 'Transportation', 'Energy & Utilities', 'Telecommunications', 'Real Estate', 'Nonprofit', 'Other'],
+  'Data Engineer' => ['Healthcare', 'Finance & Banking', 'Government', 'Technology', 'Research', 'Manufacturing', 'Retail', 'Hospitality', 'Media & Entertainment', 'Transportation', 'Energy & Utilities', 'Telecommunications', 'Real Estate', 'Nonprofit', 'Other'],
+  'Data Analyst' => ['Healthcare', 'Finance & Banking', 'Government', 'Technology', 'Research', 'Manufacturing', 'Retail', 'Hospitality', 'Media & Entertainment', 'Transportation', 'Energy & Utilities', 'Telecommunications', 'Real Estate', 'Nonprofit', 'Other'],
+  'Computer Forensic Analyst' => ['Healthcare', 'Finance & Banking', 'Government', 'Technology', 'Research', 'Manufacturing', 'Retail', 'Hospitality', 'Media & Entertainment', 'Transportation', 'Energy & Utilities', 'Telecommunications', 'Real Estate', 'Nonprofit', 'Other']
+}
 
-Career.where(name: 'Junior Software Engineer').first_or_create!(description: 'A role you can get straight outside of Univeristy', industry: software_engineering, salary_lower: 20_000, salary_upper: 30_000)
-Career.where(name: 'Mid Level Software Engineer').first_or_create!(description: 'A role you can get with 3+ years of experiance', industry: software_engineering, salary_lower: 30_000, salary_upper: 40_000)
-Career.where(name: 'Senior Software Engineer').first_or_create!(description: 'A role you can get with 5+ years of experiance', industry: software_engineering, salary_lower: 40_000, salary_upper: 60_000)
-Career.where(name: 'Computer Forensic Analyst').first_or_create!(description: 'A computer forensic analyst is a professional who assesses devices and systems and finds methods for recovering data.', industry: cyber_security, salary_lower: 42_000, salary_upper: 82_000)
+all_industries = industry_career_maps.values.flatten.uniq
+industry_maps = all_industries.map { |name| [name, Industry.create!(name: name)] }.to_h
+
+
+categories = {"Apprentice" => {level: 1, minimum_salary: 15000, maximum_salary: 25000, prelim: "Entry-level through an apprenticeship program, learning on the job and primarily focusing on training program moving up the ranks. "}, "Junior" => {level: 2, minimum_salary: 20000, maximum_salary: 30_000, prelim: "A junior role with some expected experience in the field, but is still supported by team and colleagues for on the job learning. "}, "Mid-Level" => {level: 3, minimum_salary: 30_000, maximum_salary: 40_000, prelim: "A mid-level role where one is expected to have enough knowledge to perform independently but is not making ma"}, "Senior" => {level: 4, minimum_salary: 40_000, maximum_salary: 60_000, prelim: "A senior role where an individuals expertise is trusted to make larger scale decisions and plans for the organisation. "}, "Lead" => {level: 5, minimum_salary: 50000, maximum_salary: 90000, prelim: "A lead role where one is managing a team of people who fit the following specification: "}, "Managing" => {level: 6, minimum_salary: 60000, maximum_salary: 100000, prelim: "This is a departmental role making decisions for potentially multiple teams and projects focusing on the following specialities of being: "}}
+
+careers = []
+career_type_map = {}
+
+career_type_maps.each do |career_type_title, career_type|
+  categories.each do |category, data|
+    career = Career.create!(
+      name: "#{category} #{career_type_title}",
+      description: "#{data[:prelim]}#{career_type.description}",
+      salary_lower: data[:minimum_salary],
+      salary_upper: data[:maximum_salary],
+      level: data[:level],
+      career_type: career_type
+    )
+    careers << career
+    career_type_map[career_type_title] ||= []
+    career_type_map[career_type_title] << career
+  end
+end
+
+career_industry = []
+career_type_maps.each do |career_type_title, career_type|
+  industry_list = industry_career_maps[career_type_title]
+  industry_list.each do |industry_name|
+    industry_obj = industry_maps[industry_name]
+    career_industry << IndustryCareer.create!(industry: industry_obj, career_type: career_type)
+  end
+end
+
+# Create SFIA skills
+sfia_skills = SfiaSkill.create!([
+  { title: 'Accessibility and inclusion', acronym: 'ACIN', description: 'Driving accessibility and inclusion in services and products.', link: 'https://sfia-online.org/en/sfia-9/skills/accessibility-and-inclusion' },
+  { title: 'Analytical classification and coding', acronym: 'ANCC', description: 'Interpreting information and assigning classifications or labels based on domain-specific knowledge, standards and guidelines to enable data analysis and use.', link: 'https://sfia-online.org/en/sfia-9/skills/analytical-classification-and-coding' },
+  { title: 'Animation development', acronym: 'ADEV', description: 'Designing and developing animated and interactive systems such as games, simulations and virtual environments.', link: 'https://sfia-online.org/en/sfia-9/skills/animation-development' },
+  { title: 'Application support', acronym: 'ASUP', description: 'Delivering management, technical and administrative services to support and maintain live applications.', link: 'https://sfia-online.org/en/sfia-9/skills/application-support' },
+  { title: 'Artificial intelligence (AI) and data ethics', acronym: 'AIDE', description: 'Implementing and promoting ethical practices in the design, development, deployment and use of AI and data technologies.', link: 'https://sfia-online.org/en/sfia-9/skills/ai-data-ethics' },
+  { title: 'Asset management', acronym: 'ASMG', description: 'Managing the full lifecycle of assets from acquisition, operation, maintenance to disposal.', link: 'https://sfia-online.org/en/sfia-9/skills/asset-management' },
+  { title: 'Audit', acronym: 'AUDT', description: 'Delivering independent, risk-based assessments of the effectiveness of processes, the controls and the compliance environment of an organisation.', link: 'https://sfia-online.org/en/sfia-9/skills/audit' },
+  { title: 'Availability management', acronym: 'AVMT', description: 'Ensuring services deliver agreed levels of availability to meet the current and future needs of the business.', link: 'https://sfia-online.org/en/sfia-9/skills/availability-management' },
+  { title: 'Benefits management', acronym: 'BENM', description: 'Forecasting, planning and monitoring the emergence and effective realisation of anticipated benefits from projects and programmes.', link: 'https://sfia-online.org/en/sfia-9/skills/benefits-management' },
+  { title: 'Bid/proposal management', acronym: 'BIDM', description: 'Managing preparation and submission of bids and proposals for contracts, grants, projects, or services.', link: 'https://sfia-online.org/en/sfia-9/skills/bid-proposal-management' },
+  { title: 'Brand management', acronym: 'BRMG', description: 'Managing brand strategy to establish and enhance brand identity and value aligned with organisational goals.', link: 'https://sfia-online.org/en/sfia-9/skills/brand-management' },
+  { title: 'Budgeting and forecasting', acronym: 'BUDF', description: 'Developing and managing financial budgets and forecasts to enable effective decision-making and resource allocation.', link: 'https://sfia-online.org/en/sfia-9/skills/budgeting-and-forecasting' },
+  { title: 'Business administration', acronym: 'ADMN', description: 'Managing and performing administrative services and tasks to enable individuals, teams and organisations to succeed in their objectives.', link: 'https://sfia-online.org/en/sfia-9/skills/business-administration' },
+  { title: 'Business intelligence', acronym: 'BINT', description: 'Developing, producing and delivering regular and one-off management information to provide insights and aid decision-making.', link: 'https://sfia-online.org/en/sfia-9/skills/business-intelligence' },
+  { title: 'Business modelling', acronym: 'BSMO', description: 'Creating abstract or distilled models of business scenarios, representing processes, data and roles to support decision-making and analysis.', link: 'https://sfia-online.org/en/sfia-9/skills/business-modelling' },
+  { title: 'Business process improvement', acronym: 'BPRE', description: 'Creating new and potentially disruptive approaches to performing business activities.', link: 'https://sfia-online.org/en/sfia-9/skills/business-process-improvement' },
+  { title: 'Business situation analysis', acronym: 'BUSA', description: 'Investigating business situations to define recommendations for improvement action.', link: 'https://sfia-online.org/en/sfia-9/skills/business-situation-analysis' },
+  { title: 'Capacity management', acronym: 'CPMG', description: 'Ensuring service components have the capacity and performance to meet current and planned business needs.', link: 'https://sfia-online.org/en/sfia-9/skills/capacity-management' },
+  { title: 'Certification scheme operation', acronym: 'CSOP', description: 'Designing, developing and operating certification schemes, accreditations and credentials, including digital credentials or badges.', link: 'https://sfia-online.org/en/sfia-9/skills/certification-scheme-operation' },
+  { title: 'Change control', acronym: 'CHMG', description: 'Assessing risks associated with proposed changes and ensuring changes to products, services or systems are controlled and coordinated.', link: 'https://sfia-online.org/en/sfia-9/skills/change-control' },
+  { title: 'Competency assessment', acronym: 'LEDA', description: 'Assessing knowledge, skills, competency and behaviours by any means, whether formal or informal, against frameworks such as SFIA.', link: 'https://sfia-online.org/en/sfia-9/skills/competency-assessment' },
+  { title: 'Configuration management', acronym: 'CFMG', description: 'Planning, identifying, controlling, accounting for and auditing of configuration items (CIs) and their interrelationships.', link: 'https://sfia-online.org/en/sfia-9/skills/configuration-management' },
+  { title: 'Consultancy', acronym: 'CNSL', description: 'Providing advice and recommendations, based on expertise and experience, to address client needs.', link: 'https://sfia-online.org/en/sfia-9/skills/consultancy' },
+  { title: 'Content design and authoring', acronym: 'INCA', description: 'Planning, designing and creating content that meets user-centred and organisational needs, encompassing textual information, graphical content and multimedia elements.', link: 'https://sfia-online.org/en/sfia-9/skills/content-design-and-authoring' },
+  { title: 'Content publishing', acronym: 'ICPM', description: 'Managing processes to collect, assemble and publish content across various channels to meet organisational and audience needs.', link: 'https://sfia-online.org/en/sfia-9/skills/content-publishing' },
+  { title: 'Continuity management', acronym: 'COPL', description: 'Developing, implementing and testing a business continuity framework.', link: 'https://sfia-online.org/en/sfia-9/skills/continuity-management' },
+  { title: 'Contract management', acronym: 'ITCM', description: 'Managing and operating formal contracts, addressing supplier and client needs in product and service provision.', link: 'https://sfia-online.org/en/sfia-9/skills/contract-management' },
+  { title: 'Cost management', acronym: 'COMG', description: 'Planning, controlling and analysing costs to enable the effective use of financial resources.', link: 'https://sfia-online.org/en/sfia-9/skills/cost-management' },
+  { title: 'Customer engagement and loyalty', acronym: 'CELO', description: 'Developing and executing strategies to attract, engage and retain customers through targeted communications and loyalty initiatives.', link: 'https://sfia-online.org/en/sfia-9/skills/customer-engagement-and-loyalty' },
+  { title: 'Customer experience', acronym: 'CEXP', description: 'Ensuring the delivery of high-quality interactions and experiences that meet customer expectations across all touchpoints and channels.', link: 'https://sfia-online.org/en/sfia-9/skills/customer-experience' },
+  { title: 'Customer service support', acronym: 'CSMG', description: 'Managing and operating customer service or service desk functions.', link: 'https://sfia-online.org/en/sfia-9/skills/customer-service-support' },
+  { title: 'Cybercrime investigation', acronym: 'CRIM', description: 'Investigates cybercrimes, collects evidence, determines incident impacts and collaborates with legal teams to protect digital assets.', link: 'https://sfia-online.org/en/sfia-9/skills/cybercrime-investigation' },
+  { title: 'Data analytics', acronym: 'DAAN', description: 'Enabling data-driven decision making by extracting, analysing and communicating insights from structured and unstructured data.', link: 'https://sfia-online.org/en/sfia-9/skills/data-analytics' },
+  { title: 'Data engineering', acronym: 'DENG', description: 'Designing, building, operationalising, securing and monitoring data pipelines, stores and real-time processing systems for scalable and reliable data management.', link: 'https://sfia-online.org/en/sfia-9/skills/data-engineering' },
+  { title: 'Data management', acronym: 'DATM', description: 'Developing and implementing plans, policies and practices that control, protect and optimise the value and governance of data assets.', link: 'https://sfia-online.org/en/sfia-9/skills/data-management' },
+  { title: 'Data modelling and design', acronym: 'DTAN', description: 'Developing models and diagrams to represent, communicate and manage data requirements and data assets.', link: 'https://sfia-online.org/en/sfia-9/skills/data-modelling-and-design' },
+  { title: 'Data science', acronym: 'DATS', description: 'Applying mathematics, statistics, data mining and predictive modelling techniques to gain insights, predict behaviours and generate value from data.', link: 'https://sfia-online.org/en/sfia-9/skills/data-science' },
+  { title: 'Data visualisation', acronym: 'VISL', description: 'Facilitating understanding of data by displaying concepts, ideas and facts using graphical representations.', link: 'https://sfia-online.org/en/sfia-9/skills/data-visualisation' },
+  { title: 'Database administration', acronym: 'DBAD', description: 'Installing, configuring, monitoring, maintaining databases and data stores, ensuring performance and security and adapting to evolving technologies.', link: 'https://sfia-online.org/en/sfia-9/skills/database-administration' },
+  { title: 'Database design', acronym: 'DBDS', description: 'Specifying, designing and maintaining mechanisms for storing and accessing data across various environments and platforms.', link: 'https://sfia-online.org/en/sfia-9/skills/database-design' },
+  { title: 'Delivery management', acronym: 'DEMG', description: 'Ensuring successful delivery of new or updated products and services through effective leadership and collaboration within defined delivery cycles.', link: 'https://sfia-online.org/en/sfia-9/skills/delivery-management' },
+  { title: 'Demand management', acronym: 'DEMM', description: 'Analysing and proactively managing business demand for new services or modifications to existing service features or volumes.', link: 'https://sfia-online.org/en/sfia-9/skills/demand-management' },
+  { title: 'Deployment', acronym: 'DEPL', description: 'Transitioning software from development to live usage, managing risks and ensuring it works as intended.', link: 'https://sfia-online.org/en/sfia-9/skills/deployment' },
+  { title: 'Digital forensics', acronym: 'DGFS', description: 'Recovering and investigating material found in digital devices.', link: 'https://sfia-online.org/en/sfia-9/skills/digital-forensics' },
+  { title: 'Digital marketing', acronym: 'DIGM', description: 'Planning and executing activities to promote products, services and brands through digital channels and technologies.', link: 'https://sfia-online.org/en/sfia-9/skills/digital-marketing' },
+  { title: 'Emerging technology monitoring', acronym: 'EMRG', description: 'Identifying and assessing new and emerging technologies, products, services, methods and techniques.', link: 'https://sfia-online.org/en/sfia-9/skills/emerging-technology-monitoring' },
+  { title: 'Employee experience', acronym: 'EEXP', description: 'Enhancing employee engagement and ways of working, empowering employees and supporting their health and wellbeing.', link: 'https://sfia-online.org/en/sfia-9/skills/employee-experience' },
+  { title: 'Enterprise and business architecture', acronym: 'STPL', description: 'Aligning an organisation\'s technology strategy with its business mission, strategy and processes and documenting this using architectural models.', link: 'https://sfia-online.org/en/sfia-9/skills/enterprise-and-business-architecture' },
+  { title: 'Facilities management', acronym: 'DCMA', description: 'Planning, designing and managing the buildings, space and facilities which, collectively, make up the IT estate.', link: 'https://sfia-online.org/en/sfia-9/skills/facilities-management' },
+  { title: 'Feasibility assessment', acronym: 'FEAS', description: 'Defining, evaluating and describing business change options for financial, technical and business feasibility and strategic alignment.', link: 'https://sfia-online.org/en/sfia-9/skills/feasibility-assessment' },
+  { title: 'Financial analysis', acronym: 'FIAN', description: 'Conducting in-depth analysis of financial data to derive insights and support decision-making.', link: 'https://sfia-online.org/en/sfia-9/skills/financial-analysis' },
+  { title: 'Financial management', acronym: 'FMIT', description: 'Managing the effective use and control of financial resources to support business strategies, compliance and risk mitigation.', link: 'https://sfia-online.org/en/sfia-9/skills/financial-management' },
+  { title: 'Formal research', acronym: 'RSCH', description: 'Systematically creating new knowledge by data gathering, innovation, experimentation, evaluation and dissemination.', link: 'https://sfia-online.org/en/sfia-9/skills/formal-research' },
+  { title: 'Functional testing', acronym: 'TEST', description: 'Assessing specified or unspecified functional requirements and characteristics of products, systems and services through investigation and testing.', link: 'https://sfia-online.org/en/sfia-9/skills/functional-testing' },
+  { title: 'Governance', acronym: 'GOVN', description: 'Defining and operating frameworks for decision-making, risk management, stakeholder relationships and compliance with organisational and regulatory obligations.', link: 'https://sfia-online.org/en/sfia-9/skills/governance' },
+  { title: 'Graphic design', acronym: 'GRDN', description: 'Creating and applying visual concepts to communicate ideas, enhance aesthetics and improve user experience across digital and print media.', link: 'https://sfia-online.org/en/sfia-9/skills/graphic-design' },
+  { title: 'Hardware design', acronym: 'HWDE', description: 'Specifying and designing hardware systems and components to meet defined requirements by following agreed design principles and standards.', link: 'https://sfia-online.org/en/sfia-9/skills/hardware-design' },
+  { title: 'High-performance computing', acronym: 'HPCC', description: 'Using advanced computer systems and special programming techniques to solve complex computational problems.', link: 'https://sfia-online.org/en/sfia-9/skills/high-performance-computing' },
+  { title: 'Identity and access management', acronym: 'IAMT', description: 'Manages identity verification and access permissions within organisational systems and environments.', link: 'https://sfia-online.org/en/sfia-9/skills/identity-and-access-management' },
+  { title: 'Incident management', acronym: 'USUP', description: 'Coordinating responses to a diverse range of incidents to minimise negative impacts and quickly restore services.', link: 'https://sfia-online.org/en/sfia-9/skills/incident-management' },
+  { title: 'Information and data compliance', acronym: 'PEDP', description: 'Implementing and promoting compliance with information and data management legislation.', link: 'https://sfia-online.org/en/sfia-9/skills/information-and-data-compliance' },
+  { title: 'Information assurance', acronym: 'INAS', description: 'Protecting against and managing risks related to the use, storage and transmission of data and information systems.', link: 'https://sfia-online.org/en/sfia-9/skills/information-assurance' },
+  { title: 'Information management', acronym: 'IRMG', description: 'Enabling the effective management and use of information assets.', link: 'https://sfia-online.org/en/sfia-9/skills/information-management' },
+  { title: 'Information security', acronym: 'SCTY', description: 'Defining and operating a framework of security controls and security management strategies.', link: 'https://sfia-online.org/en/sfia-9/skills/information-security' },
+  { title: 'Information systems coordination', acronym: 'ISCO', description: 'Coordinating information and technology strategies where the adoption of a common approach would benefit the organisation.', link: 'https://sfia-online.org/en/sfia-9/skills/information-systems-coordination' },
+  { title: 'Infrastructure design', acronym: 'IFDN', description: 'Designing technology infrastructure to meet business requirements, ensuring scalability, reliability, security and alignment with strategic objectives.', link: 'https://sfia-online.org/en/sfia-9/skills/infrastructure-design' },
+  { title: 'Infrastructure operations', acronym: 'ITOP', description: 'Provisioning, deploying, configuring, operating and optimising technology infrastructure across physical, virtual and cloud-based environments.', link: 'https://sfia-online.org/en/sfia-9/skills/infrastructure-operations' },
+  { title: 'Innovation management', acronym: 'INOV', description: 'Identifying, prioritising, incubating and exploiting opportunities provided by information, communication and digital technologies.', link: 'https://sfia-online.org/en/sfia-9/skills/innovation-management' },
+  { title: 'Investment appraisal', acronym: 'INVA', description: 'Assessing the attractiveness of possible investments or projects.', link: 'https://sfia-online.org/en/sfia-9/skills/investment-appraisal' },
+  { title: 'Job analysis and design', acronym: 'JADN', description: 'Planning, analysing and designing job roles and structures to align with organisational requirements, goals and culture.', link: 'https://sfia-online.org/en/sfia-9/skills/job-analysis-and-design' },
+  { title: 'Knowledge management', acronym: 'KNOW', description: 'Systematically capturing, developing and leveraging vital knowledge to create value and enhance organisational performance.', link: 'https://sfia-online.org/en/sfia-9/skills/knowledge-management' },
+  { title: 'Learning and development management', acronym: 'ETMG', description: 'Delivering management, advisory and administrative services to support the development of knowledge, skills and competencies.', link: 'https://sfia-online.org/en/sfia-9/skills/learning-and-development-management' },
+  { title: 'Learning delivery', acronym: 'ETDL', description: 'Transferring knowledge, developing skills and changing behaviours using a range of techniques, resources and media.', link: 'https://sfia-online.org/en/sfia-9/skills/learning-delivery' },
+  { title: 'Learning design and development', acronym: 'TMCR', description: 'Designing and developing resources to transfer knowledge, develop skills and change behaviours.', link: 'https://sfia-online.org/en/sfia-9/skills/learning-design-and-development' },
+  { title: 'Machine learning', acronym: 'MLNG', description: 'Developing systems that learn from data and experience, improving performance, accuracy and adaptability in dynamic environments.', link: 'https://sfia-online.org/en/sfia-9/skills/machine-learning' },
+  { title: 'Market research', acronym: 'MRCH', description: 'Gathering, analysing and interpreting data about markets, customers and competitors to inform business decisions and strategies.', link: 'https://sfia-online.org/en/sfia-9/skills/market-research' },
+  { title: 'Marketing campaign management', acronym: 'MKCM', description: 'Executing, monitoring and optimising marketing campaigns across various channels to engage target audiences and achieve desired outcomes.', link: 'https://sfia-online.org/en/sfia-9/skills/marketing-campaign-management' },
+  { title: 'Marketing management', acronym: 'MKTG', description: 'Developing, implementing and managing marketing strategies and plans to achieve organisational objectives and drive business growth.', link: 'https://sfia-online.org/en/sfia-9/skills/marketing-management' },
+  { title: 'Measurement', acronym: 'MEAS', description: 'Developing and operating a measurement capability to support agreed organisational information needs.', link: 'https://sfia-online.org/en/sfia-9/skills/measurement' },
+  { title: 'Methods and tools', acronym: 'METL', description: 'Leads the adoption, management and optimisation of methods and tools, ensuring effective use and alignment with organisational objectives.', link: 'https://sfia-online.org/en/sfia-9/skills/methods-and-tools' },
+  { title: 'Network design', acronym: 'NTDS', description: 'Designing communication networks to meet business requirements, ensuring scalability, reliability, security and alignment with strategic objectives.', link: 'https://sfia-online.org/en/sfia-9/skills/network-design' },
+  { title: 'Network support', acronym: 'NTAS', description: 'Providing maintenance and support services for communications networks.', link: 'https://sfia-online.org/en/sfia-9/skills/network-support' },
+  { title: 'Non-functional testing', acronym: 'NFTS', description: 'Assessing systems and services to evaluate performance, security, scalability and other non-functional qualities against requirements or expected standards.', link: 'https://sfia-online.org/en/sfia-9/skills/non-functional-testing' },
+  { title: 'Numerical analysis', acronym: 'NUAN', description: 'Creating, analysing, implementing, testing and improving algorithms for numerically solving mathematical problems.', link: 'https://sfia-online.org/en/sfia-9/skills/numerical-analysis' },
+  { title: 'Offensive cyber operations', acronym: 'OCOP', description: 'Plans, executes and manages offensive cybersecurity operations, including target selection, electronic target folders and post-operation analysis.', link: 'https://sfia-online.org/en/sfia-9/skills/offensive-cyber-operations' },
+  { title: 'Organisation design and implementation', acronym: 'ORDI', description: 'Planning, designing and implementing an integrated organisation structure and culture.', link: 'https://sfia-online.org/en/sfia-9/skills/organisation-design-and-implementation' },
+  { title: 'Organisational capability development', acronym: 'OCDV', description: 'Providing leadership, advice and implementation support to assess organisational capabilities and to identify, prioritise and implement improvements.', link: 'https://sfia-online.org/en/sfia-9/skills/organisational-capability-development' },
+  { title: 'Organisational change enablement', acronym: 'OCEN', description: 'Facilitates cultural and behavioural change by enabling individuals and teams to embed new ways of working and adapt to changes.', link: 'https://sfia-online.org/en/sfia-9/skills/organisational-change-enablement' },
+  { title: 'Organisational change management', acronym: 'CIPM', description: 'Planning, designing and implementing activities to transition the organisation and people to the required future state.', link: 'https://sfia-online.org/en/sfia-9/skills/organisational-change-management' },
+  { title: 'Organisational facilitation', acronym: 'OFCL', description: 'Supporting workgroups to implement principles and practices for effective teamwork across organisational boundaries and professional specialisms.', link: 'https://sfia-online.org/en/sfia-9/skills/organisational-facilitation' },
+  { title: 'Penetration testing', acronym: 'PENT', description: 'Testing the effectiveness of security controls by emulating the tools and techniques of likely attackers.', link: 'https://sfia-online.org/en/sfia-9/skills/penetration-testing' },
+  { title: 'Performance management', acronym: 'PEMT', description: 'Improving organisational performance by developing the performance of individuals and workgroups to meet agreed objectives with measurable results.', link: 'https://sfia-online.org/en/sfia-9/skills/performance-management' },
+  { title: 'Portfolio management', acronym: 'POMG', description: 'Developing and applying a management framework to define and deliver a portfolio of programmes, projects and/or ongoing services.', link: 'https://sfia-online.org/en/sfia-9/skills/portfolio-management' },
+  { title: 'Portfolio, programme and project support', acronym: 'PROF', description: 'Providing support and guidance on portfolio, programme and project management processes, procedures, tools and techniques.', link: 'https://sfia-online.org/en/sfia-9/skills/portfolio-programme-and-project-support' },
+  { title: 'Problem management', acronym: 'PBMG', description: 'Managing the lifecycle of all problems that have occurred or could occur in delivering a service.', link: 'https://sfia-online.org/en/sfia-9/skills/problem-management' },
+  { title: 'Process testing', acronym: 'PRTS', description: 'Assessing documented and undocumented process flows within a product, system or service against business needs through investigation and testing.', link: 'https://sfia-online.org/en/sfia-9/skills/process-testing' },
+  { title: 'Product management', acronym: 'PROD', description: 'Managing and developing products or services throughout their full lifecycle, from inception through growth, maturity, and decline, to retirement.', link: 'https://sfia-online.org/en/sfia-9/skills/product-management' },
+  { title: 'Professional development', acronym: 'PDSV', description: 'Facilitating the professional development of individuals in line with their career goals and organisational requirements.', link: 'https://sfia-online.org/en/sfia-9/skills/professional-development' },
+  { title: 'Programme management', acronym: 'PGMG', description: 'Identifying, planning and coordinating a set of related projects and activities in support of specific business strategies and objectives.', link: 'https://sfia-online.org/en/sfia-9/skills/programme-management' },
+  { title: 'Programming/software development', acronym: 'PROG', description: 'Developing software components to deliver value to stakeholders.', link: 'https://sfia-online.org/en/sfia-9/skills/programming-software-development' },
+  { title: 'Project management', acronym: 'PRMG', description: 'Delivering agreed project outcomes by aligning appropriate management techniques, collaboration, leadership and governance to specific project and organisational contexts.', link: 'https://sfia-online.org/en/sfia-9/skills/project-management' },
+  { title: 'Quality assurance', acronym: 'QUAS', description: 'Assuring, through ongoing and periodic assessments and reviews, that the organisation’s quality objectives are being met.', link: 'https://sfia-online.org/en/sfia-9/skills/quality-assurance' },
+  { title: 'Quality management', acronym: 'QUMG', description: 'Defining and operating a management framework of processes and working practices to deliver the organisation\'s quality objectives.', link: 'https://sfia-online.org/en/sfia-9/skills/quality-management' },
+  { title: 'Radio frequency engineering', acronym: 'RFEN', description: 'Designing, installing and maintaining radio frequency based devices and software.', link: 'https://sfia-online.org/en/sfia-9/skills/radio-frequency-engineering' },
+  { title: 'Real-time/embedded systems development', acronym: 'RESD', description: 'Designing and developing reliable real-time software typically within embedded systems.', link: 'https://sfia-online.org/en/sfia-9/skills/real-time-embedded-systems-development' },
+  { title: 'Records management', acronym: 'RMGT', description: 'Planning, implementing and managing the full lifecycle of organisational records.', link: 'https://sfia-online.org/en/sfia-9/skills/records-management' },
+  { title: 'Release management', acronym: 'RELM', description: 'Managing the release of new and updated services into production, ensuring alignment with business objectives and compliance standards.', link: 'https://sfia-online.org/en/sfia-9/skills/release-and-deployment' },
+  { title: 'Requirements definition and management', acronym: 'REQM', description: 'Managing requirements through the entire delivery and operational lifecycle.', link: 'https://sfia-online.org/en/sfia-9/skills/requirements-definition-and-management' },
+  { title: 'Resourcing', acronym: 'RESC', description: 'Acquiring, deploying and onboarding resources.', link: 'https://sfia-online.org/en/sfia-9/skills/resourcing' },
+  { title: 'Risk management', acronym: 'BURM', description: 'Planning and implementing processes for managing risk across the enterprise, aligned with organisational strategy and governance frameworks.', link: 'https://sfia-online.org/en/sfia-9/skills/risk-management' },
+  { title: 'Safety assessment', acronym: 'SFAS', description: 'Assessing safety-related software and hardware systems to determine compliance with standards and required levels of safety integrity.', link: 'https://sfia-online.org/en/sfia-9/skills/safety-assessment' },
+  { title: 'Safety engineering', acronym: 'SFEN', description: 'Applying appropriate methods to assure safety during all lifecycle phases of safety-related systems developments.', link: 'https://sfia-online.org/en/sfia-9/skills/safety-engineering' },
+  { title: 'Sales support', acronym: 'SSUP', description: 'Providing advice and support to the sales force, customers and sales partners.', link: 'https://sfia-online.org/en/sfia-9/skills/sales-support' },
+  { title: 'Scientific modelling', acronym: 'SCMO', description: 'Applying computer simulation and other forms of computation to solve real-world problems in scientific disciplines.', link: 'https://sfia-online.org/en/sfia-9/skills/scientific-modelling' },
+  { title: 'Security operations', acronym: 'SCAD', description: 'Manages and administers security measures, using tools and intelligence to protect assets, ensuring compliance and operational integrity.', link: 'https://sfia-online.org/en/sfia-9/skills/security-operations' },
+  { title: 'Selling', acronym: 'SALE', description: 'Finding prospective customers and working with them to identify needs, influence purchase decisions and enhance future business opportunities.', link: 'https://sfia-online.org/en/sfia-9/skills/selling' },
+  { title: 'Service acceptance', acronym: 'SEAC', description: 'Managing the process to obtain formal confirmation that service acceptance criteria have been met.', link: 'https://sfia-online.org/en/sfia-9/skills/service-acceptance' },
+  { title: 'Service catalogue management', acronym: 'SCMG', description: 'Providing a source of consistent information about available services and products to customers and users.', link: 'https://sfia-online.org/en/sfia-9/skills/service-catalogue-management' },
+  { title: 'Service level management', acronym: 'SLMO', description: 'Agreeing targets for service levels and assessing, monitoring and managing the delivery of services against the targets.', link: 'https://sfia-online.org/en/sfia-9/skills/service-level-management' },
+  { title: 'Software configuration', acronym: 'PORT', description: 'Designing and deploying software product configurations into software environments or platforms.', link: 'https://sfia-online.org/en/sfia-9/skills/software-configuration' },
+  { title: 'Software design', acronym: 'SWDN', description: 'Architecting and designing software to meet specified requirements, ensuring adherence to established standards and principles.', link: 'https://sfia-online.org/en/sfia-9/skills/software-design' },
+  { title: 'Solution architecture', acronym: 'ARCH', description: 'Developing and communicating a multi-dimensional solution architecture to deliver agreed business outcomes.', link: 'https://sfia-online.org/en/sfia-9/skills/solution-architecture' },
+  { title: 'Sourcing', acronym: 'SORC', description: 'Managing, or providing advice on, the procurement or commissioning of products and services.', link: 'https://sfia-online.org/en/sfia-9/skills/sourcing' },
+  { title: 'Specialist advice', acronym: 'TECH', description: 'Providing authoritative, professional advice and direction in a specialist area.', link: 'https://sfia-online.org/en/sfia-9/skills/specialist-advice' },
+  { title: 'Stakeholder relationship management', acronym: 'RLMT', description: 'Systematically analysing, managing and influencing stakeholder relationships to achieve mutually beneficial outcomes through structured engagement.', link: 'https://sfia-online.org/en/sfia-9/skills/stakeholder-relationship-management' },
+  { title: 'Storage management', acronym: 'STMG', description: 'Provisioning, configuring and optimising on-premises and cloud-based storage solutions, ensuring data availability, security and alignment with business objectives.', link: 'https://sfia-online.org/en/sfia-9/skills/storage-management' },
+  { title: 'Strategic planning', acronym: 'ITSP', description: 'Creating and maintaining organisational-level strategies to align overall business plans, actions and resources with high-level business objectives.', link: 'https://sfia-online.org/en/sfia-9/skills/strategic-planning' },
+  { title: 'Subject formation', acronym: 'SUBF', description: 'Specifying, designing and developing curricula within a structured and systematic education environment.', link: 'https://sfia-online.org/en/sfia-9/skills/subject-formation' },
+  { title: 'Supplier management', acronym: 'SUPP', description: 'Aligning the organisation’s supplier performance objectives and activities with sourcing strategies and plans, balancing costs, efficiencies and service quality.', link: 'https://sfia-online.org/en/sfia-9/skills/supplier-management' },
+  { title: 'Sustainability', acronym: 'SUST', description: 'Advising and leading sustainability initiatives to reduce environmental impact and ensure compliance with relevant standards and regulations.', link: 'https://sfia-online.org/en/sfia-9/skills/sustainability' },
+  { title: 'System software administration', acronym: 'SYSP', description: 'Installing, managing and maintaining operating systems, data management, office automation and utility software across various infrastructure environments.', link: 'https://sfia-online.org/en/sfia-9/skills/system-software-administration' },
+  { title: 'Systems and software lifecycle engineering', acronym: 'SLEN', description: 'Establishing and deploying an environment for developing, continually improving and securely operating software and systems products and services.', link: 'https://sfia-online.org/en/sfia-9/skills/systems-software-lifecycle-engineering' },
+  { title: 'Systems design', acronym: 'DESN', description: 'Designing systems to meet specified requirements and agreed systems architectures.', link: 'https://sfia-online.org/en/sfia-9/skills/systems-design' },
+  { title: 'Systems development management', acronym: 'DLMG', description: 'Planning, estimating and executing systems development work to time, budget and quality targets.', link: 'https://sfia-online.org/en/sfia-9/skills/systems-development-management' },
+  { title: 'Systems installation and removal', acronym: 'HSIN', description: 'Installing and testing, or decommissioning and removing, systems or system components.', link: 'https://sfia-online.org/en/sfia-9/skills/systems-installation-removal' },
+  { title: 'Systems integration and build', acronym: 'SINT', description: 'Planning, implementing and controlling activities to integrate system elements, subsystems and interfaces to create operational systems, products or services.', link: 'https://sfia-online.org/en/sfia-9/skills/systems-integration-and-build' },
+  { title: 'Teaching', acronym: 'TEAC', description: 'Delivering and assessing curricula in a structured and systematic education environment.', link: 'https://sfia-online.org/en/sfia-9/skills/teaching' },
+  { title: 'Technology service management', acronym: 'ITMG', description: 'Managing the provision of technology-based services to meet defined organisational needs.', link: 'https://sfia-online.org/en/sfia-9/skills/technology-service-management' },
+  { title: 'Threat intelligence', acronym: 'THIN', description: 'Developing and sharing actionable insights on current and potential security threats to the success or integrity of an organisation.', link: 'https://sfia-online.org/en/sfia-9/skills/threat-intelligence' },
+  { title: 'User acceptance testing', acronym: 'BPTS', description: 'Validating systems, products, business processes or services to determine whether the acceptance criteria have been satisfied.', link: 'https://sfia-online.org/en/sfia-9/skills/user-acceptance-testing' },
+  { title: 'User experience analysis', acronym: 'UNAN', description: 'Understanding the context of use for systems, products and services and specifying user experience requirements and design goals.', link: 'https://sfia-online.org/en/sfia-9/skills/user-experience-analysis' },
+  { title: 'User experience design', acronym: 'HCEV', description: 'Producing design concepts and prototypes for user interactions and experiences of a product, system or service.', link: 'https://sfia-online.org/en/sfia-9/skills/user-experience-design' },
+  { title: 'User experience evaluation', acronym: 'USEV', description: 'Validating systems, products or services against user experience goals, metrics and targets.', link: 'https://sfia-online.org/en/sfia-9/skills/user-experience-evaluation' },
+  { title: 'User research', acronym: 'URCH', description: 'Identifying users\' behaviours, needs and motivations using observational research methods.', link: 'https://sfia-online.org/en/sfia-9/skills/user-research' },
+  { title: 'Vulnerability assessment', acronym: 'VUAS', description: 'Identifying and classifying security vulnerabilities in networks, systems and applications and mitigating or eliminating their impact.', link: 'https://sfia-online.org/en/sfia-9/skills/vulnerability-assessment' },
+  { title: 'Vulnerability research', acronym: 'VURE', description: 'Conducting applied research to discover, evaluate and mitigate new or unknown security vulnerabilities and weaknesses.', link: 'https://sfia-online.org/en/sfia-9/skills/vulnerability-research' },
+  { title: 'Workforce planning', acronym: 'WFPL', description: 'Strategically projecting the demand for people and skills and proactively planning the workforce supply to meet organisational needs.', link: 'https://sfia-online.org/en/sfia-9/skills/workforce-planning' }
+])
+
+#skills_by_acronym = skills.index_by { |skill| skill[:acronym] }
+
+
+Interest.create!(name: 'AH', email: "ah@sheffield.ac.uk", country: "GB", plan: plans[2], created_at: current_datetime, journey: journey)
+Interest.create!(name: 'AA', email: "aa@sheffield.ac.uk", country: "GB", plan: plans[0], created_at: last_week, journey: journey.drop(2))
+Interest.create!(name: 'CC', email: "cc@sheffield.ac.uk", country: "US", plan: plans[1], created_at: last_six_months, journey: journey.drop(3))
+Interest.create!(name: 'ZZ', email: "zz@sheffield.ac.uk", country: "BD", plan: plans[2], created_at: last_twelve_months, journey: journey.drop(4))
+
+
+
 
 InterviewQuestion.create!(content: "How do you approach debugging a complex issue in a program?", field: "", answer: "answer 1")
-InterviewQuestion.create!(content: "Describe the differences between a stack and a queue. Provide examples of real-world scenarios where each data structure would be used.", field: "", answer: "answer 2")
-InterviewQuestion.create!(content: "What’s your process for debugging front-end issues?", field: "web front-end", answer: "answer 3")
+  InterviewQuestion.create!(content: "Describe the differences between a stack and a queue. Provide examples of real-world scenarios where each data structure would be used.", field: "", answer: "answer 2")
+  InterviewQuestion.create!(content: "What’s your process for debugging front-end issues?", field: "web front-end", answer: "answer 3")
 
 puts "DB Seeded!"

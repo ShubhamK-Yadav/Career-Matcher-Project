@@ -15,9 +15,7 @@ class Ability
     can %i[read search], Industry
     can %i[read], InterviewQuestion
 
-    if user.normal?
-      can %i[read update], :profile
-    end
+    can %i[read update], :profile if user.normal?
 
     if user.reporter?
       can [:read], Plan
@@ -36,6 +34,6 @@ class Ability
     can [:manage], Career
     can [:manage], Industry
     can [:manage], InterviewQuestion
-    can [:manage], Skill
+    can [:manage], SfiaSkill
   end
 end

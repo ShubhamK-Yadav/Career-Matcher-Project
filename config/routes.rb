@@ -1,12 +1,6 @@
 # frozen_string_literal: true
 
 Rails.application.routes.draw do
-  get 'profiles/show'
-  get 'profiles/edit'
-  get 'profiles/update'
-  get 'interests/new'
-  get 'interests/create'
-  resources :plans
   devise_for :users
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
@@ -14,6 +8,8 @@ Rails.application.routes.draw do
 
   get 'landing_page/product_service', to: 'landing_page#product_service'
   get 'landing_page/pricing', to: 'landing_page#pricing'
+
+  resources :plans
 
   resources :questions, only: [:index, :new, :create] do
     member do
@@ -58,6 +54,6 @@ Rails.application.routes.draw do
   get "next_interview_question" => "interview_questions#next"
 
   resource :profile, only: [:show, :edit, :update]
-
-  resources :skills, only: [:index, :new, :create, :edit, :update, :destroy]
+  
+  resources :sfia_skills
 end

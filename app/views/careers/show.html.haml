@@ -9,8 +9,8 @@
           %dd.col-md-9= @career.name
           %dt.col-md-3 Description:
           %dd.col-md-9= @career.description
-          %dt.col-md-3 Industry:
-          %dd.col-md-9= @career.industry.name
+          %dt.col-md-3 Industries:
+          %dd.col-md-9= @career.industry_names.join(", ")
           %dt.col-md-3 Salary:
           %dd.col-md-9= "£" + @career.salary_lower.to_s + " - " + "£" + @career.salary_upper.to_s
       .card-footer.d-flex

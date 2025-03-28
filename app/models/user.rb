@@ -39,5 +39,6 @@ class User < ApplicationRecord
 
   enum role: { normal: 0, reporter: 1, product_owner: 2 }
 
-  has_and_belongs_to_many :skills
+  has_many :user_sfia_skills, dependent: :destroy
+  has_many :sfia_skills, through: :user_sfia_skills
 end

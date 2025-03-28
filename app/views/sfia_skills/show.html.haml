@@ -1,0 +1,15 @@
+-# frozen_string_literal: true
+%h1= @sfia_skill.title
+
+%dl
+  %dt Acronym
+  %dd= @sfia_skill.acronym
+
+  %dt Description
+  %dd= @sfia_skill.description
+
+  %dt Link
+  %dd= link_to @sfia_skill.link, @sfia_skill.link, target: '_blank'
+
+= link_to 'Edit', edit_sfia_skill_path(@sfia_skill), class: 'btn btn-warning me-2'
+= link_to 'Back', sfia_skills_path, class: 'btn btn-secondary'

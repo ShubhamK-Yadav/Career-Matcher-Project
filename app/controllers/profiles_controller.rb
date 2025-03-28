@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class ProfilesController < ApplicationController
   before_action :authenticate_user!
   before_action :ensure_normal_user
@@ -6,13 +8,14 @@ class ProfilesController < ApplicationController
   def show; end
 
   def edit
-    @skills = Skill.all
+    @sfia_skills = SfiaSkill.order(:title)
   end
 
   def update
     if @user.update(user_params)
-      redirect_to profile_path, notice: "Profile updated successfully!"
+      redirect_to profile_path, notice: 'Profile updated successfully!'
     else
+      @sfia_skills = SfiaSkill.order(:title)
       render :edit, status: :unprocessable_entity
     end
   end
@@ -24,10 +27,10 @@ class ProfilesController < ApplicationController
   end
 
   def user_params
-    params.require(:user).permit(:name, :bio, :location, skill_ids: [])
+    params.require(:user).permit(:name, :bio, :location, sfia_skill_ids: [])
   end
 
   def ensure_normal_user
-    redirect_to root_path, alert: "Access denied!" unless current_user.normal?
+    redirect_to root_path, alert: 'Access denied!' unless current_user.normal?
   end
 end

@@ -70,12 +70,17 @@
                 = link_to interests_path, class: 'active nav-link' do
                   %i.bi-file-earmark-text
                   Interests
+            - if can?(:index, SfiaSkill)
+              .nav-item
+                = link_to sfia_skills_path, class: 'active nav-link' do
+                  %i.bi-award
+                  Skills
             - if can?(:read, User)
               .nav-item
                 = link_to users_path, class: 'active nav-link' do
                   %i.bi-person-fill
                   Users
-            - if can?(:read, User)
+            - if can?(:read, :profile)
               .nav-item
                 = link_to profile_path, class: 'active nav-link' do
                   %i.bi-person-fill
