@@ -13,6 +13,17 @@
           %dd.col-md-9= @career.industry_names.join(", ")
           %dt.col-md-3 Salary:
           %dd.col-md-9= "£" + @career.salary_lower.to_s + " - " + "£" + @career.salary_upper.to_s
+
+          - if @career.sfia_skills.any?
+            %dt.col-md-3 Skills:
+            %dd.col-md-9
+              %ul.mb-0
+                - @career.career_sfia_skills.includes(:sfia_skill).each do |css|
+                  %li
+                    = "#{css.sfia_skill.title} (Level #{css.sfia_level || 'N/A'})"
+          - else
+            %dt.col-md-3 Skills:
+            %dd.col-md-9.text-muted No skills assigned.
       .card-footer.d-flex
         - if can?(:manage, Career)
           = link_to 'Edit', edit_career_path(@career), class: 'btn btn-link'

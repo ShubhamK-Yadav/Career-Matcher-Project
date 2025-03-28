@@ -289,7 +289,44 @@ sfia_skills = SfiaSkill.create!([
   { title: 'Workforce planning', acronym: 'WFPL', description: 'Strategically projecting the demand for people and skills and proactively planning the workforce supply to meet organisational needs.', link: 'https://sfia-online.org/en/sfia-9/skills/workforce-planning' }
 ])
 
-#skills_by_acronym = skills.index_by { |skill| skill[:acronym] }
+skill_keywords = {
+  'Software Engineer' => %w[software development programming testing deployment systems-design software-design],
+  'Data Scientist' => %w[data-analytics data-visualisation data-science data-management machine-learning],
+  'Project Manager' => %w[project-management risk-management portfolio-management requirements-definition],
+  'Business Analyst' => %w[requirements-definition business-modelling stakeholder-relationship-management],
+  'Cybersecurity Engineer' => %w[information-security digital-forensics threat-intelligence penetration-testing],
+  'Recruiter' => %w[resourcing competency-assessment job-analysis professional-development],
+  'Research Scientist' => %w[formal-research scientific-modelling data-science],
+  'University Professor' => %w[teaching learning-delivery learning-design content-authoring],
+  'Secondary School Teacher' => %w[teaching subject-formation learning-delivery],
+  'DevOps Engineer' => %w[infrastructure-operations systems-integration configuration-management],
+  'Network Engineer' => %w[network-design network-support identity-and-access-management],
+  'Systems Architect' => %w[solution-architecture enterprise-and-business-architecture systems-design],
+  'Data Analyst' => %w[data-analytics data-visualisation business-intelligence],
+  'Data Engineer' => %w[data-engineering data-management data-modelling],
+  'Mechanical Engineer' => %w[safety-engineering hardware-design systems-design],
+  'Electrical and Electronics Engineer' => %w[hardware-design infrastructure-design safety-assessment],
+  'Civil Engineer' => %w[project-management safety-assessment asset-management],
+  'Computer Forensic Analyst' => %w[cybercrime-investigation digital-forensics information-assurance]
+}
+
+# Assign skills to careers based on their career_type title
+careers.each do |career|
+  keywords = skill_keywords[career.career_type.title] || []
+  next if keywords.blank?
+
+  matching_skills = SfiaSkill.all.select do |skill|
+    keywords.any? { |k| skill.title.parameterize.include?(k) || skill.acronym.parameterize.include?(k) }
+  end
+
+  # Fallback: pick a few random ones if none found
+  matching_skills = SfiaSkill.order("RANDOM()").limit(5) if matching_skills.empty?
+
+  matching_skills.uniq.take(5).each do |skill|
+    CareerSfiaSkill.create!(career: career, sfia_skill: skill, sfia_level: career.level)
+  end
+end
+
 sfia_skills = SfiaSkill.all
 
 careers.each_with_index do |career, i|
@@ -302,13 +339,18 @@ careers.each_with_index do |career, i|
   next unless industry
 
   title = "#{['Junior', 'Mid-Level', 'Senior'].sample} #{career_type_title} – #{industry.name}"
-  career_skills = career.sfia_skills.presence || sfia_skills
-  selected_skills = career_skills.sample([4, career_skills.count].min)
+
+  # Get skills associated with the career (via join table)
+  career_skills = career.sfia_skills.to_a
+  selected_skills = career_skills.sample([4, career_skills.size].max)
+
+  # If no skills found (fallback)
+  selected_skills = sfia_skills.sample(4) if selected_skills.empty?
 
   description = <<~TEXT
     We're seeking a #{career_type_title.downcase} in the #{industry.name.downcase} sector.
     You’ll contribute to our team’s success through:
-    - #{career.sfia_skills.limit(3).pluck(:title).join(', ')}
+    - #{selected_skills.map(&:title).join(', ')}
   TEXT
 
   job = Job.create!(
