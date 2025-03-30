@@ -152,7 +152,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     specify 'I can see a specific career successor' do
       visit '/'
       within '.navbar', text: 'Career' do
-        click_on 'Career'
+        click_on 'Search Careers'
       end
 
       within "#career_#{career_with_successor.id}" do
@@ -169,7 +169,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     specify 'I can see a specific career predecessor' do
       visit '/'
       within '.navbar', text: 'Career' do
-        click_on 'Career'
+        click_on 'Search Careers'
       end
 
       successor = career_with_successor.successors[0]
@@ -188,7 +188,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     specify 'I can see a specific career adjacent' do
       visit '/'
       within '.navbar', text: 'Career' do
-        click_on 'Career'
+        click_on 'Search Careers'
       end
 
       within "#career_#{career_with_adjacent.id}" do
@@ -205,7 +205,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     specify 'I can see a specific career adjacent' do
       visit '/'
       within '.navbar', text: 'Career' do
-        click_on 'Career'
+        click_on 'Search Careers'
       end
 
       adjacent = career_with_adjacent.adjacent_careers[0]
@@ -524,7 +524,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     specify 'I can add a Career Successor' do
       visit '/'
       within '.navbar', text: 'Career' do
-        click_on 'Career'
+        click_on 'Search Careers'
       end
 
       within "#career_#{career.id}" do
@@ -542,7 +542,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     specify 'I can remove a Career Successor' do
       visit '/'
       within '.navbar', text: 'Career' do
-        click_on 'Career'
+        click_on 'Search Careers'
       end
 
       within "#career_#{career.id}" do
@@ -566,7 +566,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     specify 'I can add a Career Adjacent' do
       visit '/'
       within '.navbar', text: 'Career' do
-        click_on 'Career'
+        click_on 'Search Careers'
       end
 
       within "#career_#{career.id}" do
@@ -584,7 +584,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     specify 'I can remove a Career Adjacent' do
       visit '/'
       within '.navbar', text: 'Career' do
-        click_on 'Career'
+        click_on 'Search Careers'
       end
 
       within "#career_#{career.id}" do
