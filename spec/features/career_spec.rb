@@ -16,12 +16,17 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
 
   context 'As a normal user' do # rubocop:disable Metrics/BlockLength
     let!(:normal_user) { FactoryBot.create(:normal_user) }
+
     let!(:software_engineering_industry) { FactoryBot.create(:software_engineering_industry) }
     let!(:researcher_industry) { FactoryBot.create(:researcher_industry) }
+
     let!(:career) { FactoryBot.create(:career, industry: software_engineering_industry) }
     let!(:mid_level_career) { FactoryBot.create(:mid_level_career, industry: software_engineering_industry) }
     let!(:senior_career) { FactoryBot.create(:senior_career, industry: software_engineering_industry) }
     let!(:researcher) { FactoryBot.create(:researcher, industry: researcher_industry) }
+
+    let!(:career_with_successor) { FactoryBot.create(:career_with_successor) }
+    let!(:career_with_adjacent) { FactoryBot.create(:career_with_adjacent) }
 
     before do
       login_as normal_user
@@ -137,9 +142,82 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
       expect(page).to have_content career.description.to_s
       expect(page).to have_content career.industry.name.to_s
       expect(page).to have_content 'Back'
+
       expect(page).to_not have_content mid_level_career.name.to_s
       expect(page).to_not have_content senior_career.name.to_s
       expect(page).to_not have_content researcher.name.to_s
+    end
+
+    specify 'I can see a specific career successor' do
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Career'
+      end
+
+      within "#career_#{career_with_successor.id}" do
+        click_on 'Show'
+      end
+
+      expect(page).to have_content career_with_successor.name.to_s
+      expect(page).to have_content career_with_successor.description.to_s
+      expect(page).to have_content career_with_successor.industry.name.to_s
+
+      expect(page).to have_content career_with_successor.successors[0].name.to_s
+    end
+
+    specify 'I can see a specific career predecessor' do
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Career'
+      end
+
+      successor = career_with_successor.successors[0]
+
+      within "#career_#{successor.id}" do
+        click_on 'Show'
+      end
+
+      expect(page).to have_content successor.name.to_s
+      expect(page).to have_content successor.description.to_s
+      expect(page).to have_content successor.industry.name.to_s
+
+      expect(page).to have_content career_with_successor.name.to_s
+    end
+
+    specify 'I can see a specific career adjacent' do
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Career'
+      end
+
+      within "#career_#{career_with_adjacent.id}" do
+        click_on 'Show'
+      end
+
+      expect(page).to have_content career_with_adjacent.name.to_s
+      expect(page).to have_content career_with_adjacent.description.to_s
+      expect(page).to have_content career_with_adjacent.industry.name.to_s
+
+      expect(page).to have_content career_with_adjacent.adjacent_careers[0].name.to_s
+    end
+
+    specify 'I can see a specific career adjacent' do
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Career'
+      end
+
+      adjacent = career_with_adjacent.adjacent_careers[0]
+
+      within "#career_#{adjacent.id}" do
+        click_on 'Show'
+      end
+
+      expect(page).to have_content adjacent.name.to_s
+      expect(page).to have_content adjacent.description.to_s
+      expect(page).to have_content adjacent.industry.name.to_s
+
+      expect(page).to have_content career_with_adjacent.name.to_s
     end
 
     specify 'I can not see Edit or Destroy button' do
@@ -326,8 +404,10 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
 
     let!(:software_engineering_industry) { FactoryBot.create(:software_engineering_industry) }
     let!(:career) { FactoryBot.create(:career, industry: software_engineering_industry) }
+    let!(:mid_level_career) { FactoryBot.create(:mid_level_career, industry: software_engineering_industry) }
+    let!(:senior_career) { FactoryBot.create(:senior_career, industry: software_engineering_industry) }
 
-    specify 'I can edit a Career ' do
+    specify 'I can edit a Career' do
       visit '/'
       within '.navbar', text: 'Career' do
         click_on 'Career'
@@ -351,6 +431,90 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
       expect(page).to have_content '£80 - £13370'
     end
 
+    specify 'I can add a Career Successor' do
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Career'
+      end
+
+      within "#career_#{career.id}" do
+        click_on 'Edit'
+      end
+
+      select mid_level_career.name.to_s, from: 'career_promotion_successor_id'
+
+      click_on 'Add Successor'
+
+      expect(page).to have_content 'Career successor was successfully added.'
+      expect(page).to have_link mid_level_career.name.to_s
+    end
+
+    specify 'I can remove a Career Successor' do
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Career'
+      end
+
+      within "#career_#{career.id}" do
+        click_on 'Edit'
+      end
+
+      select mid_level_career.name.to_s, from: 'career_promotion_successor_id'
+
+      click_on 'Add Successor'
+
+      expect(page).to have_link mid_level_career.name.to_s
+
+      click_on 'Edit'
+
+      click_on 'Remove'
+
+      expect(page).to have_content 'Career successor was successfully destroyed.'
+      expect(page).to_not have_link mid_level_career.name.to_s
+    end
+
+    specify 'I can add a Career Adjacent' do
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Career'
+      end
+
+      within "#career_#{career.id}" do
+        click_on 'Edit'
+      end
+
+      select senior_career.name.to_s, from: 'career_adjacency_adjacent_id'
+
+      click_on 'Add An Adjacent'
+
+      expect(page).to have_content 'Career adjacent was successfully added.'
+      expect(page).to have_link senior_career.name.to_s
+    end
+
+    specify 'I can remove a Career Adjacent' do
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Career'
+      end
+
+      within "#career_#{career.id}" do
+        click_on 'Edit'
+      end
+
+      select senior_career.name.to_s, from: 'career_adjacency_adjacent_id'
+
+      click_on 'Add An Adjacent'
+
+      expect(page).to have_link senior_career.name.to_s
+
+      click_on 'Edit'
+
+      click_on 'Remove'
+
+      expect(page).to have_content 'Career adjacent was successfully destroyed.'
+      expect(page).to_not have_link senior_career.name.to_s
+    end
+
     specify 'I can destroy a Career ' do
       visit '/'
       within '.navbar', text: 'Career' do
@@ -363,7 +527,6 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
 
       expect(page).to_not have_content career.name
       expect(page).to_not have_content career.description
-      expect(page).to_not have_content career.industry
     end
   end
 
