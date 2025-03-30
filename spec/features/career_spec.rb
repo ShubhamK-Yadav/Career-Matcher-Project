@@ -16,13 +16,16 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
 
   context 'As a normal user' do # rubocop:disable Metrics/BlockLength
     let!(:normal_user) { FactoryBot.create(:normal_user) }
-    let!(:software_engineering_industry) { FactoryBot.create(:software_engineering_industry) }
+    let!(:technology_industry) { FactoryBot.create(:technology_industry) }
     let!(:researcher_industry) { FactoryBot.create(:researcher_industry) }
-    let!(:career) { FactoryBot.create(:career, industry: software_engineering_industry) }
-    let!(:mid_level_career) { FactoryBot.create(:mid_level_career, industry: software_engineering_industry) }
-    let!(:senior_career) { FactoryBot.create(:senior_career, industry: software_engineering_industry) }
-    let!(:researcher) { FactoryBot.create(:researcher, industry: researcher_industry) }
-
+    let!(:software_developer_type) { FactoryBot.create(:software_developer_type) }
+    let!(:research_scientist_type) { FactoryBot.create(:research_scientist_type) }
+    let!(:career) { FactoryBot.create(:career) }
+    let!(:mid_level_career) { FactoryBot.create(:mid_level_career) }
+    let!(:senior_career) { FactoryBot.create(:senior_career) }
+    let!(:researcher) { FactoryBot.create(:researcher) }
+    let!(:tech_software_career) { FactoryBot.create(:tech_software_career) }
+    let!(:research_data_science_career) { FactoryBot.create(:research_data_science_career) }
     before do
       login_as normal_user
     end

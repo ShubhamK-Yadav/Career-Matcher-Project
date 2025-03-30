@@ -26,30 +26,67 @@
 FactoryBot.define do
   factory :career do
     name { 'Junior Software Engineer' }
-    description { 'A Junior Role' }
-    industry { :software_engineering_industry }
+    description { 'A Junior Role in software engineering' }
+    level { 1 }
     salary_upper { 30_000 }
     salary_lower { 20_000 }
+    association :career_type, factory: :software_developer_type
+
+    # Add a callback to create associations if needed
+    after(:create) do |career, evaluator|
+      if evaluator.create_associations
+        create(:career_sfia_skill, career: career, sfia_skill: create(:programming_skill))
+        create(:career_qualification, career: career, qualification: create(:bachelors_degree))
+      end
+    end
+
+    transient do
+      create_associations { false }
+    end
   end
 
   factory :mid_level_career, parent: :career do
     name { 'Mid Level Software Engineer' }
-    description { 'A Mid Level Role' }
+    description { 'A Mid Level Role in software engineering' }
+    level { 2 }
     salary_upper { 40_000 }
     salary_lower { 30_000 }
+    association :career_type, factory: :software_developer_type
   end
 
   factory :senior_career, parent: :career do
     name { 'Senior Software Engineer' }
-    description { 'A senior Role' }
+    description { 'A Senior Role in software engineering' }
+    level { 3 }
     salary_upper { 60_000 }
     salary_lower { 40_000 }
+    association :career_type, factory: :software_developer_type
   end
 
   factory :researcher, parent: :career do
     name { 'Computer Science Research Associate' }
-    description { 'A senior Role' }
+    description { 'A research role in computer science' }
+    level { 3 }
     salary_upper { 60_000 }
     salary_lower { 40_000 }
+    association :career_type, factory: :research_scientist_type
+  end
+
+  factory :data_scientist_career, parent: :career do
+    name { 'Junior Data Scientist' }
+    description { 'A Junior Role in data science' }
+    level { 1 }
+    salary_upper { 35_000 }
+    salary_lower { 25_000 }
+    association :career_type, factory: :data_scientist_type
+  end
+
+  factory :cybersecurity_career, parent: :career do
+    name { 'Junior Cybersecurity Engineer' }
+    description { 'A Junior Role in cybersecurity' }
+    level { 1 }
+    salary_upper { 32_000 }
+    salary_lower { 22_000 }
+    association :career_type, factory: :cybersecurity_type
   end
 end
