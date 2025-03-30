@@ -35,4 +35,6 @@ class User < ApplicationRecord
          :secure_validatable, :pwned_password
 
   enum role: { normal: 0, reporter: 1, product_owner: 2 }
+
+  has_many :mock_interviews
 end

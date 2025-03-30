@@ -55,4 +55,8 @@ Rails.application.routes.draw do
 
   resources :interview_questions, only: [:index, :new]
   get "next_interview_question" => "interview_questions#next"
+
+  resources :mock_interviews do
+    resources :mock_replies, only: [:create]
+  end
 end

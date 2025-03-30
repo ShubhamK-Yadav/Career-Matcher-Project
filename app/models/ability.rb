@@ -14,6 +14,8 @@ class Ability
     can %i[read search], Career
     can %i[read search], Industry
     can %i[read], InterviewQuestion
+    can %i[read create], MockInterview, user: user
+    can %i[create], MockReply
 
     if user.reporter?
       can [:read], Plan
@@ -34,5 +36,7 @@ class Ability
     can [:manage], CareerPromotion
     can [:manage], CareerAdjacency
     can [:manage], InterviewQuestion
+    can [:manage], MockInterview
+    can [:manage], MockReply
   end
 end
