@@ -59,4 +59,10 @@ Rails.application.routes.draw do
   resources :mock_interviews do
     resources :mock_replies, only: [:create]
   end
+  
+  scope :portfolios, controller: :portfolios  do
+    get :introduction
+    get :professional
+    get :industry_specific
+  end
 end
