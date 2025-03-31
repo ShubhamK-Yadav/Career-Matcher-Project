@@ -4,9 +4,10 @@
 class MockInterviewsController < ApplicationController
   before_action :set_mock_interview, only: %i[show destroy]
 
+  authorize_resource
+
   def index
-    @mock_interviews = current_user.mock_interviews
-    @mock_interviews = MockInterview.all if current_user.product_owner?
+    @mock_interviews = MockInterview.accessible_by(current_ability)
   end
 
   def show; end
