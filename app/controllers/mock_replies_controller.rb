@@ -11,9 +11,9 @@ class MockRepliesController < ApplicationController
     @mock_reply.user = current_user
 
     if @mock_reply.save
-      redirect_to mock_interviews_path, notice: 'Reply added!'
+      redirect_to @mock_interview, notice: 'Reply added.'
     else
-      redirect_to mock_interviews_path, alert: 'Error adding reply!'
+      redirect_to @mock_interview, alert: 'Error adding reply.'
     end
   end
 
