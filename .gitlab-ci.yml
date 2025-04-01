@@ -20,6 +20,7 @@ stages:
   - test
   - security
   - notifications
+  - code_review
 
 .except:
   rules:
@@ -292,4 +293,30 @@ discord_mr_open:
         --field "Target;$CI_MERGE_REQUEST_TARGET_BRANCH_NAME;true" \
         --field "Author;$GITLAB_USER_NAME;true" \
         --field "Commit Message;$CLEAN_COMMIT_MESSAGE;false" \
+        --field "Merge Request URL;$CI_PROJECT_URL/-/merge_requests/$CI_MERGE_REQUEST_IID;false"
+
+discord_mr_review:
+  extends: .discord_notification_template
+  stage: code_review
+  needs:
+    - discord_success
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_PIPELINE_STATUS == "success"
+      when: always
+  script:
+    - |
+      # Use the sanitize function to clean the merge request title
+      CLEAN_MR_TITLE=$(sanitize_message "$CI_MERGE_REQUEST_TITLE" 100)
+      # Also sanitize commit message if available
+      CLEAN_COMMIT_MESSAGE=$(sanitize_message "$CI_COMMIT_MESSAGE" 100)
+      
+      ./discord.sh \
+        --webhook-url="$DISCORD_WEBHOOK_URL" \
+        --title "✅ MR Ready for Review" \
+        --description "@everyone Merge request in **$CI_PROJECT_NAME** passed all checks and is ready for code review!" \
+        --color 5763719 \
+        --field "Title;$CLEAN_MR_TITLE;false" \
+        --field "Source;$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME;true" \
+        --field "Target;$CI_MERGE_REQUEST_TARGET_BRANCH_NAME;true" \
+        --field "Author;$GITLAB_USER_NAME;true" \
         --field "Merge Request URL;$CI_PROJECT_URL/-/merge_requests/$CI_MERGE_REQUEST_IID;false"
