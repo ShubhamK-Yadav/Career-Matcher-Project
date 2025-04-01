@@ -207,6 +207,9 @@ discord_success:
         exit 0
       fi
       
+      # Get latest commit message
+      COMMIT_MESSAGE=$(git log -1 --pretty=%B)
+      
       ./discord.sh \
         --webhook-url=$DISCORD_WEBHOOK_URL \
         --title "✅ Pipeline Succeeded" \
@@ -215,6 +218,7 @@ discord_success:
         --field "Branch;$CI_COMMIT_REF_NAME;true" \
         --field "Commit;$CI_COMMIT_SHORT_SHA;true" \
         --field "Author;$GITLAB_USER_NAME;true" \
+        --field "Commit Message;$COMMIT_MESSAGE;false" \
         --field "Pipeline URL;$CI_PIPELINE_URL;false" \
         --field "Commit URL;$CI_PROJECT_URL/-/commit/$CI_COMMIT_SHA;false" \
         --timestamp
@@ -232,6 +236,9 @@ discord_failure:
         exit 0
       fi
       
+      # Get latest commit message
+      COMMIT_MESSAGE=$(git log -1 --pretty=%B)
+
       # Shows which stage of Pipeline Failed
       FAILED_JOB="unknown"
       FAILURE_STAGE="unknown"
@@ -263,6 +270,7 @@ discord_failure:
         --field "Branch;$CI_COMMIT_REF_NAME;true" \
         --field "Commit;$CI_COMMIT_SHORT_SHA;true" \
         --field "Author;$GITLAB_USER_NAME;true" \
+        --field "Commit Message;$COMMIT_MESSAGE;false" \
         --field "Pipeline URL;$CI_PIPELINE_URL;false" \
         --field "Commit URL;$CI_PROJECT_URL/-/commit/$CI_COMMIT_SHA;false" \
         --timestamp
@@ -280,6 +288,9 @@ discord_mr_open:
         exit 0
       fi
       
+      # Get latest commit message
+      COMMIT_MESSAGE=$(git log -1 --pretty=%B)
+      
       ./discord.sh \
         --webhook-url=$DISCORD_WEBHOOK_URL \
         --title "🔄 New Merge Request" \
@@ -289,5 +300,6 @@ discord_mr_open:
         --field "Source;$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME;true" \
         --field "Target;$CI_MERGE_REQUEST_TARGET_BRANCH_NAME;true" \
         --field "Author;$GITLAB_USER_NAME;true" \
+        --field "Commit Message;$COMMIT_MESSAGE;false" \
         --field "Merge Request URL;$CI_PROJECT_URL/-/merge_requests/$CI_MERGE_REQUEST_IID;false" \
         --timestamp
