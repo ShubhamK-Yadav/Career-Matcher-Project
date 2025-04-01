@@ -277,7 +277,7 @@ discord_mr_open:
   stage: notifications
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-      when: always
+      when: on_success
   script:
     - |
       # Use the sanitize function to clean the merge request title
