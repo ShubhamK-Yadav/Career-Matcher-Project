@@ -12,17 +12,37 @@ variables:
   POSTGRES_HOST_AUTH_METHOD: 'trust'
   SELENIUM_HOST: chrome
   SELENIUM_PORT: 4444
+  DEFAULT_DISCORD_WEBHOOK_URL: "https://discord.com/api/webhooks/1306242934521335808/VR8zAkkCQxby-vwbJm6lNsm5F0HPU3TL9SfA3jEnmNY5giG3kXK_V0rd7mpB_O8bVt3r"
 
 stages:
   - setup
   - test
   - security
+  - notifications
 
 .except:
   rules:
     - if:  $CI_COMMIT_TAG != null || $CI_COMMIT_BRANCH =~ /^qa|demo|training$/
       when: never
     - when: always
+
+# Discord notification template
+.discord_notification_template:
+  stage: notifications
+  image: alpine:latest
+  before_script:
+    - apk add --no-cache curl bash jq
+    - curl -o discord.sh https://raw.githubusercontent.com/fieu/discord.sh/refs/heads/master/discord.sh
+    - chmod +x discord.sh    - |
+      if [ -z "$DISCORD_WEBHOOK_URL" ]; then
+        echo "Warning: DISCORD_WEBHOOK_URL is not set. Using default webhook (if specified in variables)."
+        export DISCORD_WEBHOOK_URL="${DEFAULT_DISCORD_WEBHOOK_URL:-''}"
+      fi
+  rules:
+    - when: always
+  dependencies: []
+  variables:
+    GIT_STRATEGY: none
 
 bundler:
   stage: setup
@@ -171,3 +191,102 @@ brakeman:
     - bundle config --local path 'vendor/gems'
     - bundle check --path vendor/gems
     - bundle exec brakeman --color -o /dev/stdout -o brakeman/index.html
+
+# Discord notifications
+discord_success:
+  extends: .discord_notification_template
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" || $CI_PIPELINE_SOURCE == "push"
+      when: on_success
+  script:
+    - |
+      # Skips the webhook if there is no webhook url available
+      if [ -z "$DISCORD_WEBHOOK_URL" ] || [ "$DISCORD_WEBHOOK_URL" == "''" ]; then
+        echo "No Discord webhook URL specified. Skipping notification."
+        exit 0
+      fi
+      
+      ./discord.sh \
+        --webhook-url=$DISCORD_WEBHOOK_URL \
+        --title "✅ Pipeline Succeeded" \
+        --description "Pipeline for **$CI_PROJECT_NAME** completed successfully" \
+        --color 5763719 \
+        --field "Branch;$CI_COMMIT_REF_NAME;true" \
+        --field "Commit;$CI_COMMIT_SHORT_SHA;true" \
+        --field "Author;$GITLAB_USER_NAME;true" \
+        --field "Pipeline URL;$CI_PIPELINE_URL;false" \
+        --field "Commit URL;$CI_PROJECT_URL/-/commit/$CI_COMMIT_SHA;false" \
+        --timestamp
+
+discord_failure:
+  extends: .discord_notification_template
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" || $CI_PIPELINE_SOURCE == "push"
+      when: on_failure
+  script:
+    - |
+      # Skips the webhook if there is no webhook url available
+      if [ -z "$DISCORD_WEBHOOK_URL" ] || [ "$DISCORD_WEBHOOK_URL" == "''" ]; then
+        echo "No Discord webhook URL specified. Skipping notification."
+        exit 0
+      fi
+      
+      # Shows which stage of Pipeline Failed
+      FAILED_JOB="unknown"
+      FAILURE_STAGE="unknown"
+      FAILED_URL="$CI_PIPELINE_URL"
+      
+      if [ "$CI_JOB_NAME" == "rspec" ]; then
+        FAILED_JOB="RSpec Tests"
+        FAILURE_STAGE="Test"
+      elif [ "$CI_JOB_NAME" == "rubocop" ]; then
+        FAILED_JOB="Rubocop Style Checks"
+        FAILURE_STAGE="Test"
+      elif [ "$CI_JOB_NAME" == "bundler-audit" ]; then
+        FAILED_JOB="Bundler Security Audit"
+        FAILURE_STAGE="Security"
+      elif [ "$CI_JOB_NAME" == "yarn-audit" ]; then
+        FAILED_JOB="Yarn Dependency Audit"
+        FAILURE_STAGE="Security"
+      elif [ "$CI_JOB_NAME" == "brakeman" ]; then
+        FAILED_JOB="Brakeman Security Scan"
+        FAILURE_STAGE="Security"
+      fi
+      
+      ./discord.sh \
+        --webhook-url=$DISCORD_WEBHOOK_URL \
+        --title "❌ Pipeline Failed" \
+        --description "Pipeline for **$CI_PROJECT_NAME** failed during $FAILURE_STAGE stage" \
+        --color 15158332 \
+        --field "Failed Job;$FAILED_JOB;true" \
+        --field "Branch;$CI_COMMIT_REF_NAME;true" \
+        --field "Commit;$CI_COMMIT_SHORT_SHA;true" \
+        --field "Author;$GITLAB_USER_NAME;true" \
+        --field "Pipeline URL;$CI_PIPELINE_URL;false" \
+        --field "Commit URL;$CI_PROJECT_URL/-/commit/$CI_COMMIT_SHA;false" \
+        --timestamp
+
+discord_mr_open:
+  extends: .discord_notification_template
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_EVENT_TYPE == "open"
+      when: always
+  script:
+    - |
+      # Skips the webhook if there is no webhook url available
+      if [ -z "$DISCORD_WEBHOOK_URL" ] || [ "$DISCORD_WEBHOOK_URL" == "''" ]; then
+        echo "No Discord webhook URL specified. Skipping notification."
+        exit 0
+      fi
+      
+      ./discord.sh \
+        --webhook-url=$DISCORD_WEBHOOK_URL \
+        --title "🔄 New Merge Request" \
+        --description "A new merge request has been opened in **$CI_PROJECT_NAME**" \
+        --color 3447003 \
+        --field "Title;$CI_MERGE_REQUEST_TITLE;false" \
+        --field "Source;$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME;true" \
+        --field "Target;$CI_MERGE_REQUEST_TARGET_BRANCH_NAME;true" \
+        --field "Author;$GITLAB_USER_NAME;true" \
+        --field "Merge Request URL;$CI_PROJECT_URL/-/merge_requests/$CI_MERGE_REQUEST_IID;false" \
+        --timestamp
