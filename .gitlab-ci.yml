@@ -276,7 +276,7 @@ discord_mr_open:
   extends: .discord_notification_template
   stage: notifications
   rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_EVENT_TYPE == "open"
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
       when: always
   script:
     - |
