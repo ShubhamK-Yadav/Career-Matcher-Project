@@ -16,7 +16,7 @@ class CareersController < ApplicationController
   def search # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
     @careers = Career.all
     if params[:search][:name].present?
-      @careers = @careers.where('name ILIKE ?',
+      @careers = @careers.where('careers.name ILIKE ?',
                                 "%#{Career.sanitize_sql_like(params[:search][:name])}%")
     end
     if params[:search][:industry_id].present?
@@ -44,7 +44,12 @@ class CareersController < ApplicationController
   end
 
   # GET /careers/1/edit
-  def edit; end
+  def edit
+    @career_promotion = CareerPromotion.new
+    @career_adjacent = CareerAdjacency.new
+    @successor_careers = Career.where.not(id: @career.id)
+    @adjacent_careers = Career.where.not(id: @career.id)
+  end
 
   # POST /careers
   def create
@@ -81,6 +86,6 @@ class CareersController < ApplicationController
 
   # Only allow a list of trusted parameters through.
   def career_params
-    params.require(:career).permit(:name, :description, :industry_id, :salary_upper, :salary_lower)
+    params.require(:career).permit(:name, :description, :career_type_id, :level, :salary_upper, :salary_lower)
   end
 end

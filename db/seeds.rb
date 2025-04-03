@@ -61,10 +61,35 @@ career_types_objs = CareerType.create!([
   { title: 'Network Engineer', description: 'Roles focused on network design and administration' },
   { title: 'Data Engineer', description: 'Roles focused on data management and engineering' },
   { title: 'Data Analyst', description: 'Roles focused on data analysis and reporting' },
-  { title: "Computer Forensic Analyst", description: "Roles focused on digital forensics and cybercrime investigation" }
+  { title: "Computer Forensic Analyst", description: "Roles focused on digital forensics and cybercrime investigation" },
+  { title: "Site Reliability Engineer", description: "Roles focused on site reliability and system performance" }
 ])
 
 career_type_maps = career_types_objs.map { |career_type| [career_type.title, career_type] }.to_h
+adjacent_careers = { 'Cybersecurity Engineer' => ['Software Engineer', 'Business Consultant', 'DevOps Engineer', 'Network Engineer'],
+  'Business Consultant' => ['Project Manager', 'Business Analyst', 'Systems Architect', 'Data Analyst'],
+  'Software Engineer' => ['Cybersecurity Engineer', 'Business Consultant', 'DevOps Engineer', 'Network Engineer'],
+  'Data Scientist' => ['Data Engineer', 'Data Analyst', 'Research Scientist', 'Business Analyst'],
+  'Project Manager' => ['Business Consultant', 'Business Analyst', 'Systems Architect', 'Data Analyst'],
+  'Electrical and Electronics Engineer' => ['Mechanical Engineer', 'Civil Engineer', 'Systems Architect', 'Network Engineer', 'Software Engineer'],
+  'Computer Forensic Analyst' => ['Cybersecurity Engineer', 'Data Scientist', 'Data Analyst', 'Software Engineer', 'Network Engineer'],
+  'University Professor' => ['Research Scientist', 'Secondary School Teacher'],
+  'Civil Engineer' => ['Software Engineer', 'Mechanical Engineer'],
+  'Systems Architect' => ['Software Engineer', 'Business Consultant', 'DevOps Engineer', 'Network Engineer', 'Site Reliability Engineer'],
+  'Site Reliability Engineer' => ['Software Engineer', 'Business Consultant', 'DevOps Engineer', 'Network Engineer', 'Systems Architect'],
+  }
+
+adjacent_career_maps = []
+adjacent_careers.each do |career_title, adjacent_titles|
+  career = career_type_maps[career_title]
+  adjacent_titles.each do |adjacent_title|
+    adjacent = career_type_maps[adjacent_title]
+    adjacent_maps = CareerAdjacency.create!(career_type: career, adjacent: adjacent)
+    adjacent_career_maps << adjacent_maps
+  end
+end
+
+
 industry_career_maps = {
   'Recruiter' => ['Healthcare', 'Finance & Banking', 'Government', 'Education', 'Technology', 'Research', 'Manufacturing', 'Retail', 'Hospitality', 'Media & Entertainment', 'Transportation', 'Energy & Utilities', 'Telecommunications', 'Real Estate', 'Nonprofit', 'Other'],
   'Software Engineer' => ['Healthcare', 'Finance & Banking', 'Government', 'Education', 'Technology', 'Manufacturing', 'Retail', 'Hospitality', 'Media & Entertainment', 'Transportation', 'Energy & Utilities', 'Telecommunications', 'Real Estate', 'Nonprofit', 'Other'],
@@ -84,7 +109,8 @@ industry_career_maps = {
   'Network Engineer' => ['Healthcare', 'Finance & Banking', 'Government', 'Technology', 'Manufacturing', 'Retail', 'Hospitality', 'Media & Entertainment', 'Transportation', 'Energy & Utilities', 'Telecommunications', 'Real Estate', 'Nonprofit', 'Other'],
   'Data Engineer' => ['Healthcare', 'Finance & Banking', 'Government', 'Technology', 'Research', 'Manufacturing', 'Retail', 'Hospitality', 'Media & Entertainment', 'Transportation', 'Energy & Utilities', 'Telecommunications', 'Real Estate', 'Nonprofit', 'Other'],
   'Data Analyst' => ['Healthcare', 'Finance & Banking', 'Government', 'Technology', 'Research', 'Manufacturing', 'Retail', 'Hospitality', 'Media & Entertainment', 'Transportation', 'Energy & Utilities', 'Telecommunications', 'Real Estate', 'Nonprofit', 'Other'],
-  'Computer Forensic Analyst' => ['Healthcare', 'Finance & Banking', 'Government', 'Technology', 'Research', 'Manufacturing', 'Retail', 'Hospitality', 'Media & Entertainment', 'Transportation', 'Energy & Utilities', 'Telecommunications', 'Real Estate', 'Nonprofit', 'Other']
+  'Computer Forensic Analyst' => ['Healthcare', 'Finance & Banking', 'Government', 'Technology', 'Research', 'Manufacturing', 'Retail', 'Hospitality', 'Media & Entertainment', 'Transportation', 'Energy & Utilities', 'Telecommunications', 'Real Estate', 'Nonprofit', 'Other'],
+  'Site Reliability Engineer' => ['Healthcare', 'Finance & Banking', 'Government', 'Technology', 'Manufacturing', 'Retail', 'Hospitality', 'Media & Entertainment', 'Transportation', 'Energy & Utilities', 'Telecommunications', 'Real Estate', 'Nonprofit', 'Other']
 }
 
 all_industries = industry_career_maps.values.flatten.uniq
@@ -95,7 +121,7 @@ categories = {"Apprentice" => {level: 1, minimum_salary: 15000, maximum_salary: 
 
 careers = []
 career_type_map = {}
-
+career_promotions = []
 career_type_maps.each do |career_type_title, career_type|
   categories.each do |category, data|
     career = Career.create!(
@@ -106,6 +132,13 @@ career_type_maps.each do |career_type_title, career_type|
       level: data[:level],
       career_type: career_type
     )
+    if (data[:level] > 1 and careers.last) then
+      promotion = CareerPromotion.create!(
+        successor: career,
+        career: careers.last,
+      )
+      career_promotions << promotion
+    end
     careers << career
     career_type_map[career_type_title] ||= []
     career_type_map[career_type_title] << career
@@ -279,8 +312,6 @@ Interest.create!(name: 'AH', email: "ah@sheffield.ac.uk", country: "GB", plan: p
 Interest.create!(name: 'AA', email: "aa@sheffield.ac.uk", country: "GB", plan: plans[0], created_at: last_week, journey: journey.drop(2))
 Interest.create!(name: 'CC', email: "cc@sheffield.ac.uk", country: "US", plan: plans[1], created_at: last_six_months, journey: journey.drop(3))
 Interest.create!(name: 'ZZ', email: "zz@sheffield.ac.uk", country: "BD", plan: plans[2], created_at: last_twelve_months, journey: journey.drop(4))
-
-
 
 
 InterviewQuestion.create!(content: "How do you approach debugging a complex issue in a program?", field: "", answer: "answer 1")

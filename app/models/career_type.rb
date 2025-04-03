@@ -14,5 +14,8 @@ class CareerType < ApplicationRecord
   has_many :careers
   has_many :industry_careers, dependent: :destroy
   has_many :industries, through: :industry_careers
+  has_many :career_adjacencies, foreign_key: :career_type_id, dependent: :destroy
+  has_many :career_types, through: :career_adjacencies, source: :adjacent
+  
   validates :title, presence: true, uniqueness: true
 end

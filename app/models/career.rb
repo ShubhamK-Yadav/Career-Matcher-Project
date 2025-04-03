@@ -27,7 +27,9 @@ class Career < ApplicationRecord
   belongs_to :career_type
 
   # Industry association - using the join table
-  has_many :industry_career, dependent: :destroy
+  # Has many industry_careers through career_type
+  has_many :industry_careers, through: :career_type, source: :industry_careers
+  has_many :industries, through: :industry_careers, source: :industry
 
   # SFIA Skills association
   has_many :career_sfia_skills, dependent: :destroy
@@ -37,8 +39,37 @@ class Career < ApplicationRecord
   has_many :career_qualifications, dependent: :destroy
   has_many :qualifications, through: :career_qualifications
 
+  has_many :career_promotions, foreign_key: :career_id, class_name: 'CareerPromotion', dependent: :destroy
+  has_many :successors, through: :career_promotions, source: :successor
+
+  has_many :reverse_career_promotions, foreign_key: :successor_id, class_name: 'CareerPromotion'
+  has_many :predecessors, through: :reverse_career_promotions, source: :career
+
+  # Write career_adjacenies, through career -> career_type -> career_adjacencies -> career_types -> careers
+  has_many :career_adjacencies, through: :career_type
+  has_many :adjacent_career_types, through: :career_adjacencies, source: :adjacent
+  has_many :adjacent_careers, through: :adjacent_career_types, source: :careers
+
+
   validates :name, :description, :salary_lower, :salary_upper, presence: true
   validates :salary_upper, comparison: { greater_than: :salary_lower }
+
+  # Custom Ransack sorters
+  ransacker :average_salary do
+    Arel.sql('(salary_lower + salary_upper) / 2')
+  end
+
+  ransacker :career_type_title do
+    Arel.sql('career_types.title')
+  end
+
+  ransacker :industry_names do
+    Arel.sql("string_agg(industries.name, ', ' ORDER BY industries.name)")
+  end
+
+  def get_similiar_level_adjacent_careers
+    adjacent_careers.select { |career| career.level == level }
+  end
 
   def self.ransackable_attributes(_auth_object = nil)
     %w[created_at description id name career_type salary_lower salary_upper updated_at lower_name]
@@ -51,6 +82,7 @@ class Career < ApplicationRecord
       .select(:id))
   }
 
+  # These are included to prevent N+1 queries, and make searching easier, although the json agg moves away from Rails conventions
   scope :with_industries, lambda {
     joins(career_type: { industry_careers: :industry })
   }
@@ -69,6 +101,6 @@ class Career < ApplicationRecord
   end
 
   ransacker :lower_name do
-    Arel.sql('LOWER(name)')
+    Arel.sql('LOWER(careers.name)')
   end
 end

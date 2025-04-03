@@ -23,7 +23,7 @@
 #
 #  fk_rails_...  (career_type_id => career_types.id)
 #
-FactoryBot.define do
+FactoryBot.define do # rubocop:disable Metrics/BlockLength
   factory :career do
     name { 'Junior Software Engineer' }
     description { 'A Junior Role in software engineering' }
@@ -45,6 +45,15 @@ FactoryBot.define do
     end
   end
 
+  factory :mid_level_devops, parent: :career do
+    name { 'Mid Level DevOps Engineer' }
+    description { 'A Mid Level Role in DevOps' }
+    salary_upper { 40_000 }
+    salary_lower { 30_000 }
+    level { 2 }
+    association :career_type, factory: :devops_type
+  end
+
   factory :mid_level_career, parent: :career do
     name { 'Mid Level Software Engineer' }
     description { 'A Mid Level Role in software engineering' }
@@ -63,6 +72,15 @@ FactoryBot.define do
     association :career_type, factory: :software_developer_type
   end
 
+  factory :head_of_engineering, parent: :career do
+    name { 'Head of Engineering' }
+    description { 'A Senior Leadership Role in Engineering' }
+    level { 5 }
+    salary_upper { 100_000 }
+    salary_lower { 80_000 }
+    association :career_type, factory: :department_manager_type
+  end
+
   factory :researcher, parent: :career do
     name { 'Computer Science Research Associate' }
     description { 'A research role in computer science' }
@@ -70,6 +88,15 @@ FactoryBot.define do
     salary_upper { 60_000 }
     salary_lower { 40_000 }
     association :career_type, factory: :research_scientist_type
+  end
+
+  factory :junior_site_reliability_engineer, parent: :career do
+    name { 'Junior Site Reliability Engineer' }
+    description { 'A Junior Role in Site Reliability Engineering' }
+    level { 1 }
+    salary_upper { 35_000 }
+    salary_lower { 25_000 }
+    association :career_type, factory: :site_reliability_engineer_type
   end
 
   factory :data_scientist_career, parent: :career do
@@ -88,5 +115,18 @@ FactoryBot.define do
     salary_upper { 32_000 }
     salary_lower { 22_000 }
     association :career_type, factory: :cybersecurity_type
+  end
+
+  factory :career_with_successor, parent: :career do
+    name { 'Lead Software Engineer' }
+    description { 'A Senior Role in software engineering' }
+    level { 4 }
+    salary_upper { 80_000 }
+    salary_lower { 60_000 }
+    association :career_type, factory: :software_developer_type
+    after(:create) do |career|
+      successor = create(:career, career_type: career.career_type)
+      create(:career_promotion, career: career, successor: successor)
+    end
   end
 end

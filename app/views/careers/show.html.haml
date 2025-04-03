@@ -17,3 +17,31 @@
         - if can?(:manage, Career)
           = link_to 'Edit', edit_career_path(@career), class: 'btn btn-link'
         = link_to 'Back', careers_path, class: 'btn btn-link ms-auto'
+
+    %h2.pt-4 More information
+    %h3.py-1 Successors
+    - if @career.successors.exists?
+      %p Check out successors below
+      - @career.successors.each do |successor|
+        %p
+        = link_to successor.name.to_s, career_path(successor), class: 'link-info link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover'
+    - else
+      No successors
+
+    %h3.py-1 Predecessors
+    - if @career.predecessors.exists?
+      %p Check out predecessors below
+      - @career.predecessors.each do |predecessor|
+        %p
+        = link_to predecessor.name.to_s, career_path(predecessor), class: 'link-info link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover'
+    - else
+      No predecessors
+    
+    %h3.py-1 Adjacents
+    - if !@career.get_similiar_level_adjacent_careers.empty?
+      %p Check out adjacents below
+      - @career.get_similiar_level_adjacent_careers.each do |adjacent|
+        %p
+        = link_to adjacent.name.to_s, career_path(adjacent), class: 'link-info link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover'
+    - else
+      No adjacents
