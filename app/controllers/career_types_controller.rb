@@ -1,0 +1,50 @@
+class CareerTypesController < ApplicationController
+  before_action :set_career_type, only: [:show, :edit, :update, :destroy]
+  authorize_resource
+
+  def index
+    @career_types = CareerType.includes(:industries).all
+  end
+
+  def show
+  end
+
+  def new
+    @career_type = CareerType.new
+  end
+
+  def edit
+  end
+
+  def create
+    @career_type = CareerType.new(career_type_params)
+
+    if @career_type.save
+      redirect_to @career_type, notice: 'Career type was successfully created.'
+    else
+      render :new, status: :unprocessable_entity
+    end
+  end
+
+  def update
+    if @career_type.update(career_type_params)
+      redirect_to @career_type, notice: 'Career type was successfully updated.'
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
+  def destroy
+    @career_type.destroy
+    redirect_to career_types_url, notice: 'Career type was successfully destroyed.'
+  end
+
+  private
+    def set_career_type
+      @career_type = CareerType.includes(:career_adjacencies, career_adjacencies: :adjacent).find(params[:id])
+    end
+
+    def career_type_params
+      params.require(:career_type).permit(:title, :description, industry_ids: [], adjacent_career_type_ids: [])
+    end
+end

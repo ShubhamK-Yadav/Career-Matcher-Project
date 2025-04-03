@@ -75,6 +75,11 @@
                 = link_to users_path, class: 'active nav-link' do
                   %i.bi-person-fill
                   Users
+            - if can?(:manage, CareerType)
+              .nav-item
+                = link_to career_types_path, class: 'active nav-link' do
+                  %i.bi-briefcase-fill
+                  Career Types
             .nav-item.dropdown
               - if user_signed_in?
                 = link_to current_user.email, '#', class: 'nav-link dropdown-toggle', role: 'button', data: { bs_toggle: 'dropdown' }, aria: { expanded: 'false' }

@@ -1,0 +1,23 @@
+%h1 CareerTypes
+%p#notice= notice
+
+%p
+  %strong Title:
+  = @career_type.title
+
+%p
+  %strong Description:
+  = @career_type.description
+
+%p
+  %strong Industries:
+  = @career_type.industries.map(&:name).join(", ")
+
+%p
+  %strong Adjacent Careers:
+  - @career_type.adjacent_career_types.each do |career_type|
+    = link_to career_type.title, career_type_path(career_type)
+
+
+= link_to 'Edit', edit_career_type_path(@career_type), class: 'btn btn-warning'
+= link_to 'Back', career_types_path, class: 'btn btn-secondary'

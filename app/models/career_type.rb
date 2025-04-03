@@ -18,4 +18,13 @@ class CareerType < ApplicationRecord
   has_many :career_types, through: :career_adjacencies, source: :adjacent
   
   validates :title, presence: true, uniqueness: true
+
+  def adjacent_career_types
+    CareerType.where(id: career_adjacencies.pluck(:adjacent_id))
+  end
+
+  scope :adjacent_to, -> {
+    includes(:career_adjacencies)
+      .includes(career_adjacencies: :adjacent)
+  } 
 end

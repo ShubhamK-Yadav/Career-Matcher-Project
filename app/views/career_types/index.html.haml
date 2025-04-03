@@ -1,0 +1,23 @@
+%h1 Career Types
+
+- if can?(:manage, CareerType)
+  = link_to 'New Career Type', new_career_type_path, class: 'btn btn-primary mb-3'
+
+%table.table
+  %thead
+    %tr
+      %th Title
+      %th Description
+      %th Industries
+      %th Actions
+  %tbody
+    - @career_types.each do |career_type|
+      %tr
+        %td= career_type.title
+        %td= career_type.description
+        %td= career_type.industries.map(&:name).join(", ")
+        %td
+          = link_to 'Show', career_type, class: 'btn btn-sm btn-info'
+          - if can?(:manage, CareerType)
+            = link_to 'Edit', edit_career_type_path(career_type), class: 'btn btn-sm btn-warning'
+            = link_to 'Destroy', career_type, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-sm btn-danger'

@@ -86,7 +86,7 @@ class Career < ApplicationRecord
   scope :with_industries, lambda {
     joins(career_type: { industry_careers: :industry })
   }
-
+  
   scope :regroup_industries, lambda {
     select('careers.*, json_agg(DISTINCT industries) AS industries')
       .group(:id)

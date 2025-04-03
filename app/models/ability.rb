@@ -34,5 +34,6 @@ class Ability
     can [:manage], CareerPromotion
     can [:manage], CareerAdjacency
     can [:manage], InterviewQuestion
+    can [:manage], CareerType
   end
 end

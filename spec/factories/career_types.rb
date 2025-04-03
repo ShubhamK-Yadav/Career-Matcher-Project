@@ -12,8 +12,8 @@
 #
 FactoryBot.define do
   factory :career_type do
-    title { 'Career Type' }
-    description { 'Description for career type' }
+    sequence(:title) { |n| "Career Type #{n}" }
+    sequence(:description) { |n| "Description for career type #{n}" }
   end
 
   # Career types based on seed data
@@ -22,11 +22,11 @@ FactoryBot.define do
     description { 'A software engineer designs, develops, and maintains software applications' }
     after(:create) do |career_type|
       industries = [
-        Industry.find_or_create_by!(name: 'Technology'),
-        Industry.find_or_create_by!(name: 'Finance & Banking'),
-        Industry.find_or_create_by!(name: 'Healthcare'),
-        Industry.find_or_create_by!(name: 'Education'),
-        Industry.find_or_create_by!(name: 'Government')
+        create(:technology_industry),
+        create(:finance_industry),
+        create(:healthcare_industry),
+        create(:education_industry),
+        create(:government_industry)
       ]
       industries.each do |industry|
         create(:industry_career, career_type: career_type, industry: industry)

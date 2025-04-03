@@ -3,9 +3,9 @@ class CreateCareerAdjacencies < ActiveRecord::Migration[7.0]
     create_table :career_adjacencies do |t|
       t.references :career_type, null: false, foreign_key: { to_table: :career_types }
       t.references :adjacent, null: false, foreign_key: { to_table: :career_types }
-
-      t.index :adjacent_id
-      t.index :career_type_id
+      t.timestamps
     end
+
+    add_index :career_adjacencies, [:career_type_id, :adjacent_id], unique: true
   end
 end

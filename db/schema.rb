@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_03_24_182441) do
+ActiveRecord::Schema[7.0].define(version: 2025_04_03_204319) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -20,6 +20,25 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_24_182441) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["question_id"], name: "index_answers_on_question_id"
+  end
+
+  create_table "career_adjacencies", force: :cascade do |t|
+    t.bigint "career_type_id", null: false
+    t.bigint "adjacent_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["adjacent_id"], name: "index_career_adjacencies_on_adjacent_id"
+    t.index ["career_type_id", "adjacent_id"], name: "index_career_adjacencies_on_career_type_id_and_adjacent_id", unique: true
+    t.index ["career_type_id"], name: "index_career_adjacencies_on_career_type_id"
+  end
+
+  create_table "career_promotions", force: :cascade do |t|
+    t.bigint "career_id", null: false
+    t.bigint "successor_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["career_id"], name: "index_career_promotions_on_career_id"
+    t.index ["successor_id"], name: "index_career_promotions_on_successor_id"
   end
 
   create_table "career_qualifications", id: false, force: :cascade do |t|
@@ -46,24 +65,6 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_24_182441) do
     t.string "title"
     t.text "description"
     t.index ["title"], name: "index_career_types_on_title", unique: true
-  end
-
-  create_table "career_adjacencies", force: :cascade do |t|
-    t.bigint "career_type_id", null: false
-    t.bigint "adjacent_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["adjacent_id"], name: "index_career_adjacencies_on_adjacent_id"
-    t.index ["career_type_id"], name: "index_career_adjacencies_on_career_type_id"
-  end
-
-  create_table "career_promotions", force: :cascade do |t|
-    t.bigint "career_id", null: false
-    t.bigint "successor_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["career_id"], name: "index_career_promotions_on_career_id"
-    t.index ["successor_id"], name: "index_career_promotions_on_successor_id"
   end
 
   create_table "careers", force: :cascade do |t|
@@ -230,10 +231,10 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_24_182441) do
   end
 
   add_foreign_key "answers", "questions"
-  add_foreign_key "careers", "career_types"
   add_foreign_key "career_adjacencies", "career_types"
   add_foreign_key "career_adjacencies", "career_types", column: "adjacent_id"
   add_foreign_key "career_promotions", "careers"
   add_foreign_key "career_promotions", "careers", column: "successor_id"
+  add_foreign_key "careers", "career_types"
   add_foreign_key "interests", "plans"
 end
