@@ -11,10 +11,11 @@
 #  index_career_types_on_title  (title) UNIQUE
 #
 class CareerType < ApplicationRecord
-  has_many :careers
-  has_many :industry_careers, dependent: :destroy
+  has_many :careers, dependent: :destroy
+  has_many :industry_careers, dependent: :delete_all
   has_many :industries, through: :industry_careers
   has_many :career_adjacencies, foreign_key: :career_type_id, dependent: :destroy
+  has_many :reverse_career_adjacencies, foreign_key: :adjacent_id, class_name: 'CareerAdjacency', dependent: :destroy
   has_many :career_types, through: :career_adjacencies, source: :adjacent
   
   validates :title, presence: true, uniqueness: true

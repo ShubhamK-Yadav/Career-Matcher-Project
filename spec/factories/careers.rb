@@ -125,8 +125,14 @@ FactoryBot.define do # rubocop:disable Metrics/BlockLength
     salary_lower { 60_000 }
     association :career_type, factory: :software_developer_type
     after(:create) do |career|
-      successor = create(:career, career_type: career.career_type)
-      create(:career_promotion, career: career, successor: successor)
+      successor = Career.find_or_create_by(name: 'Head of Engineering') do |c|
+        c.description = 'A Senior Leadership Role in Engineering'
+        c.level = 5
+        c.salary_upper = 100_000
+        c.salary_lower = 80_000
+        c.career_type = create(:department_manager_type)
+      end
+      CareerPromotion.find_or_create_by(career: career, successor: successor)
     end
   end
 end

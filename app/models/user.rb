@@ -19,11 +19,13 @@
 #  role                   :integer          default("normal")
 #  sign_in_count          :integer          default(0), not null
 #  unlock_token           :string
+#  career_id              :bigint
 #  created_at             :datetime         not null
 #  updated_at             :datetime         not null
 #
 # Indexes
 #
+#  index_users_on_career_id             (career_id)
 #  index_users_on_email                 (email) UNIQUE
 #  index_users_on_reset_password_token  (reset_password_token) UNIQUE
 #
@@ -35,4 +37,6 @@ class User < ApplicationRecord
          :secure_validatable, :pwned_password
 
   enum role: { normal: 0, reporter: 1, product_owner: 2 }
+
+  belongs_to :career, optional: true
 end

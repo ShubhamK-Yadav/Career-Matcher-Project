@@ -24,4 +24,9 @@ FactoryBot.define do
     career_type { nil }
     adjacent_career_type { nil }
   end
+
+  factory :devops_software_engineer_adjacency, parent: :career_adjacency do
+    career_type { create(:devops_type) }
+    adjacent_career_type { create(:software_developer_type) }
+  end
 end

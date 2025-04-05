@@ -28,8 +28,8 @@ class Career < ApplicationRecord
 
   # Industry association - using the join table
   # Has many industry_careers through career_type
-  has_many :industry_careers, through: :career_type, source: :industry_careers
-  has_many :industries, through: :industry_careers, source: :industry
+  has_many :industry_careers, through: :career_type
+  has_many :industries, through: :industry_careers
 
   # SFIA Skills association
   has_many :career_sfia_skills, dependent: :destroy
@@ -51,7 +51,9 @@ class Career < ApplicationRecord
   has_many :adjacent_careers, through: :adjacent_career_types, source: :careers
 
 
-  validates :name, :description, :salary_lower, :salary_upper, presence: true
+  validates :name, presence: true, uniqueness: true
+  validates :description, presence: true
+  validates :salary_lower, :salary_upper, presence: true
   validates :salary_upper, comparison: { greater_than: :salary_lower }
 
   # Custom Ransack sorters

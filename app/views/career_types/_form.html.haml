@@ -35,16 +35,13 @@
             - career_type.career_adjacencies.each do |adjacency|
               %li.list-group-item.d-flex.justify-content-between.align-items-center
                 = adjacency.adjacent.title
-                = link_to 'Remove', career_type_career_adjacency_path(career_type, adjacency), 
-                  method: :delete, 
-                  data: { turbo_method: :delete, turbo_confirm: 'Are you sure?' },
-                  class: 'btn btn-sm btn-danger'
+                = link_to 'Remove'
         - else
           %p.text-muted No adjacent career types selected
 
         .mt-3
           %h6.card-title Add Adjacent Career Types
-          %select.form-select{name: 'career_type[adjacent_career_type_ids][]', multiple: true, size: 5}
+          %select.form-select{name: 'career_type[adjacent_career_type_ids][]', multiple: false, size: 1}
             - CareerType.where.not(id: career_type.id).each do |ct|
               %option{value: ct.id}= ct.title
 
