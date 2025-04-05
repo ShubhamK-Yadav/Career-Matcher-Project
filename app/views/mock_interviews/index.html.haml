@@ -1,0 +1,11 @@
+%h2.mb-4 My Mock Interviews
+= button_to "Create New Mock Interview", mock_interviews_path, method: :post, class: "btn btn-primary mb-3"
+
+- if @mock_interviews.any?
+  %ul.list-group
+    - @mock_interviews.each do |interview|
+      %li.list-group-item
+        = link_to interview.question, mock_interview_path(interview)
+        %span.badge.bg-primary.rounded-pill Replies: #{interview.mock_replies.count}
+- else
+  %p.text-muted No mock interviews yet.
