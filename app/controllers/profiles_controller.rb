@@ -18,13 +18,16 @@ class ProfilesController < ApplicationController
 
   def edit_skills
     @sfia_skills = SfiaSkill.order(:title)
+    @sfia_levels = (1..7).map { |level| [ "Level #{level}", level ] }
+    @user.user_sfia_skills.build if @user.user_sfia_skills.empty?
   end
 
   def update_skills
-    if @user.update(skills_params)
+    if @user.update(user_skills_params)
       redirect_to profile_path, notice: 'Profile updated successfully!'
     else
       @sfia_skills = SfiaSkill.order(:title)
+      @sfia_levels = (1..7).map { |level| [ "Level #{level}", level ] }
       render :edit, status: :unprocessable_entity
     end
   end
@@ -54,7 +57,7 @@ class ProfilesController < ApplicationController
     params.require(:user).permit(:current_password, :password, :password_confirmation)
   end
 
-  def skills_params
-    params.require(:user).permit(sfia_skill_ids: [])
+  def user_skills_params
+    params.require(:user).permit(user_sfia_skills_attributes: [:id, :sfia_skill_id, :sfia_level, :_destroy])
   end
 end

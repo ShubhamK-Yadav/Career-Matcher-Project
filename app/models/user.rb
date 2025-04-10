@@ -41,4 +41,6 @@ class User < ApplicationRecord
 
   has_many :user_sfia_skills, dependent: :destroy
   has_many :sfia_skills, through: :user_sfia_skills
+  
+  accepts_nested_attributes_for :user_sfia_skills, allow_destroy: true
 end

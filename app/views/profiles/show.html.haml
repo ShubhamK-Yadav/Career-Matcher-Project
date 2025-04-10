@@ -1,8 +1,8 @@
 .row.justify-content-center
   .col-sm-8.col-lg-6
     .card.shadow-lg
-      .card-header.bg-primary.text-white.text-center
-        %h2.mb-0= @user.name.presence || "Your Profile"
+      .card-header
+        %h2.mb-0= "Your Profile"
 
       .card-body
         %dl.row.mb-4
@@ -15,20 +15,19 @@
           %dt.col-md-4.text-muted Bio:
           %dd.col-md-8= @user.bio.presence || "No bio yet"
 
-        - if @user.sfia_skills.any?
+        - if @user.user_sfia_skills.any?
           %h5.mt-3 Skills:
           %ul.list-group.mb-0
-            - @user.sfia_skills.each do |skill|
+            - @user.user_sfia_skills.each do |skill|
               %li.list-group-item
-                %strong= skill.acronym
-                = " – #{skill.title}"
+                = " #{skill.sfia_skill.title} (Level #{skill.sfia_level})"
         - else
           %p.text-muted.mt-3 No SFIA skills added yet.
 
       - if current_user.user_sfia_skills.any?
-        = link_to "Edit Skills", edit_skills_profile_path, class: "btn btn-outline-info"
+        = link_to "Edit Skills", edit_skills_profile_path, class: 'btn btn-outline-secondary ms-1 btn-sm'
       - else
-        = link_to "Add Skills", edit_skills_profile_path, class: "btn btn-primary"
+        = link_to "Add Skills", edit_skills_profile_path, class: 'btn btn-outline-secondary ms-1 btn-sm'
       
       = link_to "Change Password", edit_password_profile_path, class: 'btn btn-outline-secondary ms-1 btn-sm'
-      = link_to "Edit Profile", edit_profile_path, class: 'btn btn-outline-secondary ms-1 btn-sm'
+      = link_to "Edit Profile", edit_profile_path, class: 'btn btn-outline-primary ms-1 btn-sm'
