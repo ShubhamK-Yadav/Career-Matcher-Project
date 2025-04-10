@@ -31,6 +31,6 @@ class Job < ApplicationRecord
   has_many :job_sfia_skills, dependent: :destroy
   has_many :sfia_skills, through: :job_sfia_skills
 
-  delegate :career_type, to: :career # optional now
+  delegate :career_type, to: :career
 end
 

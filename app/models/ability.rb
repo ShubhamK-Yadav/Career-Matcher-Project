@@ -39,5 +39,6 @@ class Ability
     can [:manage], InterviewQuestion
     can [:manage], SfiaSkill
     can [:manage], Job
+    can [:read, :update], :profile
   end
 end

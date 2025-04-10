@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_03_28_144800) do
+ActiveRecord::Schema[7.0].define(version: 2025_04_07_193806) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -236,6 +236,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_28_144800) do
     t.bigint "sfia_skill_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "sfia_level"
     t.index ["sfia_skill_id"], name: "index_user_sfia_skills_on_sfia_skill_id"
     t.index ["user_id", "sfia_skill_id"], name: "index_user_sfia_skills_on_user_id_and_sfia_skill_id", unique: true
     t.index ["user_id"], name: "index_user_sfia_skills_on_user_id"

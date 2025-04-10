@@ -5,6 +5,7 @@
 # Table name: user_sfia_skills
 #
 #  id            :bigint           not null, primary key
+#  sfia_level    :integer
 #  created_at    :datetime         not null
 #  updated_at    :datetime         not null
 #  sfia_skill_id :bigint           not null

@@ -55,8 +55,6 @@ last_week = current_datetime - 1.weeks
 last_six_months = current_datetime - 6.months
 last_twelve_months = current_datetime - 12.months + 1.day
 
-
-
 journey = ["landing_page|home", "landing_page|home","reviews|index","landing_page|pricing","questions|index","landing_page|pricing"]
 
 career_types_objs = CareerType.create!([
@@ -312,9 +310,11 @@ skill_keywords = {
 
 # Assign skills to careers based on their career_type title
 careers.each do |career|
+  # grab relevant keywords from the skill_keywords hash using the career's type
   keywords = skill_keywords[career.career_type.title] || []
   next if keywords.blank?
 
+  # get a list of SfiaSkill where either the title or acronym contains at least one of the keywords
   matching_skills = SfiaSkill.all.select do |skill|
     keywords.any? { |k| skill.title.parameterize.include?(k) || skill.acronym.parameterize.include?(k) }
   end
