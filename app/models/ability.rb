@@ -15,7 +15,7 @@ class Ability
     can %i[read search], Industry
     can %i[read], InterviewQuestion
 
-    can %i[read update], :profile if user.normal?
+    can %i[read update], :profile
     can [:read], Job if user.normal?
 
     if user.reporter?
