@@ -55,7 +55,12 @@ Rails.application.routes.draw do
   resources :interview_questions, only: [:index, :new]
   get "next_interview_question" => "interview_questions#next"
 
-  resource :profile, only: [:show, :edit, :update]
+  resource :profile, only: [:show, :edit, :update] do
+    get :edit_skills
+    patch :update_skills
+    get :edit_password
+    patch :update_password
+  end
   
   resources :sfia_skills
   resources :jobs

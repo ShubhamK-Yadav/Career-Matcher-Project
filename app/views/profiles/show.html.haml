@@ -25,9 +25,10 @@
         - else
           %p.text-muted.mt-3 No SFIA skills added yet.
 
+      - if current_user.user_sfia_skills.any?
+        = link_to "Edit Skills", edit_skills_profile_path, class: "btn btn-outline-info"
+      - else
+        = link_to "Add Skills", edit_skills_profile_path, class: "btn btn-primary"
+      
+      = link_to "Change Password", edit_password_profile_path, class: 'btn btn-outline-secondary ms-1 btn-sm'
       = link_to "Edit Profile", edit_profile_path, class: 'btn btn-outline-secondary ms-1 btn-sm'
-      .card-footer.d-flex.justify-content-between
-        - if current_user.user_sfia_skills.any?
-          = link_to "Edit Skills", edit_profile_path, class: "btn btn-outline-info"
-        - else
-          = link_to "Add Skills", edit_profile_path, class: "btn btn-primary"

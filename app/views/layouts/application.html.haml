@@ -84,17 +84,17 @@
               .nav-item
                 = link_to jobs_path, class: 'nav-link' do
                   %i.bi-briefcase.me-1
-                  Jobs
-            - if current_user && can?(:read, :profile)
-              .nav-item
-                = link_to profile_path, class: 'nav-link' do
-                  %i.bi-person-circle
-                  Profile
+                  Jobs                
             .nav-item.dropdown
               - if user_signed_in?
                 = link_to current_user.email, '#', class: 'nav-link dropdown-toggle', role: 'button', data: { bs_toggle: 'dropdown' }, aria: { expanded: 'false' }
                 %nav.dropdown-menu.dropdown-menu-md-end
-                  = link_to 'Log out', destroy_user_session_path, class: 'dropdown-item', method: :delete
+                  %li
+                    = link_to profile_path, class: 'dropdown-item' do
+                      %i.bi-person-circle
+                      Profile
+                  %li
+                    = link_to 'Log out', destroy_user_session_path, class: 'dropdown-item', method: :delete
               - else
                 = link_to 'Log in', new_user_session_path, class: 'nav-link'
 
