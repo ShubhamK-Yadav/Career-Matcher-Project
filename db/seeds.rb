@@ -338,14 +338,12 @@ careers.each_with_index do |career, i|
   industry = Industry.find_by(name: industry_name)
   next unless industry
 
-  title = "#{['Junior', 'Mid-Level', 'Senior'].sample} #{career_type_title} – #{industry.name}"
+  seniority = ['Junior', 'Mid-Level', 'Senior'].sample
+  title = "#{seniority} #{career_type_title} – #{industry.name}"
 
-  # Get skills associated with the career (via join table)
   career_skills = career.sfia_skills.to_a
   selected_skills = career_skills.sample([4, career_skills.size].max)
-
-  # If no skills found (fallback)
-  selected_skills = sfia_skills.sample(4) if selected_skills.empty?
+  selected_skills = SfiaSkill.all.sample(4) if selected_skills.empty?
 
   description = <<~TEXT
     We're seeking a #{career_type_title.downcase} in the #{industry.name.downcase} sector.
@@ -361,7 +359,16 @@ careers.each_with_index do |career, i|
     industry: industry
   )
 
-  job.sfia_skills << selected_skills
+  selected_skills.each do |skill|
+    level = CareerSfiaSkill.find_by(career: career, sfia_skill: skill)&.sfia_level
+    level ||= case seniority
+              when 'Junior' then rand(1..3)
+              when 'Mid-Level' then rand(3..5)
+              when 'Senior' then rand(5..7)
+              end
+
+    JobSfiaSkill.create!(job: job, sfia_skill: skill, sfia_level: level)
+  end
 end
 
 

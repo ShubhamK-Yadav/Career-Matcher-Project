@@ -23,7 +23,7 @@
     = submit_tag 'Search', class: 'btn btn-primary'
     = link_to 'Reset', jobs_path, class: 'btn btn-outline-secondary ms-2'
 
-- if can? :create, Job
+- if can?(:manage, Job)
   = link_to 'New Job', new_job_path, class: 'btn btn-primary mb-3'
 
 - if @jobs.any?
@@ -41,10 +41,11 @@
           %td= job.industry.name
           %td= job.career_type&.title || "N/A"
           %td
-            = link_to 'Show', job_path(job), class: 'btn btn-sm btn-secondary me-1'
-            - if can? :edit, job
-              = link_to 'Edit', edit_job_path(job), class: 'btn btn-sm btn-warning me-1'
-              = link_to 'Delete', job_path(job), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-sm btn-danger'
+            .btn-toolbar.mx-auto.justify-content-center
+              = link_to 'Show', job_path(job), class: 'btn btn-outline-secondary btn-sm'
+              - if can?(:manage, Job)
+                = link_to 'Edit', edit_job_path(job), class: 'btn btn-outline-secondary ms-1 btn-sm'
+                = link_to 'Delete', job_path(job), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'
 - else
   %p.text-muted No jobs found.
 
