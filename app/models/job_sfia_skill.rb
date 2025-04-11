@@ -23,4 +23,6 @@
 class JobSfiaSkill < ApplicationRecord
   belongs_to :job
   belongs_to :sfia_skill
+
+  validates :job_id, uniqueness: { scope: :sfia_skill_id }
 end

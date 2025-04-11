@@ -54,6 +54,22 @@ class JobsController < ApplicationController
         render :edit, status: :unprocessable_entity
       end
     end
+
+    def edit_skills
+      @sfia_skills = SfiaSkill.order(:title)
+      @sfia_levels = (1..7).map { |level| [ "Level #{level}", level ] }
+      @job.job_sfia_skills.build if @job.job_sfia_skills.empty?
+    end
+
+    def update_skills
+      if @job.update(job_skills_params)
+        redirect_to job_path, notice: 'Skills updated successfully!'
+      else
+        @sfia_skills = SfiaSkill.order(:title)
+        @sfia_levels = (1..7).map { |level| [ "Level #{level}", level ] }
+        render :edit, status: :unprocessable_entity
+      end
+    end
   
     def destroy
       @job.destroy
@@ -70,10 +86,23 @@ class JobsController < ApplicationController
       @industries = Industry.order(:name)
       @career_types = CareerType.order(:title)
       @sfia_skills = SfiaSkill.order(:title)
+      @sfia_levels = (1..7).map { |level| ["Level #{level}", level] }
+    
+      @job.job_sfia_skills.build if @job.job_sfia_skills.empty?
     end
   
     def job_params
-      params.require(:job).permit(:title, :description, :industry_id, :career_type_id, sfia_skill_ids: [])
+      params.require(:job).permit(
+        :title,
+        :description,
+        :industry_id,
+        :career_type_id,
+        job_sfia_skills_attributes: [:id, :sfia_skill_id, :sfia_level, :_destroy]
+      )
+    end
+
+    def job_skills_params
+      params.require(:job).permit(job_sfia_skills_attributes: [:id, :sfia_skill_id, :sfia_level, :_destroy])
     end
   end
   
