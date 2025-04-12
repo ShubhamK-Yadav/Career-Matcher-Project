@@ -50,10 +50,14 @@ class Career < ApplicationRecord
   has_many :adjacent_career_types, through: :career_adjacencies, source: :adjacent
   has_many :adjacent_careers, through: :adjacent_career_types, source: :careers
 
-
   validates :name, presence: true, uniqueness: true
   validates :description, presence: true
   validates :salary_lower, :salary_upper, presence: true
+
+  has_many :bookmarks, dependent: :destroy
+  has_many :bookmarked_by_users, through: :bookmarks, source: :user
+
+  validates :name, :description, :salary_lower, :salary_upper, presence: true
   validates :salary_upper, comparison: { greater_than: :salary_lower }
 
   # Custom Ransack sorters

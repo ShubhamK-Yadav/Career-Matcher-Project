@@ -47,18 +47,42 @@
               = link_to share_path, class: 'active nav-link' do
                 %i.bi-share
                 Share
-            .nav-item
-              = link_to careers_path, class: 'active nav-link' do
-                %i.bi-search
-                Careers
-            .nav-item
-              = link_to industries_path, class: 'active nav-link' do
-                %i.bi-search
-                Industries
+            .nav-item.dropdown
+              %button.btn.dropdown-toggle{"aria-expanded" => "false", "data-bs-toggle" => "dropdown"}
+                %i.bi-briefcase-fill
+                Career
+              %ul.dropdown-menu
+                = link_to careers_path, class: 'active nav-link' do
+                  %i.bi-search
+                    Search Careers
+                = link_to industries_path, class: 'active nav-link' do
+                  %i.bi-search
+                    Search Industries
+                = link_to bookmarks_path, class: 'active nav-link' do
+                  %i.bi-bookmark-fill
+                    Bookmarks
             .nav-item
               = link_to interview_questions_path, class: 'active nav-link' do
                 %i.bi-search
                 Interview Questions
+            .nav-item
+              = link_to mock_interviews_path, class: 'active nav-link' do
+                %i.bi-search
+                Mock Interviews
+            .nav-item.dropdown
+              %button.btn.py-8.px-0.dropdown-toggle{"aria-expanded" => "false", "data-bs-toggle" => "dropdown"}
+                %i.bi-journal
+                Portfolio
+              %ul.dropdown-menu
+                = link_to introduction_path, class: 'active nav-link' do
+                  %i.bi-journal-text
+                  Introduction to Portfolio
+                = link_to professional_path, class: 'active nav-link' do
+                  %i.bi-journal-text
+                  Professional Portfolio
+                = link_to industry_specific_path, class: 'active nav-link' do
+                  %i.bi-journal-text
+                  Industry Specific
           %nav.navbar-nav.ms-auto
             - if can?(:index, :report)
               .nav-item

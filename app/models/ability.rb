@@ -13,7 +13,10 @@ class Ability
     can :share, :feature
     can %i[read search], Career
     can %i[read search], Industry
+    can %i[read create destroy], Bookmark, user: user
     can %i[read], InterviewQuestion
+    can %i[read create], MockInterview, user: user
+    can %i[create], MockReply
 
     if user.reporter?
       can [:read], Plan
@@ -35,5 +38,7 @@ class Ability
     can [:manage], CareerAdjacency
     can [:manage], InterviewQuestion
     can [:manage], CareerType
+    can [:manage], MockInterview
+    can [:manage], MockReply
   end
 end

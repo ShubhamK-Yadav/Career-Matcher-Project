@@ -7,10 +7,7 @@ class InterviewQuestionsController < ApplicationController
   # index displays the questions
   def index
     @user = current_user
-    if session[:current_interview_question].nil?
-      puts session[:current_interview_question]
-      session[:current_interview_question] = pick_random_question('')
-    end
+    session[:current_interview_question] = pick_random_question('') if session[:current_interview_question].nil?
     @question = session[:current_interview_question]
     @show = params[:toggle] == 'true'
   end

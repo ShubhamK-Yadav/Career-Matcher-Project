@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_04_03_204319) do
+ActiveRecord::Schema[7.0].define(version: 2025_03_30_192402) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -20,6 +20,15 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_03_204319) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["question_id"], name: "index_answers_on_question_id"
+  end
+
+  create_table "bookmarks", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "career_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["career_id"], name: "index_bookmarks_on_career_id"
+    t.index ["user_id"], name: "index_bookmarks_on_user_id"
   end
 
   create_table "career_adjacencies", force: :cascade do |t|
@@ -149,6 +158,24 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_03_204319) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "mock_interviews", force: :cascade do |t|
+    t.string "question"
+    t.bigint "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_mock_interviews_on_user_id"
+  end
+
+  create_table "mock_replies", force: :cascade do |t|
+    t.text "content"
+    t.bigint "mock_interview_id", null: false
+    t.bigint "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["mock_interview_id"], name: "index_mock_replies_on_mock_interview_id"
+    t.index ["user_id"], name: "index_mock_replies_on_user_id"
+  end
+
   create_table "plans", force: :cascade do |t|
     t.string "name"
     t.integer "cost_per_month"
@@ -233,8 +260,13 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_03_204319) do
   add_foreign_key "answers", "questions"
   add_foreign_key "career_adjacencies", "career_types"
   add_foreign_key "career_adjacencies", "career_types", column: "adjacent_id"
+  add_foreign_key "bookmarks", "careers"
+  add_foreign_key "bookmarks", "users"
   add_foreign_key "career_promotions", "careers"
   add_foreign_key "career_promotions", "careers", column: "successor_id"
   add_foreign_key "careers", "career_types"
   add_foreign_key "interests", "plans"
+  add_foreign_key "mock_interviews", "users"
+  add_foreign_key "mock_replies", "mock_interviews"
+  add_foreign_key "mock_replies", "users"
 end
