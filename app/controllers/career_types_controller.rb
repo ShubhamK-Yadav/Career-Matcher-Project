@@ -3,7 +3,7 @@ class CareerTypesController < ApplicationController
   authorize_resource
 
   def index
-    @career_types = CareerType.includes(:industries).all
+    @career_types = CareerType.includes(:industries).page(params[:page]).per_page(10).decorate
   end
 
   def show
@@ -27,7 +27,8 @@ class CareerTypesController < ApplicationController
   end
 
   def update
-    if @career_type.update(career_type_params)
+    if @career_type.update(career_type_params.except(:adjacent_career_type_ids))
+      update_career_adjacencies
       redirect_to @career_type, notice: 'Career type was successfully updated.'
     else
       render :edit, status: :unprocessable_entity
@@ -46,5 +47,18 @@ class CareerTypesController < ApplicationController
 
     def career_type_params
       params.require(:career_type).permit(:title, :description, industry_ids: [], adjacent_career_type_ids: [])
+    end
+
+    def update_career_adjacencies
+      return unless params[:career_type][:adjacent_career_type_ids]
+
+      # Remove existing adjacencies that are not in the params[:career_type][:adjacent_career_type_ids]
+      @career_type.career_adjacencies.where.not(adjacent_id: params[:career_type][:adjacent_career_type_ids]).destroy_all
+      
+      adjacency_ids = params[:career_type][:adjacent_career_type_ids].reject(&:blank?)
+      # Create new adjacencies
+      adjacency_ids.each do |adjacent_id|
+        @career_type.career_adjacencies.create(adjacent_id: adjacent_id)
+      end
     end
 end

@@ -11,13 +11,8 @@
       %th Industries
       %th Actions
   %tbody
-    - @career_types.each do |career_type|
-      %tr
-        %td= career_type.title
-        %td= career_type.description
-        %td= career_type.industries.map(&:name).join(", ")
-        %td
-          = link_to 'Show', career_type, class: 'btn btn-sm btn-info'
-          - if can?(:manage, CareerType)
-            = link_to 'Edit', edit_career_type_path(career_type), class: 'btn btn-sm btn-warning'
-            = link_to 'Destroy', career_type, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-sm btn-danger'
+    - if @career_types.blank?
+      = no_record_tr(5, 'No career types found')
+    - else
+      = render partial: 'career_type', collection: @career_types        
+  = will_paginate @career_types
