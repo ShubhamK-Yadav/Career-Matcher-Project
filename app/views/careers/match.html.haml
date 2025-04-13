@@ -1,0 +1,17 @@
+.row.justify-content-center
+  .col-sm-8.col-lg-6
+    .card
+      .card-header
+        %h4.mb-0 Career Matches Based on Your Skills
+
+      .card-body
+        - if @matched_careers.any?
+          %ul.list-group
+            - @matched_careers.each do |career|
+              %li.list-group-item
+                = link_to career.name, career_path(career)
+                %small.text-muted
+                  = " (#{career.sfia_skills.count} required skills)"
+        - else
+          %p.text-muted
+            You don’t fully match any careers yet. Try adding more skills to your profile.

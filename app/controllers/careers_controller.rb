@@ -77,6 +77,10 @@ class CareersController < ApplicationController
     redirect_to careers_url, notice: 'Career was successfully destroyed.', status: :see_other
   end
 
+  def match 
+    @matched_careers = CareerMatcher.new(current_user).matched_careers
+  end
+
   private
 
   # Use callbacks to share common setup or constraints between actions.
