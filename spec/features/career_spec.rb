@@ -16,7 +16,6 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
 
   context 'As a normal user' do # rubocop:disable Metrics/BlockLength
     let!(:normal_user) { FactoryBot.create(:normal_user) }
-<<<<<<< HEAD
     let!(:software_developer_type) { FactoryBot.create(:software_developer_type) }
     let!(:research_scientist_type) { FactoryBot.create(:research_scientist_type) }
     let!(:devops_engineer_type) { FactoryBot.create(:devops_engineer_type) }
@@ -27,20 +26,6 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     let!(:career_with_successor) { FactoryBot.create(:career_with_successor, career_type: software_developer_type) }
     let!(:devops_career) { FactoryBot.create(:mid_level_devops, career_type: devops_engineer_type) }
     let!(:devops_software_adjacency) { FactoryBot.create(:devops_software_engineer_adjacency, career_type: devops_engineer_type, adjacent: software_developer_type) }
-=======
-    let!(:product_owner) { FactoryBot.create(:owner) }
-    let!(:software_engineering_industry) { FactoryBot.create(:software_engineering_industry) }
-    let!(:researcher_industry) { FactoryBot.create(:researcher_industry) }
-
-    let!(:career) { FactoryBot.create(:career, industry: software_engineering_industry) }
-    let!(:mid_level_career) { FactoryBot.create(:mid_level_career, industry: software_engineering_industry) }
-    let!(:senior_career) { FactoryBot.create(:senior_career, industry: software_engineering_industry) }
-    let!(:researcher) { FactoryBot.create(:researcher, industry: researcher_industry) }
-    let!(:special_career) { FactoryBot.create(:senior_career, name: 'Researcher') }
-
-    let!(:career_with_successor) { FactoryBot.create(:career_with_successor) }
-    let!(:career_with_adjacent) { FactoryBot.create(:career_with_adjacent) }
->>>>>>> 0418c28b88ca8081bc709c51ef9efb8e553f3300
 
     before do
       login_as normal_user
