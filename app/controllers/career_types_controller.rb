@@ -29,7 +29,7 @@ class CareerTypesController < ApplicationController
   def update
     if @career_type.update(career_type_params.except(:adjacent_career_type_ids))
       update_career_adjacencies
-      redirect_to @career_type, notice: 'Career type was successfully updated.'
+      redirect_to edit_career_type_path(@career_type), notice: 'Career type was successfully updated.'
     else
       render :edit, status: :unprocessable_entity
     end
@@ -38,6 +38,8 @@ class CareerTypesController < ApplicationController
   def destroy
     @career_type.destroy
     redirect_to career_types_url, notice: 'Career type was successfully destroyed.'
+  rescue ActiveRecord::RecordNotFound
+    redirect_to career_types_url, alert: 'Career type not found.', status: :see_other
   end
 
   private
@@ -51,14 +53,13 @@ class CareerTypesController < ApplicationController
 
     def update_career_adjacencies
       return unless params[:career_type][:adjacent_career_type_ids]
-
-      # Remove existing adjacencies that are not in the params[:career_type][:adjacent_career_type_ids]
-      @career_type.career_adjacencies.where.not(adjacent_id: params[:career_type][:adjacent_career_type_ids]).destroy_all
+            
+      # Get the new adjacency ID from the dropdown
+      new_adjacency_id = params[:career_type][:adjacent_career_type_ids].reject(&:blank?).first
       
-      adjacency_ids = params[:career_type][:adjacent_career_type_ids].reject(&:blank?)
-      # Create new adjacencies
-      adjacency_ids.each do |adjacent_id|
-        @career_type.career_adjacencies.create(adjacent_id: adjacent_id)
+      # Only create new adjacency if it doesn't already exist
+      if new_adjacency_id && !@career_type.career_adjacencies.exists?(adjacent_id: new_adjacency_id)
+        @career_type.career_adjacencies.create(adjacent_id: new_adjacency_id)
       end
     end
 end

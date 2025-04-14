@@ -66,7 +66,9 @@ Rails.application.routes.draw do
   resources :interview_questions, only: [:index, :new]
   get "next_interview_question" => "interview_questions#next"
 
-  resources :career_types, only: [:index, :new, :create, :edit, :update, :destroy]
+  resources :career_types, only: [:index, :new, :create, :edit, :update, :destroy] do
+    resources :career_adjacencies, only: [:create, :destroy]
+  end
   resources :mock_interviews do
     resources :mock_replies, only: [:create]
   end
