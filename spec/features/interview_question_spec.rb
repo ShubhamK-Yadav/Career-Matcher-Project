@@ -17,20 +17,21 @@ RSpec.context 'As any user' do # rubocop:disable Metrics/BlockLength
     InterviewQuestion.delete_all
   end
 
-  specify 'I can access individual interview questions' do
+  specify 'I can access interview questions fields page' do
     visit '/'
 
     expect(InterviewQuestion.all.count).not_to eq 0
 
     click_on 'Interview Questions'
 
-    expect(page).to have_content(interview_question1.content).or have_content interview_question2.content
+    expect(page).to have_content(InterviewQuestion.all_fields[0])
   end
 
   specify 'I can only view answers after clicking the show answer button' do
     visit '/'
 
     click_on 'Interview Questions'
+    click_on 'Start'
 
     expect(page).to_not have_content(interview_question1.answer)
     expect(page).to_not have_content interview_question2.answer
@@ -44,6 +45,7 @@ RSpec.context 'As any user' do # rubocop:disable Metrics/BlockLength
     visit '/'
 
     click_on 'Interview Questions'
+    click_on 'Start'
     click_on 'Show Example Answer'
 
     expect(page).to have_button 'Next Question'

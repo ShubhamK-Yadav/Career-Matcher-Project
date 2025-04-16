@@ -2,32 +2,33 @@
 
 # Interest Controller
 class InterviewQuestionsController < ApplicationController
-  # before_action :authenticate_user!
+  before_action :authenticate_user!, :init
 
   # index displays the questions
   def index
-    @user = current_user
-    if session[:current_interview_question].nil?
-      puts session[:current_interview_question]
-      session[:current_interview_question] = pick_random_question('')
-    end
+    @fields = InterviewQuestion.all_fields
+  end
+
+  def show
     @question = session[:current_interview_question]
     @show = params[:toggle] == 'true'
   end
 
   def next
-    session[:current_interview_question] = pick_random_question('')
-    redirect_to interview_questions_path
+    session[:current_interview_question] =
+      InterviewQuestion.random_question_in_field(session[:current_interview_question_field])
+    redirect_to interview_question_show_path(field: params[:field])
   end
 
-  def new
-    @question = InterviewQuestion.new
+  def start
+    session[:current_interview_question_field] = params[:field]
+    redirect_to interview_question_next_path(field: params[:field])
   end
 
   private
 
-  def pick_random_question(field)
-    InterviewQuestion.random_question_in_field(field)
+  def init
+    session[:current_interview_question_field] = '' if session[:current_interview_question_field].nil?
   end
 
   # Only allow a list of trusted parameters through.

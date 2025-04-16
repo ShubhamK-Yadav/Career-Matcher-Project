@@ -50,8 +50,16 @@ Rails.application.routes.draw do
     post :search, on: :collection
   end
 
-  resources :interview_questions, only: [:index, :new]
-  get "next_interview_question" => "interview_questions#next"
+  get 'interview_questions', to: 'interview_questions#index'
+  
+  get 'interview_questions/show', to: 'interview_questions#show', as: 'interview_question_show'
+  get 'interview_questions/next', to: 'interview_questions#next', as: 'interview_question_next'
+  get 'interview_questions/start', to: 'interview_questions#start', as: 'interview_questions_start'
+  
+  get 'guides', to: 'guides#index'
+
+  get 'guides_pre_interview', to: 'guides#guides_pre_interview'
+  get 'guides_in_interview', to: 'guides#guides_in_interview'
 
   resource :profile, only: [:show, :edit, :update]
   
