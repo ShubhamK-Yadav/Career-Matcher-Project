@@ -77,9 +77,10 @@ class CareersController < ApplicationController
     redirect_to careers_url, notice: 'Career was successfully destroyed.', status: :see_other
   end
 
-  def match 
-    @matched_careers = CareerMatcher.new(current_user).matched_careers
-  end
+  def match
+  matcher = CareerMatcher.new(current_user)
+  @matches = matcher.ranked_matches(min_percent: 40)
+end
 
   private
 

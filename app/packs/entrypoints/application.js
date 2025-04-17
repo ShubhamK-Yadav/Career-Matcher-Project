@@ -6,4 +6,5 @@ Rails.start();
 
 document.addEventListener("DOMContentLoaded", () => {
   setupAddSkillButton();
+  console.log("setupAddSkillButton() loaded and ready!");
 });
