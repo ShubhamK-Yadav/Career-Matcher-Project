@@ -1,0 +1,51 @@
+%h2.mb-4 Career Skills
+
+.card.mb-4
+  .card-header.bg-light
+    %h5.mb-0 Current Career Skill Breakdown
+  .card-body
+    - if current_user.current_career.present?
+      %p.text-success
+        %strong Adequate Skills:
+      %p
+        - if @current_career_match.matched_skills.any?
+          - @current_career_match.matched_skills.each do |ms|
+            %span.badge.bg-success.me-1= "#{ms.sfia_skill.title} (L#{ms.sfia_level})"
+        - else
+          %span.text-muted None yet.
+
+      %p.text-danger.mt-3
+        %strong Skills To Improve On:
+      %p
+        - if @current_career_match.missing_skills.any?
+          - @current_career_match.missing_skills.each do |ms|
+            %span.badge.bg-danger.me-1= "#{ms.sfia_skill.title} (L#{ms.sfia_level})"
+        - else
+          %span.text-muted None — you're fully qualified!
+    - else
+      %p.text-muted No current career chosen.
+
+.card
+  .card-header.bg-light
+    %h5.mb-0 Career Goal Skill Breakdown
+  .card-body
+    - if current_user.career_goal.present?
+      %p.text-success
+        %strong Adequate Skills:
+      %p
+        - if @career_goal_match.matched_skills.any?
+          - @career_goal_match.matched_skills.each do |ms|
+            %span.badge.bg-success.me-1= "#{ms.sfia_skill.title} (L#{ms.sfia_level})"
+        - else
+          %span.text-muted None yet.
+
+      %p.text-danger.mt-3
+        %strong Skills To Improve On:
+      %p
+        - if @career_goal_match.missing_skills.any?
+          - @career_goal_match.missing_skills.each do |ms|
+            %span.badge.bg-danger.me-1= "#{ms.sfia_skill.title} (L#{ms.sfia_level})"
+        - else
+          %span.text-muted None — you're fully qualified!
+    - else
+      %p.text-muted No career goal chosen.

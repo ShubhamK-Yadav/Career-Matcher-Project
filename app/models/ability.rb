@@ -11,15 +11,18 @@ class Ability
     can %i[read new create like dislike], Review, archived: false
     can %i[new create], Interest
     can :share, :feature
-    can %i[read search match], Career
-    can %i[read search], Industry
-    can %i[read create destroy], Bookmark, user: user
-    can %i[read], InterviewQuestion
-    can %i[read create], MockInterview, user: user
-    can %i[create], MockReply
 
-    can %i[read update], :profile
-    can [:read], Job if user.normal?
+    if user.normal?
+      can %i[read search match], Career
+      can %i[read search], Industry
+      can %i[read create destroy], Bookmark, user: user
+      can %i[read], InterviewQuestion
+      can %i[read create], MockInterview, user: user
+      can %i[create], MockReply
+      can %i[read update], :profile
+      can [:read], Job
+      can [:career_skills], User
+    end
 
     if user.reporter?
       can [:read], Plan

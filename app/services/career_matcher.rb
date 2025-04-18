@@ -16,8 +16,6 @@ class CareerMatcher
            .sort_by { |match| -match.match_percent }
   end
 
-  private
-
   def calculate_match(career)
     required_skills = career.career_sfia_skills
     return nil if required_skills.empty?

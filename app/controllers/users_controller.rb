@@ -59,6 +59,15 @@ class UsersController < ApplicationController
     render :index
   end
 
+  def career_skills
+    matcher = CareerMatcher.new(current_user)
+
+    @current_career_match = matcher.calculate_match(current_user.current_career)
+    @career_goal_match = matcher.calculate_match(current_user.career_goal)
+    
+    render :career_skills
+  end
+
   private
 
   # Use callbacks to share common setup or constraints between actions.

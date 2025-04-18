@@ -61,6 +61,9 @@
                 = link_to bookmarks_path, class: 'active nav-link' do
                   %i.bi-bookmark-fill
                     Bookmarks
+                = link_to career_skills_path, class: 'active nav-link' do
+                  %i.bi-bar-chart-steps
+                    Career Skills
             - if current_user && can?(:read, Job)
               .nav-item
                 = link_to jobs_path, class: 'active nav-link' do
