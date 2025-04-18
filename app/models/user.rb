@@ -19,13 +19,11 @@
 #  role                   :integer          default("normal")
 #  sign_in_count          :integer          default(0), not null
 #  unlock_token           :string
-#  career_id              :bigint
 #  created_at             :datetime         not null
 #  updated_at             :datetime         not null
 #
 # Indexes
 #
-#  index_users_on_career_id             (career_id)
 #  index_users_on_email                 (email) UNIQUE
 #  index_users_on_reset_password_token  (reset_password_token) UNIQUE
 #
@@ -43,4 +41,6 @@ class User < ApplicationRecord
   has_many :mock_interviews
   has_many :bookmarks, dependent: :destroy
   has_many :bookmarked_careers, through: :bookmarks, source: :career
+  has_many :user_qualifications, dependent: :destroy
+  has_many :qualifications, through: :user_qualifications
 end

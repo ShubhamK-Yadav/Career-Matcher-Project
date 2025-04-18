@@ -67,9 +67,10 @@ career_types_objs = CareerType.create!([
 ])
 
 career_type_maps = career_types_objs.map { |career_type| [career_type.title, career_type] }.to_h
-adjacent_careers = { 'Cybersecurity Engineer' => ['Software Engineer', 'Business Consultant', 'DevOps Engineer', 'Network Engineer'],
+adjacent_careers = { 
+  'Cybersecurity Engineer' => ['Software Engineer', 'Business Consultant', 'DevOps Engineer', 'Network Engineer'],
   'Business Consultant' => ['Project Manager', 'Business Analyst', 'Systems Architect', 'Data Analyst'],
-  'Software Engineer' => ['Cybersecurity Engineer', 'Business Consultant', 'DevOps Engineer', 'Network Engineer'],
+  'Software Engineer' => ['Cybersecurity Engineer', 'DevOps Engineer', 'Network Engineer'],
   'Data Scientist' => ['Data Engineer', 'Data Analyst', 'Research Scientist', 'Business Analyst'],
   'Project Manager' => ['Business Consultant', 'Business Analyst', 'Systems Architect', 'Data Analyst'],
   'Electrical and Electronics Engineer' => ['Mechanical Engineer', 'Civil Engineer', 'Systems Architect', 'Network Engineer', 'Software Engineer'],
@@ -77,8 +78,8 @@ adjacent_careers = { 'Cybersecurity Engineer' => ['Software Engineer', 'Business
   'University Professor' => ['Research Scientist', 'Secondary School Teacher'],
   'Civil Engineer' => ['Software Engineer', 'Mechanical Engineer'],
   'Systems Architect' => ['Software Engineer', 'Business Consultant', 'DevOps Engineer', 'Network Engineer', 'Site Reliability Engineer'],
-  'Site Reliability Engineer' => ['Software Engineer', 'Business Consultant', 'DevOps Engineer', 'Network Engineer', 'Systems Architect'],
-  }
+  'Site Reliability Engineer' => ['Software Engineer', 'DevOps Engineer', 'Network Engineer', 'Systems Architect']
+}
 
 adjacent_career_maps = []
 adjacent_careers.each do |career_title, adjacent_titles|
@@ -251,14 +252,14 @@ sfia_skills = SfiaSkill.create!([
   { title: 'Performance management', acronym: 'PEMT', description: 'Improving organisational performance by developing the performance of individuals and workgroups to meet agreed objectives with measurable results.', link: 'https://sfia-online.org/en/sfia-9/skills/performance-management' },
   { title: 'Portfolio management', acronym: 'POMG', description: 'Developing and applying a management framework to define and deliver a portfolio of programmes, projects and/or ongoing services.', link: 'https://sfia-online.org/en/sfia-9/skills/portfolio-management' },
   { title: 'Portfolio, programme and project support', acronym: 'PROF', description: 'Providing support and guidance on portfolio, programme and project management processes, procedures, tools and techniques.', link: 'https://sfia-online.org/en/sfia-9/skills/portfolio-programme-and-project-support' },
-  { title: 'Problem management', acronym: 'PBMG', description: 'Managing the lifecycle of all problems that have occurred or could occur in delivering a service.', link: 'https://sfia-online.org/en/sfia-9/skills/problem-management' },
+  { title: 'Problem management', acronym: 'PBMG', description: 'Managing the lifecycle of all problems that have occurred or could occur in delivering a service.', link: 'https://sfia-online.org/en/sfia-9/skills/problem-management' },
   { title: 'Process testing', acronym: 'PRTS', description: 'Assessing documented and undocumented process flows within a product, system or service against business needs through investigation and testing.', link: 'https://sfia-online.org/en/sfia-9/skills/process-testing' },
   { title: 'Product management', acronym: 'PROD', description: 'Managing and developing products or services throughout their full lifecycle, from inception through growth, maturity, and decline, to retirement.', link: 'https://sfia-online.org/en/sfia-9/skills/product-management' },
   { title: 'Professional development', acronym: 'PDSV', description: 'Facilitating the professional development of individuals in line with their career goals and organisational requirements.', link: 'https://sfia-online.org/en/sfia-9/skills/professional-development' },
   { title: 'Programme management', acronym: 'PGMG', description: 'Identifying, planning and coordinating a set of related projects and activities in support of specific business strategies and objectives.', link: 'https://sfia-online.org/en/sfia-9/skills/programme-management' },
   { title: 'Programming/software development', acronym: 'PROG', description: 'Developing software components to deliver value to stakeholders.', link: 'https://sfia-online.org/en/sfia-9/skills/programming-software-development' },
   { title: 'Project management', acronym: 'PRMG', description: 'Delivering agreed project outcomes by aligning appropriate management techniques, collaboration, leadership and governance to specific project and organisational contexts.', link: 'https://sfia-online.org/en/sfia-9/skills/project-management' },
-  { title: 'Quality assurance', acronym: 'QUAS', description: 'Assuring, through ongoing and periodic assessments and reviews, that the organisation’s quality objectives are being met.', link: 'https://sfia-online.org/en/sfia-9/skills/quality-assurance' },
+  { title: 'Quality assurance', acronym: 'QUAS', description: 'Assuring, through ongoing and periodic assessments and reviews, that the organisation\'s quality objectives are being met.', link: 'https://sfia-online.org/en/sfia-9/skills/quality-assurance' },
   { title: 'Quality management', acronym: 'QUMG', description: 'Defining and operating a management framework of processes and working practices to deliver the organisation\'s quality objectives.', link: 'https://sfia-online.org/en/sfia-9/skills/quality-management' },
   { title: 'Radio frequency engineering', acronym: 'RFEN', description: 'Designing, installing and maintaining radio frequency based devices and software.', link: 'https://sfia-online.org/en/sfia-9/skills/radio-frequency-engineering' },
   { title: 'Real-time/embedded systems development', acronym: 'RESD', description: 'Designing and developing reliable real-time software typically within embedded systems.', link: 'https://sfia-online.org/en/sfia-9/skills/real-time-embedded-systems-development' },
@@ -285,7 +286,7 @@ sfia_skills = SfiaSkill.create!([
   { title: 'Storage management', acronym: 'STMG', description: 'Provisioning, configuring and optimising on-premises and cloud-based storage solutions, ensuring data availability, security and alignment with business objectives.', link: 'https://sfia-online.org/en/sfia-9/skills/storage-management' },
   { title: 'Strategic planning', acronym: 'ITSP', description: 'Creating and maintaining organisational-level strategies to align overall business plans, actions and resources with high-level business objectives.', link: 'https://sfia-online.org/en/sfia-9/skills/strategic-planning' },
   { title: 'Subject formation', acronym: 'SUBF', description: 'Specifying, designing and developing curricula within a structured and systematic education environment.', link: 'https://sfia-online.org/en/sfia-9/skills/subject-formation' },
-  { title: 'Supplier management', acronym: 'SUPP', description: 'Aligning the organisation’s supplier performance objectives and activities with sourcing strategies and plans, balancing costs, efficiencies and service quality.', link: 'https://sfia-online.org/en/sfia-9/skills/supplier-management' },
+  { title: 'Supplier management', acronym: 'SUPP', description: 'Aligning the organisation\'s supplier performance objectives and activities with sourcing strategies and plans, balancing costs, efficiencies and service quality.', link: 'https://sfia-online.org/en/sfia-9/skills/supplier-management' },
   { title: 'Sustainability', acronym: 'SUST', description: 'Advising and leading sustainability initiatives to reduce environmental impact and ensure compliance with relevant standards and regulations.', link: 'https://sfia-online.org/en/sfia-9/skills/sustainability' },
   { title: 'System software administration', acronym: 'SYSP', description: 'Installing, managing and maintaining operating systems, data management, office automation and utility software across various infrastructure environments.', link: 'https://sfia-online.org/en/sfia-9/skills/system-software-administration' },
   { title: 'Systems and software lifecycle engineering', acronym: 'SLEN', description: 'Establishing and deploying an environment for developing, continually improving and securely operating software and systems products and services.', link: 'https://sfia-online.org/en/sfia-9/skills/systems-software-lifecycle-engineering' },
@@ -316,7 +317,7 @@ Interest.create!(name: 'ZZ', email: "zz@sheffield.ac.uk", country: "BD", plan: p
 
 
 InterviewQuestion.create!(content: "How do you approach debugging a complex issue in a program?", field: "", answer: "answer 1")
-  InterviewQuestion.create!(content: "Describe the differences between a stack and a queue. Provide examples of real-world scenarios where each data structure would be used.", field: "", answer: "answer 2")
-  InterviewQuestion.create!(content: "What’s your process for debugging front-end issues?", field: "web front-end", answer: "answer 3")
+InterviewQuestion.create!(content: "Describe the differences between a stack and a queue. Provide examples of real-world scenarios where each data structure would be used.", field: "", answer: "answer 2")
+InterviewQuestion.create!(content: "What's your process for debugging front-end issues?", field: "web front-end", answer: "answer 3")
 
 puts "DB Seeded!"

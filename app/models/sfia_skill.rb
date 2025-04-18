@@ -16,7 +16,7 @@
 #  index_sfia_skills_on_title    (title)
 #
 class SfiaSkill < ApplicationRecord
-  has_many :career_sfia_skills, dependent: :delete_all
+  has_many :career_sfia_skills, dependent: :destroy
   has_many :careers, through: :career_sfia_skills
 
   validates :title, :acronym, presence: true

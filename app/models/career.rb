@@ -32,18 +32,18 @@ class Career < ApplicationRecord
   has_many :industries, through: :industry_careers
 
   # SFIA Skills association
-  has_many :career_sfia_skills, dependent: :delete_all
+  has_many :career_sfia_skills, dependent: :destroy
   has_many :sfia_skills, through: :career_sfia_skills
 
   # Qualifications association
-  has_many :career_qualifications, dependent: :delete_all
+  has_many :career_qualifications, dependent: :destroy
   has_many :qualifications, through: :career_qualifications
 
   # Career promotions
-  has_many :career_promotions, foreign_key: :career_id, class_name: 'CareerPromotion', dependent: :delete_all
+  has_many :career_promotions, foreign_key: :career_id, class_name: 'CareerPromotion', dependent: :destroy
   has_many :successors, through: :career_promotions, source: :successor
 
-  has_many :reverse_career_promotions, foreign_key: :successor_id, class_name: 'CareerPromotion', dependent: :delete_all
+  has_many :reverse_career_promotions, foreign_key: :successor_id, class_name: 'CareerPromotion', dependent: :destroy
   has_many :predecessors, through: :reverse_career_promotions, source: :career
 
   # Career adjacencies
@@ -52,7 +52,7 @@ class Career < ApplicationRecord
   has_many :adjacent_careers, through: :adjacent_career_types, source: :careers
 
   # Bookmarks and users
-  has_many :bookmarks, dependent: :delete_all
+  has_many :bookmarks, dependent: :destroy
   has_many :users, through: :bookmarks
 
   validates :name, presence: true, uniqueness: true

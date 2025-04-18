@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_04_03_204319) do
+ActiveRecord::Schema[7.0].define(version: 2025_04_18_162229) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -50,24 +50,26 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_03_204319) do
     t.index ["successor_id"], name: "index_career_promotions_on_successor_id"
   end
 
-  create_table "career_qualifications", id: false, force: :cascade do |t|
+  create_table "career_qualifications", force: :cascade do |t|
     t.bigint "career_id", null: false
     t.bigint "qualification_id", null: false
-    t.integer "grade_format"
     t.integer "min_grade"
     t.boolean "optional"
-    t.index ["career_id", "qualification_id"], name: "index_career_qualifications_on_career_id_and_qualification_id"
-    t.index ["grade_format", "min_grade"], name: "index_career_qualifications_on_grade_format_and_min_grade"
+    t.index ["career_id", "qualification_id"], name: "index_career_qualifications_on_career_id_and_qualification_id", unique: true
+    t.index ["career_id"], name: "index_career_qualifications_on_career_id"
     t.index ["min_grade"], name: "index_career_qualifications_on_min_grade"
     t.index ["optional"], name: "index_career_qualifications_on_optional"
+    t.index ["qualification_id"], name: "index_career_qualifications_on_qualification_id"
   end
 
-  create_table "career_sfia_skills", id: false, force: :cascade do |t|
+  create_table "career_sfia_skills", force: :cascade do |t|
     t.bigint "career_id", null: false
     t.bigint "sfia_skill_id", null: false
     t.integer "sfia_level"
-    t.index ["career_id", "sfia_skill_id"], name: "index_career_sfia_skills_on_career_id_and_sfia_skill_id"
+    t.index ["career_id", "sfia_skill_id"], name: "index_career_sfia_skills_on_career_id_and_sfia_skill_id", unique: true
+    t.index ["career_id"], name: "index_career_sfia_skills_on_career_id"
     t.index ["sfia_level"], name: "index_career_sfia_skills_on_sfia_level"
+    t.index ["sfia_skill_id"], name: "index_career_sfia_skills_on_sfia_skill_id"
   end
 
   create_table "career_types", force: :cascade do |t|
@@ -113,7 +115,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_03_204319) do
     t.integer "visits", default: 0
   end
 
-  create_table "features_plans", id: false, force: :cascade do |t|
+  create_table "features_plans", force: :cascade do |t|
     t.bigint "feature_id", null: false
     t.bigint "plan_id", null: false
     t.index ["feature_id", "plan_id"], name: "index_features_plans_on_feature_id_and_plan_id"
@@ -133,7 +135,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_03_204319) do
     t.index ["name"], name: "index_industries_on_name", unique: true
   end
 
-  create_table "industry_careers", id: false, force: :cascade do |t|
+  create_table "industry_careers", force: :cascade do |t|
     t.bigint "industry_id", null: false
     t.bigint "career_type_id", null: false
     t.index ["industry_id", "career_type_id"], name: "index_industry_careers_on_industry_id_and_career_type_id"
@@ -190,7 +192,9 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_03_204319) do
     t.string "prefix"
     t.text "description"
     t.integer "education_level"
+    t.integer "grade_format", null: false
     t.index ["education_level"], name: "index_qualifications_on_education_level"
+    t.index ["grade_format"], name: "index_qualifications_on_grade_format"
     t.index ["prefix"], name: "index_qualifications_on_prefix"
     t.index ["title"], name: "index_qualifications_on_title"
   end
@@ -234,6 +238,16 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_03_204319) do
     t.string "link"
     t.index ["acronym"], name: "index_sfia_skills_on_acronym"
     t.index ["title"], name: "index_sfia_skills_on_title"
+  end
+
+  create_table "user_qualifications", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "qualification_id", null: false
+    t.integer "grade"
+    t.index ["grade"], name: "index_user_qualifications_on_grade"
+    t.index ["qualification_id"], name: "index_user_qualifications_on_qualification_id"
+    t.index ["user_id", "qualification_id"], name: "index_user_qualifications_on_user_id_and_qualification_id", unique: true
+    t.index ["user_id"], name: "index_user_qualifications_on_user_id"
   end
 
   create_table "users", force: :cascade do |t|

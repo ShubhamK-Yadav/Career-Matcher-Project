@@ -4,6 +4,7 @@
 #
 # Table name: industry_careers
 #
+#  id             :bigint           not null, primary key
 #  career_type_id :bigint           not null
 #  industry_id    :bigint           not null
 #

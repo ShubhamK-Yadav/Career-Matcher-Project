@@ -24,4 +24,8 @@
 class CareerAdjacency < ApplicationRecord
   belongs_to :career_type
   belongs_to :adjacent, class_name: 'CareerType'
+
+  validates :career_type, presence: true
+  validates :adjacent, presence: true
+  validates :career_type_id, uniqueness: { scope: :adjacent_id, message: 'already has an adjacency in that direction' }
 end
