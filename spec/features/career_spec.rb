@@ -498,7 +498,7 @@ RSpec.context 'Interacting with the career page' do
 
       click_on 'Save'
 
-      expect(page).to have_content 'Salary upper must be greater than 10'
+      expect(page).to have_content 'Salary upper must be greater than or equal to the lower salary bound'
 
       fill_in 'Salary upper', with: '1337'
       fill_in 'Salary lower', with: '8'
