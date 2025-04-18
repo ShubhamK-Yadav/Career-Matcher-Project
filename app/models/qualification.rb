@@ -31,7 +31,7 @@ class Qualification < ApplicationRecord
   GRADE_FORMATS = {
     # Percentage Grades
     # Effectively converts the grade to a percentage with map template
-    0 => { 
+    0 => {
       0 => ->(g) { "#{g}%" }
     },
     # GCSE 9-1 Grades
