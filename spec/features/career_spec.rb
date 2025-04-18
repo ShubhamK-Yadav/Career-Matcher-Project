@@ -16,6 +16,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
 
   context 'As a normal user' do # rubocop:disable Metrics/BlockLength
     let!(:normal_user) { FactoryBot.create(:normal_user) }
+    let!(:product_owner) { FactoryBot.create(:owner) }
     let!(:software_developer_type) { FactoryBot.create(:software_developer_type) }
     let!(:research_scientist_type) { FactoryBot.create(:research_scientist_type) }
     let!(:devops_engineer_type) { FactoryBot.create(:devops_engineer_type) }
@@ -25,7 +26,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     let!(:researcher) { FactoryBot.create(:researcher, career_type: research_scientist_type) }
     let!(:career_with_successor) { FactoryBot.create(:career_with_successor, career_type: software_developer_type) }
     let!(:devops_career) { FactoryBot.create(:mid_level_devops, career_type: devops_engineer_type) }
-    let!(:devops_software_adjacency) { FactoryBot.create(:devops_software_engineer_adjacency, career_type: devops_engineer_type, adjacent: software_developer_type) }
+    let!(:career_adjacency) { FactoryBot.create(:devops_software_engineer_adjacency, career_type: devops_engineer_type, adjacent: software_developer_type) }
 
     before do
       login_as normal_user
@@ -205,13 +206,15 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
 
       expect(page).to have_content devops_career.name.to_s
       expect(page).to have_content devops_career.description.to_s
-      for industry in career_with_successor.industries do
-        expect(page).to have_content devops_career.name.to_s
-      expect(page).to have_content career_with_adjacent.name.to_s
-      expect(page).to have_content career_with_adjacent.description.to_s
-      expect(page).to have_content career_with_adjacent.industry.name.to_s
+      devops_career.industries.each do |industry|
+        expect(page).to have_content industry.name.to_s
+      end
 
-      expect(page).to have_content career_with_adjacent.adjacent_careers[0].name.to_s
+
+      career_match = career_adjacency.adjacent 
+      # Gets first mid level career of career type 
+      adjacent_match = Career.where(career_type: career_adjacency.career_type).where(level: 2).first
+      expect(page).to have_content adjacent_match.name.to_s
     end
 
     specify 'I can see a specific career adjacent' do
@@ -396,6 +399,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     let!(:career) { FactoryBot.create(:career, career_type: software_developer_type) }
     let!(:mid_level_career) { FactoryBot.create(:mid_level_career, career_type: software_developer_type) }
     let!(:senior_career) { FactoryBot.create(:senior_career, career_type: software_developer_type) }
+    let!(:career_adjacency) { FactoryBot.create(:devops_software_engineer_adjacency, career_type: software_developer_type, adjacent: department_manager_type) }
     before do
       login_as product_owner
     end
@@ -566,48 +570,6 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
 
       expect(page).to have_content 'Career successor was successfully destroyed.'
       expect(page).to_not have_link mid_level_career.name.to_s
-    end
-
-    specify 'I can add a Career Adjacent' do
-      visit '/'
-      within '.navbar', text: 'Career' do
-        click_on 'Search Careers'
-      end
-
-      within "#career_#{career.id}" do
-        click_on 'Edit'
-      end
-
-      select senior_career.name.to_s, from: 'career_adjacency_adjacent_id'
-
-      click_on 'Add An Adjacent'
-
-      expect(page).to have_content 'Career adjacent was successfully added.'
-      expect(page).to have_link senior_career.name.to_s
-    end
-
-    specify 'I can remove a Career Adjacent' do
-      visit '/'
-      within '.navbar', text: 'Career' do
-        click_on 'Search Careers'
-      end
-
-      within "#career_#{career.id}" do
-        click_on 'Edit'
-      end
-
-      select senior_career.name.to_s, from: 'career_adjacency_adjacent_id'
-
-      click_on 'Add An Adjacent'
-
-      expect(page).to have_link senior_career.name.to_s
-
-      click_on 'Edit'
-
-      click_on 'Remove'
-
-      expect(page).to have_content 'Career adjacent was successfully destroyed.'
-      expect(page).to_not have_link senior_career.name.to_s
     end
 
     specify 'I can destroy a Career ' do

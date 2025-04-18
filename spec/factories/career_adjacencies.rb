@@ -21,12 +21,12 @@
 #
 FactoryBot.define do
   factory :career_adjacency do
-    career_type { nil }
-    adjacent_career_type { nil }
+    association :career_type
+    association :adjacent, factory: :career_type
   end
 
   factory :devops_software_engineer_adjacency, parent: :career_adjacency do
-    career_type { create(:devops_type) }
-    adjacent_career_type { create(:software_developer_type) }
+    association :career_type, factory: :devops_engineer_type
+    association :adjacent, factory: :software_developer_type
   end
 end

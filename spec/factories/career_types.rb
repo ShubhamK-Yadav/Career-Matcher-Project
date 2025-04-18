@@ -22,11 +22,11 @@ FactoryBot.define do
     description { 'A software engineer designs, develops, and maintains software applications' }
     after(:create) do |career_type|
       industries = [
-        create(:technology_industry),
-        create(:finance_industry),
-        create(:healthcare_industry),
-        create(:education_industry),
-        create(:government_industry)
+        Industry.find_or_create_by!(name: 'Technology'),
+        Industry.find_or_create_by!(name: 'Finance & Banking'),
+        Industry.find_or_create_by!(name: 'Healthcare'),
+        Industry.find_or_create_by!(name: 'Education'),
+        Industry.find_or_create_by!(name: 'Government')
       ]
       industries.each do |industry|
         create(:industry_career, career_type: career_type, industry: industry)

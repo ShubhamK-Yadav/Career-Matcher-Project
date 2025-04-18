@@ -17,10 +17,18 @@ class CareerTypesController < ApplicationController
   end
 
   def create
-    @career_type = CareerType.new(career_type_params)
+    @career_type = CareerType.new(career_type_params.except(:adjacent_career_type_ids))
 
     if @career_type.save
-      redirect_to @career_type, notice: 'Career type was successfully created.'
+      # Handle adjacent career types
+      if params[:career_type][:adjacent_career_type_ids].present?
+        adjacent_id = params[:career_type][:adjacent_career_type_ids].reject(&:blank?).first
+        if adjacent_id
+          @career_type.career_adjacencies.create(adjacent_id: adjacent_id)
+        end
+      end
+      
+      redirect_to career_types_path, notice: 'Career type was successfully created.'
     else
       render :new, status: :unprocessable_entity
     end

@@ -16,4 +16,5 @@ class CareerSfiaSkill < ApplicationRecord
   belongs_to :sfia_skill
 
   validates :sfia_level, numericality: {only_integer: true}, allow_nil: true
+  validates :career_id, uniqueness: { scope: :sfia_skill_id, message: "already has this SFIA skill" }
 end
