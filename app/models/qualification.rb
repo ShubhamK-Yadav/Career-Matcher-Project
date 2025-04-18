@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # == Schema Information
 #
 # Table name: qualifications
@@ -15,8 +17,8 @@
 #  index_qualifications_on_title            (title)
 #
 class Qualification < ApplicationRecord
-    has_many :career_qualifications, dependent: :destroy
-    has_many :careers, through: :career_qualifications
+  has_many :career_qualifications, dependent: :destroy
+  has_many :careers, through: :career_qualifications
 
-    validates :title, :prefix, :education_level, presence: true
+  validates :title, :prefix, :education_level, presence: true
 end

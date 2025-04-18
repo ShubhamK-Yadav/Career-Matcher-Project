@@ -9,7 +9,7 @@ class CareerAdjacenciesController < ApplicationController
   # POST /career_types/id/career_adjacency/adjacent_id
   def create
     career_adjacency = CareerAdjacency.new(career_type_id: params[:career_type_id],
-                                         adjacent_id: params[:career_adjacency][:adjacent_id])
+                                           adjacent_id: params[:career_adjacency][:adjacent_id])
 
     if career_adjacency.save
       redirect_to @career_type, notice: 'Career adjacent was successfully added.'
@@ -22,7 +22,8 @@ class CareerAdjacenciesController < ApplicationController
   def destroy
     adjacent = @career_type.career_adjacencies.find(params[:id])
     if adjacent.destroy
-      redirect_to edit_career_type_path(@career_type), notice: 'Career adjacent was successfully removed.', status: :see_other
+      redirect_to edit_career_type_path(@career_type), notice: 'Career adjacent was successfully removed.',
+                                                       status: :see_other
     else
       redirect_to edit_career_type_path(@career_type), alert: 'Failed to remove career adjacent.', status: :see_other
     end

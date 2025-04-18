@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # == Schema Information
 #
 # Table name: career_sfia_skills
@@ -16,17 +18,17 @@ require 'rails_helper'
 RSpec.describe CareerSfiaSkill, type: :model do
   let(:career) { create(:career) }
   let(:sfia_skill) { create(:sfia_skill) }
-  let(:career_sfia_skill) { build(:career_sfia_skill, career: career, sfia_skill: sfia_skill)}
+  let(:career_sfia_skill) { build(:career_sfia_skill, career: career, sfia_skill: sfia_skill) }
 
   describe 'associations' do
-    it "has one career" do
+    it 'has one career' do
       expect(career_sfia_skill.career.id).to equal(career.id)
     end
 
-    it "has one sfia_skill" do
+    it 'has one sfia_skill' do
       expect(career_sfia_skill.sfia_skill.id).to equal(sfia_skill.id)
     end
-end
+  end
   describe 'validations' do
     it 'is valid with valid attributes' do
       expect(career_sfia_skill).to be_valid

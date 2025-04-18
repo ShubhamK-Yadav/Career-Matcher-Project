@@ -1,3 +1,7 @@
+# frozen_string_literal: true
+
+# rubocop:disable Metrics/BlockLength
+
 # == Schema Information
 #
 # Table name: career_types
@@ -11,6 +15,8 @@
 #  index_career_types_on_title  (title) UNIQUE
 #
 FactoryBot.define do
+  # rubocop:enable Metrics/BlockLength
+
   factory :career_type do
     sequence(:title) { |n| "Career Type #{n}" }
     sequence(:description) { |n| "Description for career type #{n}" }
@@ -49,7 +55,7 @@ FactoryBot.define do
         create(:industry_career, career_type: career_type, industry: industry)
       end
     end
-  end 
+  end
 
   factory :cybersecurity_type, class: 'CareerType' do
     title { 'Cybersecurity Engineer' }
@@ -154,7 +160,7 @@ FactoryBot.define do
     title { 'Computer Forensic Analyst' }
     description { 'Roles focused on digital forensics and cybercrime investigation' }
     after(:create) do |career_type|
-    industries = [
+      industries = [
         Industry.find_or_create_by!(name: 'Technology'),
         Industry.find_or_create_by!(name: 'Finance & Banking'),
         Industry.find_or_create_by!(name: 'Healthcare'),
@@ -183,5 +189,4 @@ FactoryBot.define do
       end
     end
   end
-  
 end

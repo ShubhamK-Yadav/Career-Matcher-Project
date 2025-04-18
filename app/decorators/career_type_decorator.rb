@@ -1,3 +1,6 @@
+# frozen_string_literal: true
+
+# Career Type Decorator
 class CareerTypeDecorator < ApplicationDecorator
   delegate_all
 
@@ -9,5 +12,4 @@ class CareerTypeDecorator < ApplicationDecorator
   #       object.created_at.strftime("%a %m/%d/%y")
   #     end
   #   end
-
 end

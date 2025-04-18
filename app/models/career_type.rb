@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # == Schema Information
 #
 # Table name: career_types
@@ -17,15 +19,15 @@ class CareerType < ApplicationRecord
   has_many :career_adjacencies, foreign_key: :career_type_id, dependent: :destroy
   has_many :reverse_career_adjacencies, foreign_key: :adjacent_id, class_name: 'CareerAdjacency', dependent: :destroy
   has_many :career_types, through: :career_adjacencies, source: :adjacent
-  
+
   validates :title, presence: true, uniqueness: true
 
   def adjacent_career_types
     CareerType.where(id: career_adjacencies.pluck(:adjacent_id))
   end
 
-  scope :adjacent_to, -> {
+  scope :adjacent_to, lambda {
     includes(:career_adjacencies)
       .includes(career_adjacencies: :adjacent)
-  } 
+  }
 end

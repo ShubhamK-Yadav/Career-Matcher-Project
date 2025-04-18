@@ -1,3 +1,7 @@
+# frozen_string_literal: true
+
+# rubocop:disable Metrics/BlockLength
+
 # == Schema Information
 #
 # Table name: career_qualifications
@@ -16,6 +20,8 @@
 #  index_career_qualifications_on_optional                        (optional)
 #
 FactoryBot.define do
+  # rubocop:enable Metrics/BlockLength
+
   factory :career_qualification do
     association :career
     association :qualification
@@ -32,7 +38,7 @@ FactoryBot.define do
     grade_format { 1 }
     min_grade { 60 } # Grade B or above
   end
-  
+
   factory :software_engineer_a_level, class: 'CareerQualification' do
     association :career, factory: :career # Junior software engineer
     association :qualification, factory: :a_level
@@ -85,7 +91,7 @@ FactoryBot.define do
     grade_format { 1 }
     min_grade { 65 }
   end
-  
+
   # Required master's degree for research scientist
   factory :research_masters_requirement, class: 'CareerQualification' do
     association :career, factory: :researcher
@@ -94,7 +100,7 @@ FactoryBot.define do
     grade_format { 1 }
     min_grade { 70 } # Higher requirement for research
   end
-  
+
   # PhD for research scientist
   factory :research_phd_requirement, class: 'CareerQualification' do
     association :career, factory: :researcher

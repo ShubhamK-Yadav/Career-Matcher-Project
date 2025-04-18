@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # == Schema Information
 #
 # Table name: career_types
@@ -51,7 +53,7 @@ RSpec.describe CareerType, type: :model do
       # We need to call reload as the career_type object is declared before the industry_career is created
       industry_career
       career_type.reload
-      expect(career_type.industries.map{|i| [i.id, i.name]}).to include([industry.id, industry.name])
+      expect(career_type.industries.map { |i| [i.id, i.name] }).to include([industry.id, industry.name])
     end
 
     it 'has many career_adjacencies' do
@@ -116,15 +118,16 @@ RSpec.describe CareerType, type: :model do
     let!(:mid_level_career_type) { create(:career_type) }
     let!(:senior_career_type) { create(:career_type) }
     let!(:special_career_type) { create(:career_type) }
-    let!(:mid_level_adjacency) { create(:career_adjacency,  career_type: career_type, adjacent: mid_level_career_type) }
-    let!(:reverse_level_adjacency) {create(:career_adjacency, career_type: mid_level_career_type, adjacent: senior_career_type)}
-
+    let!(:mid_level_adjacency) { create(:career_adjacency, career_type: career_type, adjacent: mid_level_career_type) }
+    let!(:reverse_level_adjacency) do
+      create(:career_adjacency, career_type: mid_level_career_type, adjacent: senior_career_type)
+    end
 
     it 'returns only the adjacent career types map' do
       mid_level_adjacency
       reverse_level_adjacency
       mid_level_career_type.reload
-      expect(mid_level_career_type.adjacent_career_types.map { |i| i.id }).to contain_exactly(senior_career_type.id)
+      expect(mid_level_career_type.adjacent_career_types.map(&:id)).to contain_exactly(senior_career_type.id)
     end
 
     it 'returns an empty array when there are no adjacencies' do

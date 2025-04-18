@@ -63,7 +63,7 @@ RSpec.feature 'User Logout' do
   end
 end
 
-RSpec.feature 'Product Owner' do # rubocop:disable Metrics/BlockLength
+RSpec.feature 'Product Owner' do
   let!(:owner) { FactoryBot.create(:owner) }
   let!(:normal_user1) { FactoryBot.create(:normal_user, email: 'aa@sheffield.ac.uk') }
   let!(:normal_user2) { FactoryBot.create(:normal_user, email: 'zz@sheffield.ac.uk') }

@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/BlockLength
+RSpec.context 'Interacting with the career page' do
   context 'As a non logged in user' do
     specify 'I cannot access the Mock Interviews page' do
       visit '/'
@@ -14,7 +14,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     end
   end
 
-  context 'As a normal user' do # rubocop:disable Metrics/BlockLength
+  context 'As a normal user' do
     let!(:normal_user) { FactoryBot.create(:normal_user) }
     let!(:other_normal_user) { FactoryBot.create(:normal_user, email: 'other_user@sheffield.ac.uk') }
     let!(:interview_question) { FactoryBot.create(:interview_question) }
@@ -122,7 +122,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     end
   end
 
-  context 'As a product owner' do # rubocop:disable Metrics/BlockLength
+  context 'As a product owner' do
     let!(:normal_user) { FactoryBot.create(:normal_user) }
     let!(:other_normal_user) { FactoryBot.create(:normal_user, email: 'other_user@sheffield.ac.uk') }
     let!(:mock_interview1) { FactoryBot.create(:mock_interview, question: 'A simple question', user: normal_user) }
@@ -212,7 +212,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     end
   end
 
-  context 'As normal user I cannot use security vulnerability' do # rubocop:disable Metrics/BlockLength
+  context 'As normal user I cannot use security vulnerability' do
     let!(:normal_user) { FactoryBot.create(:normal_user) }
     let!(:mock_interview) { FactoryBot.create(:mock_interview, question: 'A simple question', user: normal_user) }
     let!(:interview_question) { FactoryBot.create(:interview_question) }

@@ -14,7 +14,7 @@
 #
 require 'rails_helper'
 
-RSpec.describe Feature, type: :model do # rubocop:disable Metrics/BlockLength
+RSpec.describe Feature, type: :model do
   before do
     @name = 'Test Feature Name'
   end

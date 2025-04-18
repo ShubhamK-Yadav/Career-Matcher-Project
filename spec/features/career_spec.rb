@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/BlockLength
+RSpec.context 'Interacting with the career page' do
   context 'As a non logged in user' do
     specify 'I cannot access the career page' do
       visit '/'
@@ -14,7 +14,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     end
   end
 
-  context 'As a normal user' do # rubocop:disable Metrics/BlockLength
+  context 'As a normal user' do
     let!(:normal_user) { FactoryBot.create(:normal_user) }
     let!(:product_owner) { FactoryBot.create(:owner) }
     let!(:software_developer_type) { FactoryBot.create(:software_developer_type) }
@@ -26,7 +26,10 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     let!(:researcher) { FactoryBot.create(:researcher, career_type: research_scientist_type) }
     let!(:career_with_successor) { FactoryBot.create(:career_with_successor, career_type: software_developer_type) }
     let!(:devops_career) { FactoryBot.create(:mid_level_devops, career_type: devops_engineer_type) }
-    let!(:career_adjacency) { FactoryBot.create(:devops_software_engineer_adjacency, career_type: devops_engineer_type, adjacent: software_developer_type) }
+    let!(:career_adjacency) do
+      FactoryBot.create(:devops_software_engineer_adjacency, career_type: devops_engineer_type,
+                                                             adjacent: software_developer_type)
+    end
 
     before do
       login_as normal_user
@@ -145,9 +148,9 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
 
       expect(page).to have_content career.name.to_s
       expect(page).to have_content career.description.to_s
-      for industry in career.industries do
+      career.industries.each do |industry|
         expect(page).to have_content industry.name.to_s
-      end      
+      end
       expect(page).to have_content 'Back'
 
       expect(page).to_not have_content mid_level_career.name.to_s
@@ -168,9 +171,9 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
 
       expect(page).to have_content career_with_successor.name.to_s
       expect(page).to have_content career_with_successor.description.to_s
-      for industry in career_with_successor.industries do
+      career_with_successor.industries.each do |industry|
         expect(page).to have_content industry.name.to_s
-      end      
+      end
       expect(page).to have_content career_with_successor.successors[0].name.to_s
     end
 
@@ -188,9 +191,9 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
 
       expect(page).to have_content successor.name.to_s
       expect(page).to have_content successor.description.to_s
-      for industry in successor.industries do
+      successor.industries.each do |industry|
         expect(page).to have_content industry.name.to_s
-      end      
+      end
       expect(page).to have_content career_with_successor.name.to_s
     end
 
@@ -210,9 +213,8 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
         expect(page).to have_content industry.name.to_s
       end
 
-
-      career_match = career_adjacency.adjacent 
-      # Gets first mid level career of career type 
+      career_adjacency.adjacent
+      # Gets first mid level career of career type
       adjacent_match = Career.where(career_type: career_adjacency.career_type).where(level: 2).first
       expect(page).to have_content adjacent_match.name.to_s
     end
@@ -390,7 +392,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     end
   end
 
-  context 'As a product owner' do # rubocop:disable Metrics/BlockLength
+  context 'As a product owner' do
     let!(:product_owner) { FactoryBot.create(:owner) }
     let!(:software_developer_type) { FactoryBot.create(:software_developer_type) }
     let!(:research_scientist_type) { FactoryBot.create(:research_scientist_type) }
@@ -399,7 +401,10 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     let!(:career) { FactoryBot.create(:career, career_type: software_developer_type) }
     let!(:mid_level_career) { FactoryBot.create(:mid_level_career, career_type: software_developer_type) }
     let!(:senior_career) { FactoryBot.create(:senior_career, career_type: software_developer_type) }
-    let!(:career_adjacency) { FactoryBot.create(:devops_software_engineer_adjacency, career_type: software_developer_type, adjacent: department_manager_type) }
+    let!(:career_adjacency) do
+      FactoryBot.create(:devops_software_engineer_adjacency, career_type: software_developer_type,
+                                                             adjacent: department_manager_type)
+    end
     before do
       login_as product_owner
     end
@@ -458,7 +463,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
       fill_in 'Description', with: 'A test career you can\'t get'
       select 'Department Manager', from: 'Career type'
       fill_in 'Level', with: '1'
-      
+
       fill_in 'Salary upper', with: '1337'
       fill_in 'Salary lower', with: '8'
 
@@ -587,7 +592,7 @@ RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/Bl
     end
   end
 
-  context 'As normal user I cannot use security vulnerability' do # rubocop:disable Metrics/BlockLength
+  context 'As normal user I cannot use security vulnerability' do
     let!(:normal_user) { FactoryBot.create(:normal_user) }
     let!(:software_developer_type) { FactoryBot.create(:software_developer_type) }
     let!(:career) { FactoryBot.create(:career, career_type: software_developer_type) }

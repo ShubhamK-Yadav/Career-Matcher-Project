@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-RSpec.context 'Interacting with the industry page' do # rubocop:disable Metrics/BlockLength
+RSpec.context 'Interacting with the industry page' do
   context 'As a non-logged-in user' do
     specify 'I cannot access the industry page' do
       visit_industry_page
@@ -10,14 +10,14 @@ RSpec.context 'Interacting with the industry page' do # rubocop:disable Metrics/
     end
   end
 
-  context 'As a normal user' do # rubocop:disable Metrics/BlockLength
+  context 'As a normal user' do
     let!(:normal_user) { FactoryBot.create(:normal_user) }
     let!(:industry) { FactoryBot.create(:industry, name: 'Software Engineering') }
     let!(:healthcare) { FactoryBot.create(:industry, name: 'Healthcare') }
 
     before { login_as normal_user }
 
-    describe 'Industry access and search functionality' do # rubocop:disable Metrics/BlockLength
+    describe 'Industry access and search functionality' do
       specify 'I can access the industry page' do
         visit_industry_page
         expect(page).to have_content 'Listing Industries'
@@ -66,12 +66,12 @@ RSpec.context 'Interacting with the industry page' do # rubocop:disable Metrics/
     end
   end
 
-  context 'As a product owner' do # rubocop:disable Metrics/BlockLength
+  context 'As a product owner' do
     let!(:product_owner) { FactoryBot.create(:owner) }
 
     before { login_as product_owner }
 
-    describe 'Product owner capabilities' do # rubocop:disable Metrics/BlockLength
+    describe 'Product owner capabilities' do
       specify 'I can access the industry page' do
         visit_industry_page
         expect(page).to have_content 'Listing Industries'

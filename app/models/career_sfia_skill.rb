@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # == Schema Information
 #
 # Table name: career_sfia_skills
@@ -15,6 +17,6 @@ class CareerSfiaSkill < ApplicationRecord
   belongs_to :career
   belongs_to :sfia_skill
 
-  validates :sfia_level, numericality: {only_integer: true}, allow_nil: true
-  validates :career_id, uniqueness: { scope: :sfia_skill_id, message: "already has this SFIA skill" }
+  validates :sfia_level, numericality: { only_integer: true }, allow_nil: true
+  validates :career_id, uniqueness: { scope: :sfia_skill_id, message: 'already has this SFIA skill' }
 end

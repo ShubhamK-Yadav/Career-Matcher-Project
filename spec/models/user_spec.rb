@@ -29,7 +29,7 @@
 #
 require 'rails_helper'
 
-RSpec.describe User, type: :model do # rubocop:disable Metrics/BlockLength
+RSpec.describe User, type: :model do
   before do
     @email = '123@email.com'
     @password = '!GenesysPassword1234'

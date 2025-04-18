@@ -1,3 +1,7 @@
+# frozen_string_literal: true
+
+# rubocop:disable Metrics/BlockLength
+
 # == Schema Information
 #
 # Table name: career_sfia_skills
@@ -12,6 +16,8 @@
 #  index_career_sfia_skills_on_sfia_level                   (sfia_level)
 #
 FactoryBot.define do
+  # rubocop:enable Metrics/BlockLength
+
   factory :career_sfia_skill do
     association :career
     association :sfia_skill
@@ -24,25 +30,25 @@ FactoryBot.define do
     association :sfia_skill, factory: :programming_skill
     sfia_level { 2 }
   end
-  
+
   factory :junior_testing_skill, class: 'CareerSfiaSkill' do
     association :career, factory: :career # Junior software engineer
     association :sfia_skill, factory: :testing_skill
     sfia_level { 2 }
   end
-  
+
   factory :mid_level_programming_skill, class: 'CareerSfiaSkill' do
     association :career, factory: :mid_level_career
     association :sfia_skill, factory: :programming_skill
     sfia_level { 3 }
   end
-  
+
   factory :mid_level_testing_skill, class: 'CareerSfiaSkill' do
     association :career, factory: :mid_level_career
     association :sfia_skill, factory: :testing_skill
     sfia_level { 3 }
   end
-  
+
   factory :senior_programming_skill, class: 'CareerSfiaSkill' do
     association :career, factory: :senior_career
     association :sfia_skill, factory: :programming_skill
@@ -92,7 +98,7 @@ FactoryBot.define do
     association :sfia_skill, factory: :information_security_skill
     sfia_level { 3 }
   end
-  
+
   factory :cybersecurity_forensics_skill, class: 'CareerSfiaSkill' do
     association :career, factory: :cybersecurity_career
     association :sfia_skill, factory: :digital_forensics_skill
@@ -111,7 +117,7 @@ FactoryBot.define do
     association :sfia_skill, factory: :data_analysis_skill
     sfia_level { 4 }
   end
-  
+
   factory :researcher_formal_research_skill, class: 'CareerSfiaSkill' do
     association :career, factory: :researcher
     association :sfia_skill, factory: :formal_research_skill

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # == Schema Information
 #
 # Table name: sfia_skills
@@ -16,15 +18,15 @@
 require 'rails_helper'
 
 RSpec.describe SfiaSkill, type: :model do
-  let(:career) {create(:career)}
+  let(:career) { create(:career) }
   let(:sfia_skill) { create(:programming_skill) }
-  let(:career_sfia_skill_prepped) { create(:career_sfia_skill, sfia_skill: sfia_skill, career: career)}
+  let(:career_sfia_skill_prepped) { create(:career_sfia_skill, sfia_skill: sfia_skill, career: career) }
 
   describe 'associations' do
-    it "has many careers through career_sfia_skills" do
+    it 'has many careers through career_sfia_skills' do
       career_sfia_skill_prepped # This ensures the record is created
       sfia_skill.reload
-      expect(sfia_skill.careers.map{ |i| i.id }).to include(career.id)
+      expect(sfia_skill.careers.map(&:id)).to include(career.id)
     end
   end
 

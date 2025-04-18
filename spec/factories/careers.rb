@@ -23,7 +23,7 @@
 #
 #  fk_rails_...  (career_type_id => career_types.id)
 #
-FactoryBot.define do # rubocop:disable Metrics/BlockLength
+FactoryBot.define do
   factory :career do
     name { 'Junior Software Engineer' }
     description { 'A Junior Role in software engineering' }
@@ -51,7 +51,7 @@ FactoryBot.define do # rubocop:disable Metrics/BlockLength
     salary_upper { 40_000 }
     salary_lower { 30_000 }
     level { 2 }
-    association :career_type, factory: :devops_type
+    association :career_type, factory: :devops_engineer_type
   end
 
   factory :mid_level_career, parent: :career do
