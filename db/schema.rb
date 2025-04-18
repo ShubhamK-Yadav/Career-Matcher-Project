@@ -22,6 +22,15 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_11_125148) do
     t.index ["question_id"], name: "index_answers_on_question_id"
   end
 
+  create_table "bookmarks", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "career_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["career_id"], name: "index_bookmarks_on_career_id"
+    t.index ["user_id"], name: "index_bookmarks_on_user_id"
+  end
+
   create_table "career_adjacencies", force: :cascade do |t|
     t.bigint "career_id", null: false
     t.bigint "adjacent_id", null: false
@@ -170,6 +179,23 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_11_125148) do
     t.index ["career_id"], name: "index_jobs_on_career_id"
     t.index ["career_type_id"], name: "index_jobs_on_career_type_id"
     t.index ["industry_id"], name: "index_jobs_on_industry_id"
+    
+  create_table "mock_interviews", force: :cascade do |t|
+    t.string "question"
+    t.bigint "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_mock_interviews_on_user_id"
+  end
+
+  create_table "mock_replies", force: :cascade do |t|
+    t.text "content"
+    t.bigint "mock_interview_id", null: false
+    t.bigint "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["mock_interview_id"], name: "index_mock_replies_on_mock_interview_id"
+    t.index ["user_id"], name: "index_mock_replies_on_user_id"
   end
 
   create_table "plans", force: :cascade do |t|
@@ -268,6 +294,8 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_11_125148) do
   end
 
   add_foreign_key "answers", "questions"
+  add_foreign_key "bookmarks", "careers"
+  add_foreign_key "bookmarks", "users"
   add_foreign_key "career_adjacencies", "careers"
   add_foreign_key "career_adjacencies", "careers", column: "adjacent_id"
   add_foreign_key "career_promotions", "careers"
@@ -281,4 +309,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_11_125148) do
   add_foreign_key "jobs", "industries"
   add_foreign_key "user_sfia_skills", "sfia_skills"
   add_foreign_key "user_sfia_skills", "users"
+  add_foreign_key "mock_interviews", "users"
+  add_foreign_key "mock_replies", "mock_interviews"
+  add_foreign_key "mock_replies", "users"
 end

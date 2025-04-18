@@ -13,7 +13,10 @@ class Ability
     can :share, :feature
     can %i[read search match], Career
     can %i[read search], Industry
+    can %i[read create destroy], Bookmark, user: user
     can %i[read], InterviewQuestion
+    can %i[read create], MockInterview, user: user
+    can %i[create], MockReply
 
     can %i[read update], :profile
     can [:read], Job if user.normal?
@@ -40,5 +43,7 @@ class Ability
     can [:manage], SfiaSkill
     can [:manage], Job
     can [:read, :update], :profile
+    can [:manage], MockInterview
+    can [:manage], MockReply
   end
 end
