@@ -16,7 +16,7 @@ class CareersController < ApplicationController
   def search # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
     @careers = Career.all
     if params[:search][:name].present?
-      @careers = @careers.where('name ILIKE ?',
+      @careers = @careers.where('careers.name ILIKE ?',
                                 "%#{Career.sanitize_sql_like(params[:search][:name])}%")
     end
     if params[:search][:industry_id].present?

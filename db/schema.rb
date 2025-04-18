@@ -179,7 +179,8 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_11_125148) do
     t.index ["career_id"], name: "index_jobs_on_career_id"
     t.index ["career_type_id"], name: "index_jobs_on_career_type_id"
     t.index ["industry_id"], name: "index_jobs_on_industry_id"
-    
+  end
+
   create_table "mock_interviews", force: :cascade do |t|
     t.string "question"
     t.bigint "user_id", null: false
@@ -307,9 +308,9 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_11_125148) do
   add_foreign_key "jobs", "career_types"
   add_foreign_key "jobs", "careers"
   add_foreign_key "jobs", "industries"
-  add_foreign_key "user_sfia_skills", "sfia_skills"
-  add_foreign_key "user_sfia_skills", "users"
   add_foreign_key "mock_interviews", "users"
   add_foreign_key "mock_replies", "mock_interviews"
   add_foreign_key "mock_replies", "users"
+  add_foreign_key "user_sfia_skills", "sfia_skills"
+  add_foreign_key "user_sfia_skills", "users"
 end

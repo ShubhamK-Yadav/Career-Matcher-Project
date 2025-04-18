@@ -81,6 +81,16 @@ Rails.application.routes.draw do
     get :professional
     get :industry_specific
   end
-  resource :profile, only: [:show, :edit, :update]
+
+  resources :sfia_skills
+  
+  resource :profile, only: [:show, :edit, :update] do
+    get :edit_skills
+    patch :update_skills
+    get :edit_password
+    patch :update_password
+  end
+
+  resources :jobs
 
 end
