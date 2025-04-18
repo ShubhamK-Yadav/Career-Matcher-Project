@@ -6,5 +6,9 @@ AllCops:
     - 'db/**/*'
     - 'vendor/**/*'
 
+Metrics/BlockLength:
+  Exclude:
+    - 'spec/**/*'
+
 Bundler/DuplicatedGroup:
   Enabled: false

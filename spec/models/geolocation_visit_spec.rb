@@ -11,7 +11,7 @@
 #
 require 'rails_helper'
 
-RSpec.describe GeolocationVisit, type: :model do # rubocop:disable Metrics/BlockLength
+RSpec.describe GeolocationVisit, type: :model do
   before do
     @country = 'GB'
   end

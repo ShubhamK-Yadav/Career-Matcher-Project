@@ -23,6 +23,8 @@ class CareerPromotionsController < ApplicationController
     promotion = @career.career_promotions.find_by(successor_id: params[:id])
     promotion.destroy
     redirect_to edit_career_path(@career), notice: 'Career successor was successfully destroyed.', status: :see_other
+  rescue ActiveRecord::RecordNotFound
+    redirect_to edit_career_path(@career), alert: 'Career successor not found.', status: :see_other
   end
 
   private

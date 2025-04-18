@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-RSpec.feature 'Submitting a Review as a visitor' do # rubocop:disable Metrics/BlockLength
+RSpec.feature 'Submitting a Review as a visitor' do
   specify 'I can access the review page' do
     visit '/'
     click_on 'Reviews'
@@ -72,7 +72,7 @@ RSpec.feature 'Submitting a Review as a visitor' do # rubocop:disable Metrics/Bl
     expect(page).to have_content 'New Review'
   end
 
-  context 'If there is an already submitted review' do # rubocop:disable Metrics/BlockLength
+  context 'If there is an already submitted review' do
     let!(:review) { FactoryBot.create(:review) }
     let!(:review_archived) do
       FactoryBot.create(:review,
@@ -149,7 +149,7 @@ RSpec.feature 'Submitting a Review as a visitor' do # rubocop:disable Metrics/Bl
   end
 end
 
-RSpec.feature 'Looking at a review as a Reporter' do # rubocop:disable Metrics/BlockLength
+RSpec.feature 'Looking at a review as a Reporter' do
   let!(:reporter_user) { FactoryBot.create(:user, role: 1) }
 
   before { login_as reporter_user }
@@ -160,7 +160,7 @@ RSpec.feature 'Looking at a review as a Reporter' do # rubocop:disable Metrics/B
     expect(page).to have_content 'Listing Reviews'
   end
 
-  context 'If there is an already submitted review' do # rubocop:disable Metrics/BlockLength
+  context 'If there is an already submitted review' do
     let!(:review) { FactoryBot.create(:review) }
 
     specify 'I can see the already submitted review' do
@@ -224,7 +224,7 @@ RSpec.feature 'Looking at a review as a Reporter' do # rubocop:disable Metrics/B
   end
 end
 
-RSpec.feature 'Looking at a review as a Owner' do # rubocop:disable Metrics/BlockLength
+RSpec.feature 'Looking at a review as a Owner' do
   let!(:owner_user) { FactoryBot.create(:user, role: 2) }
 
   before { login_as owner_user }
@@ -235,7 +235,7 @@ RSpec.feature 'Looking at a review as a Owner' do # rubocop:disable Metrics/Bloc
     expect(page).to have_content 'Listing Reviews'
   end
 
-  context 'If there is an already submitted review' do # rubocop:disable Metrics/BlockLength
+  context 'If there is an already submitted review' do
     let!(:review1) { FactoryBot.create(:review, stars: 5, likes: 1, dislikes: 3, content: 'R1') }
     let!(:review2) { FactoryBot.create(:review, stars: 3, likes: 5, dislikes: 1, content: 'R2') }
     let!(:review3) { FactoryBot.create(:review, stars: 1, likes: 3, dislikes: 5, content: 'R3') }

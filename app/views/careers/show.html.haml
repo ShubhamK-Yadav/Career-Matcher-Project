@@ -9,8 +9,8 @@
           %dd.col-md-9= @career.name
           %dt.col-md-3 Description:
           %dd.col-md-9= @career.description
-          %dt.col-md-3 Industry:
-          %dd.col-md-9= @career.industry.name
+          %dt.col-md-3 Industries:
+          %dd.col-md-9= @career.industry_names.join(", ")
           %dt.col-md-3 Salary:
           %dd.col-md-9= "£" + @career.salary_lower.to_s + " - " + "£" + @career.salary_upper.to_s
       .card-footer.d-flex
@@ -42,9 +42,9 @@
       No predecessors
     
     %h3.py-1 Adjacents
-    - if !@career.all_adjacent_careers.empty?
+    - if !@career.similar_level_adjacent_careers.empty?
       %p Check out adjacents below
-      - @career.all_adjacent_careers.each do |adjacent|
+      - @career.similar_level_adjacent_careers.each do |adjacent|
         %p
         = link_to adjacent.name.to_s, career_path(adjacent), class: 'link-info link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover'
     - else

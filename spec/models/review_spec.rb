@@ -16,7 +16,7 @@
 #
 require 'rails_helper'
 
-RSpec.describe Review, type: :model do # rubocop:disable Metrics/BlockLength
+RSpec.describe Review, type: :model do
   before do
     @content = 'Test Review Content'
   end
