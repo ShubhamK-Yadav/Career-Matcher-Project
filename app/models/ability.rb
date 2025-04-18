@@ -40,6 +40,7 @@ class Ability
     can [:manage], CareerPromotion
     can [:manage], CareerAdjacency
     can [:manage], InterviewQuestion
+    can [:manage], CareerType
     can [:manage], SfiaSkill
     can [:manage], Job
     can [:read, :update], :profile

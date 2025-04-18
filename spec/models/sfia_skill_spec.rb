@@ -18,5 +18,52 @@
 require 'rails_helper'
 
 RSpec.describe SfiaSkill, type: :model do
-  pending "add some examples to (or delete) #{__FILE__}"
+  let(:career) { create(:career) }
+  let(:sfia_skill) { create(:programming_skill) }
+  let(:career_sfia_skill_prepped) { create(:career_sfia_skill, sfia_skill: sfia_skill, career: career) }
+
+  describe 'associations' do
+    it 'has many careers through career_sfia_skills' do
+      career_sfia_skill_prepped # This ensures the record is created
+      sfia_skill.reload
+      expect(sfia_skill.careers.map(&:id)).to include(career.id)
+    end
+  end
+
+  describe 'validations' do
+    it 'is valid with valid attributes' do
+      expect(sfia_skill).to be_valid
+    end
+
+    it 'is not valid without a title' do
+      sfia_skill.title = nil
+      expect(sfia_skill).not_to be_valid
+      expect(sfia_skill.errors[:title]).to include("can't be blank")
+    end
+
+    it 'is not valid without an acronym' do
+      sfia_skill.acronym = nil
+      expect(sfia_skill).not_to be_valid
+      expect(sfia_skill.errors[:acronym]).to include("can't be blank")
+    end
+  end
+
+  describe 'indexes' do
+    it 'has an index on acronym' do
+      expect(SfiaSkill.connection.index_exists?(:sfia_skills, :acronym)).to be true
+    end
+
+    it 'has an index on title' do
+      expect(SfiaSkill.connection.index_exists?(:sfia_skills, :title)).to be true
+    end
+  end
+
+  describe 'dependent destroy' do
+    it 'destroys associated career_sfia_skills when destroyed' do
+      career_sfia_skill_prepped # This ensures the record is created
+      initial_count = CareerSfiaSkill.count
+      sfia_skill.destroy
+      expect(CareerSfiaSkill.count).to eq(initial_count - 1)
+    end
+  end
 end

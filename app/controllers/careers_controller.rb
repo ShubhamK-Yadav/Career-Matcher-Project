@@ -91,6 +91,6 @@ end
 
   # Only allow a list of trusted parameters through.
   def career_params
-    params.require(:career).permit(:name, :description, :industry_id, :salary_upper, :salary_lower)
+    params.require(:career).permit(:name, :description, :career_type_id, :level, :salary_upper, :salary_lower)
   end
 end

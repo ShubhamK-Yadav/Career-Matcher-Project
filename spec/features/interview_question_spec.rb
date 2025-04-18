@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-RSpec.context 'As any user' do # rubocop:disable Metrics/BlockLength
+RSpec.context 'As any user' do
   let!(:interview_question1) { FactoryBot.create(:interview_question) }
   let!(:interview_question2) do
     FactoryBot.create(:interview_question, content: 'Q2', answer: 'A2')

@@ -18,6 +18,8 @@
 #  index_career_qualifications_on_optional                        (optional)
 #
 class CareerQualification < ApplicationRecord
-  belongs_to :career
-  belongs_to :qualification
+  belongs_to :career, dependent: :destroy
+  belongs_to :qualification, dependent: :destroy
+
+  validates :career_id, uniqueness: { scope: :qualification_id, message: 'already has this qualification' }
 end

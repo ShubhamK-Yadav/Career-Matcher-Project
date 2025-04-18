@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-RSpec.context 'View Reports:' do # rubocop:disable Metrics/BlockLength
+RSpec.context 'View Reports:' do
   let!(:plan) { FactoryBot.create(:plan) }
   let!(:interest1) { FactoryBot.create(:interest, plan: plan, country: 'GB') }
 
@@ -42,7 +42,7 @@ RSpec.context 'View Reports:' do # rubocop:disable Metrics/BlockLength
     end
   end
 
-  context 'When logged in as a reporter' do # rubocop:disable Metrics/BlockLength
+  context 'When logged in as a reporter' do
     let!(:reporter) { FactoryBot.create(:reporter) }
 
     before do

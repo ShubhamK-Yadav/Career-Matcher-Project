@@ -99,16 +99,21 @@
                 = link_to sfia_skills_path, class: 'active nav-link' do
                   %i.bi-award
                   Skills
-            - if can?(:read, User)
-              .nav-item
-                = link_to users_path, class: 'active nav-link' do
-                  %i.bi-person-fill
-                  Users
             - if current_user && can?(:read, Job)
               .nav-item
                 = link_to jobs_path, class: 'nav-link' do
                   %i.bi-briefcase.me-1
                   Jobs                
+            - if can?(:manage, CareerType)
+              .nav-item
+                = link_to career_types_path, class: 'active nav-link' do
+                  %i.bi-briefcase-fill
+                  Career Types
+            - if can?(:read, User)
+              .nav-item
+                = link_to users_path, class: 'active nav-link' do
+                  %i.bi-person-fill
+                  Users
             .nav-item.dropdown
               - if user_signed_in?
                 = link_to current_user.email, '#', class: 'nav-link dropdown-toggle', role: 'button', data: { bs_toggle: 'dropdown' }, aria: { expanded: 'false' }

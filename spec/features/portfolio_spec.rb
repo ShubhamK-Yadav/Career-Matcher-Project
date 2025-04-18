@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-RSpec.context 'Interacting with the career page' do # rubocop:disable Metrics/BlockLength
+RSpec.context 'Interacting with the career page' do
   context 'As a non logged in user' do
     specify 'I cannot access the career page' do
       visit '/'

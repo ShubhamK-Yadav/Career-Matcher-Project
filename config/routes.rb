@@ -73,6 +73,7 @@ Rails.application.routes.draw do
   resources :career_types, only: [:index, :new, :create, :edit, :update, :destroy] do
     resources :career_adjacencies, only: [:create, :destroy]
   end
+  
   resources :mock_interviews do
     resources :mock_replies, only: [:create]
   end

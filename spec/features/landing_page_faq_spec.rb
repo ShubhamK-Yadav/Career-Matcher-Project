@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-RSpec.context 'Interacting with the FAQ page as a user -' do # rubocop:disable Metrics/BlockLength
+RSpec.context 'Interacting with the FAQ page as a user -' do
   let!(:question) { FactoryBot.create(:question, content: 'Factory Content') }
   let!(:answer) { FactoryBot.create(:answer) }
   let!(:owner) { FactoryBot.create(:owner, role: 2) }
@@ -13,7 +13,7 @@ RSpec.context 'Interacting with the FAQ page as a user -' do # rubocop:disable M
     Question.delete_all
   end
 
-  context 'Submitting an FAQ question as a visitor' do # rubocop:disable Metrics/BlockLength
+  context 'Submitting an FAQ question as a visitor' do
     specify 'I can access the FAQ page from the home page' do
       visit '/'
       within '.navbar', text: 'FAQ' do
@@ -166,7 +166,7 @@ RSpec.context 'Interacting with the FAQ page as a user -' do # rubocop:disable M
     end
   end
 
-  context 'Interact with the FAQ page as the product owner:' do # rubocop:disable Metrics/BlockLength
+  context 'Interact with the FAQ page as the product owner:' do
     before { login_as owner }
     specify 'I can submit a question' do
       visit '/'
@@ -338,7 +338,7 @@ RSpec.context 'Interacting with the FAQ page as a user -' do # rubocop:disable M
   end
 end
 
-RSpec.context 'FAQ page security tests' do # rubocop:disable Metrics/BlockLength
+RSpec.context 'FAQ page security tests' do
   specify 'After visiting the FAQ page, the FAQ can not be attacked by XSS' do
     visit '/'
     within '.navbar', text: 'FAQ' do
