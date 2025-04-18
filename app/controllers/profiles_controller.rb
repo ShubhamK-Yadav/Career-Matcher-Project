@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+# Profiles Controller
 class ProfilesController < ApplicationController
   before_action :authenticate_user!
   before_action :set_user
@@ -18,7 +19,7 @@ class ProfilesController < ApplicationController
 
   def edit_skills
     @sfia_skills = SfiaSkill.order(:title)
-    @sfia_levels = (1..7).map { |level| [ "Level #{level}", level ] }
+    @sfia_levels = (1..7).map { |level| ["Level #{level}", level] }
     @user.user_sfia_skills.build if @user.user_sfia_skills.empty?
   end
 
@@ -27,7 +28,7 @@ class ProfilesController < ApplicationController
       redirect_to profile_path, notice: 'Profile updated successfully!'
     else
       @sfia_skills = SfiaSkill.order(:title)
-      @sfia_levels = (1..7).map { |level| [ "Level #{level}", level ] }
+      @sfia_levels = (1..7).map { |level| ["Level #{level}", level] }
       render :edit, status: :unprocessable_entity
     end
   end
@@ -36,7 +37,7 @@ class ProfilesController < ApplicationController
 
   def update_password
     if @user.update_with_password(password_params)
-      bypass_sign_in(@user) #stops user from being signed out
+      bypass_sign_in(@user) # stops user from being signed out
       redirect_to profile_path, notice: 'Profile updated successfully!'
     else
       render :edit_password, status: :unprocessable_entity
@@ -58,6 +59,6 @@ class ProfilesController < ApplicationController
   end
 
   def user_skills_params
-    params.require(:user).permit(user_sfia_skills_attributes: [:id, :sfia_skill_id, :sfia_level, :_destroy])
+    params.require(:user).permit(user_sfia_skills_attributes: %i[id sfia_skill_id sfia_level _destroy])
   end
 end

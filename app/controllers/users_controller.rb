@@ -57,7 +57,7 @@ class UsersController < ApplicationController
     end
 
     render :index
-  end 
+  end
 
   private
 

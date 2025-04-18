@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+# Skill Decorator
 class SkillDecorator < ApplicationDecorator
   delegate_all
 

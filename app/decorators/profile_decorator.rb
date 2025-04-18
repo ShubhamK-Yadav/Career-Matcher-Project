@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+# Profile Decorator
 class ProfileDecorator < ApplicationDecorator
   delegate_all
 

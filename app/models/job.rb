@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # == Schema Information
 #
 # Table name: jobs
@@ -34,4 +36,3 @@ class Job < ApplicationRecord
   accepts_nested_attributes_for :job_sfia_skills, allow_destroy: true
   delegate :career_type, to: :career
 end
-

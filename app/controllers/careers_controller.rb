@@ -78,9 +78,9 @@ class CareersController < ApplicationController
   end
 
   def match
-  matcher = CareerMatcher.new(current_user)
-  @matches = matcher.ranked_matches(min_percent: 40)
-end
+    matcher = CareerMatcher.new(current_user)
+    @matches = matcher.ranked_matches(min_percent: 40)
+  end
 
   private
 

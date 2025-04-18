@@ -43,7 +43,7 @@ class Ability
     can [:manage], CareerType
     can [:manage], SfiaSkill
     can [:manage], Job
-    can [:read, :update], :profile
+    can %i[read update], :profile
     can [:manage], MockInterview
     can [:manage], MockReply
   end
