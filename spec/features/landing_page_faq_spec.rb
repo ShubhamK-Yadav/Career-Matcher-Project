@@ -195,12 +195,14 @@ RSpec.context 'Interacting with the FAQ page as a user -' do
         click_on 'FAQ'
       end
 
+      # Check if logged in as owner
+
       click_on 'Add a Question'
       fill_in 'Your Question', with: 'Test Question'
       fill_in 'Your Email', with: 'Test Email'
       click_on 'Submit Question'
 
-      within(:css, 'li') do
+      within('.list-group-item') do
         fill_in 'Write your answer here...', with: 'TestAnswer'
         click_on 'Submit Answer'
       end
@@ -221,7 +223,7 @@ RSpec.context 'Interacting with the FAQ page as a user -' do
       fill_in 'Your Email', with: 'Test Email'
       click_on 'Submit Question'
 
-      within(:css, 'li') do
+      within('.list-group-item') do
         fill_in 'Write your answer here...', with: 'TestAnswer'
         click_on 'Submit Answer'
       end
@@ -229,7 +231,7 @@ RSpec.context 'Interacting with the FAQ page as a user -' do
       expect(page).to have_content 'Failed to submit your answer. Please try again.'
     end
 
-    specify 'I can edit my answer as a product owner' do
+    specify 'I can edit my answer as a product owner`' do
       visit '/'
       within '.navbar', text: 'FAQ' do
         click_on 'FAQ'
@@ -379,7 +381,7 @@ RSpec.context 'FAQ page security tests' do
     fill_in 'Your Email', with: 'Test Email'
     click_on 'Submit Question'
 
-    within(:css, 'li') do
+    within('.list-group-item') do
       fill_in 'Write your answer here...', with: "<h1>TestAnswer</h1>
                                 <script>
                                   (function() {
