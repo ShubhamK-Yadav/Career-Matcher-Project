@@ -1,0 +1,36 @@
+.card
+  .card-header.d-flex.align-items-center
+    %h4.mb-0.flex-grow-1= "Skills matched careers if your skills where improved by #{@level_increase} levels"
+
+  .card-body
+    - if @matches.present?
+      %ul.list-group
+        - @matches.each do |match|
+          %li.list-group-item.mb-3
+            .d-flex.justify-content-between.align-items-center
+              %h5.mb-0= link_to match.career.name, career_path(match.career)
+              %span.badge.bg-primary= "#{match.match_percent}% match"
+
+            - industries = match.career.industry_names
+            %p.mb-1.text-muted
+              %strong Industries:
+              = industries.any? ? industries.to_sentence : "N/A"
+
+            %p.mb-1.text-muted
+              %strong Salary Range:
+              = "#{number_to_currency(match.career.salary_lower, unit: '£')} – #{number_to_currency(match.career.salary_upper, unit: '£')}"
+
+            - if match.matched_skills.any?
+              %p.mb-1.text-success
+                %strong Matched Skills:
+                = match.matched_skills.map { |ms| "#{ms.sfia_skill.title} (Level #{ms.sfia_level})" }.to_sentence
+
+            - if match.missing_skills.any?
+              %p.mb-1.text-danger
+                %strong Missing Skills:
+                = match.missing_skills.map { |ms| "#{ms.sfia_skill.title} (Level #{ms.sfia_level})" }.to_sentence
+
+            - if match.career.description.present?
+              %p.mt-2= truncate(match.career.description, length: 160)
+    - else
+      %p.text-muted No partial matches found with the current skills.

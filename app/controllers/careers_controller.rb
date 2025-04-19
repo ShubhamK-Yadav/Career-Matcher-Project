@@ -92,6 +92,18 @@ class CareersController < ApplicationController
     @matches = matcher.ranked_matches(min_percent: 40)
   end
 
+  def what_if_match
+    @level_increase = 2
+    current_skills = current_user.user_sfia_skills
+    better_skills = current_skills.dup
+    better_skills.map do |skill|
+      skill.sfia_level = [skill.sfia_level + @level_increase, 7].min
+    end
+    better_skills = better_skills.index_by(&:sfia_skill_id)
+    matcher = CareerMatcher.new(current_user, better_skills)
+    @matches = matcher.at_least_one_matches
+  end
+
   private
 
   # Use callbacks to share common setup or constraints between actions.

@@ -2,11 +2,11 @@
 
 # Career Matcher Service to allow users to match with careers
 class CareerMatcher
-  MatchResult = Struct.new(:career, :match_percent, :missing_skills, :matched_skills, :underleveled_skills)
+  MatchResult = Struct.new(:career, :match_percent, :missing_skills, :matched_skills, :underleveled_skills, :at_least_one)
 
-  def initialize(user)
+  def initialize(user, skills = nil)
     @user = user
-    @user_skills = user.user_sfia_skills.index_by(&:sfia_skill_id)
+    @user_skills = skills || user.user_sfia_skills.index_by(&:sfia_skill_id)
   end
 
   def ranked_matches(min_percent: 0)
@@ -16,6 +16,13 @@ class CareerMatcher
            .sort_by { |match| -match.match_percent }
   end
 
+  def at_least_one_matches
+    careers = Career.includes(:career_sfia_skills, :sfia_skills)
+    matches = careers.map { |career| calculate_match(career) }.compact
+    filtered = matches.select(&:at_least_one)
+    filtered.sort_by { |match| -match.match_percent }
+  end
+
   def calculate_match(career)
     return nil if career.nil? || career.career_sfia_skills.empty?
 
@@ -23,8 +30,9 @@ class CareerMatcher
 
     matched, missing, underleveled = categorize_skills(required_skills)
     match_percent = calculate_percentage(matched.size, required_skills.size)
+    at_least_one = matched.any?
 
-    MatchResult.new(career, match_percent, missing, matched, underleveled)
+    MatchResult.new(career, match_percent, missing, matched, underleveled, at_least_one)
   end
 
   def categorize_skills(required_skills)
