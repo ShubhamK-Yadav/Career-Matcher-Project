@@ -23,6 +23,8 @@ class Qualification < ApplicationRecord
   has_many :careers, through: :career_qualifications
   has_many :user_qualifications, dependent: :destroy
   has_many :users, through: :user_qualifications
+  has_many :job_qualifications, dependent: :destroy
+  has_many :jobs, through: :job_qualifications
 
   validates :title, :prefix, :education_level, presence: true
   validates :grade_format, numericality: { only_integer: true }, presence: true

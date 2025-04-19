@@ -39,7 +39,7 @@
         %tr
           %td= link_to job.title, job_path(job)
           %td= job.industry.name
-          %td= job.career_type&.title || "N/A"
+          %td= job.career.career_type.title || 'N/A'
           %td
             .btn-toolbar.mx-auto.justify-content-center
               = link_to 'Show', job_path(job), class: 'btn btn-outline-secondary btn-sm'

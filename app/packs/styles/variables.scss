@@ -1,3 +1,13 @@
 @import "~bootstrap/scss/functions";
 @import "~bootstrap/scss/variables";
 @import "~bootstrap/scss/bootstrap";
+
+// Custom variables
+$primary: #287FDA; // Main blue color
+$secondary: #007bff; // Lighter blue
+$success: #47BAC1; // Teal as a complementary color
+$info: #5F93DE; // Another complementary blue shade
+$warning: #FFB74D; // Warm complementary color
+$danger: #D85A7F; // Rose complementary color
+$light: #F8FBFF; // Very light blue tint for backgrounds
+$dark: #102A43; // Deep blue for text

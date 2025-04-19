@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_04_18_162229) do
+ActiveRecord::Schema[7.0].define(version: 2025_04_19_000001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -160,6 +160,18 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_18_162229) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "job_qualifications", force: :cascade do |t|
+    t.bigint "job_id", null: false
+    t.bigint "qualification_id", null: false
+    t.integer "min_grade"
+    t.boolean "optional"
+    t.index ["job_id", "qualification_id"], name: "index_job_qualifications_on_job_id_and_qualification_id", unique: true
+    t.index ["job_id"], name: "index_job_qualifications_on_job_id"
+    t.index ["min_grade"], name: "index_job_qualifications_on_min_grade"
+    t.index ["optional"], name: "index_job_qualifications_on_optional"
+    t.index ["qualification_id"], name: "index_job_qualifications_on_qualification_id"
+  end
+
   create_table "job_sfia_skills", force: :cascade do |t|
     t.bigint "job_id", null: false
     t.bigint "sfia_skill_id", null: false
@@ -175,12 +187,10 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_18_162229) do
     t.string "title"
     t.text "description"
     t.bigint "industry_id", null: false
-    t.bigint "career_type_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "career_id", null: false
     t.index ["career_id"], name: "index_jobs_on_career_id"
-    t.index ["career_type_id"], name: "index_jobs_on_career_type_id"
     t.index ["industry_id"], name: "index_jobs_on_industry_id"
   end
 
@@ -309,7 +319,6 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_18_162229) do
   add_foreign_key "interests", "plans"
   add_foreign_key "job_sfia_skills", "jobs"
   add_foreign_key "job_sfia_skills", "sfia_skills"
-  add_foreign_key "jobs", "career_types"
   add_foreign_key "jobs", "careers"
   add_foreign_key "jobs", "industries"
   add_foreign_key "mock_interviews", "users"

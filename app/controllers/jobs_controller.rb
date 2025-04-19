@@ -77,7 +77,7 @@ class JobsController < ApplicationController
   end
 
   def filtered_jobs
-    jobs = Job.includes(:industry, :career_type).all
+    jobs = Job.includes(:industry, career: :career_type).all
     jobs = filter_by_title(jobs)
     jobs = filter_by_industry(jobs)
     filter_by_career_type(jobs)
@@ -99,7 +99,7 @@ class JobsController < ApplicationController
   def filter_by_career_type(jobs)
     return jobs unless params.dig(:search, :career_type_id).present?
 
-    jobs.where(career_type_id: params[:search][:career_type_id])
+    jobs.joins(:career).where(careers: { career_type_id: params[:search][:career_type_id] })
   end
 
   def job_params
@@ -107,8 +107,7 @@ class JobsController < ApplicationController
       :title,
       :description,
       :industry_id,
-      :career_type_id,
-      job_sfia_skills_attributes: %i[id sfia_skill_id sfia_level _destroy]
+      :career_id
     )
   end
 

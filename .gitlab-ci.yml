@@ -41,7 +41,7 @@ stages:
         local message="$1"
         local limit="$2"
         # Remove control characters and escape special characters for JSON
-        local clean_msg=$(echo "$message" | sed 's/[[:cntrl:]]//g' | sed 's/"/\\"/g' | sed 's/\\/\\\\/g' | sed "s/'/\\'/g")
+        local clean_msg=$(echo "$message" | sed 's/[[:cntrl:]]//g' | sed 's/"/\\"/g' | sed 's/\\/\\\\/g' | sed "s/'/\\'/g" | sed 's/\n/\\n/g' | sed 's/\r/\\r/g' | sed 's/\t/\\t/g')
         # Trims the string if too long
         if [ ${#clean_msg} -gt "$limit" ]; then
           clean_msg="${clean_msg:0:$limit}..."

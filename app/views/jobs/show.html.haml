@@ -4,10 +4,9 @@
   %strong Industry:
   = @job.industry.name
 
-- if @job.career_type
-  %p
-    %strong Career Type:
-    = @job.career_type.title
+%p
+  %strong Career Type:
+  = @job.career.career_type.title
 
 %p
   %strong Description:
@@ -20,6 +19,6 @@
       - @job.job_sfia_skills.each do |skill|
         %li= "#{skill.sfia_skill.title} (Level #{skill.sfia_level})"
   - else
-    %em No skills listed.
+    %em No specific skills required.
 
 = link_to 'Back to Jobs', jobs_path, class: 'btn btn-outline-secondary mt-3'

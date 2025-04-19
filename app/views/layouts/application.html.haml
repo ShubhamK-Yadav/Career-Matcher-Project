@@ -19,13 +19,13 @@
     = javascript_pack_tag 'application'
 
   %body
-    %header.navbar.navbar-expand-lg.bg-light.mb-3
+    %header.navbar.navbar-expand-lg.mb-3
       .container-fluid
         = link_to '#', class: 'navbar-brand' do
           = image_pack_tag 'images/logo.png', height: 40
         %button.navbar-toggler{ type: :button, data: { bs_toggle: :collapse, bs_target: '#navbar-content' }, aria: { controls: 'navbar-content', expanded: 'false', label: 'Toggle navigation' } }
           %span.navbar-toggler-icon
-        #navbar-content.navbar-collapse.collapse
+        #navbar-content.navbar-collapse.collapse  
           %nav.navbar-nav       
             .nav-item
               = link_to '/', class: 'active nav-link' do
@@ -48,7 +48,7 @@
                 %i.bi-share
                 Share
             .nav-item.dropdown
-              %button.btn.dropdown-toggle{"aria-expanded" => "false", "data-bs-toggle" => "dropdown"}
+              %button.btn.active.nav-link.dropdown-toggle{"aria-expanded" => "false", "data-bs-toggle" => "dropdown"}
                 %i.bi-briefcase-fill
                 Career
               %ul.dropdown-menu
@@ -70,7 +70,7 @@
                 %i.bi-search
                 Mock Interviews
             .nav-item.dropdown
-              %button.btn.py-8.px-0.dropdown-toggle{"aria-expanded" => "false", "data-bs-toggle" => "dropdown"}
+              %button.btn.active.nav-link.dropdown-toggle{"aria-expanded" => "false", "data-bs-toggle" => "dropdown"}
                 %i.bi-journal
                 Portfolio
               %ul.dropdown-menu
@@ -116,16 +116,19 @@
                   Users
             .nav-item.dropdown
               - if user_signed_in?
-                = link_to current_user.email, '#', class: 'nav-link dropdown-toggle', role: 'button', data: { bs_toggle: 'dropdown' }, aria: { expanded: 'false' }
-                %nav.dropdown-menu.dropdown-menu-md-end
-                  %li
-                    = link_to profile_path, class: 'dropdown-item' do
-                      %i.bi-person-circle
-                      Profile
-                  %li
-                    = link_to 'Log out', destroy_user_session_path, class: 'dropdown-item', method: :delete
+                .dropdown
+                  %button.btn.btn-primary.dropdown-toggle{role: 'button', data: { bs_toggle: 'dropdown' }, aria: { expanded: 'false' }}
+                    %i.bi-person-circle.me-2
+                    = current_user.email
+                  %ul.dropdown-menu.dropdown-menu-end.shadow-sm.border-0.py-2
+                    %li
+                      = link_to destroy_user_session_path, data: { turbo: true, turbo_method: :delete }, class: 'dropdown-item py-2' do
+                        %i.bi-box-arrow-right.me-2
+                        Log out
               - else
-                = link_to 'Log in', new_user_session_path, class: 'nav-link'
+                = link_to new_user_session_path, class: 'btn btn-primary' do
+                  %i.bi-box-arrow-in-right.me-2
+                  Log in
 
     - if flash.present?
       .container-fluid.flash-messages
