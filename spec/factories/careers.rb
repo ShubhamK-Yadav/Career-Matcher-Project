@@ -61,18 +61,6 @@ FactoryBot.define do
     salary_upper { 40_000 }
     salary_lower { 30_000 }
     association :career_type, factory: :software_developer_type
-
-    # Add a callback to create associations if needed
-    after(:create) do |career, evaluator|
-      if evaluator.create_associations
-        create(:mid_level_programming_skill, career: career, sfia_skill: create(:programming_skill))
-        create(:career_qualification, career: career, qualification: create(:bachelors_honours_degree))
-      end
-    end
-
-    transient do
-      create_associations { false }
-    end
   end
 
   factory :senior_career, parent: :career do
