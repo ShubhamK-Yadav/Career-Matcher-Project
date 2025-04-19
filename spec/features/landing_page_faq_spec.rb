@@ -200,7 +200,7 @@ RSpec.context 'Interacting with the FAQ page as a user -' do
       fill_in 'Your Email', with: 'Test Email'
       click_on 'Submit Question'
 
-      within(:css, 'li') do
+      within(:css, '.list-group') do
         fill_in 'Write your answer here...', with: 'TestAnswer'
         click_on 'Submit Answer'
       end
@@ -221,7 +221,7 @@ RSpec.context 'Interacting with the FAQ page as a user -' do
       fill_in 'Your Email', with: 'Test Email'
       click_on 'Submit Question'
 
-      within(:css, 'li') do
+      within(:css, '.list-group') do
         fill_in 'Write your answer here...', with: 'TestAnswer'
         click_on 'Submit Answer'
       end
@@ -379,7 +379,7 @@ RSpec.context 'FAQ page security tests' do
     fill_in 'Your Email', with: 'Test Email'
     click_on 'Submit Question'
 
-    within(:css, 'li') do
+    within(:css, '.list-group') do
       fill_in 'Write your answer here...', with: "<h1>TestAnswer</h1>
                                 <script>
                                   (function() {
