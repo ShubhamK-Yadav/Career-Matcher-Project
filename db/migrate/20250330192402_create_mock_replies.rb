@@ -1,10 +1,11 @@
 class CreateMockReplies < ActiveRecord::Migration[7.0]
   def change
-    create_table :mock_replies do |t|
+    create_join_table :mock_interviews, :users, table_name: :mock_replies do |t|
+      t.bigint :id, primary_key: true, first: true
       t.text :content
-      t.references :mock_interview, null: false, foreign_key: true
-      t.references :user, null: false, foreign_key: true
-
+      t.index :id, unique: true
+      t.index :mock_interview_id, unique: false
+      t.index :user_id, unique: false
       t.timestamps
     end
   end

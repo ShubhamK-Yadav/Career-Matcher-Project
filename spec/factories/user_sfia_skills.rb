@@ -13,14 +13,10 @@
 #
 # Indexes
 #
+#  index_user_sfia_skills_on_id                         (id) UNIQUE
 #  index_user_sfia_skills_on_sfia_skill_id              (sfia_skill_id)
 #  index_user_sfia_skills_on_user_id                    (user_id)
 #  index_user_sfia_skills_on_user_id_and_sfia_skill_id  (user_id,sfia_skill_id) UNIQUE
-#
-# Foreign Keys
-#
-#  fk_rails_...  (sfia_skill_id => sfia_skills.id)
-#  fk_rails_...  (user_id => users.id)
 #
 FactoryBot.define do
   factory :user_sfia_skill do

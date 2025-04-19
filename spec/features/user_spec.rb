@@ -62,6 +62,46 @@ RSpec.feature 'User Logout' do
   end
 end
 
+RSpec.feature 'User Password Reset' do
+  let!(:user) { User.create(email: 'test@example.com', password: 'passwordF123#') }
+
+  specify 'I can request a password reset' do
+    visit 'users/password/new'
+    fill_in 'Email', with: 'test@example.com'
+    click_button 'Send me reset password instructions'
+
+    expect(page).to have_content(
+      'If your email address exists in our database, you will receive a password ' \
+      'recovery link at your email address in a few minutes.'
+    )
+  end
+
+  specify 'I can reset my password with a valid token' do
+    # Generate a reset password token
+    token, hash = Devise.token_generator.generate(User, :reset_password_token)
+    user.reset_password_token = hash
+    user.reset_password_sent_at = Time.now.utc
+    user.save!
+
+    # Visit the reset password page with the token
+    visit "users/password/edit?reset_password_token=#{token}"
+    fill_in 'New password', with: 'newPasswordF123#'
+    fill_in 'Confirm new password', with: 'newPasswordF123#'
+    click_button 'Change my password'
+
+    expect(page).to have_content('Your password has been changed successfully.')
+  end
+
+  specify 'I cannot reset my password with an invalid token' do
+    visit 'users/password/edit?reset_password_token=invalid_token'
+    fill_in 'New password', with: 'newPasswordF123#'
+    fill_in 'Confirm new password', with: 'newPasswordF123#'
+    click_button 'Change my password'
+
+    expect(page).to have_content('Reset password token is invalid')
+  end
+end
+
 RSpec.feature 'Product Owner' do
   let!(:owner) { FactoryBot.create(:owner) }
   let!(:normal_user1) { FactoryBot.create(:normal_user, email: 'aa@sheffield.ac.uk') }

@@ -16,11 +16,6 @@
 #  index_user_qualifications_on_user_id                       (user_id)
 #  index_user_qualifications_on_user_id_and_qualification_id  (user_id,qualification_id) UNIQUE
 #
-# Foreign Keys
-#
-#  fk_rails_...  (qualification_id => qualifications.id)
-#  fk_rails_...  (user_id => users.id)
-#
 class UserQualification < ApplicationRecord
   belongs_to :user
   belongs_to :qualification

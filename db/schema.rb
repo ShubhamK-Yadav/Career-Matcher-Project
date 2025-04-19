@@ -175,9 +175,10 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_19_000001) do
   create_table "job_sfia_skills", force: :cascade do |t|
     t.bigint "job_id", null: false
     t.bigint "sfia_skill_id", null: false
+    t.integer "sfia_level"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.integer "sfia_level"
+    t.index ["id"], name: "index_job_sfia_skills_on_id", unique: true
     t.index ["job_id", "sfia_skill_id"], name: "index_job_sfia_skills_on_job_id_and_sfia_skill_id", unique: true
     t.index ["job_id"], name: "index_job_sfia_skills_on_job_id"
     t.index ["sfia_skill_id"], name: "index_job_sfia_skills_on_sfia_skill_id"
@@ -284,6 +285,18 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_19_000001) do
     t.index ["user_id"], name: "index_user_qualifications_on_user_id"
   end
 
+  create_table "user_sfia_skills", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "sfia_skill_id", null: false
+    t.integer "sfia_level"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["id"], name: "index_user_sfia_skills_on_id", unique: true
+    t.index ["sfia_skill_id"], name: "index_user_sfia_skills_on_sfia_skill_id"
+    t.index ["user_id", "sfia_skill_id"], name: "index_user_sfia_skills_on_user_id_and_sfia_skill_id", unique: true
+    t.index ["user_id"], name: "index_user_sfia_skills_on_user_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
@@ -317,13 +330,9 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_19_000001) do
   add_foreign_key "career_promotions", "careers", column: "successor_id"
   add_foreign_key "careers", "career_types"
   add_foreign_key "interests", "plans"
-  add_foreign_key "job_sfia_skills", "jobs"
-  add_foreign_key "job_sfia_skills", "sfia_skills"
   add_foreign_key "jobs", "careers"
   add_foreign_key "jobs", "industries"
   add_foreign_key "mock_interviews", "users"
   add_foreign_key "mock_replies", "mock_interviews"
   add_foreign_key "mock_replies", "users"
-  add_foreign_key "user_qualifications", "qualifications"
-  add_foreign_key "user_qualifications", "users"
 end

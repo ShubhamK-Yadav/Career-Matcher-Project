@@ -37,6 +37,9 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :lockable, :trackable,
          :secure_validatable, :pwned_password
 
+  validates :email, format: { with: /\A[\w+\-.]+@[a-z\d\-]+(\.[a-z\d\-]+)*\.[a-z]+\z/i,
+                              message: 'must be a valid email address' }
+
   enum role: { normal: 0, reporter: 1, product_owner: 2 }
 
   belongs_to :career, optional: true
@@ -45,7 +48,9 @@ class User < ApplicationRecord
   has_many :sfia_skills, through: :user_sfia_skills
   accepts_nested_attributes_for :user_sfia_skills, allow_destroy: true
 
-  has_many :mock_interviews
+  has_many :mock_interviews, dependent: :destroy
+  has_many :mock_replies, dependent: :destroy
+  has_many :mock_interview_replies, through: :mock_replies, source: :mock_interview
   has_many :bookmarks, dependent: :destroy
   has_many :bookmarked_careers, through: :bookmarks, source: :career
   has_many :user_qualifications, dependent: :destroy

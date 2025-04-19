@@ -21,4 +21,7 @@
 class MockInterview < ApplicationRecord
   belongs_to :user
   has_many :mock_replies, dependent: :destroy
+  has_many :users, through: :mock_replies
+
+  validates :question, presence: true
 end

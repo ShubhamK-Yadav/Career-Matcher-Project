@@ -24,4 +24,6 @@
 class MockReply < ApplicationRecord
   belongs_to :mock_interview
   belongs_to :user
+
+  validates :content, presence: true
 end

@@ -1,12 +1,13 @@
 class CreateJobSfiaSkills < ActiveRecord::Migration[7.0]
   def change
-    create_table :job_sfia_skills do |t|
-      t.references :job, null: false, foreign_key: true
-      t.references :sfia_skill, null: false, foreign_key: true
-
+    create_join_table :jobs, :sfia_skills, table_name: :job_sfia_skills do |t|
+      t.bigint :id, primary_key: true, first: true
+      t.integer :sfia_level
+      t.index :id, unique: true
+      t.index [:job_id, :sfia_skill_id], unique: true
+      t.index :job_id, unique: false
+      t.index :sfia_skill_id, unique: false
       t.timestamps
     end
-
-    add_index :job_sfia_skills, [:job_id, :sfia_skill_id], unique: true
   end
 end

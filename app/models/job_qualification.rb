@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # == Schema Information
 #
 # Table name: job_qualifications
@@ -21,4 +23,4 @@ class JobQualification < ApplicationRecord
   belongs_to :qualification
 
   validates :job_id, uniqueness: { scope: :qualification_id }
-end 
+end
