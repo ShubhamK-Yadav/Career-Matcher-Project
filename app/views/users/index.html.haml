@@ -1,7 +1,6 @@
 .card
   .card-header.d-flex.align-items-center
-    %p User Management  
-    %p  There are #{@users.size} users
+    %span User Management (#{@users.size} users)
 
     - if can?(:create, User)
       = link_to 'New User', users_new_user_path, class: 'btn btn-outline-secondary ms-auto'
@@ -15,22 +14,21 @@
         = link_to 'Reset', users_path, class: 'btn btn-outline-secondary'
 
   %table.table
+    %caption.visually-hidden Table of users and their associated roles
     %thead
       %tr
-        %th Email
-        %th Role
-        %th
+        %th{ scope: 'col' } Email
+        %th{ scope: 'col' } Role
+        %th.text-end{ scope: 'col' } Actions
     %tbody
       - @users.each do |user|
-        %tr
-          %td= sanitize user.email
-          %td= sanitize user.role 
-          %td
-            .btn-toolbar.float-end
-              -# = link_to 'Show', user, class: 'btn btn-outline-secondary btn-sm'
-              
+        %tr[user]
+          %td.text-break.text-wrap.lh-sm{ 'data-label': 'Email' }= sanitize user.email
+          %td.text-break.text-wrap.lh-sm{ 'data-label': 'Role' }= sanitize user.role 
+          %td.text-end{ 'data-label': 'Actions' }
+            .btn-toolbar.justify-content-end
               - if can?(:edit, User)
-                = link_to 'Edit', edit_user_path(user), class: 'btn btn-outline-secondary ms-1 btn-sm'
+                = link_to 'Edit', edit_user_path(user), class: 'btn btn-outline-secondary btn-sm', title: "Edit #{user.email}", 'aria-label': "Edit user #{user.email}"
               
               - if can?(:destroy, User)
-                = link_to 'Destroy', user, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'
+                = link_to 'Delete', user, data: { turbo: true, turbo_confirm: "Are you sure you want to delete user #{user.email}?", turbo_method: :delete }, class: 'btn btn-outline-danger ms-1 btn-sm', title: "Delete #{user.email}", 'aria-label': "Delete user #{user.email}"

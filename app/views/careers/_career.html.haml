@@ -3,16 +3,7 @@
   %td.text-break.text-wrap.lh-sm{ 'data-label': 'Description', style: 'max-width: 200px' }
     %div.text-break= career.description
   %td{ 'data-label': 'Industries', style: 'min-width: 200px; max-width: 250px;' }
-    .d-flex.flex-wrap.align-items-center.gap-1{ 'aria-label': 'Industry tags' }
-      - career.industry_names.first(6).each do |industry|
-        %span.badge.rounded-pill.border.border-secondary.text-secondary.px-2.py-0.me-1.mb-1.small{ 'aria-label': "Industry: #{industry}" }= industry
-      - if career.industry_names.size > 6
-        - remaining_industries = career.industry_names[6..]
-        %span.badge.rounded-pill.border.border-secondary.text-secondary.px-2.py-0.mb-1.small{
-          title: remaining_industries.join(", "),
-          'aria-label': "Plus #{career.industry_names.size - 6} more industries: #{remaining_industries.join(", ")}"
-        }
-          = "+#{career.industry_names.size - 6}"
+    = career.industry_pills
   %td{ 'data-label': 'Salary' }= "£#{number_with_delimiter(career.salary_lower)} - £#{number_with_delimiter(career.salary_upper)}"
   %td.text-end{ 'data-label': 'Actions' }
     .btn-toolbar.justify-content-end

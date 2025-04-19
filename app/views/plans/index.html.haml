@@ -5,23 +5,24 @@
     = link_to 'New Plan', new_plan_path, class: 'btn btn-outline-secondary ms-auto'
 
   %table.table
+    %caption.visually-hidden Shows the available subscription plans with pricing, in a friendly format
     %thead
       %tr
-        %th Name
-        %th Cost per month
-        %th Max users
-        %th
+        %th{ scope: 'col' } Name
+        %th{ scope: 'col' } Cost per month
+        %th{ scope: 'col' } Max users
+        %th.text-end{ scope: 'col' } Actions
     %tbody
       - @plans.each do |plan|
-        %tr
-          %td= sanitize plan.name
-          %td= plan.cost_per_month
-          %td= plan.max_users
-          %td
-            .btn-toolbar.float-end
-            - if can?(:show, Plan)
-              = link_to 'Show', plan, class: 'btn btn-outline-secondary btn-sm'
-            - if can?(:edit, Plan)
-              = link_to 'Edit', edit_plan_path(plan), class: 'btn btn-outline-secondary ms-1 btn-sm'
-            - if can?(:destroy, Plan)
-              = link_to 'Destroy', plan, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'
+        %tr[plan]
+          %td.text-break.text-wrap.lh-sm{ 'data-label': 'Name' }= sanitize plan.name
+          %td{ 'data-label': 'Cost per month' }= number_to_currency(plan.cost_per_month, unit: "£")
+          %td{ 'data-label': 'Max users' }= plan.max_users
+          %td.text-end{ 'data-label': 'Actions' }
+            .btn-toolbar.justify-content-end
+              - if can?(:show, Plan)
+                = link_to 'Show', plan, class: 'btn btn-outline-secondary btn-sm', title: "View details for #{plan.name}", 'aria-label': "View details for #{plan.name}"
+              - if can?(:edit, Plan)
+                = link_to 'Edit', edit_plan_path(plan), class: 'btn btn-outline-secondary ms-1 btn-sm', title: "Edit #{plan.name}", 'aria-label': "Edit #{plan.name}"
+              - if can?(:destroy, Plan)
+                = link_to 'Delete', plan, data: { turbo: true, turbo_confirm: "Are you sure you want to delete #{plan.name}?", turbo_method: :delete }, class: 'btn btn-outline-danger ms-1 btn-sm', title: "Delete #{plan.name}", 'aria-label': "Delete #{plan.name}"

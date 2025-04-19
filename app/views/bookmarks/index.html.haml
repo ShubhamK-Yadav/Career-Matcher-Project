@@ -3,14 +3,17 @@
     %span Listing Bookmarks
 
   %table.table
+    %caption.visually-hidden List of bookmarked careers with creation dates
     %thead
       %tr
-        %th Career
-        %th Created at
-        %th
+        %th{ scope: 'col' } Career
+        %th{ scope: 'col' } Created at
+        %th.text-end{ scope: 'col' } Actions
     %tbody
       - current_user.bookmarks.each do |bookmark|
         %tr[bookmark]
-          %td= link_to bookmark.career.name.to_s, career_path(bookmark.career), class: 'link-info link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover'
-          %td= bookmark.created_at.strftime('%d %B %Y at %I:%M %p')
-          %td= button_to "Remove Bookmark", career_bookmark_path(bookmark.career), method: :delete, params: {career_id: bookmark.career.id}, class: "btn btn-danger btn-sm"
+          %td.text-break.text-wrap.lh-sm{ 'data-label': 'Career' }
+            = link_to bookmark.career.name.to_s, career_path(bookmark.career), class: 'link-info link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover'
+          %td{ 'data-label': 'Created at' }= bookmark.created_at.strftime('%d %B %Y at %I:%M %p')
+          %td.text-end{ 'data-label': 'Actions' }
+            = button_to "Remove Bookmark", career_bookmark_path(bookmark.career), method: :delete, params: {career_id: bookmark.career.id}, class: "btn btn-outline-danger btn-sm", title: "Remove bookmark for #{bookmark.career.name}", 'aria-label': "Remove bookmark for #{bookmark.career.name}"
