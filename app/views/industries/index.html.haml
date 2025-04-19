@@ -31,4 +31,4 @@
               = link_to 'Show', industry, class: 'btn btn-outline-secondary btn-sm', title: "View details for #{industry.name}", 'aria-label': "View details for #{industry.name}"
               - if can?(:manage, Career)
                 = link_to 'Edit', edit_industry_path(industry), class: 'btn btn-outline-secondary ms-1 btn-sm', title: "Edit #{industry.name}", 'aria-label': "Edit #{industry.name}"
-                = link_to 'Delete', industry, data: { turbo: true, turbo_confirm: "Are you sure you want to delete #{industry.name}?", turbo_method: :delete }, class: 'btn btn-outline-danger ms-1 btn-sm', title: "Delete #{industry.name}", 'aria-label': "Delete #{industry.name}"
+                = link_to 'Destroy', industry, data: { turbo: true, turbo_confirm: "Are you sure you want to delete #{industry.name}?", turbo_method: :delete }, class: 'btn btn-outline-danger ms-1 btn-sm', title: "Destroy #{industry.name}", 'aria-label': "Destroy #{industry.name}"

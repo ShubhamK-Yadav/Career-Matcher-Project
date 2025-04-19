@@ -10,4 +10,4 @@
       = link_to 'Show', career, class: 'btn btn-outline-secondary btn-sm', title: "View details for #{career.name}", 'aria-label': "Visit page for #{career.name}"
       - if can?(:manage, Career)
         = link_to 'Edit', edit_career_path(career), class: 'btn btn-outline-secondary ms-1 btn-sm', title: "Edit #{career.name}", 'aria-label': "Edit #{career.name}"
-        = link_to 'Delete', career, data: { turbo: true, turbo_confirm: "Are you sure you want to delete #{career.name}?", turbo_method: :delete}, class: 'btn btn-outline-danger ms-1 btn-sm', title: "Delete #{career.name}", 'aria-label': "Delete #{career.name}"
+        = link_to 'Destroy', career, data: { turbo: true, turbo_confirm: "Are you sure you want to delete #{career.name}?", turbo_method: :delete}, class: 'btn btn-outline-danger ms-1 btn-sm', title: "Destroy #{career.name}", 'aria-label': "Destroy #{career.name}"

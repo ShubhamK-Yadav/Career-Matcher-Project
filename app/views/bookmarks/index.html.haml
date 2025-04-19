@@ -16,4 +16,4 @@
             = link_to bookmark.career.name.to_s, career_path(bookmark.career), class: 'link-info link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover'
           %td{ 'data-label': 'Created at' }= bookmark.created_at.strftime('%d %B %Y at %I:%M %p')
           %td.text-end{ 'data-label': 'Actions' }
-            = button_to "Remove Bookmark", career_bookmark_path(bookmark.career), method: :delete, params: {career_id: bookmark.career.id}, class: "btn btn-outline-danger btn-sm", title: "Remove bookmark for #{bookmark.career.name}", 'aria-label': "Remove bookmark for #{bookmark.career.name}"
+            = button_to "Remove Bookmark", career_bookmark_path(bookmark.career), data: { turbo: true, turbo_method: :delete }, method: :delete, params: {career_id: bookmark.career.id}, class: "btn btn-outline-danger btn-sm", title: "Remove bookmark for #{bookmark.career.name}", 'aria-label': "Remove bookmark for #{bookmark.career.name}"

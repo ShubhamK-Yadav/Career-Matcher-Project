@@ -78,7 +78,7 @@ RSpec.context 'Interacting registration as a user -' do
         within('tr', text: i.email) do
           click_on 'Show Journey'
 
-          expect(page).to have_content i.journey.join(' -> ')
+          expect(page).to have_content i.journey.join(' → ')
         end
       end
     end
