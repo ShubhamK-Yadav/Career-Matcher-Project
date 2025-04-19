@@ -22,7 +22,7 @@
           %dd.col-md-8= @user.current_career&.name || "No current career set"
 
           %dt.col-md-4.text-muted Career Goal:
-          %dd.col-md-8= @user.career_goal&.name || "No Career goal set"
+          %dd.col-md-8= @user.career_goal&.name || "No career goal set"
 
         - if @user.user_sfia_skills.any?
           %h5.mt-4.text-primary SFIA Skills

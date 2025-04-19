@@ -17,8 +17,9 @@ class CareerMatcher
   end
 
   def calculate_match(career)
+    return nil if career.nil? || career.career_sfia_skills.empty?
+
     required_skills = career.career_sfia_skills
-    return nil if required_skills.empty?
 
     matched, missing, underleveled = categorize_skills(required_skills)
     match_percent = calculate_percentage(matched.size, required_skills.size)
