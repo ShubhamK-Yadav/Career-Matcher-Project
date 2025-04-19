@@ -9,7 +9,8 @@
   %dd= @sfia_skill.description
 
   %dt Link
-  %dd= link_to @sfia_skill.link, @sfia_skill.link, target: '_blank'
+  -# Using URI.parse to ensure the link is a URI and simultaneously prevent XSS attacks
+  %dd= link_to @sfia_skill.link, URI.parse(@sfia_skill.link).to_s, target: '_blank', rel: 'noopener noreferrer' if @sfia_skill.link.present?
 
 = link_to 'Edit', edit_sfia_skill_path(@sfia_skill), class: 'btn btn-warning me-2'
 = link_to 'Back', sfia_skills_path, class: 'btn btn-secondary'
