@@ -19,5 +19,8 @@ class SfiaSkill < ApplicationRecord
   has_many :career_sfia_skills, dependent: :destroy
   has_many :careers, through: :career_sfia_skills
 
+  has_many :user_sfia_skills, dependent: :destroy
+  has_many :users, through: :user_sfia_skills
+
   validates :title, :acronym, presence: true
 end

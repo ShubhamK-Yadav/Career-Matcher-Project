@@ -8,6 +8,9 @@ Rails.application.routes.draw do
   get 'career_types/create'
   get 'career_types/update'
   get 'career_types/destroy'
+  get 'profiles/show'
+  get 'profiles/edit'
+  get 'profiles/update'
   get 'interests/new'
   get 'interests/create'
   resources :plans
@@ -52,6 +55,7 @@ Rails.application.routes.draw do
 
   resources :careers do
     get :search, on: :collection
+    get :match, on: :collection
     resources :career_promotions, only: [:create, :destroy]
     resources :career_adjacencies, only: [:create, :destroy]
     resource :bookmark, only: [:create, :destroy]
@@ -65,10 +69,11 @@ Rails.application.routes.draw do
 
   resources :interview_questions, only: [:index, :new]
   get "next_interview_question" => "interview_questions#next"
-
+  
   resources :career_types, only: [:index, :new, :create, :edit, :update, :destroy] do
     resources :career_adjacencies, only: [:create, :destroy]
   end
+  
   resources :mock_interviews do
     resources :mock_replies, only: [:create]
   end
@@ -78,4 +83,16 @@ Rails.application.routes.draw do
     get :professional
     get :industry_specific
   end
+
+  resources :sfia_skills
+  
+  resource :profile, only: [:show, :edit, :update] do
+    get :edit_skills
+    patch :update_skills
+    get :edit_password
+    patch :update_password
+  end
+
+  resources :jobs
+
 end

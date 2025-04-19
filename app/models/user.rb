@@ -5,6 +5,7 @@
 # Table name: users
 #
 #  id                     :bigint           not null, primary key
+#  bio                    :text
 #  current_sign_in_at     :datetime
 #  current_sign_in_ip     :string
 #  email                  :string           default(""), not null
@@ -12,7 +13,9 @@
 #  failed_attempts        :integer          default(0), not null
 #  last_sign_in_at        :datetime
 #  last_sign_in_ip        :string
+#  location               :string
 #  locked_at              :datetime
+#  name                   :string
 #  remember_created_at    :datetime
 #  reset_password_sent_at :datetime
 #  reset_password_token   :string
@@ -37,6 +40,10 @@ class User < ApplicationRecord
   enum role: { normal: 0, reporter: 1, product_owner: 2 }
 
   belongs_to :career, optional: true
+
+  has_many :user_sfia_skills, dependent: :destroy
+  has_many :sfia_skills, through: :user_sfia_skills
+  accepts_nested_attributes_for :user_sfia_skills, allow_destroy: true
 
   has_many :mock_interviews
   has_many :bookmarks, dependent: :destroy

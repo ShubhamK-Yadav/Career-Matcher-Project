@@ -160,6 +160,30 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_18_162229) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "job_sfia_skills", force: :cascade do |t|
+    t.bigint "job_id", null: false
+    t.bigint "sfia_skill_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "sfia_level"
+    t.index ["job_id", "sfia_skill_id"], name: "index_job_sfia_skills_on_job_id_and_sfia_skill_id", unique: true
+    t.index ["job_id"], name: "index_job_sfia_skills_on_job_id"
+    t.index ["sfia_skill_id"], name: "index_job_sfia_skills_on_sfia_skill_id"
+  end
+
+  create_table "jobs", force: :cascade do |t|
+    t.string "title"
+    t.text "description"
+    t.bigint "industry_id", null: false
+    t.bigint "career_type_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "career_id", null: false
+    t.index ["career_id"], name: "index_jobs_on_career_id"
+    t.index ["career_type_id"], name: "index_jobs_on_career_type_id"
+    t.index ["industry_id"], name: "index_jobs_on_industry_id"
+  end
+
   create_table "mock_interviews", force: :cascade do |t|
     t.string "question"
     t.bigint "user_id", null: false
@@ -267,6 +291,9 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_18_162229) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "role", default: 0
+    t.string "name"
+    t.text "bio"
+    t.string "location"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
@@ -280,7 +307,14 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_18_162229) do
   add_foreign_key "career_promotions", "careers", column: "successor_id"
   add_foreign_key "careers", "career_types"
   add_foreign_key "interests", "plans"
+  add_foreign_key "job_sfia_skills", "jobs"
+  add_foreign_key "job_sfia_skills", "sfia_skills"
+  add_foreign_key "jobs", "career_types"
+  add_foreign_key "jobs", "careers"
+  add_foreign_key "jobs", "industries"
   add_foreign_key "mock_interviews", "users"
   add_foreign_key "mock_replies", "mock_interviews"
   add_foreign_key "mock_replies", "users"
+  add_foreign_key "user_qualifications", "qualifications"
+  add_foreign_key "user_qualifications", "users"
 end

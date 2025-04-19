@@ -1,0 +1,54 @@
+%h1 Jobs
+
+= form_with url: jobs_path, method: :get, local: true, class: 'row g-3 mb-4' do
+  .col-md-3
+    = label_tag :search_title, 'Search by Title'
+    = text_field_tag 'search[title]', params.dig(:search, :title), class: 'form-control'
+
+  .col-md-3
+    = label_tag :search_industry, 'Filter by Industry'
+    = select_tag 'search[industry_id]',
+        options_from_collection_for_select(Industry.order(:name), :id, :name, params.dig(:search, :industry_id)),
+        include_blank: true,
+        class: 'form-control'
+
+  .col-md-3
+    = label_tag :search_career_type, 'Filter by Career Type'
+    = select_tag 'search[career_type_id]',
+        options_from_collection_for_select(CareerType.order(:title), :id, :title, params.dig(:search, :career_type_id)),
+        include_blank: true,
+        class: 'form-control'
+
+  .col-md-3.align-self-end
+    = submit_tag 'Search', class: 'btn btn-primary'
+    = link_to 'Reset', jobs_path, class: 'btn btn-outline-secondary ms-2'
+
+- if can?(:manage, Job)
+  = link_to 'New Job', new_job_path, class: 'btn btn-primary mb-3'
+
+- if @jobs.any?
+  %table.table.table-bordered.table-striped
+    %thead
+      %tr
+        %th Title
+        %th Industry
+        %th Career Type
+        %th Actions
+    %tbody
+      - @jobs.each do |job|
+        %tr
+          %td= link_to job.title, job_path(job)
+          %td= job.industry.name
+          %td= job.career_type&.title || "N/A"
+          %td
+            .btn-toolbar.mx-auto.justify-content-center
+              = link_to 'Show', job_path(job), class: 'btn btn-outline-secondary btn-sm'
+              - if can?(:manage, Job)
+                = link_to 'Edit', edit_job_path(job), class: 'btn btn-outline-secondary ms-1 btn-sm'
+                = link_to 'Delete', job_path(job), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'
+- else
+  %p.text-muted No jobs found.
+
+= will_paginate @jobs
+
+
