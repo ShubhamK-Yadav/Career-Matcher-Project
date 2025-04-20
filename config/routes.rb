@@ -65,4 +65,12 @@ Rails.application.routes.draw do
   
   resources :sfia_skills
   resources :jobs
+
+  resources :certificates, only: [:index, :show] do
+    post :search, on: :collection
+  end
+
+  resources :practice_projects, only: [:index, :show] do
+    post :search, on: :collection
+  end
 end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_03_28_144800) do
+ActiveRecord::Schema[7.0].define(version: 2025_04_20_134006) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -59,6 +59,17 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_28_144800) do
     t.bigint "career_type_id", null: false
     t.index ["career_type_id"], name: "index_careers_on_career_type_id"
     t.index ["level"], name: "index_careers_on_level"
+  end
+
+  create_table "certificates", force: :cascade do |t|
+    t.string "name"
+    t.text "related_areas"
+    t.string "category"
+    t.string "external_link"
+    t.text "description"
+    t.text "guide"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "delayed_jobs", force: :cascade do |t|
@@ -162,6 +173,22 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_28_144800) do
     t.integer "discount"
   end
 
+  create_table "practice_project_sfia_skills", force: :cascade do |t|
+    t.bigint "practice_project_id", null: false
+    t.bigint "sfia_skill_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["practice_project_id"], name: "index_practice_project_sfia_skills_on_practice_project_id"
+    t.index ["sfia_skill_id"], name: "index_practice_project_sfia_skills_on_sfia_skill_id"
+  end
+
+  create_table "practice_projects", force: :cascade do |t|
+    t.string "name"
+    t.string "description"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "qualifications", force: :cascade do |t|
     t.string "title"
     t.string "prefix"
@@ -255,6 +282,8 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_28_144800) do
   add_foreign_key "jobs", "career_types"
   add_foreign_key "jobs", "careers"
   add_foreign_key "jobs", "industries"
+  add_foreign_key "practice_project_sfia_skills", "practice_projects"
+  add_foreign_key "practice_project_sfia_skills", "sfia_skills"
   add_foreign_key "user_sfia_skills", "sfia_skills"
   add_foreign_key "user_sfia_skills", "users"
 end

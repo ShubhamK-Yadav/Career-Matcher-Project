@@ -310,6 +310,9 @@ skill_keywords = {
   'Computer Forensic Analyst' => %w[cybercrime-investigation digital-forensics information-assurance]
 }
 
+
+
+
 # Assign skills to careers based on their career_type title
 careers.each do |career|
   keywords = skill_keywords[career.career_type.title] || []
@@ -373,5 +376,169 @@ Interest.create!(name: 'ZZ', email: "zz@sheffield.ac.uk", country: "BD", plan: p
 InterviewQuestion.create!(content: "How do you approach debugging a complex issue in a program?", field: "", answer: "answer 1")
 InterviewQuestion.create!(content: "Describe the differences between a stack and a queue. Provide examples of real-world scenarios where each data structure would be used.", field: "", answer: "answer 2")
 InterviewQuestion.create!(content: "What’s your process for debugging front-end issues?", field: "web front-end", answer: "answer 3")
+
+certificate_names = [
+  'CISM (Certified Information Security Manager)',
+  'OSCP (Offensive Security Certified Professional)',
+  'GIAC GSEC',
+  'SSCP (Systems Security Certified Practitioner)',
+  'AWS Certified Developer – Associate',
+  'Azure Administrator Associate',
+  'Google Associate Cloud Engineer',
+  'HashiCorp Certified: Terraform Associate',
+  'Docker Certified Associate',
+  'IBM Data Science Professional Certificate',
+  'TensorFlow Developer Certificate',
+  'Databricks Certified Data Engineer Associate',
+  'Azure AI Engineer Associate',
+  'PRINCE2 Practitioner',
+  'PMI-ACP (Agile Certified Practitioner)',
+  'Certified Product Manager (AIPMM)',
+  'VMware Certified Professional (VCP)',
+  'Citrix Certified Associate (CCA-V)',
+  'Juniper Networks Certified Associate (JNCIA)',
+  'Google IT Support Professional Certificate',
+  'CompTIA ITF+'
+]
+
+certificate_areas = [
+  'Cybersecurity, Governance, IT Management',
+  'Cybersecurity, Ethical Hacking, Consulting',
+  'Cybersecurity, Defense, Corporate IT',
+  'Cybersecurity, IT Support, Operations',
+  'Cloud Computing, Software Engineering, DevOps',
+  'Cloud Infrastructure, IT Operations',
+  'Cloud Engineering, DevOps, Software Development',
+  'DevOps, Cloud Infrastructure, SRE',
+  'DevOps, Software Engineering, Cloud',
+  'Data Science, AI, Research',
+  'AI, Machine Learning, Research',
+  'Data Engineering, Analytics, Cloud',
+  'AI, Cloud, Business Intelligence',
+  'IT Projects, Government, Consulting',
+  'Software Development, Product Teams, Agile Projects',
+  'Product Management, Software, Marketing',
+  'IT Infrastructure, Cloud, Data Centers',
+  'Enterprise IT, Remote Work Infrastructure',
+  'Networking, Telecommunications, Infrastructure',
+  'IT Support, Help Desk, Technical Support',
+  'Entry-Level IT, Education, Career Starters'
+]
+
+certificate_categories = [
+  'Cybersecurity',
+  'Cybersecurity',
+  'Cybersecurity',
+  'Cybersecurity',
+  'Cloud & DevOps',
+  'Cloud & DevOps',
+  'Cloud & DevOps',
+  'Cloud & DevOps',
+  'Cloud & DevOps',
+  'Data & AI',
+  'Data & AI',
+  'Data & AI',
+  'Data & AI',
+  'Project & Product Management',
+  'Project & Product Management',
+  'Project & Product Management',
+  'Networking & Systems',
+  'Networking & Systems',
+  'Networking & Systems',
+  'Fundamental',
+  'Fundamental'
+]
+
+certificate_links = [
+  'https://www.isaca.org/credentialing/cism',
+  'https://www.offsec.com/courses/pen-200/',
+  'https://www.giac.org/certifications/security-essentials-gsec/',
+  'https://www.isc2.org/Certifications/SSCP',
+  'https://aws.amazon.com/certification/certified-developer-associate/',
+  'https://learn.microsoft.com/en-us/certifications/azure-administrator/',
+  'https://cloud.google.com/certification/cloud-engineer',
+  'https://developer.hashicorp.com/certifications/terraform-associate',
+  'https://www.docker.com/certification/',
+  'https://www.coursera.org/professional-certificates/ibm-data-science',
+  'https://www.tensorflow.org/certificate',
+  'https://www.databricks.com/learn/certification/data-engineer-associate',
+  'https://learn.microsoft.com/en-us/certifications/azure-ai-engineer/',
+  'https://www.axelos.com/certifications/prince2/prince2-practitioner',
+  'https://www.pmi.org/certifications/agile-acp',
+  'https://aipmm.com/certified-product-manager-cpm/',
+  'https://www.vmware.com/education-services/certification/vcp.html',
+  'https://www.citrix.com/products/citrix-certification/citrix-certified-associate-virtualization/',
+  'https://www.juniper.net/us/en/training/certification/jncia-junos.html',
+  'https://www.coursera.org/professional-certificates/google-it-support',
+  'https://www.comptia.org/certifications/itf',
+]
+
+certificate_description = [
+  'Offered by (ISC)², SSCP is a foundational security certification focused on operational IT roles. It validates a practitioner’s ability to implement, monitor, and administer IT infrastructure using security best practices, including access controls and cryptography.',
+  'Validates a developer\'s ability to design and build secure and scalable applications using AWS services. It includes core AWS services, development with AWS SDKs, cloud-native architecture, and CI/CD best practices.',
+  'Focused on implementing, monitoring, and maintaining Microsoft Azure solutions, including major services related to computing, storage, network, and security. Suitable for administrators managing cloud services in an enterprise.',
+  'Tests the foundational skills needed to deploy applications, monitor operations, and manage enterprise solutions on Google Cloud Platform (GCP). Covers cloud infrastructure, security, and tools for operational efficiency.',
+  'Assesses knowledge of infrastructure as code concepts and Terraform-specific capabilities including modules, state management, and multi-cloud configurations. Ideal for DevOps engineers and cloud administrators.',
+  'Validates skills in using Docker for containerization and deploying applications in isolated environments. Covers Docker architecture, image creation, orchestration with Docker Swarm, and networking.',
+  'A beginner-friendly program covering data science tools, techniques, and practices using Python. Includes modules on data visualization, machine learning, databases, and the application of data science in real-world scenarios.',
+  'Recognizes developers proficient in building and training deep learning models using TensorFlow. Includes model design, data pipelines, image classification, and natural language processing using neural networks.',
+  'Covers data engineering tasks using Apache Spark and Databricks platform. Topics include data ingestion, ETL processes, data transformation, and implementing data pipelines for machine learning and analytics.',
+  'Designed for AI professionals who use Azure Cognitive Services, Azure Machine Learning, and knowledge mining to build, manage, and deploy AI solutions. It includes natural language processing, speech recognition, and vision capabilities.',
+  'Focuses on applying the PRINCE2 project management methodology in real-world scenarios. Covers principles, themes, and processes of PRINCE2 and how to tailor them to different project environments.',
+  'Recognizes expertise in agile practices, tools, and techniques across agile methodologies like Scrum, Kanban, XP, and Lean. Ideal for agile team members or managers leading agile projects.',
+  'Covers the complete product lifecycle from ideation to end-of-life. Topics include market research, product planning, roadmapping, and go-to-market strategies. Suitable for professionals managing technology products.',
+  'Certifies the ability to install, configure, and manage VMware vSphere environments. Skills include virtual machine deployment, storage management, and network configuration for enterprise IT systems.',
+  'Demonstrates the ability to manage, maintain, monitor, and troubleshoot Citrix Virtual Apps and Desktops. Focuses on Citrix architecture, delivery controllers, and user experience optimization.',
+  'Covers networking fundamentals and configuration of Juniper devices using Junos OS. Suitable for entry-level network engineers working with Juniper routing and switching platforms.',
+  'A foundational certification that covers the essentials of IT support including troubleshooting, customer service, networking, operating systems, and system administration.',
+  'An entry-level certification for individuals considering a career in IT. Covers basic IT concepts including hardware, software, security, networking, and troubleshooting.',
+]
+
+certificate_guide = [
+  'You must pass the SSCP exam, which includes 125 questions in 3 hours. ISC² recommends at least one year of relevant experience. Prepare using official study guides, courses, or practice tests. Apply through the ISC² website.',
+  'Create an AWS Certification account and register for the exam. Study topics like core AWS services, development tools, and best practices. Use AWS\'s free training resources or third-party platforms like A Cloud Guru or Udemy.',
+  'Schedule the AZ-104 exam via Microsoft\'s certification portal. Study Azure services, management tools, and security practices. Use Microsoft Learn, exam-specific books, or instructor-led training for preparation.',
+  'Register through the Google Cloud Certification site. Prepare using Coursera’s official prep course or Google’s free training resources. Study GCP fundamentals, deployment, monitoring, and IAM practices.',
+  'Sign up for the exam on HashiCorp\'s website. Study Terraform fundamentals, modules, workflows, and cloud provider integrations. Official guides and community-driven labs are good prep resources.',
+  'Register for the DCA exam via Docker\'s training site. Study Docker architecture, container management, networking, and orchestration. Use the official study guide or practice with labs and mock exams.',
+  'Available via Coursera, this certificate includes multiple courses covering Python, data analysis, and machine learning. No prerequisites. Complete all course modules and pass quizzes and projects to earn the certification.',
+  'Study TensorFlow fundamentals and machine learning principles using TensorFlow’s official tutorials or courses. Register for the certification exam and complete a hands-on coding test in Python using TensorFlow.',
+  'Enroll via Databricks Academy and review their study guide. Practice with Apache Spark and the Databricks platform. The exam is online and proctored, with questions on data pipelines and transformations.',
+  'Register for the AI-102 exam. Study Azure AI services, machine learning models, and AI integrations. Microsoft Learn and third-party courses provide structured learning paths and labs.',
+  'You must first pass the PRINCE2 Foundation exam. Then register for the Practitioner exam through AXELOS or affiliated partners. Study the PRINCE2 framework, using official manuals, courses, or workshops.',
+  'Apply through PMI\'s site, ensuring you meet the requirements (2,000 hours of general project experience and 1,500 hours of agile experience). Complete 21 contact hours of training and pass a 120-question exam.',
+  'Register via AIPMM or partner training providers. Attend the Certified Product Manager course and pass the exam covering the product lifecycle, market analysis, and strategy planning.',
+  'Choose a VCP track and complete the required training course. Create a VMware account and register for the certification exam. Experience with VMware environments is recommended.',
+  'Register for the 1Y0-204 exam via Citrix\'s site. Study Citrix Virtual Apps and Desktops, installation, configuration, and management. Use Citrix official materials and training partners.',
+  'Register for the JNCIA-Junos exam via Pearson VUE. Prepare by studying networking basics and Junos OS configuration using Juniper’s study guide and free learning portal.',
+  'Enroll on Coursera. Complete five courses that include videos, readings, and quizzes. No prior experience required. Earn the certificate after completing all modules.',
+  'Register for the exam on CompTIA\'s website. Study basic IT topics including hardware, software, security, and troubleshooting. Use the CompTIA study guide or e-learning platforms.',
+]
+
+certificate_names.each_with_index do |c, i|
+  Certificate.create!(name: certificate_names[i], related_areas: certificate_areas[i], category: certificate_categories[i], external_link: certificate_links[i], description: certificate_description[i], guide: certificate_guide[i])
+end
+
+
+pp1 = PracticeProject.create!(name: "Smart Helpdesk Chatbot", description: "Design and build a chatbot that can handle basic IT helpdesk queries using natural language processing. Include functionality for common issues like password resets, network troubleshooting, and ticket escalation. Integrate it into a web interface or Slack.")
+
+pp2 = PracticeProject.create!(name: "Cybersecurity Threat Assessment Dashboard", description: "Develop a dashboard that collects and visualizes cybersecurity threats from simulated or real-time data sources. Include metrics such as threat type, severity, and response time. Add alerting mechanisms for high-priority threats.")
+
+pp3 = PracticeProject.create!(name: "IT Service Improvement Proposal", description: "Conduct an analysis of an existing IT support process (e.g., ticket management or hardware provisioning). Identify inefficiencies, gather stakeholder feedback, and present a proposal to enhance service delivery. Include a change management plan.")
+
+PracticeProjectSfiaSkill.create!([
+  {practice_project_id: pp1.id, sfia_skill: SfiaSkill.where(acronym: "SINT").first},
+  {practice_project_id: pp1.id, sfia_skill: SfiaSkill.where(acronym: "DBDS").first},
+  {practice_project_id: pp1.id, sfia_skill: SfiaSkill.where(acronym: "ARCH").first},
+  {practice_project_id: pp1.id, sfia_skill: SfiaSkill.where(acronym: "TECH").first},
+  {practice_project_id: pp2.id, sfia_skill: SfiaSkill.where(acronym: "SCTY").first},
+  {practice_project_id: pp2.id, sfia_skill: SfiaSkill.where(acronym: "METL").first},
+  {practice_project_id: pp2.id, sfia_skill: SfiaSkill.where(acronym: "RSCH").first},
+  {practice_project_id: pp2.id, sfia_skill: SfiaSkill.where(acronym: "VISL").first},
+  {practice_project_id: pp3.id, sfia_skill: SfiaSkill.where(acronym: "CIPM").first},
+  {practice_project_id: pp3.id, sfia_skill: SfiaSkill.where(acronym: "ASUP").first},
+  {practice_project_id: pp3.id, sfia_skill: SfiaSkill.where(acronym: "PBMG").first},
+  {practice_project_id: pp3.id, sfia_skill: SfiaSkill.where(acronym: "RLMT").first},
+])
 
 puts "DB Seeded!"
