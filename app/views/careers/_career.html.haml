@@ -2,7 +2,7 @@
     %td= career.name
     %td= career.description
     %td= career.industry_names.join(", ")
-    %td= "£" + career.salary_lower.to_s + " - " + "£" + career.salary_upper.to_s
+    %td= career.salary_combined
     %td
         .btn-toolbar.float-end
             = link_to 'Show', career, class: 'btn btn-outline-secondary btn-sm'

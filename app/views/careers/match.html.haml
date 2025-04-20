@@ -18,7 +18,7 @@
 
             %p.mb-1.text-muted
               %strong Salary Range:
-              = "#{number_to_currency(match.career.salary_lower, unit: '£')} – #{number_to_currency(match.career.salary_upper, unit: '£')}"
+              = match.career.salary_combined
 
             - if match.matched_skills.any?
               %p.mb-1.text-success

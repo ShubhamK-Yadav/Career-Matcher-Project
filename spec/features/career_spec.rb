@@ -465,7 +465,7 @@ RSpec.context 'Interacting with the career page' do
 
       expect(page).to have_content 'A test career'
       expect(page).to have_content 'A test career you can\'t get'
-      expect(page).to have_content '£8 - £1337'
+      expect(page).to have_content '£8 - £1,337'
     end
 
     specify 'I can create a new Career' do
@@ -489,7 +489,7 @@ RSpec.context 'Interacting with the career page' do
       expect(page).to have_content 'Career was successfully created.'
       expect(page).to have_content 'A test career'
       expect(page).to have_content 'A test career you can\'t get'
-      expect(page).to have_content '£8 - £1337'
+      expect(page).to have_content '£8 - £1,337'
     end
 
     specify 'I can create a new Career with sensible values' do
@@ -525,7 +525,7 @@ RSpec.context 'Interacting with the career page' do
       expect(page).to have_content 'Career was successfully created.'
       expect(page).to have_content 'A test career'
       expect(page).to have_content 'A test career you can\'t get'
-      expect(page).to have_content '£8 - £1337'
+      expect(page).to have_content '£8 - £1,337'
     end
 
     specify 'I can edit a Career' do
@@ -549,7 +549,7 @@ RSpec.context 'Interacting with the career page' do
       expect(page).to have_content 'Career was successfully updated.'
       expect(page).to have_content 'An edited test career'
       expect(page).to have_content 'An edited test career you can\'t get'
-      expect(page).to have_content '£80 - £13370'
+      expect(page).to have_content '£80 - £13,370'
     end
 
     specify 'I can add a Career Successor' do

@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # Careers Controller
-class CareersController < ApplicationController
+class CareersController < ApplicationController # rubocop:disable Metrics/ClassLength
   before_action :set_career, only: %i[show edit update destroy]
 
   authorize_resource
@@ -44,7 +44,9 @@ class CareersController < ApplicationController
   end
 
   # GET /careers/1
-  def show; end
+  def show
+    @career = @career.decorate
+  end
 
   # GET /careers/new
   def new

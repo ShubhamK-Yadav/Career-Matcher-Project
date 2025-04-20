@@ -2,7 +2,8 @@
 
 # Career Matcher Service to allow users to match with careers
 class CareerMatcher
-  MatchResult = Struct.new(:career, :match_percent, :missing_skills, :matched_skills, :underleveled_skills, :at_least_one)
+  MatchResult = Struct.new(:career, :match_percent, :missing_skills, :matched_skills, :underleveled_skills,
+                           :at_least_one)
 
   def initialize(user, skills = nil)
     @user = user
@@ -32,7 +33,7 @@ class CareerMatcher
     match_percent = calculate_percentage(matched.size, required_skills.size)
     at_least_one = matched.any?
 
-    MatchResult.new(career, match_percent, missing, matched, underleveled, at_least_one)
+    MatchResult.new(career.decorate, match_percent, missing, matched, underleveled, at_least_one)
   end
 
   def categorize_skills(required_skills)
