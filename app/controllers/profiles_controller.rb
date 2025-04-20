@@ -25,7 +25,7 @@ class ProfilesController < ApplicationController
 
   def update_skills
     if @user.update(user_skills_params)
-      redirect_to profile_path, notice: 'Profile updated successfully!'
+      redirect_to profile_path, notice: 'Skills updated successfully!'
     else
       @sfia_skills = SfiaSkill.order(:title)
       @sfia_levels = (1..7).map { |level| ["Level #{level}", level] }
@@ -38,7 +38,7 @@ class ProfilesController < ApplicationController
   def update_password
     if @user.update_with_password(password_params)
       bypass_sign_in(@user) # stops user from being signed out
-      redirect_to profile_path, notice: 'Profile updated successfully!'
+      redirect_to profile_path, notice: 'Password updated successfully!'
     else
       render :edit_password, status: :unprocessable_entity
     end
