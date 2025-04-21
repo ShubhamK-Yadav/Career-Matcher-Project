@@ -93,6 +93,8 @@ Rails.application.routes.draw do
   resource :profile, only: [:show, :edit, :update] do
     get :edit_skills
     patch :update_skills
+    get :edit_qualifications
+    patch :update_qualifications
     get :edit_password
     patch :update_password
   end

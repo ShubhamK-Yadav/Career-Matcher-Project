@@ -33,6 +33,22 @@ class ProfilesController < ApplicationController
     end
   end
 
+  def edit_qualifications
+    load_qualifications
+    @user.user_qualifications.build if @user.user_qualifications.empty?
+  end
+
+  def update_qualifications
+    deduplicate_qualifications
+
+    if @user.update(user_qualifications_params)
+      redirect_to profile_path, notice: 'Qualifications updated successfully!'
+    else
+      load_qualifications
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
   def edit_password; end
 
   def update_password
@@ -55,6 +71,11 @@ class ProfilesController < ApplicationController
     @sfia_levels = (1..7).map { |level| ["Level #{level}", level] }
   end
 
+  def load_qualifications
+    @qualifications = Qualification.order(:title)
+    @education_levels = (1..8).map { |grade| ["Grade #{grade}", grade] }
+  end
+
   def profile_params
     params.require(:user).permit(:name, :bio, :location)
   end
@@ -67,6 +88,10 @@ class ProfilesController < ApplicationController
     params.require(:user).permit(user_sfia_skills_attributes: %i[id sfia_skill_id sfia_level _destroy])
   end
 
+  def user_qualifications_params
+    params.require(:user).permit(user_qualifications_attributes: %i[id qualification_id grade _destroy])
+  end
+
   # fail safe when the dynamic removal of selected skills from the dropdown does not work
   def deduplicate_skills
     return unless params[:user] && params[:user][:user_sfia_skills_attributes]
@@ -74,6 +99,18 @@ class ProfilesController < ApplicationController
     seen = Set.new
     params[:user][:user_sfia_skills_attributes].reject! do |_, skill_attrs|
       key = skill_attrs[:sfia_skill_id]
+      dup = seen.include?(key)
+      seen << key
+      dup
+    end
+  end
+
+  def deduplicate_qualifications
+    return unless params[:user] && params[:user][:user_qualifications_attributes]
+
+    seen = Set.new
+    params[:user][:user_qualifications_attributes].reject! do |_, qualification_attrs|
+      key = qualification_attrs[:qualification_id]
       dup = seen.include?(key)
       seen << key
       dup
