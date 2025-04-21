@@ -3,7 +3,7 @@
   %td.text-break.text-wrap.lh-sm{ 'data-label': 'Description', style: 'max-width: 200px' }
     %div.text-break= career.description
   %td{ 'data-label': 'Industries', style: 'min-width: 200px; max-width: 250px;' }
-    = career.industry_pills
+    = career.industry_pills(limit: 6)
   %td{ 'data-label': 'Salary' }= "£#{number_with_delimiter(career.salary_lower)} - £#{number_with_delimiter(career.salary_upper)}"
   %td.text-end{ 'data-label': 'Actions' }
     .btn-toolbar.justify-content-end

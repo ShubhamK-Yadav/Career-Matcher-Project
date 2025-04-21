@@ -2,7 +2,7 @@
   %td.text-break.text-wrap.lh-sm{ 'data-label': 'Title' }= career_type.title
   %td.text-break.text-wrap.lh-sm{ 'data-label': 'Description', style: 'max-width: 300px' }= career_type.description
   %td.text-break.text-wrap.lh-sm{ 'data-label': 'Industries', style: 'min-width: 200px; max-width: 250px;' }
-    = career_type.industry_pills
+    = career_type.industry_pills(limit: 6)
   %td.text-end{ 'data-label': 'Actions' }
     .btn-toolbar.justify-content-end
       - if can?(:manage, CareerType)
