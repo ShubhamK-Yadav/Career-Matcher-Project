@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # == Schema Information
 #
 # Table name: jobs
@@ -33,4 +35,3 @@ class Job < ApplicationRecord
 
   delegate :career_type, to: :career # optional now
 end
-

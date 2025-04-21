@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # == Schema Information
 #
 # Table name: certificates
@@ -14,6 +16,11 @@
 #
 FactoryBot.define do
   factory :certificate do
-    
+    name { 'test name' }
+    category { 'test category' }
+    description { 'test description' }
+    external_link { 'test external_link' }
+    guide { 'test guide' }
+    related_areas { 'test related_areas' }
   end
 end

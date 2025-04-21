@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # == Schema Information
 #
 # Table name: practice_projects
@@ -10,6 +12,7 @@
 #
 FactoryBot.define do
   factory :practice_project do
-    
+    name { 'test name' }
+    description { 'test description' }
   end
 end
