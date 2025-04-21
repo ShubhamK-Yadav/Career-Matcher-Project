@@ -26,7 +26,6 @@
 require 'rails_helper'
 
 RSpec.describe Job, type: :model do
-
   let(:industry)      { create(:industry) }
   let(:career_type)   { create(:career_type) }
   let(:career)        { create(:career, career_type: career_type) }
@@ -84,7 +83,6 @@ RSpec.describe Job, type: :model do
     it 'belongs to an industry' do
       expect(job.industry).to eq(industry)
     end
-
   end
 
   describe 'nested attributes' do

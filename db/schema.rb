@@ -204,11 +204,12 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_19_000001) do
   end
 
   create_table "mock_replies", force: :cascade do |t|
-    t.text "content"
     t.bigint "mock_interview_id", null: false
     t.bigint "user_id", null: false
+    t.text "content"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["id"], name: "index_mock_replies_on_id", unique: true
     t.index ["mock_interview_id"], name: "index_mock_replies_on_mock_interview_id"
     t.index ["user_id"], name: "index_mock_replies_on_user_id"
   end
@@ -333,6 +334,4 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_19_000001) do
   add_foreign_key "jobs", "careers"
   add_foreign_key "jobs", "industries"
   add_foreign_key "mock_interviews", "users"
-  add_foreign_key "mock_replies", "mock_interviews"
-  add_foreign_key "mock_replies", "users"
 end

@@ -18,11 +18,6 @@
 #  index_job_sfia_skills_on_job_id_and_sfia_skill_id  (job_id,sfia_skill_id) UNIQUE
 #  index_job_sfia_skills_on_sfia_skill_id             (sfia_skill_id)
 #
-# Foreign Keys
-#
-#  fk_rails_...  (job_id => jobs.id)
-#  fk_rails_...  (sfia_skill_id => sfia_skills.id)
-#
 
 require 'rails_helper'
 

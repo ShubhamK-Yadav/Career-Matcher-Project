@@ -13,13 +13,9 @@
 #
 # Indexes
 #
+#  index_mock_replies_on_id                 (id) UNIQUE
 #  index_mock_replies_on_mock_interview_id  (mock_interview_id)
 #  index_mock_replies_on_user_id            (user_id)
-#
-# Foreign Keys
-#
-#  fk_rails_...  (mock_interview_id => mock_interviews.id)
-#  fk_rails_...  (user_id => users.id)
 #
 FactoryBot.define do
   factory :mock_reply do

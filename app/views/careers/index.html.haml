@@ -6,8 +6,8 @@
       = link_to 'New Career', new_career_path, class: 'btn btn-outline-secondary ms-auto'
 
   = simple_form_for :search, url: search_careers_path, method: :get, html: { class: 'search-form p-3' } do |f|
-    .row.p-3
-      .col-md-4
+    .row.g-3.align-items-end
+      .col-12.col-md-4
         = f.input :name, label: 'Name', wrapper_html: { class: 'm-0' }
       .col-md-3
         = f.input :industry_id, collection: Industry.all, label_method: :name, value_method: :id, prompt: "Select an Industry", label: 'Industry', wrapper_html: { class: 'm-0' }

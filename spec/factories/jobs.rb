@@ -27,5 +27,6 @@ FactoryBot.define do
     title { 'MyString' }
     description { 'MyText' }
     industry { nil }
+    career { nil }
   end
 end

@@ -5,7 +5,7 @@ module JobFilters
   extend ActiveSupport::Concern
 
   def filtered_jobs
-    jobs = Job.includes(:industry, :career_type).all
+    jobs = Job.includes(:industry, career: :career_type).all
     jobs = filter_by_title(jobs)
     jobs = filter_by_industry(jobs)
     filter_by_career_type(jobs)
@@ -29,6 +29,6 @@ module JobFilters
   def filter_by_career_type(jobs)
     return jobs unless params.dig(:search, :career_type_id).present?
 
-    jobs.where(career_type_id: params[:search][:career_type_id])
+    jobs.joins(:career).where(careers: { career_type_id: params[:search][:career_type_id] })
   end
 end
