@@ -1,3 +1,6 @@
+// Import variables first to make them available
+@import "variables";
+
 .container { 
     display:grid; 
     justify-content: center; 

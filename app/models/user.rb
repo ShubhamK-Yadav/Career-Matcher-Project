@@ -55,4 +55,5 @@ class User < ApplicationRecord
   has_many :bookmarked_careers, through: :bookmarks, source: :career
   has_many :user_qualifications, dependent: :destroy
   has_many :qualifications, through: :user_qualifications
+  accepts_nested_attributes_for :user_qualifications, allow_destroy: true
 end

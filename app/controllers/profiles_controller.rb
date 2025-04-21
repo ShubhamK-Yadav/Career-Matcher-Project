@@ -44,6 +44,22 @@ class ProfilesController < ApplicationController
     end
   end
 
+  def edit_qualifications
+    load_qualifications
+    @user.user_qualifications.build if @user.user_qualifications.empty?
+  end
+
+  def update_qualifications
+    deduplicate_qualifications
+
+    if @user.update(user_qualifications_params)
+      redirect_to profile_path, notice: 'Qualifications updated successfully!'
+    else
+      load_qualifications
+      render :edit_qualifications, status: :unprocessable_entity
+    end
+  end
+
   private
 
   def set_user
@@ -74,6 +90,27 @@ class ProfilesController < ApplicationController
     seen = Set.new
     params[:user][:user_sfia_skills_attributes].reject! do |_, skill_attrs|
       key = skill_attrs[:sfia_skill_id]
+      dup = seen.include?(key)
+      seen << key
+      dup
+    end
+  end
+
+  def load_qualifications
+    @qualifications = Qualification.order(:title)
+    @education_levels = (1..8).map { |level| ["Level #{level}", level] }
+  end
+
+  def user_qualifications_params
+    params.require(:user).permit(user_qualifications_attributes: %i[id qualification_id grade _destroy])
+  end
+
+  def deduplicate_qualifications
+    return unless params[:user] && params[:user][:user_qualifications_attributes]
+
+    seen = Set.new
+    params[:user][:user_qualifications_attributes].reject! do |_, qualification_attrs|
+      key = qualification_attrs[:qualification_id]
       dup = seen.include?(key)
       seen << key
       dup

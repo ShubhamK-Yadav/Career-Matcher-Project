@@ -27,8 +27,23 @@
                 %span.badge.bg-secondary.ms-auto Level #{skill.sfia_level}
         - else
           %p.text-muted.mt-3 No SFIA skills added yet.
+          
+        - if @user.user_qualifications.any?
+          %h5.mt-4.text-primary Qualifications
+          %ul.list-group.mb-4
+            - @user.user_qualifications.each do |qualification|
+              %li.list-group-item.d-flex.justify-content-between.align-items-center
+                = qualification.qualification.title
+                - if qualification.grade.present?
+                  %span.badge.bg-secondary.ms-auto Grade: #{qualification.grade}
+        - else
+          %p.text-muted.mt-3 No qualifications added yet.
 
       .card-footer.bg-light.text-end
+        = link_to (current_user.user_qualifications.any? ? "Edit Qualifications" : "Add Qualifications"),
+                  edit_qualifications_profile_path,
+                  class: 'btn btn-outline-secondary btn-sm me-2'
+                  
         = link_to (current_user.user_sfia_skills.any? ? "Edit Skills" : "Add Skills"),
                   edit_skills_profile_path,
                   class: 'btn btn-outline-secondary btn-sm me-2'
