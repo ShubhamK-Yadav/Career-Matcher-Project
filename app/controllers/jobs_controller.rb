@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
-# rubocop:disable Metrics/ClassLength
 # Jobs Controller
 class JobsController < ApplicationController
+  include JobFilters
   before_action :set_job, only: %i[show edit update destroy]
   authorize_resource
 
@@ -74,32 +74,6 @@ class JobsController < ApplicationController
     @sfia_levels = (1..7).map { |level| ["Level #{level}", level] }
   end
 
-  def filtered_jobs
-    jobs = Job.includes(:industry, :career_type).all
-    jobs = filter_by_title(jobs)
-    jobs = filter_by_industry(jobs)
-    filter_by_career_type(jobs)
-  end
-
-  def filter_by_title(jobs)
-    return jobs unless params.dig(:search, :title).present?
-
-    title = Job.sanitize_sql_like(params[:search][:title])
-    jobs.where('jobs.title ILIKE ?', "%#{title}%")
-  end
-
-  def filter_by_industry(jobs)
-    return jobs unless params.dig(:search, :industry_id).present?
-
-    jobs.where(industry_id: params[:search][:industry_id])
-  end
-
-  def filter_by_career_type(jobs)
-    return jobs unless params.dig(:search, :career_type_id).present?
-
-    jobs.where(career_type_id: params[:search][:career_type_id])
-  end
-
   def job_params
     params.require(:job).permit(
       :title,
@@ -136,4 +110,3 @@ class JobsController < ApplicationController
     params[:job][:job_sfia_skills_attributes] = deduped
   end
 end
-# rubocop:enable Metrics/ClassLength
