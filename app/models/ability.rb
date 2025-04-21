@@ -34,6 +34,7 @@ class Ability
     can [:manage], Review
     can [:manage], Plan
     can [:manage], User
+    can [:manage], Qualification
 
     can [:manage], Career
     can [:manage], Industry
