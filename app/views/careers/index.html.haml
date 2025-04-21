@@ -36,25 +36,7 @@
         - else
           = render partial: 'career', collection: @careers
 
-<<<<<<< HEAD
-  %table.table
-    %thead
-      %tr
-        %th= sort_link(@q, 'lower_name', "Name", default_order: :asc)
-        %th Description
-        %th Industries
-        %th= sort_link(@q, :salary_upper, "Salary", default_order: :asc)
-        %th
-    %tbody
-      - if @careers.blank?
-        = no_record_tr(5, 'No careers found')
-      - else
-        = render partial: 'career', collection: @careers        
-  = will_paginate @careers, renderer: BootstrapPagination::Rails
-
-=======
   - if @careers.present?
     .d-flex.justify-content-center.my-4
       %nav{ 'aria-label': 'Career listing pagination' }
         = will_paginate @careers
->>>>>>> 19729a68901ab58dc5a4b83dd21f6535759281ee

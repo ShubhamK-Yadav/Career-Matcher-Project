@@ -30,7 +30,7 @@ class CareerType < ApplicationRecord
       .includes(career_adjacencies: :adjacent)
   }
 
-  def industry_pills
-    IndustryPillsDecorator.new(self).render_industry_pills(industries)
+  def industry_pills(limit: 6)
+    IndustryPillsDecorator.new(self).render_industry_pills(industries, limit: limit)
   end
 end
