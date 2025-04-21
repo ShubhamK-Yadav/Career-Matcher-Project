@@ -101,7 +101,7 @@
                   Skills
             - if current_user && can?(:read, Job)
               .nav-item
-                = link_to jobs_path, class: 'nav-link' do
+                = link_to jobs_path, class: 'active nav-link' do
                   %i.bi-briefcase.me-1
                   Jobs                
             - if can?(:manage, CareerType)
