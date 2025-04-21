@@ -244,10 +244,10 @@ RSpec.feature 'Product Owner' do
 
     row = find('tr', text: 'normal_user@example.com')
     within(row) do
-      click_link 'Destroy'
+      accept_confirm do
+        click_link 'Destroy'
+      end
     end
-
-    page.driver.browser.switch_to.alert.accept
 
     expect(page).not_to have_content('normal_user@example.com')
   end

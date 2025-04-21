@@ -219,6 +219,9 @@ h1 {
   margin-top: 50px;
 }
 
+// Import components
+@import "components/tables";
+
 .star-rating {
   display: flex;
   align-items: center;

@@ -1,0 +1,6 @@
+- if overflow
+  %span.badge.rounded-pill.border.border-secondary.text-secondary.px-2.py-0.mb-1.small{ title: remaining_industries, 'aria-label': "And #{count} more industries: #{remaining_industries}" }
+    = "+#{count}"
+- else
+  %span.badge.rounded-pill.border.border-secondary.text-secondary.px-2.py-0.me-1.mb-1.small{ 'aria-label': "Industry: #{text}" }
+    = text 

@@ -29,4 +29,8 @@ class CareerType < ApplicationRecord
     includes(:career_adjacencies)
       .includes(career_adjacencies: :adjacent)
   }
+
+  def industry_pills
+    IndustryPillsDecorator.new(self).render_industry_pills(industries)
+  end
 end

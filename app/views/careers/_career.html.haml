@@ -1,11 +1,13 @@
 %tr[career.object]
-    %td= career.name
-    %td= career.description
-    %td= career.industry_names.join(", ")
-    %td= "£" + career.salary_lower.to_s + " - " + "£" + career.salary_upper.to_s
-    %td
-        .btn-toolbar.float-end
-            = link_to 'Show', career, class: 'btn btn-outline-secondary btn-sm'
-            - if can?(:manage, Career)
-                = link_to 'Edit', edit_career_path(career), class: 'btn btn-outline-secondary ms-1 btn-sm'
-                = link_to 'Destroy', career, data: { turbo: true, turbo_confirm: 'Are you sure you want to delete this career?', turbo_method: :delete}, class: 'btn btn-outline-danger ms-1 btn-sm'
+  %td{ 'data-label': 'Name' }= career.name
+  %td.text-break.text-wrap.lh-sm{ 'data-label': 'Description', style: 'max-width: 200px' }
+    %div.text-break= career.description
+  %td{ 'data-label': 'Industries', style: 'min-width: 200px; max-width: 250px;' }
+    = career.industry_pills
+  %td{ 'data-label': 'Salary' }= "£#{number_with_delimiter(career.salary_lower)} - £#{number_with_delimiter(career.salary_upper)}"
+  %td.text-end{ 'data-label': 'Actions' }
+    .btn-toolbar.justify-content-end
+      = link_to 'Show', career, class: 'btn btn-outline-secondary btn-sm', title: "View details for #{career.name}", 'aria-label': "Visit page for #{career.name}"
+      - if can?(:manage, Career)
+        = link_to 'Edit', edit_career_path(career), class: 'btn btn-outline-secondary ms-1 btn-sm', title: "Edit #{career.name}", 'aria-label': "Edit #{career.name}"
+        = link_to 'Destroy', career, data: { turbo: true, turbo_confirm: "Are you sure you want to delete #{career.name}?", turbo_method: :delete}, class: 'btn btn-outline-danger ms-1 btn-sm', title: "Destroy #{career.name}", 'aria-label': "Destroy #{career.name}"
