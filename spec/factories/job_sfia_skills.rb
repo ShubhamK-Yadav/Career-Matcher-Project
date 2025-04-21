@@ -21,7 +21,8 @@
 
 FactoryBot.define do
   factory :job_sfia_skill do
-    job { nil }
-    sfia_skill { nil }
+    association :job
+    association :sfia_skill
+    sfia_level { 3 } # Provide a default valid level
   end
 end

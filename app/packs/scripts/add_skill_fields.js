@@ -6,6 +6,25 @@ export function setupAddSkillButton(containerId = "skills-container", buttonId =
 
   let index = skillsContainer.querySelectorAll(".nested-skill").length;
 
+  function updateSkillDropdowns() {
+    const selectedIds = Array.from(skillsContainer.querySelectorAll("select[name*='sfia_skill_id']"))
+      .map((s) => s.value)
+      .filter((val) => val !== "");
+
+    skillsContainer.querySelectorAll("select[name*='sfia_skill_id']").forEach((dropdown) => {
+      const currentValue = dropdown.value;
+      const options = Array.from(dropdown.options);
+
+      options.forEach((opt) => {
+        if (opt.value === "" || opt.value === currentValue) {
+          opt.hidden = false;
+        } else {
+          opt.hidden = selectedIds.includes(opt.value);
+        }
+      });
+    });
+  }
+
   // Add New Skill Block
   addSkillButton.addEventListener("click", () => {
     const template = skillsContainer.querySelector(".nested-skill");
@@ -31,6 +50,8 @@ export function setupAddSkillButton(containerId = "skills-container", buttonId =
 
     skillsContainer.appendChild(clone);
     index += 1;
+
+    updateSkillDropdowns();
   });
 
   // Remove Skill Block
@@ -41,10 +62,21 @@ export function setupAddSkillButton(containerId = "skills-container", buttonId =
       const destroyField = skillBlock.querySelector("input[name*='_destroy']");
       if (destroyField) {
         destroyField.value = "1";
-        skillBlock.style.display = "none"; // hide instead of removing from DOM
+        skillBlock.style.display = "none";
       } else {
-        skillBlock.remove(); // fallback for new (unsaved) fields
+        skillBlock.remove();
       }
+
+      updateSkillDropdowns();
     }
   });
+
+  // Watch for changes in selects
+  skillsContainer.addEventListener("change", (e) => {
+    if (e.target.name.includes("sfia_skill_id")) {
+      updateSkillDropdowns();
+    }
+  });
+
+  updateSkillDropdowns(); // Initial run
 }

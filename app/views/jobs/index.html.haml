@@ -1,4 +1,4 @@
-%h1 Jobs
+%h1 Job Listings
 
 = form_with url: jobs_path, method: :get, local: true, class: 'row g-3 mb-4' do
   .col-md-3
@@ -36,7 +36,7 @@
         %th Actions
     %tbody
       - @jobs.each do |job|
-        %tr
+        %tr{ id: "job_#{job.id}" }
           %td= link_to job.title, job_path(job)
           %td= job.industry.name
           %td= job.career.career_type.title || 'N/A'
