@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+# rubocop:disable Metrics/ClassLength
 # Jobs Controller
 class JobsController < ApplicationController
   before_action :set_job, only: %i[show edit update destroy]
@@ -34,16 +35,14 @@ class JobsController < ApplicationController
 
   def edit_skills
     load_skills
-    @sfia_skills = SfiaSkill.order(:title)
-    @sfia_levels = (1..7).map { |level| ["Level #{level}", level] }
     @job.job_sfia_skills.build if @job.job_sfia_skills.empty?
   end
 
   def update
-    deduplicate_skills! 
+    deduplicate_skills!
     @job.assign_attributes(job_params)
     @job.career_type = @job.career&.career_type
-  
+
     if @job.save
       redirect_to @job, notice: 'Job was successfully updated.', status: :see_other
     else
@@ -116,31 +115,25 @@ class JobsController < ApplicationController
   end
 
   # fail safe when the dynamic removal of selected skills from the dropdown does not work
-  def deduplicate_skills!
-    return unless params[:job] && params[:job][:job_sfia_skills_attributes]
-  
-    job_skills_params = params[:job][:job_sfia_skills_attributes].to_unsafe_h
+  def deduplicate_skills! # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
+    return unless params.dig(:job, :job_sfia_skills_attributes)
+
+    skill_attrs = params[:job][:job_sfia_skills_attributes].to_unsafe_h
+    existing_skills = @job.job_sfia_skills.index_by(&:sfia_skill_id)
+
     seen = Set.new
-    deduped = {}
-  
-    existing_skills_map = @job.job_sfia_skills.index_by(&:sfia_skill_id)
-  
-    job_skills_params.each do |key, attrs|
+    deduped = skill_attrs.each_with_object({}) do |(key, attrs), result|
       next if attrs['_destroy'] == '1'
-  
+
       sfia_id = attrs['sfia_skill_id'].to_i
       next if seen.include?(sfia_id)
-  
+
       seen << sfia_id
-  
-      # Link to existing record if already saved
-      if existing_skills_map[sfia_id]
-        attrs['id'] = existing_skills_map[sfia_id].id
-      end
-  
-      deduped[key] = attrs
+      attrs['id'] ||= existing_skills[sfia_id]&.id
+      result[key] = attrs
     end
-  
+
     params[:job][:job_sfia_skills_attributes] = deduped
-  end   
+  end
 end
+# rubocop:enable Metrics/ClassLength

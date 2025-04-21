@@ -30,68 +30,69 @@ RSpec.context 'Interacting with the job page' do
       end
 
       let!(:research_industry) { FactoryBot.create(:industry, name: 'Research') }
-      
+
       let!(:research_job) do
-        FactoryBot.create(:job, title: 'Researcher', industry: research_industry, career: career, career_type: career_type)
+        FactoryBot.create(:job, title: 'Researcher', industry: research_industry, career: career,
+                                career_type: career_type)
       end
-    
+
       specify 'I can search by job title' do
         visit '/jobs'
         fill_in 'Title', with: mid_level_job.title
         click_on 'Search'
-    
+
         expect(page).to have_content mid_level_job.title
         expect(page).to_not have_content senior_job.title
         expect(page).to_not have_content research_job.title
       end
-    
+
       specify 'I can search by partial job title' do
         visit '/jobs'
         fill_in 'Title', with: mid_level_job.title[0..2]
         click_on 'Search'
-    
+
         expect(page).to have_content mid_level_job.title
         expect(page).to_not have_content senior_job.title
         expect(page).to_not have_content research_job.title
       end
-    
+
       specify 'I can filter by industry' do
         visit '/jobs'
         select 'Tech', from: 'search[industry_id]'
         click_on 'Search'
-    
+
         expect(page).to have_content mid_level_job.title
         expect(page).to have_content senior_job.title
         expect(page).to_not have_content research_job.title
       end
-    
+
       specify 'I can filter by Research industry' do
         visit '/jobs'
-        select 'Research', from: 'search[industry_id]' 
+        select 'Research', from: 'search[industry_id]'
         click_on 'Search'
-    
+
         expect(page).to have_content research_job.title
         expect(page).to_not have_content mid_level_job.title
         expect(page).to_not have_content senior_job.title
       end
-    
+
       specify 'I can see a specific job' do
         visit '/jobs'
         within "#job_#{mid_level_job.id}" do
           click_on 'Show'
         end
-    
+
         expect(page).to have_content mid_level_job.title
         expect(page).to have_content mid_level_job.description
         expect(page).to have_content mid_level_job.industry.name
         expect(page).to have_content mid_level_job.career_type.title
         expect(page).to have_content 'Back'
-    
+
         expect(page).to_not have_content senior_job.title
         expect(page).to_not have_content research_job.title
       end
     end
-    
+
     specify 'I can view the jobs listing' do
       visit '/jobs'
       expect(page).to have_content 'Job Listings'

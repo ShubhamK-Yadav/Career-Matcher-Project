@@ -68,7 +68,7 @@ class ProfilesController < ApplicationController
   end
 
   # fail safe when the dynamic removal of selected skills from the dropdown does not work
-  def deduplicate_skills 
+  def deduplicate_skills
     return unless params[:user] && params[:user][:user_sfia_skills_attributes]
 
     seen = Set.new

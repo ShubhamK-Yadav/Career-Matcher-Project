@@ -78,13 +78,13 @@ RSpec.describe Job, type: :model do
     it 'is invalid without a career' do
       job.career = nil
       expect(job).not_to be_valid
-      expect(job.errors[:career]).to include("can't be blank")
+      expect(job.errors[:career]).to include('must exist')
     end
 
     it 'is invalid without an industry' do
       job.industry = nil
       expect(job).not_to be_valid
-      expect(job.errors[:industry]).to include("can't be blank")
+      expect(job.errors[:industry]).to include('must exist')
     end
   end
 
