@@ -84,28 +84,51 @@ RSpec.context 'Interacting with the profile page' do
         expect(page).to have_content('Communication')
         expect(page).to have_content('Level 3')
       end
-      
+
       within all('.list-group-item')[1] do
         expect(page).to have_content('Leadership')
         expect(page).to have_content('Level 4')
       end
     end
 
+    specify 'I cannot add the same SFIA skill twice', js: true do
+      visit '/profile/edit_skills'
+
+      within all('.nested-skill')[0] do
+        find('select[name*="sfia_skill_id"]').select 'Communication'
+        find('select[name*="sfia_level"]').select 'Level 3'
+      end
+
+      click_on 'Add Another Skill'
+
+      within all('.nested-skill')[1] do
+        find('select[name*="sfia_skill_id"]').select 'Communication'
+        find('select[name*="sfia_level"]').select 'Level 3'
+      end
+
+      click_on 'Update Skills'
+
+      expect(page).to have_content 'Skills updated successfully!'
+      expect(page).to have_content 'Communication'
+      expect(page).to have_content 'Level 3'
+      expect(page).to have_selector('.list-group-item', count: 1)
+    end
+
     specify 'I can edit an existing SFIA skill', js: true do
-        user.user_sfia_skills.create!(sfia_skill: communication_skill, sfia_level: 3)
-      
-        visit '/profile/edit_skills'
-      
-        within all('.nested-skill').first do
-          find('select[name*="sfia_level"]').select 'Level 5'
-        end
-      
-        click_on 'Update Skills'
-      
-        within all('.list-group-item')[0] do
-            expect(page).to have_content('Communication')
-            expect(page).to have_content('Level 5')
-          end
+      user.user_sfia_skills.create!(sfia_skill: communication_skill, sfia_level: 3)
+
+      visit '/profile/edit_skills'
+
+      within all('.nested-skill').first do
+        find('select[name*="sfia_level"]').select 'Level 5'
+      end
+
+      click_on 'Update Skills'
+
+      within all('.list-group-item')[0] do
+        expect(page).to have_content('Communication')
+        expect(page).to have_content('Level 5')
+      end
     end
 
     specify 'I can remove a SFIA skill from my profile', js: true do

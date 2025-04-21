@@ -18,17 +18,17 @@ class ProfilesController < ApplicationController
   end
 
   def edit_skills
-    @sfia_skills = SfiaSkill.order(:title)
-    @sfia_levels = (1..7).map { |level| ["Level #{level}", level] }
+    load_skills
     @user.user_sfia_skills.build if @user.user_sfia_skills.empty?
   end
 
   def update_skills
+    deduplicate_skills
+
     if @user.update(user_skills_params)
       redirect_to profile_path, notice: 'Skills updated successfully!'
     else
-      @sfia_skills = SfiaSkill.order(:title)
-      @sfia_levels = (1..7).map { |level| ["Level #{level}", level] }
+      load_skills
       render :edit, status: :unprocessable_entity
     end
   end
@@ -50,6 +50,11 @@ class ProfilesController < ApplicationController
     @user = current_user
   end
 
+  def load_skills
+    @sfia_skills = SfiaSkill.order(:title)
+    @sfia_levels = (1..7).map { |level| ["Level #{level}", level] }
+  end
+
   def profile_params
     params.require(:user).permit(:name, :bio, :location)
   end
@@ -60,5 +65,18 @@ class ProfilesController < ApplicationController
 
   def user_skills_params
     params.require(:user).permit(user_sfia_skills_attributes: %i[id sfia_skill_id sfia_level _destroy])
+  end
+
+  # fail safe when the dynamic removal of selected skills from the dropdown does not work
+  def deduplicate_skills 
+    return unless params[:user] && params[:user][:user_sfia_skills_attributes]
+
+    seen = Set.new
+    params[:user][:user_sfia_skills_attributes].reject! do |_, skill_attrs|
+      key = skill_attrs[:sfia_skill_id]
+      dup = seen.include?(key)
+      seen << key
+      dup
+    end
   end
 end

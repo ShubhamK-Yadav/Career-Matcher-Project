@@ -22,6 +22,7 @@ class JobsController < ApplicationController
 
   def create
     @job = Job.new(job_params)
+    @job.career_type = @job.career&.career_type
 
     if @job.save
       redirect_to @job, notice: 'Job was successfully created.'
@@ -31,27 +32,22 @@ class JobsController < ApplicationController
     end
   end
 
-  def update
-    if @job.update(job_params)
-      redirect_to @job, notice: 'Job was successfully updated.', status: :see_other
-    else
-      load_associations
-      render :edit, status: :unprocessable_entity
-    end
-  end
-
   def edit_skills
+    load_skills
     @sfia_skills = SfiaSkill.order(:title)
     @sfia_levels = (1..7).map { |level| ["Level #{level}", level] }
     @job.job_sfia_skills.build if @job.job_sfia_skills.empty?
   end
 
-  def update_skills
-    if @job.update(job_skills_params)
-      redirect_to job_path, notice: 'Skills updated successfully!'
+  def update
+    deduplicate_skills! 
+    @job.assign_attributes(job_params)
+    @job.career_type = @job.career&.career_type
+  
+    if @job.save
+      redirect_to @job, notice: 'Job was successfully updated.', status: :see_other
     else
-      @sfia_skills = SfiaSkill.order(:title)
-      @sfia_levels = (1..7).map { |level| ["Level #{level}", level] }
+      load_associations
       render :edit, status: :unprocessable_entity
     end
   end
@@ -69,11 +65,14 @@ class JobsController < ApplicationController
 
   def load_associations
     @industries = Industry.order(:name)
-    @career_types = CareerType.order(:title)
+    @careers = Career.order(:name)
+    load_skills
+    @job.job_sfia_skills.build if @job.job_sfia_skills.empty?
+  end
+
+  def load_skills
     @sfia_skills = SfiaSkill.order(:title)
     @sfia_levels = (1..7).map { |level| ["Level #{level}", level] }
-
-    @job.job_sfia_skills.build if @job.job_sfia_skills.empty?
   end
 
   def filtered_jobs
@@ -107,7 +106,7 @@ class JobsController < ApplicationController
       :title,
       :description,
       :industry_id,
-      :career_type_id,
+      :career_id,
       job_sfia_skills_attributes: %i[id sfia_skill_id sfia_level _destroy]
     )
   end
@@ -115,4 +114,33 @@ class JobsController < ApplicationController
   def job_skills_params
     params.require(:job).permit(job_sfia_skills_attributes: %i[id sfia_skill_id sfia_level _destroy])
   end
+
+  # fail safe when the dynamic removal of selected skills from the dropdown does not work
+  def deduplicate_skills!
+    return unless params[:job] && params[:job][:job_sfia_skills_attributes]
+  
+    job_skills_params = params[:job][:job_sfia_skills_attributes].to_unsafe_h
+    seen = Set.new
+    deduped = {}
+  
+    existing_skills_map = @job.job_sfia_skills.index_by(&:sfia_skill_id)
+  
+    job_skills_params.each do |key, attrs|
+      next if attrs['_destroy'] == '1'
+  
+      sfia_id = attrs['sfia_skill_id'].to_i
+      next if seen.include?(sfia_id)
+  
+      seen << sfia_id
+  
+      # Link to existing record if already saved
+      if existing_skills_map[sfia_id]
+        attrs['id'] = existing_skills_map[sfia_id].id
+      end
+  
+      deduped[key] = attrs
+    end
+  
+    params[:job][:job_sfia_skills_attributes] = deduped
+  end   
 end

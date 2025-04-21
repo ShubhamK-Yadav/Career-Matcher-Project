@@ -7,7 +7,7 @@
       = f.input :title, label: 'Job Title'
       = f.input :description, as: :text, input_html: { rows: 4 }
       = f.association :industry, collection: @industries, label_method: :name
-      = f.association :career_type, collection: @career_types, label_method: :title
+      = f.association :career, collection: @careers, label_method: :name
 
       %hr
       %h5.mb-3 SFIA Skills
