@@ -1,8 +1,7 @@
 # frozen_string_literal: true
 
-# Service Class to Match Users to Careers according to their skills
 class CareerMatcher
-  MatchResult = Struct.new(:career, :match_percent, :missing_skills, :matched_skills)
+  MatchResult = Struct.new(:career, :match_percent, :missing_skills, :matched_skills, :underleveled_skills)
 
   def initialize(user)
     @user = user
@@ -12,8 +11,8 @@ class CareerMatcher
   def ranked_matches(min_percent: 0)
     careers = Career.includes(:career_sfia_skills, :sfia_skills)
     matches = careers.map { |career| calculate_match(career) }.compact
-    filtered = matches.select { |match| match.match_percent >= min_percent }
-    filtered.sort_by { |match| -match.match_percent }
+    matches.select { |match| match.match_percent >= min_percent }
+           .sort_by { |match| -match.match_percent }
   end
 
   private
@@ -22,30 +21,30 @@ class CareerMatcher
     required_skills = career.career_sfia_skills
     return nil if required_skills.empty?
 
-    matched, missing = categorize_skills(required_skills)
+    matched, missing, underleveled = categorize_skills(required_skills)
     match_percent = calculate_percentage(matched.size, required_skills.size)
 
-    MatchResult.new(career, match_percent, missing, matched)
+    MatchResult.new(career, match_percent, missing, matched, underleveled)
   end
 
-  def categorize_skills(required_skills) # rubocop:disable Metrics/MethodLength
+  def categorize_skills(required_skills)
     matched = []
     missing = []
+    underleveled = []
 
     required_skills.each do |req|
       user_skill = @user_skills[req.sfia_skill_id]
-      if skill_match?(user_skill, req)
+
+      if user_skill.nil?
+        missing << req
+      elsif user_skill.sfia_level >= req.sfia_level
         matched << req
       else
-        missing << req
+        underleveled << req
       end
     end
 
-    [matched, missing]
-  end
-
-  def skill_match?(user_skill, required_skill)
-    user_skill && user_skill.sfia_level >= required_skill.sfia_level
+    [matched, missing, underleveled]
   end
 
   def calculate_percentage(matched_count, total_count)
