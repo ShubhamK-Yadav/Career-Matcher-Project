@@ -360,8 +360,8 @@ careers.each_with_index do |career, i|
   title = "#{seniority} #{career_type_title} – #{industry.name}"
 
   career_skills = career.sfia_skills.to_a
-  selected_skills = career_skills.sample([4, career_skills.size].max)
-  selected_skills = SfiaSkill.all.sample(4) if selected_skills.empty?
+  selected_skills = career_skills.sample(4)
+  selected_skills = SfiaSkill.all.sample(4) if selected_skills.blank?
 
   description = <<~TEXT
     We're seeking a #{career_type_title.downcase} in the #{industry.name.downcase} sector.

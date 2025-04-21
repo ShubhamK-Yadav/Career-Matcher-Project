@@ -22,13 +22,35 @@
 #  fk_rails_...  (career_id => careers.id)
 #  fk_rails_...  (industry_id => industries.id)
 #
+
 require 'rails_helper'
 
 RSpec.describe Job, type: :model do
-  let(:career_type) { create(:career_type) }
-  let(:career) { create(:career, career_type: career_type) }
-  let(:industry) { create(:industry) }
+
+  let(:industry)      { create(:industry) }
+  let(:career_type)   { create(:career_type) }
+  let(:career)        { create(:career, career_type: career_type) }
+  let(:sfia_skill)    { create(:sfia_skill) }
   let(:job) { build(:job, career: career, industry: industry) }
+  let!(:job_sfia_skill) { create(:job_sfia_skill, job: job, sfia_skill: sfia_skill) }
+
+  describe 'associations' do
+    it 'belongs to an industry' do
+      expect(job.industry).to eq(industry)
+    end
+
+    it 'belongs to a career' do
+      expect(job.career).to eq(career)
+    end
+
+    it 'has many job_sfia_skills' do
+      expect(job.job_sfia_skills).to include(job_sfia_skill)
+    end
+
+    it 'has many sfia_skills through job_sfia_skills' do
+      expect(job.sfia_skills).to include(sfia_skill)
+    end
+  end
 
   describe 'validations' do
     it 'is valid with valid attributes' do
@@ -63,8 +85,41 @@ RSpec.describe Job, type: :model do
       expect(job.industry).to eq(industry)
     end
 
-    it 'delegates career_type to career' do
-      expect(job.career_type).to eq(career_type)
+  end
+
+  describe 'nested attributes' do
+    it 'allows nested attributes for job_sfia_skills' do
+      attributes = {
+        industry_id: industry.id,
+        career_id: career.id,
+        title: 'AI Developer',
+        description: 'Builds AI systems.',
+        job_sfia_skills_attributes: [{
+          sfia_skill_id: sfia_skill.id,
+          sfia_level: 4
+        }]
+      }
+
+      new_job = Job.new(attributes)
+      expect(new_job).to be_valid
+      expect { new_job.save }.to change(JobSfiaSkill, :count).by(1)
+    end
+  end
+
+  describe 'indexes' do
+    it 'has an index on industry_id' do
+      expect(Job.connection.index_exists?(:jobs, :industry_id)).to be true
+    end
+
+    it 'has an index on career_id' do
+      expect(Job.connection.index_exists?(:jobs, :career_id)).to be true
+    end
+  end
+
+  describe 'dependent destroy' do
+    it 'destroys associated job_sfia_skills when job is destroyed' do
+      job # ensure created
+      expect { job.destroy }.to change(JobSfiaSkill, :count).by(-1)
     end
   end
 end

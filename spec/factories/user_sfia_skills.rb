@@ -20,7 +20,8 @@
 #
 FactoryBot.define do
   factory :user_sfia_skill do
-    user { nil }
-    sfia_skill { nil }
+    association :user
+    association :sfia_skill
+    sfia_level { rand(1..7) }
   end
 end

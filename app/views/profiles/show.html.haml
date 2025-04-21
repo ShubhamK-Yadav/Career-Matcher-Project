@@ -6,6 +6,9 @@
 
       .card-body
         %dl.row.mb-4
+          %dt.col-md-4.text-muted Name:
+          %dd.col-md-8= @user.name.presence || "No name yet"
+
           %dt.col-md-4.text-muted Email:
           %dd.col-md-8= @user.email
 

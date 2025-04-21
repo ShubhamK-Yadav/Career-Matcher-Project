@@ -32,9 +32,9 @@ class Job < ApplicationRecord
   has_many :job_qualifications
   has_many :qualifications, through: :job_qualifications
 
-  delegate :career_type, to: :career
-
   accepts_nested_attributes_for :job_sfia_skills, allow_destroy: true
 
   validates :title, presence: true
+  accepts_nested_attributes_for :job_sfia_skills, allow_destroy: true
+  validates :title, :description, presence: true
 end
