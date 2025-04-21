@@ -1,37 +1,43 @@
 .card
   .card-header.d-flex.align-items-center
-    %span Listing Careers
+    %h1.h4.mb-0 Listing Careers
     
     - if can?(:manage, Career)
       = link_to 'New Career', new_career_path, class: 'btn btn-outline-secondary ms-auto'
 
-  = simple_form_for :search, url: search_careers_path, method: :get do |f|
+  = simple_form_for :search, url: search_careers_path, method: :get, html: { class: 'search-form p-3' } do |f|
     .row.p-3
       .col-md-4
-        = f.input :name
+        = f.input :name, label: 'Name', wrapper_html: { class: 'm-0' }
       .col-md-3
-        = f.input :industry_id, collection: Industry.all, label_method: :name, value_method: :id, prompt: "Select an Industry"
+        = f.input :industry_id, collection: Industry.all, label_method: :name, value_method: :id, prompt: "Select an Industry", label: 'Industry', wrapper_html: { class: 'm-0' }
       .col-md-2
-        = f.input :salary, as: :integer
-      .col-md-4.d-flex.align-items-end
-        .btn-group
-          = f.submit 'Search', class: 'btn btn-outline-secondary'
-          = link_to 'Reset', careers_path, class: 'btn btn-outline-secondary'
+        = f.input :salary, as: :integer, label: 'Salary', wrapper_html: { class: 'm-0' }
+      .col-12.col-md-2
+        .d-grid.gap-2.d-md-flex.justify-content-md-end
+          = f.submit 'Search', class: 'btn btn-outline-secondary w-100'
+          = link_to 'Reset', careers_path, class: 'btn btn-outline-secondary w-100'
           = link_to 'Career matches to profile', match_careers_path, class: 'btn btn-outline-secondary'
 
+  .table-responsive
+    %table.table{ 'aria-label': 'Career Listings' }
+      -# Caption for screen readers not for visual users
+      %caption.visually-hidden List of available careers with details
+      %thead
+        %tr
+          %th{ scope: 'col' }= sort_link(@q, 'lower_name', "Name", default_order: :asc)
+          %th{ scope: 'col' } Description
+          %th{ scope: 'col' } Industries
+          %th{ scope: 'col' }= sort_link(@q, :salary_upper, "Salary", default_order: :asc)
+          %th{ scope: 'col', class: 'text-end' } Actions
+      %tbody
+        - if @careers.blank?
+          %tr
+            %td.no-results{ colspan: 5 } No careers found. Try adjusting your search criteria.
+        - else
+          = render partial: 'career', collection: @careers
 
-  %table.table
-    %thead
-      %tr
-        %th= sort_link(@q, 'lower_name', "Name", default_order: :asc)
-        %th Description
-        %th Industries
-        %th= sort_link(@q, :salary_upper, "Salary", default_order: :asc)
-        %th
-    %tbody
-      - if @careers.blank?
-        = no_record_tr(5, 'No careers found')
-      - else
-        = render partial: 'career', collection: @careers        
-  = will_paginate @careers, renderer: BootstrapPagination::Rails
-
+  - if @careers.present?
+    .d-flex.justify-content-center.my-4
+      %nav{ 'aria-label': 'Career listing pagination' }
+        = will_paginate @careers

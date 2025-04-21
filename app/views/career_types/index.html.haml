@@ -1,19 +1,23 @@
-%h1 Career Types
+.card
+  .card-header.d-flex.align-items-center
+    %span Career Types
 
-- if can?(:manage, CareerType)
-  = link_to 'New Career Type', new_career_type_path, class: 'btn btn-primary mb-3'
+    - if can?(:manage, CareerType)
+      = link_to 'New Career Type', new_career_type_path, class: 'btn btn-outline-secondary ms-auto'
 
 %table.table
+  %caption.visually-hidden List of career types with their titles, descriptions, and associated industries
   %thead
     %tr
-      %th Title
-      %th Description
-      %th Industries
-      %th Actions
+      %th{ scope: 'col' } Title
+      %th{ scope: 'col' } Description
+      %th{ scope: 'col' } Industries
+      %th.text-end{ scope: 'col' } Actions
   %tbody
     - if @career_types.blank?
       = no_record_tr(5, 'No career types found')
     - else
       = render partial: 'career_type', collection: @career_types
 
-= will_paginate @career_types
+.d-flex.justify-content-center.mt-3
+  = will_paginate @career_types, class: 'pagination mb-0'

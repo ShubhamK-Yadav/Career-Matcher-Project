@@ -129,4 +129,8 @@ class Career < ApplicationRecord
   ransacker :lower_name do
     Arel.sql('LOWER(careers.name)')
   end
+
+  def industry_pills
+    IndustryPillsDecorator.new(self).render_industry_pills(industries)
+  end
 end

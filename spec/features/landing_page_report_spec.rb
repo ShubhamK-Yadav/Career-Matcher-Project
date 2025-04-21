@@ -66,7 +66,11 @@ RSpec.context 'View Reports:' do
     specify 'I can view the number of registrations for each plan' do
       plan_interest_count = Interest.where('plan_id = ?', plan).count
 
-      within('table', text: 'Plans') do
+      within('h2', text: 'Plans') do
+        expect(page).to have_content 'Plans'
+      end
+      
+      within('table.table') do
         expect(page).to have_content plan.name
         expect(page).to have_content plan_interest_count
       end

@@ -81,6 +81,8 @@ gem 'sanitize_email'
 gem 'sentry-rails'
 gem 'sentry-ruby'
 
+gem 'turbo-rails'
+
 gem 'country_select', '~> 8.0'
 gem 'geocoder'
 

@@ -1,0 +1,81 @@
+// Table Styles
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table {
+  width: 100%;
+  margin-bottom: 1rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  
+  // Improve table border styling
+  border-radius: 0.5rem;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+
+  // Header cells
+  thead {
+    background-color: $light;
+    
+    th {
+      padding: 1rem;
+      font-weight: 600;
+      color: $dark;
+      text-align: left;
+      border-bottom: 2px solid #dee2e6;
+      position: relative;
+      vertical-align: middle;
+      
+      // Sort links
+      a {
+        color: $dark;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        
+        &:hover {
+          color: $secondary;
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+  
+  // Body cells
+  tbody {
+    tr {
+      &:nth-of-type(odd) {
+        background-color: rgba(0, 0, 0, 0.01);
+      }
+      
+      &:hover {
+        background-color: rgba(0, 0, 0, 0.03);
+      }
+      
+      td {
+        padding: 1rem;
+        vertical-align: middle;
+        border-top: 1px solid #dee2e6;
+      }
+    }
+  }
+}
+
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .table {
+    td, th {
+      padding: 0.75rem;
+    }
+  }
+}
+// No results message
+.no-results {
+  text-align: center;
+  padding: 2rem;
+  color: #6c757d;
+  font-style: italic;
+}
