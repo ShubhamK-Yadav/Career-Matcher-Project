@@ -22,7 +22,7 @@ RSpec.context 'As any user' do # rubocop:disable Metrics/BlockLength
 
     expect(InterviewQuestion.all.count).not_to eq 0
 
-    click_on 'Interview Questions'
+    click_on 'Training'
 
     expect(page).to have_content(InterviewQuestion.all_fields[0])
   end
@@ -30,7 +30,7 @@ RSpec.context 'As any user' do # rubocop:disable Metrics/BlockLength
   specify 'I can only view answers after clicking the show answer button' do
     visit '/'
 
-    click_on 'Interview Questions'
+    click_on 'Training'
     click_on 'Start'
 
     expect(page).to_not have_content(interview_question1.answer)
@@ -44,7 +44,7 @@ RSpec.context 'As any user' do # rubocop:disable Metrics/BlockLength
   specify 'I can view the next question' do
     visit '/'
 
-    click_on 'Interview Questions'
+    click_on 'Training'
     click_on 'Start'
     click_on 'Show Example Answer'
 
