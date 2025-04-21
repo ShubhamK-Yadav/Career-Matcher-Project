@@ -30,4 +30,4 @@
               = link_to 'Show', industry, class: 'btn btn-outline-secondary btn-sm'
               - if can?(:manage, Career)
                 = link_to 'Edit', edit_industry_path(industry), class: 'btn btn-outline-secondary ms-1 btn-sm'
-                = link_to 'Destroy', industry, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'
+                = link_to 'Destroy', industry, data: { turbo: true, turbo_confirm: 'Are you sure you want to delete this industry?', turbo_method: :delete }, class: 'btn btn-outline-danger ms-1 btn-sm'

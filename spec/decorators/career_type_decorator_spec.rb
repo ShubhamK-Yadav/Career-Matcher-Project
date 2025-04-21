@@ -2,5 +2,5 @@
 
 require 'rails_helper'
 
-RSpec.describe SkillDecorator do
-end
+# RSpec.describe CareerTypeDecorator do
+# end

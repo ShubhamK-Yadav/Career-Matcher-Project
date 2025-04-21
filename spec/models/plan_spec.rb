@@ -14,7 +14,7 @@
 #
 require 'rails_helper'
 
-RSpec.describe Plan, type: :model do # rubocop:disable Metrics/BlockLength
+RSpec.describe Plan, type: :model do
   before do
     @name = 'Test Plan Name'
   end

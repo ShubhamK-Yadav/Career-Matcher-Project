@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-RSpec.context 'As any user' do # rubocop:disable Metrics/BlockLength
+RSpec.context 'As any user' do
   let!(:feature) { FactoryBot.create(:feature) }
   after do
     Feature.delete_all

@@ -18,11 +18,44 @@ FactoryBot.define do
     sequence(:name) { |n| "Industry #{n}" }
   end
 
-  factory :software_engineering_industry, class: 'Industry' do
-    name { 'Software Engineering' }
+  # Common industries based on seed data
+  factory :technology_industry, class: 'Industry' do
+    name { 'Technology' }
   end
 
-  factory :researcher_industry, class: 'Industry' do
-    name { 'Researcher' }
+  factory :healthcare_industry, class: 'Industry' do
+    name { 'Healthcare' }
+  end
+
+  factory :finance_industry, class: 'Industry' do
+    name { 'Finance & Banking' }
+  end
+
+  factory :education_industry, class: 'Industry' do
+    name { 'Education' }
+  end
+
+  factory :government_industry, class: 'Industry' do
+    name { 'Government' }
+  end
+
+  factory :research_industry, class: 'Industry' do
+    name { 'Research' }
+  end
+
+  factory :manufacturing_industry, class: 'Industry' do
+    name { 'Manufacturing' }
+  end
+
+  factory :retail_industry, class: 'Industry' do
+    name { 'Retail' }
+  end
+
+  factory :telecommunications_industry, class: 'Industry' do
+    name { 'Telecommunications' }
+  end
+
+  factory :energy_industry, class: 'Industry' do
+    name { 'Energy & Utilities' }
   end
 end

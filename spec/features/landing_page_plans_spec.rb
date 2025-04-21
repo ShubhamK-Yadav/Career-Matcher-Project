@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-RSpec.feature 'Choosing a plan' do # rubocop:disable Metrics/BlockLength
+RSpec.feature 'Choosing a plan' do
   let!(:plan1) { FactoryBot.create(:plan, :plan1, features: [FactoryBot.create(:feature, name: 'Feature 1')]) }
   let!(:plan2) do
     FactoryBot.create(:plan, :plan2, features: [FactoryBot.create(:feature, name: 'Feature 1'),

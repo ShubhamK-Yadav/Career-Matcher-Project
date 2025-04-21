@@ -33,5 +33,6 @@ class Job < ApplicationRecord
   has_many :job_sfia_skills, dependent: :destroy
   has_many :sfia_skills, through: :job_sfia_skills
 
-  delegate :career_type, to: :career # optional now
+  accepts_nested_attributes_for :job_sfia_skills, allow_destroy: true
+  delegate :career_type, to: :career
 end

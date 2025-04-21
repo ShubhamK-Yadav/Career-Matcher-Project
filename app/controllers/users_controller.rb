@@ -59,15 +59,6 @@ class UsersController < ApplicationController
     render :index
   end
 
-  def edit_skills
-    @skills = Skill.all
-  end
-
-  def update_skills
-    current_user.skill_ids = params[:user][:skill_ids]
-    redirect_to profile_path, notice: 'Your skills have been updated.'
-  end
-
   private
 
   # Use callbacks to share common setup or constraints between actions.

@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-RSpec.context 'Interacting registration as a user -' do # rubocop:disable Metrics/BlockLength
+RSpec.context 'Interacting registration as a user -' do
   let!(:plan) { FactoryBot.create(:plan) }
   let!(:interest) { FactoryBot.create(:interest, plan: plan, journey: %w[a b c]) }
 
@@ -12,7 +12,7 @@ RSpec.context 'Interacting registration as a user -' do # rubocop:disable Metric
     User.delete_all
   end
 
-  context 'As a visitor' do # rubocop:disable Metrics/BlockLength
+  context 'As a visitor' do
     specify 'I can register my interest' do
       visit landing_page_pricing_path
 

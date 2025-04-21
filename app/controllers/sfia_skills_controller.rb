@@ -6,24 +6,7 @@ class SfiaSkillsController < ApplicationController
   authorize_resource
 
   def index
-    @sfia_skills = SfiaSkill.all
-
-    if params[:search].present?
-      if params[:search][:title].present?
-        @sfia_skills = @sfia_skills.where(
-          'title ILIKE ?',
-          "%#{SfiaSkill.sanitize_sql_like(params[:search][:title])}%"
-        )
-      end
-
-      if params[:search][:acronym].present?
-        @sfia_skills = @sfia_skills.where(
-          'acronym ILIKE ?',
-          "%#{SfiaSkill.sanitize_sql_like(params[:search][:acronym])}%"
-        )
-      end
-    end
-
+    @sfia_skills = filtered_skills
     @q = @sfia_skills.ransack(params[:q])
     @sfia_skills = @q.result.page(params[:page]).per_page(20)
   end
@@ -69,6 +52,30 @@ class SfiaSkillsController < ApplicationController
 
   def set_sfia_skill
     @sfia_skill = SfiaSkill.find(params[:id])
+  end
+
+  def filtered_skills
+    skills = SfiaSkill.all
+    return skills unless params[:search].present?
+
+    skills = filter_by_title(skills)
+    filter_by_acronym(skills)
+  end
+
+  def filter_by_title(skills)
+    title = params.dig(:search, :title)
+    return skills unless title.present?
+
+    sanitized = SfiaSkill.sanitize_sql_like(title)
+    skills.where('title ILIKE ?', "%#{sanitized}%")
+  end
+
+  def filter_by_acronym(skills)
+    acronym = params.dig(:search, :acronym)
+    return skills unless acronym.present?
+
+    sanitized = SfiaSkill.sanitize_sql_like(acronym)
+    skills.where('acronym ILIKE ?', "%#{sanitized}%")
   end
 
   def sfia_skill_params

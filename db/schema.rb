@@ -22,6 +22,34 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_20_134006) do
     t.index ["question_id"], name: "index_answers_on_question_id"
   end
 
+  create_table "bookmarks", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "career_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["career_id"], name: "index_bookmarks_on_career_id"
+    t.index ["user_id"], name: "index_bookmarks_on_user_id"
+  end
+
+  create_table "career_adjacencies", force: :cascade do |t|
+    t.bigint "career_type_id", null: false
+    t.bigint "adjacent_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["adjacent_id"], name: "index_career_adjacencies_on_adjacent_id"
+    t.index ["career_type_id", "adjacent_id"], name: "index_career_adjacencies_on_career_type_id_and_adjacent_id", unique: true
+    t.index ["career_type_id"], name: "index_career_adjacencies_on_career_type_id"
+  end
+
+  create_table "career_promotions", force: :cascade do |t|
+    t.bigint "career_id", null: false
+    t.bigint "successor_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["career_id"], name: "index_career_promotions_on_career_id"
+    t.index ["successor_id"], name: "index_career_promotions_on_successor_id"
+  end
+
   create_table "career_qualifications", id: false, force: :cascade do |t|
     t.bigint "career_id", null: false
     t.bigint "qualification_id", null: false
@@ -38,8 +66,10 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_20_134006) do
     t.bigint "career_id", null: false
     t.bigint "sfia_skill_id", null: false
     t.integer "sfia_level"
-    t.index ["career_id", "sfia_skill_id"], name: "index_career_sfia_skills_on_career_id_and_sfia_skill_id"
+    t.index ["career_id", "sfia_skill_id"], name: "index_career_sfia_skills_on_career_id_and_sfia_skill_id", unique: true
+    t.index ["career_id"], name: "index_career_sfia_skills_on_career_id"
     t.index ["sfia_level"], name: "index_career_sfia_skills_on_sfia_level"
+    t.index ["sfia_skill_id"], name: "index_career_sfia_skills_on_sfia_skill_id"
   end
 
   create_table "career_types", force: :cascade do |t|
@@ -146,6 +176,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_20_134006) do
     t.bigint "sfia_skill_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "sfia_level"
     t.index ["job_id", "sfia_skill_id"], name: "index_job_sfia_skills_on_job_id_and_sfia_skill_id", unique: true
     t.index ["job_id"], name: "index_job_sfia_skills_on_job_id"
     t.index ["sfia_skill_id"], name: "index_job_sfia_skills_on_sfia_skill_id"
@@ -162,6 +193,24 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_20_134006) do
     t.index ["career_id"], name: "index_jobs_on_career_id"
     t.index ["career_type_id"], name: "index_jobs_on_career_type_id"
     t.index ["industry_id"], name: "index_jobs_on_industry_id"
+  end
+
+  create_table "mock_interviews", force: :cascade do |t|
+    t.string "question"
+    t.bigint "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_mock_interviews_on_user_id"
+  end
+
+  create_table "mock_replies", force: :cascade do |t|
+    t.text "content"
+    t.bigint "mock_interview_id", null: false
+    t.bigint "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["mock_interview_id"], name: "index_mock_replies_on_mock_interview_id"
+    t.index ["user_id"], name: "index_mock_replies_on_user_id"
   end
 
   create_table "plans", force: :cascade do |t|
@@ -245,6 +294,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_20_134006) do
     t.bigint "sfia_skill_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "sfia_level"
     t.index ["sfia_skill_id"], name: "index_user_sfia_skills_on_sfia_skill_id"
     t.index ["user_id", "sfia_skill_id"], name: "index_user_sfia_skills_on_user_id_and_sfia_skill_id", unique: true
     t.index ["user_id"], name: "index_user_sfia_skills_on_user_id"
@@ -275,6 +325,12 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_20_134006) do
   end
 
   add_foreign_key "answers", "questions"
+  add_foreign_key "bookmarks", "careers"
+  add_foreign_key "bookmarks", "users"
+  add_foreign_key "career_adjacencies", "career_types"
+  add_foreign_key "career_adjacencies", "career_types", column: "adjacent_id"
+  add_foreign_key "career_promotions", "careers"
+  add_foreign_key "career_promotions", "careers", column: "successor_id"
   add_foreign_key "careers", "career_types"
   add_foreign_key "interests", "plans"
   add_foreign_key "job_sfia_skills", "jobs"
@@ -282,6 +338,9 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_20_134006) do
   add_foreign_key "jobs", "career_types"
   add_foreign_key "jobs", "careers"
   add_foreign_key "jobs", "industries"
+  add_foreign_key "mock_interviews", "users"
+  add_foreign_key "mock_replies", "mock_interviews"
+  add_foreign_key "mock_replies", "users"
   add_foreign_key "practice_project_sfia_skills", "practice_projects"
   add_foreign_key "practice_project_sfia_skills", "sfia_skills"
   add_foreign_key "user_sfia_skills", "sfia_skills"

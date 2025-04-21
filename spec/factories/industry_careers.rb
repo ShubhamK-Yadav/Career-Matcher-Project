@@ -13,7 +13,7 @@
 #
 FactoryBot.define do
   factory :industry_career do
-    industry { nil }
-    career { nil }
+    association :industry
+    association :career_type
   end
 end

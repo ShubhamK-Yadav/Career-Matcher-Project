@@ -15,7 +15,7 @@
 #
 require 'rails_helper'
 
-RSpec.describe Industry, type: :model do # rubocop:disable Metrics/BlockLength
+RSpec.describe Industry, type: :model do
   describe 'validations' do
     it 'is valid with a name' do
       industry = FactoryBot.build(:industry, name: 'Software Engineering')
@@ -30,12 +30,14 @@ RSpec.describe Industry, type: :model do # rubocop:disable Metrics/BlockLength
   end
 
   describe 'associations' do
-    it 'has many careers' do
+    it 'has many career types' do
       industry = FactoryBot.create(:industry)
-      career1 = FactoryBot.create(:career, industry: industry)
-      career2 = FactoryBot.create(:career, industry: industry)
+      career_type = FactoryBot.create(:career_type)
+      career_type2 = FactoryBot.create(:career_type)
+      create(:industry_career, industry: industry, career_type: career_type)
+      create(:industry_career, industry: industry, career_type: career_type2)
 
-      expect(industry.careers).to contain_exactly(career1, career2)
+      expect(industry.career_types).to contain_exactly(career_type, career_type2)
     end
   end
 

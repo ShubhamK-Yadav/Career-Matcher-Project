@@ -5,6 +5,7 @@
 # Table name: job_sfia_skills
 #
 #  id            :bigint           not null, primary key
+#  sfia_level    :integer
 #  created_at    :datetime         not null
 #  updated_at    :datetime         not null
 #  job_id        :bigint           not null

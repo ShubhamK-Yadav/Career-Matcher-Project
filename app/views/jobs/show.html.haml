@@ -15,10 +15,10 @@
 
 %p
   %strong Required Skills:
-  - if @job.sfia_skills.any?
+  - if @job.job_sfia_skills.any?
     %ul
-      - @job.sfia_skills.each do |skill|
-        %li= skill.title
+      - @job.job_sfia_skills.each do |skill|
+        %li= "#{skill.sfia_skill.title} (Level #{skill.sfia_level})"
   - else
     %em No skills listed.
 

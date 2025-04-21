@@ -1,0 +1,8 @@
+%tr[career_type.object]
+    %td= career_type.title
+    %td= career_type.description
+    %td= career_type.industries.map(&:name).join(", ")
+    %td
+        - if can?(:manage, CareerType)
+            = link_to 'Edit', edit_career_type_path(career_type), class: 'btn btn-sm btn-warning'
+            = link_to 'Destroy', career_type, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-sm btn-danger'

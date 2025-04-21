@@ -3,7 +3,6 @@
 # Interest Controller
 class InterviewQuestionsController < ApplicationController
   before_action :authenticate_user!, :init
-
   # index displays the questions
   def index
     @fields = InterviewQuestion.all_fields

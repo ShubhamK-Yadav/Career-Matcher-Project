@@ -17,6 +17,7 @@
         .btn-group
           = f.submit 'Search', class: 'btn btn-outline-secondary'
           = link_to 'Reset', careers_path, class: 'btn btn-outline-secondary'
+          = link_to 'Career matches to profile', match_careers_path, class: 'btn btn-outline-secondary'
 
 
   %table.table
@@ -29,7 +30,7 @@
         %th
     %tbody
       - if @careers.blank?
-        = no_record_tr(5)
+        = no_record_tr(5, 'No careers found')
       - else
         = render partial: 'career', collection: @careers        
   = will_paginate @careers, renderer: BootstrapPagination::Rails

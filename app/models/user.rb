@@ -39,6 +39,13 @@ class User < ApplicationRecord
 
   enum role: { normal: 0, reporter: 1, product_owner: 2 }
 
+  belongs_to :career, optional: true
+
   has_many :user_sfia_skills, dependent: :destroy
   has_many :sfia_skills, through: :user_sfia_skills
+  accepts_nested_attributes_for :user_sfia_skills, allow_destroy: true
+
+  has_many :mock_interviews
+  has_many :bookmarks, dependent: :destroy
+  has_many :bookmarked_careers, through: :bookmarks, source: :career
 end

@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-RSpec.context 'Using the Practice Project page' do # rubocop:disable Metrics/BlockLength
+RSpec.context 'Using the Practice Project page' do
   context 'When not logged in as a user' do
     specify 'I cannot access the Practice Project page' do
       visit practice_projects_path

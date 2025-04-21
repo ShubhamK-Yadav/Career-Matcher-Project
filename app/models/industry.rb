@@ -20,4 +20,13 @@ class Industry < ApplicationRecord
   validates :name, presence: true, uniqueness: { case_sensitive: false }
 
   scope :search_industry_by_name, ->(name) { where('name LIKE ?', "%#{name}%") }
+
+  scope :with_careers, lambda {
+    joins(industry_careers: { career_type: :careers })
+  }
+
+  scope :regroup_careers, lambda {
+    select('industries.*, json_agg(DISTINCT careers) AS careers')
+      .group(:id)
+  }
 end

@@ -8,26 +8,10 @@
 #   movies = Movie.create([{ name: "Star Wars" }, { name: "Lord of the Rings" }])
 #   Character.create(name: "Luke", movie: movies.first)
    
-User.where(email: 'owner@sheffield.ac.uk').first_or_create!(
-  name: 'Owner User',
-  password: 'GenesysPassword1234',
-  password_confirmation: 'GenesysPassword1234',
-  role: 2
-)
-
-User.where(email: 'reporter@sheffield.ac.uk').first_or_create!(
-  name: 'Reporter User',
-  password: 'GenesysPassword1234',
-  password_confirmation: 'GenesysPassword1234',
-  role: 1
-)
-
-User.where(email: 'normal@sheffield.ac.uk').first_or_create!(
-  name: 'Normal User',
-  password: 'GenesysPassword1234',
-  password_confirmation: 'GenesysPassword1234',
-  role: 0
-)
+User.where(email:'owner@sheffield.ac.uk').first_or_create!(password:'GenesysPassword1234', password_confirmation:'GenesysPassword1234', role: 2)
+User.where(email:'reporter@sheffield.ac.uk').first_or_create!(password:'GenesysPassword1234', password_confirmation:'GenesysPassword1234', role: 1)
+User.where(email:'normal@sheffield.ac.uk').first_or_create!(password:'GenesysPassword1234', password_confirmation:'GenesysPassword1234', role: 0)
+User.where(email:'normal99@sheffield.ac.uk').first_or_create!(password:'GenesysPassword1234', password_confirmation:'GenesysPassword1234', role: 0)
 
 features = Feature.create!([{ name: 'Gamified Skill Path', description: 'Learn and grow through personalized, goal-driven paths that make skill-building interactive, engaging, and rewarding.', shares: 0, visits: 0 },
                 { name: 'Pure Networking', description: 'Pure Networking is an innovative feature designed to enhance collaboration within the platform. It allows users to seamlessly engage with others in their professional fields.', shares: 0, visits: 0  },
@@ -55,8 +39,6 @@ last_week = current_datetime - 1.weeks
 last_six_months = current_datetime - 6.months
 last_twelve_months = current_datetime - 12.months + 1.day
 
-
-
 journey = ["landing_page|home", "landing_page|home","reviews|index","landing_page|pricing","questions|index","landing_page|pricing"]
 
 career_types_objs = CareerType.create!([
@@ -78,10 +60,35 @@ career_types_objs = CareerType.create!([
   { title: 'Network Engineer', description: 'Roles focused on network design and administration' },
   { title: 'Data Engineer', description: 'Roles focused on data management and engineering' },
   { title: 'Data Analyst', description: 'Roles focused on data analysis and reporting' },
-  { title: "Computer Forensic Analyst", description: "Roles focused on digital forensics and cybercrime investigation" }
+  { title: "Computer Forensic Analyst", description: "Roles focused on digital forensics and cybercrime investigation" },
+  { title: "Site Reliability Engineer", description: "Roles focused on site reliability and system performance" }
 ])
 
 career_type_maps = career_types_objs.map { |career_type| [career_type.title, career_type] }.to_h
+adjacent_careers = { 'Cybersecurity Engineer' => ['Software Engineer', 'Business Consultant', 'DevOps Engineer', 'Network Engineer'],
+  'Business Consultant' => ['Project Manager', 'Business Analyst', 'Systems Architect', 'Data Analyst'],
+  'Software Engineer' => ['Cybersecurity Engineer', 'Business Consultant', 'DevOps Engineer', 'Network Engineer'],
+  'Data Scientist' => ['Data Engineer', 'Data Analyst', 'Research Scientist', 'Business Analyst'],
+  'Project Manager' => ['Business Consultant', 'Business Analyst', 'Systems Architect', 'Data Analyst'],
+  'Electrical and Electronics Engineer' => ['Mechanical Engineer', 'Civil Engineer', 'Systems Architect', 'Network Engineer', 'Software Engineer'],
+  'Computer Forensic Analyst' => ['Cybersecurity Engineer', 'Data Scientist', 'Data Analyst', 'Software Engineer', 'Network Engineer'],
+  'University Professor' => ['Research Scientist', 'Secondary School Teacher'],
+  'Civil Engineer' => ['Software Engineer', 'Mechanical Engineer'],
+  'Systems Architect' => ['Software Engineer', 'Business Consultant', 'DevOps Engineer', 'Network Engineer', 'Site Reliability Engineer'],
+  'Site Reliability Engineer' => ['Software Engineer', 'Business Consultant', 'DevOps Engineer', 'Network Engineer', 'Systems Architect'],
+  }
+
+adjacent_career_maps = []
+adjacent_careers.each do |career_title, adjacent_titles|
+  career = career_type_maps[career_title]
+  adjacent_titles.each do |adjacent_title|
+    adjacent = career_type_maps[adjacent_title]
+    adjacent_maps = CareerAdjacency.create!(career_type: career, adjacent: adjacent)
+    adjacent_career_maps << adjacent_maps
+  end
+end
+
+
 industry_career_maps = {
   'Recruiter' => ['Healthcare', 'Finance & Banking', 'Government', 'Education', 'Technology', 'Research', 'Manufacturing', 'Retail', 'Hospitality', 'Media & Entertainment', 'Transportation', 'Energy & Utilities', 'Telecommunications', 'Real Estate', 'Nonprofit', 'Other'],
   'Software Engineer' => ['Healthcare', 'Finance & Banking', 'Government', 'Education', 'Technology', 'Manufacturing', 'Retail', 'Hospitality', 'Media & Entertainment', 'Transportation', 'Energy & Utilities', 'Telecommunications', 'Real Estate', 'Nonprofit', 'Other'],
@@ -101,7 +108,8 @@ industry_career_maps = {
   'Network Engineer' => ['Healthcare', 'Finance & Banking', 'Government', 'Technology', 'Manufacturing', 'Retail', 'Hospitality', 'Media & Entertainment', 'Transportation', 'Energy & Utilities', 'Telecommunications', 'Real Estate', 'Nonprofit', 'Other'],
   'Data Engineer' => ['Healthcare', 'Finance & Banking', 'Government', 'Technology', 'Research', 'Manufacturing', 'Retail', 'Hospitality', 'Media & Entertainment', 'Transportation', 'Energy & Utilities', 'Telecommunications', 'Real Estate', 'Nonprofit', 'Other'],
   'Data Analyst' => ['Healthcare', 'Finance & Banking', 'Government', 'Technology', 'Research', 'Manufacturing', 'Retail', 'Hospitality', 'Media & Entertainment', 'Transportation', 'Energy & Utilities', 'Telecommunications', 'Real Estate', 'Nonprofit', 'Other'],
-  'Computer Forensic Analyst' => ['Healthcare', 'Finance & Banking', 'Government', 'Technology', 'Research', 'Manufacturing', 'Retail', 'Hospitality', 'Media & Entertainment', 'Transportation', 'Energy & Utilities', 'Telecommunications', 'Real Estate', 'Nonprofit', 'Other']
+  'Computer Forensic Analyst' => ['Healthcare', 'Finance & Banking', 'Government', 'Technology', 'Research', 'Manufacturing', 'Retail', 'Hospitality', 'Media & Entertainment', 'Transportation', 'Energy & Utilities', 'Telecommunications', 'Real Estate', 'Nonprofit', 'Other'],
+  'Site Reliability Engineer' => ['Healthcare', 'Finance & Banking', 'Government', 'Technology', 'Manufacturing', 'Retail', 'Hospitality', 'Media & Entertainment', 'Transportation', 'Energy & Utilities', 'Telecommunications', 'Real Estate', 'Nonprofit', 'Other']
 }
 
 all_industries = industry_career_maps.values.flatten.uniq
@@ -112,7 +120,7 @@ categories = {"Apprentice" => {level: 1, minimum_salary: 15000, maximum_salary: 
 
 careers = []
 career_type_map = {}
-
+career_promotions = []
 career_type_maps.each do |career_type_title, career_type|
   categories.each do |category, data|
     career = Career.create!(
@@ -123,6 +131,13 @@ career_type_maps.each do |career_type_title, career_type|
       level: data[:level],
       career_type: career_type
     )
+    if (data[:level] > 1 and careers.last) then
+      promotion = CareerPromotion.create!(
+        successor: career,
+        career: careers.last,
+      )
+      career_promotions << promotion
+    end
     careers << career
     career_type_map[career_type_title] ||= []
     career_type_map[career_type_title] << career
@@ -315,9 +330,11 @@ skill_keywords = {
 
 # Assign skills to careers based on their career_type title
 careers.each do |career|
+  # grab relevant keywords from the skill_keywords hash using the career's type
   keywords = skill_keywords[career.career_type.title] || []
   next if keywords.blank?
 
+  # get a list of SfiaSkill where either the title or acronym contains at least one of the keywords
   matching_skills = SfiaSkill.all.select do |skill|
     keywords.any? { |k| skill.title.parameterize.include?(k) || skill.acronym.parameterize.include?(k) }
   end
@@ -341,14 +358,12 @@ careers.each_with_index do |career, i|
   industry = Industry.find_by(name: industry_name)
   next unless industry
 
-  title = "#{['Junior', 'Mid-Level', 'Senior'].sample} #{career_type_title} – #{industry.name}"
+  seniority = ['Junior', 'Mid-Level', 'Senior'].sample
+  title = "#{seniority} #{career_type_title} – #{industry.name}"
 
-  # Get skills associated with the career (via join table)
   career_skills = career.sfia_skills.to_a
   selected_skills = career_skills.sample([4, career_skills.size].max)
-
-  # If no skills found (fallback)
-  selected_skills = sfia_skills.sample(4) if selected_skills.empty?
+  selected_skills = SfiaSkill.all.sample(4) if selected_skills.empty?
 
   description = <<~TEXT
     We're seeking a #{career_type_title.downcase} in the #{industry.name.downcase} sector.
@@ -364,9 +379,17 @@ careers.each_with_index do |career, i|
     industry: industry
   )
 
-  job.sfia_skills << selected_skills
-end
+  selected_skills.each do |skill|
+    level = CareerSfiaSkill.find_by(career: career, sfia_skill: skill)&.sfia_level
+    level ||= case seniority
+              when 'Junior' then rand(1..3)
+              when 'Mid-Level' then rand(3..5)
+              when 'Senior' then rand(5..7)
+              end
 
+    JobSfiaSkill.create!(job: job, sfia_skill: skill, sfia_level: level)
+  end
+end
 
 Interest.create!(name: 'AH', email: "ah@sheffield.ac.uk", country: "GB", plan: plans[2], created_at: current_datetime, journey: journey)
 Interest.create!(name: 'AA', email: "aa@sheffield.ac.uk", country: "GB", plan: plans[0], created_at: last_week, journey: journey.drop(2))
