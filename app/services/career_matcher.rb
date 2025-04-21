@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+# Career Matcher Service to allow users to match with careers
 class CareerMatcher
   MatchResult = Struct.new(:career, :match_percent, :missing_skills, :matched_skills, :underleveled_skills)
 
@@ -28,23 +29,21 @@ class CareerMatcher
   end
 
   def categorize_skills(required_skills)
-    matched = []
-    missing = []
-    underleveled = []
-
-    required_skills.each do |req|
-      user_skill = @user_skills[req.sfia_skill_id]
-
-      if user_skill.nil?
-        missing << req
-      elsif user_skill.sfia_level >= req.sfia_level
-        matched << req
-      else
-        underleveled << req
-      end
+    required_skills.each_with_object([[], [], []]) do |req, result|
+      categorize_skill(req, result)
     end
+  end
 
-    [matched, missing, underleveled]
+  def categorize_skill(req, (matched, missing, underleveled))
+    user_skill = @user_skills[req.sfia_skill_id]
+
+    if user_skill.nil?
+      missing << req
+    elsif user_skill.sfia_level >= req.sfia_level
+      matched << req
+    else
+      underleveled << req
+    end
   end
 
   def calculate_percentage(matched_count, total_count)

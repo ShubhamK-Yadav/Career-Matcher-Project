@@ -7,7 +7,7 @@ RSpec.describe 'Career Matching Feature', type: :feature do
 
   # Base SFIA skills
   let!(:programming) { create(:programming_skill) }
-  let!(:testing) { create(:testing_skill)}
+  let!(:testing) { create(:testing_skill) }
   let!(:data_analysis) { create(:data_analysis_skill) }
   let!(:formal_research) { create(:formal_research_skill) }
 
@@ -27,7 +27,7 @@ RSpec.describe 'Career Matching Feature', type: :feature do
   end
 
   let(:give_user_skill) do
-    ->(skill, level) do
+    lambda do |skill, level|
       user.user_sfia_skills.find_or_initialize_by(sfia_skill: skill).update!(sfia_level: level)
     end
   end
@@ -60,12 +60,13 @@ RSpec.describe 'Career Matching Feature', type: :feature do
   scenario 'includes underleveled skills when not fully matched for complex career' do
     give_user_skill.call(programming, 3)
     give_user_skill.call(data_analysis, 4)
-    give_user_skill.call(formal_research, 2) #underleveled
+    give_user_skill.call(formal_research, 2) # underleveled
 
     visit match_careers_path
-    
+
     expect(page).to have_content 'Computer Science Research Associate'
-    expect(page).to have_content 'Matched Skills: Programming/Software Development (Level 3) and Data Analytics (Level 4)'
+    expect(page).to have_content 'Matched Skills: Programming/Software Development (Level 3)'
+    expect(page).to have_content 'and Data Analytics (Level 4)'
     expect(page).to have_content 'Skills Below Required Level: Formal Research (Level 4)'
   end
 
@@ -76,7 +77,8 @@ RSpec.describe 'Career Matching Feature', type: :feature do
 
     expect(page).to have_content 'Mid Level Software Engineer'
     expect(page).to have_content '100% match'
-    expect(page).to have_content 'Matched Skills: Programming/Software Development (Level 3) and Functional Testing (Level 3)'
+    expect(page).to have_content 'Matched Skills: Programming/Software Development (Level 3) '
+    expect(page).to have_content 'and Functional Testing (Level 3)'
     expect(page).to_not have_content 'Skills Below Required Level'
     expect(page).to_not have_content 'Missing Skills'
   end
