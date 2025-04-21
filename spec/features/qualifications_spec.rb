@@ -91,7 +91,7 @@ RSpec.context 'Interacting with the qualifications page' do
     specify 'I can delete a qualification' do
       visit '/qualifications'
 
-      within("tr", text: qualification1.title) do
+      within('tr', text: qualification1.title) do
         click_on 'Destroy'
       end
 
@@ -107,4 +107,4 @@ RSpec.context 'Interacting with the qualifications page' do
       expect(page).to have_content "Prefix can't be blank"
     end
   end
-end 
+end

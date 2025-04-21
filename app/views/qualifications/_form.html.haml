@@ -1,30 +1,14 @@
-= form_with(model: qualification, local: true) do |f|
-  - if qualification.errors.any?
-    #error_explanation.alert.alert-danger.mt-3
-      %h4= "#{pluralize(qualification.errors.count, "error")} prohibited this qualification from being saved:"
-      %ul.mb-0
-        - qualification.errors.full_messages.each do |message|
-          %li= message
+-# frozen_string_literal: true
+= simple_form_for(qualification) do |f|
+  .card.shadow-lg
+    .card-body
+      = f.input :title, wrapper_html: { class: 'mb-3' }
+      = f.input :prefix, wrapper_html: { class: 'mb-3' }
+      = f.input :description, as: :text, wrapper_html: { class: 'mb-3' }
+      = f.input :education_level, collection: (1..8).map { |level| ["Level #{level}", level] }, wrapper_html: { class: 'mb-3' }
+      = f.input :grade_format, collection: [['Percentage', 0], ['GCSE 9-1', 1], ['GCSE/A-Level', 2], ['BTEC', 3], ['Pass/Fail', 4], ['Degree', 5]], wrapper_html: { class: 'mb-3' }
 
-  .form-group
-    = f.label :title
-    = f.text_field :title, class: 'form-control'
-
-  .form-group
-    = f.label :prefix
-    = f.text_field :prefix, class: 'form-control'
-
-  .form-group
-    = f.label :description
-    = f.text_area :description, class: 'form-control'
-
-  .form-group
-    = f.label :education_level
-    = f.select :education_level, (1..8).map { |level| ["Level #{level}", level] }, {}, class: 'form-control'
-
-  .form-group
-    = f.label :grade_format
-    = f.select :grade_format, [['Percentage', 0], ['GCSE 9-1', 1], ['GCSE/A-Level', 2], ['BTEC', 3], ['Pass/Fail', 4], ['Degree', 5]], { selected: 0 }, class: 'form-control'
-
-  .actions
-    = f.submit class: 'btn btn-primary' 
+    .card-footer.d-flex
+      %button.btn.btn-primary{ type: 'submit' }
+        = qualification.new_record? ? 'Create Qualification' : 'Update Qualification'
+      = link_to 'Cancel', qualifications_path, class: 'btn btn-link ms-auto' 
