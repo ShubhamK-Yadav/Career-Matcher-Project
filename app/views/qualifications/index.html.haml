@@ -1,4 +1,5 @@
 %h1 Qualifications
+
 = form_with url: qualifications_path, method: :get, local: true, class: 'row g-3 mb-4' do |f|
   .col-md-4
     = label_tag :search_title, 'Search by Title'
@@ -12,19 +13,22 @@
     .d-flex.gap-2
       = submit_tag 'Search', class: 'btn btn-primary'
       = link_to 'Reset', qualifications_path, class: 'btn btn-outline-secondary'
-      = link_to 'New Qualification', new_qualification_path, class: 'btn btn-success'
+      - if can? :create, Qualification
+        = link_to 'New Qualification', new_qualification_path, class: 'btn btn-success'
 
-%table.table.table-bordered.table-striped
-  %thead
-    %tr
-      %th Title
-      %th Prefix
-      %th Education Level
-      %th Grade Format
-      %th Actions
-  %tbody
-    - @qualifications.each do |qualification|
-      = render 'qualification', qualification: qualification
+.card.shadow-lg.mt-4
+  .card-body
+    %table.table.table-bordered.table-striped
+      %thead
+        %tr
+          %th Title
+          %th Prefix
+          %th Education Level
+          %th Grade Format
+          %th Actions
+      %tbody
+        - @qualifications.each do |qualification|
+          = render 'qualification', qualification: qualification
 
-.text-center.mt-4
-  = will_paginate @qualifications, renderer: BootstrapPagination::Rails
+    .text-center.mt-4
+      = will_paginate @qualifications, renderer: BootstrapPagination::Rails

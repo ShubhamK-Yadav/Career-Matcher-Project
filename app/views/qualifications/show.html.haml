@@ -1,26 +1,21 @@
-.row
-  .col-md-8
-    %h1= @qualification.title
-    %p
-      %strong Prefix:
-      = @qualification.prefix
-    %p
-      %strong Education Level:
-      = "Level #{@qualification.education_level}"
-    %p
-      %strong Grade Format:
-      = @qualification.grade_format
-    %p
-      %strong Description:
-      = @qualification.description
+-# frozen_string_literal: true
+.card.shadow-lg
+  .card-header.bg-primary.text-white
+    %h2.mb-0= @qualification.title
+  .card-body
+    %dl.row
+      %dt.col-sm-3 Prefix
+      %dd.col-sm-9= @qualification.prefix
 
-  .col-md-4
-    .card
-      .card-body
-        %h5.card-title Actions
-        .btn-group-vertical.w-100
-          = link_to 'Back to List', qualifications_path, class: 'btn btn-secondary mb-2'
-          - if can? :update, @qualification
-            = link_to 'Edit', edit_qualification_path(@qualification), class: 'btn btn-warning mb-2'
-          - if can? :destroy, @qualification
-            = link_to 'Destroy', @qualification, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-danger'
+      %dt.col-sm-3 Education Level
+      %dd.col-sm-9= @qualification.education_level
+
+      %dt.col-sm-3 Grade Format
+      %dd.col-sm-9= @qualification.grade_format
+
+    .mt-4
+      - if can? :update, @qualification
+        = link_to 'Edit', edit_qualification_path(@qualification), class: 'btn btn-primary me-2'
+      - if can? :destroy, @qualification
+        = link_to 'Delete', qualification_path(@qualification), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-danger me-2'
+      = link_to 'Back', qualifications_path, class: 'btn btn-outline-secondary'
