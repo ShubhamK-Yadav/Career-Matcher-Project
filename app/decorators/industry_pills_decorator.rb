@@ -26,7 +26,8 @@ class IndustryPillsDecorator < Draper::Decorator
     return nil if industries.size <= limit
 
     remaining = industries[limit..]
-    render_pill(nil, overflow: true, count: industries.size - limit, remaining_industries: remaining.map(&:name).join(', '))
+    render_pill(nil, overflow: true, count: industries.size - limit,
+                     remaining_industries: remaining.map(&:name).join(', '))
   end
 
   def render_pill(text, overflow: false, count: nil, remaining_industries: nil)
