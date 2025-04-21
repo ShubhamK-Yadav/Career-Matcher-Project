@@ -1,0 +1,26 @@
+.row
+  .col-md-8
+    %h1= @qualification.title
+    %p
+      %strong Prefix:
+      = @qualification.prefix
+    %p
+      %strong Education Level:
+      = "Level #{@qualification.education_level}"
+    %p
+      %strong Grade Format:
+      = @qualification.grade_format
+    %p
+      %strong Description:
+      = @qualification.description
+
+  .col-md-4
+    .card
+      .card-body
+        %h5.card-title Actions
+        .btn-group-vertical.w-100
+          = link_to 'Back to List', qualifications_path, class: 'btn btn-secondary mb-2'
+          - if can? :update, @qualification
+            = link_to 'Edit', edit_qualification_path(@qualification), class: 'btn btn-warning mb-2'
+          - if can? :destroy, @qualification
+            = link_to 'Destroy', @qualification, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-danger'

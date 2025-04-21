@@ -13,7 +13,8 @@
     .d-flex.gap-2
       = submit_tag 'Search', class: 'btn btn-primary'
       = link_to 'Reset', sfia_skills_path, class: 'btn btn-outline-secondary'
-      = link_to 'New SFIA Skill', new_sfia_skill_path, class: 'btn btn-success'
+      - if can? :create, SfiaSkill
+        = link_to 'New SFIA Skill', new_sfia_skill_path, class: 'btn btn-success'
 
 %table.table.table-bordered.table-striped
   %thead
@@ -24,17 +25,7 @@
       %th Actions
   %tbody
     - @sfia_skills.each do |skill|
-      %tr
-        %td= skill.title
-        %td= skill.acronym
-        %td= link_to 'View', skill.link, target: '_blank'
-        %td
-          = link_to 'Show', sfia_skill_path(skill), class: 'btn btn-outline-secondary btn-sm'
-          = link_to 'Edit', edit_sfia_skill_path(skill), class: 'btn btn-outline-secondary ms-1 btn-sm'
-          = link_to 'Destroy', sfia_skill_path(skill),
-                    method: :delete,
-                    data: { confirm: 'Are you sure?' },
-                    class: 'btn btn-outline-danger ms-1 btn-sm'
+      = render 'skill', skill: skill
 
 .text-center.mt-4
   = will_paginate @sfia_skills, renderer: BootstrapPagination::Rails

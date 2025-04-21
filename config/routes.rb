@@ -1,6 +1,10 @@
 # frozen_string_literal: true
 
 Rails.application.routes.draw do
+  get 'qualifications/index'
+  get 'qualifications/show'
+  get 'qualifications/new'
+  get 'qualifications/edit'
   get 'career_types/index'
   get 'career_types/show'
   get 'career_types/new'
@@ -94,5 +98,12 @@ Rails.application.routes.draw do
   end
 
   resources :jobs
+
+  resources :qualifications do
+    collection do
+      get 'edit_user_qualifications'
+      patch 'update_user_qualifications'
+    end
+  end
 
 end
