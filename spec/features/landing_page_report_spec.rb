@@ -69,7 +69,7 @@ RSpec.context 'View Reports:' do
       within('h2', text: 'Plans') do
         expect(page).to have_content 'Plans'
       end
-      
+
       within('table.table') do
         expect(page).to have_content plan.name
         expect(page).to have_content plan_interest_count
