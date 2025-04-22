@@ -29,7 +29,7 @@ class ProfilesController < ApplicationController
       redirect_to profile_path, notice: 'Skills updated successfully!'
     else
       load_skills
-      render :edit, status: :unprocessable_entity
+      render :edit_skills, status: :unprocessable_entity
     end
   end
 
@@ -45,7 +45,7 @@ class ProfilesController < ApplicationController
       redirect_to profile_path, notice: 'Qualifications updated successfully!'
     else
       load_qualifications
-      render :edit, status: :unprocessable_entity
+      render :edit_qualifications, status: :unprocessable_entity
     end
   end
 
@@ -72,7 +72,19 @@ class ProfilesController < ApplicationController
   end
 
   def load_qualifications
-    @qualifications = Qualification.order(:title)
+    # Eager loads associations to prevent N+1 queries
+    @qualifications = Qualification.includes(:user_qualifications)
+                                   .order(:prefix, :title)
+    
+    # Prepares the qualification grade mapping for the view
+    @qualification_grades_map = {}
+    @qualifications.each do |qual|
+      @qualification_grades_map[qual.id] = qual.grade_format
+    end
+    
+    # Passes the grade formats to the view
+    @grade_formats = Qualification::GRADE_FORMATS
+
     @education_levels = (1..8).map { |grade| ["Grade #{grade}", grade] }
   end
 

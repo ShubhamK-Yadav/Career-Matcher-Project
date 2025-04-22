@@ -563,105 +563,105 @@ professional_certs = [
     prefix: 'AWS-CSA',
     description: 'Professional certification for designing distributed systems on AWS',
     education_level: 0,
-    grade_format: 6 # pass_fail
+    grade_format: 4 # pass_fail
   },
   {
     title: 'Cisco Certified Network Associate',
     prefix: 'CCNA',
     description: 'Professional networking certification',
     education_level: 0,
-    grade_format: 6 # pass_fail
+    grade_format: 4 # pass_fail
   },
   {
     title: 'Microsoft Certified: Azure Administrator Associate',
     prefix: 'AZ-104',
     description: 'Professional certification for managing Azure resources',
     education_level: 0,
-    grade_format: 6 # pass_fail
+    grade_format: 4 # pass_fail
   },
   {
     title: 'Google Cloud Professional Cloud Architect',
     prefix: 'GCP-PCA',
     description: 'Professional certification for designing Google Cloud solutions',
     education_level: 0,
-    grade_format: 6 # pass_fail
+    grade_format: 4 # pass_fail
   },
   {
     title: 'Chartered Institute of Management Accountants',
     prefix: 'CIMA',
     description: 'Professional qualification in management accounting',
     education_level: 7,
-    grade_format: 6 # pass_fail
+    grade_format: 4 # pass_fail
   },
   {
     title: 'Chartered Engineer',
     prefix: 'CEng',
     description: 'Professional engineering qualification',
     education_level: 7,
-    grade_format: 6 # pass_fail
+    grade_format: 4 # pass_fail
   },
   {
     title: 'Chartered IT Professional',
     prefix: 'CITP',
     description: 'Professional qualification in information technology',
     education_level: 7,
-    grade_format: 6 # pass_fail
+    grade_format: 4 # pass_fail
   },
   {
     title: 'Certified Information Systems Security Professional',
     prefix: 'CISSP',
     description: 'Professional certification in information security',
     education_level: 7,
-    grade_format: 6 # pass_fail
+    grade_format: 4 # pass_fail
   },
   {
     title: 'Certified Ethical Hacker',
     prefix: 'CEH',
     description: 'Professional certification in ethical hacking and penetration testing',
     education_level: 7,
-    grade_format: 6 # pass_fail
+    grade_format: 4 # pass_fail
   },
   {
     title: 'CompTIA Security+',
     prefix: 'SEC+',
     description: 'Entry-level cybersecurity certification covering core security concepts',
     education_level: 0,
-    grade_format: 6 # pass_fail
+    grade_format: 4 # pass_fail
   },
   {
     title: 'Certified Cloud Security Professional',
     prefix: 'CCSP',
     description: 'Professional certification in cloud security architecture and design',
     education_level: 7,
-    grade_format: 6 # pass_fail
+    grade_format: 4 # pass_fail
   },
   {
     title: 'Offensive Security Certified Professional',
     prefix: 'OSCP',
     description: 'Hands-on penetration testing certification',
     education_level: 7,
-    grade_format: 6 # pass_fail
+    grade_format: 4 # pass_fail
   },
   {
     title: 'Chartered Institute of Personnel and Development',
     prefix: 'CIPD',
     description: 'Professional qualification in human resources',
     education_level: 7,
-    grade_format: 6 # pass_fail
+    grade_format: 4 # pass_fail
   },
   {
     title: 'Chartered Institute of Marketing',
     prefix: 'CIM',
     description: 'Professional qualification in marketing',
     education_level: 7,
-    grade_format: 6 # pass_fail
+    grade_format: 4 # pass_fail
   },
   {
     title: 'Chartered Institute of Building',
     prefix: 'CIOB',
     description: 'Professional qualification in construction management',
     education_level: 7,
-    grade_format: 6 # pass_fail
+    grade_format: 4 # pass_fail
   }
 ]
 
@@ -690,7 +690,7 @@ gcse_subjects.each do |subject|
     prefix: 'GCSE',
     description: "General Certificate of Secondary Education in #{subject} (A*-G grading system)",
     education_level: 2,
-    grade_format: 0 # GCSE A*-G format
+    grade_format: 2 # GCSE A*-G format
   )
   
   qualification_maps[:gcse][subject] = {
@@ -698,6 +698,44 @@ gcse_subjects.each do |subject|
     'A*-G': gcse_ag
   }
 end
+
+# BTEC Subjects
+btec_subjects = [
+  "Applied Science",
+  "Business",
+  "Computing",
+  "Engineering",
+  "Health and Social Care",
+  "Information Technology",
+  "Media",
+  "Performing Arts",
+  "Sport",
+  "Travel and Tourism",
+  "Construction",
+  "Creative Media Production",
+  "Digital Media",
+  "Electrical and Electronic Engineering",
+  "Mechanical Engineering",
+  "Public Services",
+  "Science",
+  "Art and Design",
+  "Music Technology",
+  "Hospitality"
+]
+
+# Create BTEC Qualifications
+btec_subjects.each do |subject|
+  btec = Qualification.create!(
+    title: "#{subject}",
+    prefix: 'BTEC',
+    description: "BTEC qualification in #{subject}",
+    education_level: 3,
+    grade_format: 3 # BTEC Distinction Grades
+  )
+  qualification_maps[:btec] ||= {}
+  qualification_maps[:btec][subject] = btec
+end
+
 
 # Create A-Level Qualifications
 a_level_subjects.each do |subject|
@@ -722,6 +760,14 @@ professional_certs.each do |cert|
   )
   qualification_maps[:professional][cert[:prefix]] = qualification
 end
+
+percent_qualification = Qualification.create!(
+  title: "Percentage Based Test",
+  prefix: "TEST",
+  description: "A test qualification that uses percentage scoring",
+  education_level: 1,
+  grade_format: 0 # Percentage format
+)
 
 # Create Degree Qualifications
 qualification_types.each do |prefix, details|

@@ -3,6 +3,7 @@ import "bootstrap";
 import "@hotwired/turbo-rails";
 import { setupAddSkillButton } from "../scripts/add_skill_fields";
 import { setupAddQualificationButton } from "../scripts/add_qualification_fields";
+import { setupQualificationGradeFormats } from "../scripts/qualification_grade_formats";
 
 
 Turbo.session.drive = false
@@ -13,4 +14,6 @@ document.addEventListener("DOMContentLoaded", () => {
   console.log("setupAddSkillButton() loaded and ready!");
   setupAddQualificationButton();
   console.log("setupAddQualificationButton() loaded and ready!");
+  setupQualificationGradeFormats();
+  console.log("setupQualificationGradeFormats() loaded and ready!");
 });

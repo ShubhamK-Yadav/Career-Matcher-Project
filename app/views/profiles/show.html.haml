@@ -33,8 +33,9 @@
           %ul.list-group.mb-4
             - @user.user_qualifications.each do |qualification|
               %li.list-group-item.d-flex.justify-content-between.align-items-center
-                = qualification.qualification.title
-                %span.badge.bg-secondary.ms-auto Level #{qualification.grade}
+                %strong.me-2= "#{qualification.qualification.prefix}:"
+                %span= qualification.qualification.title
+                %span.badge.bg-secondary.ms-auto #{qualification.grade_text}
         - else
           %p.text-muted.mt-3 No qualifications added yet.
 

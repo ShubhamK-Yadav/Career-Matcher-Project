@@ -21,7 +21,8 @@ class UserQualification < ApplicationRecord
   belongs_to :qualification
 
   validates :user_id, uniqueness: { scope: :qualification_id, message: 'already has this qualification' }
-  validates :grade, numericality: { only_integer: true }, allow_nil: true
+  validates :grade, presence: { message: "can't be blank" }, 
+                   numericality: { only_integer: true, message: "must be a valid grade" }
 
   def grade_text
     return nil if grade.nil?
