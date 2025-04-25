@@ -19,7 +19,7 @@ class Ability
     can %i[create], MockReply
 
     can %i[read update], :profile
-    can [:read], Job if user.normal?
+    can [:read], Job
 
     if user.reporter?
       can [:read], Plan

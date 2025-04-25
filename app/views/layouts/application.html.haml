@@ -61,11 +61,10 @@
                 = link_to bookmarks_path, class: 'active nav-link' do
                   %i.bi-bookmark-fill
                     Bookmarks
-            - if current_user && can?(:read, Job)
-              .nav-item
-                = link_to jobs_path, class: 'active nav-link' do
-                  %i.bi-briefcase.me-1
-                  Jobs
+            .nav-item
+              = link_to jobs_path, class: 'active nav-link' do
+                %i.bi-briefcase.me-1
+                Jobs
             .nav-item
               = link_to interview_questions_path, class: 'active nav-link' do
                 %i.bi-search

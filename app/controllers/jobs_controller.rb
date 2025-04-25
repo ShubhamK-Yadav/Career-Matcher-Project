@@ -3,6 +3,8 @@
 # Jobs Controller
 class JobsController < ApplicationController
   include JobFilters
+  include JobsHelper
+  
   before_action :set_job, only: %i[show edit update destroy]
   authorize_resource
 
@@ -10,7 +12,9 @@ class JobsController < ApplicationController
     @jobs = filtered_jobs.order(:title).paginate(page: params[:page], per_page: 15)
   end
 
-  def show; end
+  def show; 
+    increment_views_count unless viewing_own_job?(current_user, @job)
+  end
 
   def new
     @job = Job.new
@@ -99,5 +103,9 @@ class JobsController < ApplicationController
       seen << key
       dup
     end
+  end
+  
+  def increment_views_count
+    @job.increment!(:views_count)
   end
 end
