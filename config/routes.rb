@@ -56,6 +56,7 @@ Rails.application.routes.draw do
   resources :careers do
     get :search, on: :collection
     get :match, on: :collection
+    get :what_if_match, on: :collection
     resources :career_promotions, only: [:create, :destroy]
     resources :career_adjacencies, only: [:create, :destroy]
     resource :bookmark, only: [:create, :destroy]
@@ -85,7 +86,7 @@ Rails.application.routes.draw do
   end
 
   resources :sfia_skills
-  
+
   resource :profile, only: [:show, :edit, :update] do
     get :edit_skills
     patch :update_skills
@@ -95,4 +96,5 @@ Rails.application.routes.draw do
 
   resources :jobs
 
+  get 'career_skills', to: 'users#career_skills'
 end

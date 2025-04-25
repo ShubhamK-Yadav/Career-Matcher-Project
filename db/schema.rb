@@ -293,6 +293,10 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_25_183405) do
     t.string "name"
     t.text "bio"
     t.string "location"
+    t.bigint "current_career_id"
+    t.bigint "career_goal_id"
+    t.index ["career_goal_id"], name: "index_users_on_career_goal_id"
+    t.index ["current_career_id"], name: "index_users_on_current_career_id"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
@@ -316,4 +320,6 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_25_183405) do
   add_foreign_key "mock_replies", "users"
   add_foreign_key "user_sfia_skills", "sfia_skills"
   add_foreign_key "user_sfia_skills", "users"
+  add_foreign_key "users", "careers", column: "career_goal_id"
+  add_foreign_key "users", "careers", column: "current_career_id"
 end
