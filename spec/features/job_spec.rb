@@ -94,16 +94,16 @@ RSpec.context 'Interacting with the job page' do
 
       specify 'Job view count increases silently when a normal user views a job' do
         initial_views = mid_level_job.views_count || 0
-      
+
         visit '/jobs'
         within "#job_#{mid_level_job.id}" do
           click_on 'Show'
         end
-      
+
         mid_level_job.reload
-      
+
         expect(mid_level_job.views_count).to eq(initial_views + 1)
-      
+
         expect(page).not_to have_content('Views:')
       end
     end
@@ -123,7 +123,7 @@ RSpec.context 'Interacting with the job page' do
     specify 'I cannot access job creation form' do
       visit '/jobs/new'
       expect(page).to have_content 'You are not authorized to access this page.'
-    end    
+    end
   end
 
   context 'As a product owner' do
@@ -198,18 +198,18 @@ RSpec.context 'Interacting with the job page' do
 
     specify 'I can see the view count but their own views do not increment it' do
       job = FactoryBot.create(:job, title: 'Owner Job', industry: industry, career: career, career_type: career_type)
-    
+
       visit "/jobs/#{job.id}"
-    
+
       original_views = job.views_count || 0
-    
+
       job.reload
-    
+
       expect(job.views_count).to eq(original_views)
-    
-      expect(page).to have_content("Views:")
+
+      expect(page).to have_content('Views:')
       expect(page).to have_content(original_views.to_s)
-    end    
+    end
   end
 
   context 'Security tests as a normal user' do
