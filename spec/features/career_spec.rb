@@ -405,6 +405,8 @@ RSpec.context 'Interacting with the career page' do
       FactoryBot.create(:devops_software_engineer_adjacency, career_type: software_developer_type,
                                                              adjacent: department_manager_type)
     end
+    let!(:sfia_skill) { FactoryBot.create(:sfia_skill, title: 'Programming') }
+
     before do
       login_as product_owner
     end
@@ -571,10 +573,29 @@ RSpec.context 'Interacting with the career page' do
 
       click_on 'Edit'
 
-      click_on 'Remove'
+      click_on 'Remove Successor'
 
       expect(page).to have_content 'Career successor was successfully destroyed.'
       expect(page).to_not have_link mid_level_career.name.to_s
+    end
+
+    specify 'I can edit a Career Skills', js: true do
+      visit '/'
+
+      find('button.dropdown-toggle', text: 'Career').click
+
+      click_on 'Search Careers'
+
+      within "#career_#{career.id}" do
+        click_on 'Edit'
+      end
+
+      click_on 'Remove'
+
+      click_on 'Save'
+
+      expect(page).to have_content 'Career was successfully updated.'
+      expect(page).to_not have_content sfia_skill.title.to_s
     end
 
     specify 'I can destroy a Career ' do

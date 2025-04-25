@@ -161,6 +161,17 @@ RSpec.context 'Interacting with the job page' do
         expect(page).to have_content 'Updated Backend Engineer'
       end
 
+      specify 'I can edit an existing job skills', js: true do
+        visit "/jobs/#{job.id}/edit"
+
+        click_on 'Remove'
+
+        click_on 'Update Job'
+
+        expect(page).to have_content 'Job was successfully updated.'
+        expect(page).to_not have_content sfia_skill.title.to_s
+      end
+
       specify 'I can destroy a job' do
         visit '/jobs'
         within "#job_#{job.id}" do

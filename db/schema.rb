@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_04_11_125148) do
+ActiveRecord::Schema[7.0].define(version: 2025_04_25_183405) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -62,7 +62,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_11_125148) do
     t.index ["optional"], name: "index_career_qualifications_on_optional"
   end
 
-  create_table "career_sfia_skills", id: false, force: :cascade do |t|
+  create_table "career_sfia_skills", force: :cascade do |t|
     t.bigint "career_id", null: false
     t.bigint "sfia_skill_id", null: false
     t.integer "sfia_level"
