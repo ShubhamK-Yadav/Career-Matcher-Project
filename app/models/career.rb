@@ -55,6 +55,8 @@ class Career < ApplicationRecord
   has_many :bookmarks, dependent: :delete_all
   has_many :users, through: :bookmarks
 
+  accepts_nested_attributes_for :career_sfia_skills, allow_destroy: true
+
   validates :name, presence: true, uniqueness: true
   validates :description, presence: true
   validates :level, presence: true, numericality: { greater_than_or_equal_to: 0 }

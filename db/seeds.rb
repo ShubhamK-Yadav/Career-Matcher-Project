@@ -39,8 +39,6 @@ last_week = current_datetime - 1.weeks
 last_six_months = current_datetime - 6.months
 last_twelve_months = current_datetime - 12.months + 1.day
 
-
-
 journey = ["landing_page|home", "landing_page|home","reviews|index","landing_page|pricing","questions|index","landing_page|pricing"]
 
 career_types_objs = CareerType.create!([
@@ -306,17 +304,97 @@ sfia_skills = SfiaSkill.create!([
   { title: 'Workforce planning', acronym: 'WFPL', description: 'Strategically projecting the demand for people and skills and proactively planning the workforce supply to meet organisational needs.', link: 'https://sfia-online.org/en/sfia-9/skills/workforce-planning' }
 ])
 
-#skills_by_acronym = skills.index_by { |skill| skill[:acronym] }
+skill_keywords = {
+  'Software Engineer' => %w[software development programming testing deployment systems-design software-design],
+  'Data Scientist' => %w[data-analytics data-visualisation data-science data-management machine-learning],
+  'Project Manager' => %w[project-management risk-management portfolio-management requirements-definition],
+  'Business Analyst' => %w[requirements-definition business-modelling stakeholder-relationship-management],
+  'Cybersecurity Engineer' => %w[information-security digital-forensics threat-intelligence penetration-testing],
+  'Recruiter' => %w[resourcing competency-assessment job-analysis professional-development],
+  'Research Scientist' => %w[formal-research scientific-modelling data-science],
+  'University Professor' => %w[teaching learning-delivery learning-design content-authoring],
+  'Secondary School Teacher' => %w[teaching subject-formation learning-delivery],
+  'DevOps Engineer' => %w[infrastructure-operations systems-integration configuration-management],
+  'Network Engineer' => %w[network-design network-support identity-and-access-management],
+  'Systems Architect' => %w[solution-architecture enterprise-and-business-architecture systems-design],
+  'Data Analyst' => %w[data-analytics data-visualisation business-intelligence],
+  'Data Engineer' => %w[data-engineering data-management data-modelling],
+  'Mechanical Engineer' => %w[safety-engineering hardware-design systems-design],
+  'Electrical and Electronics Engineer' => %w[hardware-design infrastructure-design safety-assessment],
+  'Civil Engineer' => %w[project-management safety-assessment asset-management],
+  'Computer Forensic Analyst' => %w[cybercrime-investigation digital-forensics information-assurance]
+}
 
+# Assign skills to careers based on their career_type title
+careers.each do |career|
+  # grab relevant keywords from the skill_keywords hash using the career's type
+  keywords = skill_keywords[career.career_type.title] || []
+  next if keywords.blank?
+
+  # get a list of SfiaSkill where either the title or acronym contains at least one of the keywords
+  matching_skills = SfiaSkill.all.select do |skill|
+    keywords.any? { |k| skill.title.parameterize.include?(k) || skill.acronym.parameterize.include?(k) }
+  end
+
+  # Fallback: pick a few random ones if none found
+  matching_skills = SfiaSkill.order("RANDOM()").limit(5) if matching_skills.empty?
+
+  matching_skills.uniq.take(5).each do |skill|
+    CareerSfiaSkill.create!(career: career, sfia_skill: skill, sfia_level: career.level)
+  end
+end
+
+sfia_skills = SfiaSkill.all
+
+careers.each_with_index do |career, i|
+  career_type_title = career.career_type.title
+  valid_industries = industry_career_maps[career_type_title]
+  next if valid_industries.blank?
+
+  industry_name = valid_industries.sample
+  industry = Industry.find_by(name: industry_name)
+  next unless industry
+
+  seniority = ['Junior', 'Mid-Level', 'Senior'].sample
+  title = "#{seniority} #{career_type_title} – #{industry.name}"
+
+  career_skills = career.sfia_skills.to_a
+  selected_skills = career_skills.sample(4)
+  selected_skills = SfiaSkill.all.sample(4) if selected_skills.blank?
+
+  description = <<~TEXT
+    We're seeking a #{career_type_title.downcase} in the #{industry.name.downcase} sector.
+    You’ll contribute to our team’s success through:
+    - #{selected_skills.map(&:title).join(', ')}
+  TEXT
+
+  job = Job.create!(
+    title: title,
+    description: description,
+    career: career,
+    career_type: career.career_type,
+    industry: industry
+  )
+
+  selected_skills.each do |skill|
+    level = CareerSfiaSkill.find_by(career: career, sfia_skill: skill)&.sfia_level
+    level ||= case seniority
+              when 'Junior' then rand(1..3)
+              when 'Mid-Level' then rand(3..5)
+              when 'Senior' then rand(5..7)
+              end
+
+    JobSfiaSkill.create!(job: job, sfia_skill: skill, sfia_level: level)
+  end
+end
 
 Interest.create!(name: 'AH', email: "ah@sheffield.ac.uk", country: "GB", plan: plans[2], created_at: current_datetime, journey: journey)
 Interest.create!(name: 'AA', email: "aa@sheffield.ac.uk", country: "GB", plan: plans[0], created_at: last_week, journey: journey.drop(2))
 Interest.create!(name: 'CC', email: "cc@sheffield.ac.uk", country: "US", plan: plans[1], created_at: last_six_months, journey: journey.drop(3))
 Interest.create!(name: 'ZZ', email: "zz@sheffield.ac.uk", country: "BD", plan: plans[2], created_at: last_twelve_months, journey: journey.drop(4))
 
-
 InterviewQuestion.create!(content: "How do you approach debugging a complex issue in a program?", field: "", answer: "answer 1")
-  InterviewQuestion.create!(content: "Describe the differences between a stack and a queue. Provide examples of real-world scenarios where each data structure would be used.", field: "", answer: "answer 2")
-  InterviewQuestion.create!(content: "What’s your process for debugging front-end issues?", field: "web front-end", answer: "answer 3")
+InterviewQuestion.create!(content: "Describe the differences between a stack and a queue. Provide examples of real-world scenarios where each data structure would be used.", field: "", answer: "answer 2")
+InterviewQuestion.create!(content: "What’s your process for debugging front-end issues?", field: "web front-end", answer: "answer 3")
 
 puts "DB Seeded!"

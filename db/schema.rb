@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_04_03_204319) do
+ActiveRecord::Schema[7.0].define(version: 2025_04_25_183405) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -62,12 +62,14 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_03_204319) do
     t.index ["optional"], name: "index_career_qualifications_on_optional"
   end
 
-  create_table "career_sfia_skills", id: false, force: :cascade do |t|
+  create_table "career_sfia_skills", force: :cascade do |t|
     t.bigint "career_id", null: false
     t.bigint "sfia_skill_id", null: false
     t.integer "sfia_level"
-    t.index ["career_id", "sfia_skill_id"], name: "index_career_sfia_skills_on_career_id_and_sfia_skill_id"
+    t.index ["career_id", "sfia_skill_id"], name: "index_career_sfia_skills_on_career_id_and_sfia_skill_id", unique: true
+    t.index ["career_id"], name: "index_career_sfia_skills_on_career_id"
     t.index ["sfia_level"], name: "index_career_sfia_skills_on_sfia_level"
+    t.index ["sfia_skill_id"], name: "index_career_sfia_skills_on_sfia_skill_id"
   end
 
   create_table "career_types", force: :cascade do |t|
@@ -158,6 +160,30 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_03_204319) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "job_sfia_skills", force: :cascade do |t|
+    t.bigint "job_id", null: false
+    t.bigint "sfia_skill_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "sfia_level"
+    t.index ["job_id", "sfia_skill_id"], name: "index_job_sfia_skills_on_job_id_and_sfia_skill_id", unique: true
+    t.index ["job_id"], name: "index_job_sfia_skills_on_job_id"
+    t.index ["sfia_skill_id"], name: "index_job_sfia_skills_on_sfia_skill_id"
+  end
+
+  create_table "jobs", force: :cascade do |t|
+    t.string "title"
+    t.text "description"
+    t.bigint "industry_id", null: false
+    t.bigint "career_type_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "career_id", null: false
+    t.index ["career_id"], name: "index_jobs_on_career_id"
+    t.index ["career_type_id"], name: "index_jobs_on_career_type_id"
+    t.index ["industry_id"], name: "index_jobs_on_industry_id"
+  end
+
   create_table "mock_interviews", force: :cascade do |t|
     t.string "question"
     t.bigint "user_id", null: false
@@ -236,6 +262,17 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_03_204319) do
     t.index ["title"], name: "index_sfia_skills_on_title"
   end
 
+  create_table "user_sfia_skills", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "sfia_skill_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "sfia_level"
+    t.index ["sfia_skill_id"], name: "index_user_sfia_skills_on_sfia_skill_id"
+    t.index ["user_id", "sfia_skill_id"], name: "index_user_sfia_skills_on_user_id_and_sfia_skill_id", unique: true
+    t.index ["user_id"], name: "index_user_sfia_skills_on_user_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
@@ -253,6 +290,9 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_03_204319) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "role", default: 0
+    t.string "name"
+    t.text "bio"
+    t.string "location"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
@@ -266,7 +306,14 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_03_204319) do
   add_foreign_key "career_promotions", "careers", column: "successor_id"
   add_foreign_key "careers", "career_types"
   add_foreign_key "interests", "plans"
+  add_foreign_key "job_sfia_skills", "jobs"
+  add_foreign_key "job_sfia_skills", "sfia_skills"
+  add_foreign_key "jobs", "career_types"
+  add_foreign_key "jobs", "careers"
+  add_foreign_key "jobs", "industries"
   add_foreign_key "mock_interviews", "users"
   add_foreign_key "mock_replies", "mock_interviews"
   add_foreign_key "mock_replies", "users"
+  add_foreign_key "user_sfia_skills", "sfia_skills"
+  add_foreign_key "user_sfia_skills", "users"
 end

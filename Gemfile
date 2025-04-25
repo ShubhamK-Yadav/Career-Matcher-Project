@@ -86,7 +86,7 @@ gem 'geocoder'
 
 gem 'ransack'
 
-gem 'will_paginate'
+gem 'will_paginate-bootstrap', '~> 1.0.1'
 
 group :development do
   gem 'annotate'
