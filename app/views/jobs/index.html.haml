@@ -33,6 +33,8 @@
         %th Title
         %th Industry
         %th Career Type
+        - if can?(:manage, Job)
+          %th Views
         %th Actions
     %tbody
       - @jobs.each do |job|
@@ -40,6 +42,8 @@
           %td= link_to job.title, job_path(job)
           %td= job.industry.name
           %td= job.career_type&.title || "N/A"
+          - if can?(:manage, Job)
+            %td= job.views_count || 0
           %td
             .btn-toolbar.mx-auto.justify-content-center
               = link_to 'Show', job_path(job), class: 'btn btn-outline-secondary btn-sm'
