@@ -61,6 +61,9 @@
                 = link_to bookmarks_path, class: 'active nav-link' do
                   %i.bi-bookmark-fill
                     Bookmarks
+                = link_to career_skills_path, class: 'active nav-link' do
+                  %i.bi-bar-chart-steps
+                    Career Skills
             .nav-item
               = link_to jobs_path, class: 'active nav-link' do
                 %i.bi-briefcase.me-1
@@ -69,6 +72,10 @@
               = link_to interview_questions_path, class: 'active nav-link' do
                 %i.bi-search
                 Interview Questions
+            .nav-item
+              = link_to guides_path, class: 'active nav-link' do
+                %i.bi-search
+                Guides
             .nav-item
               = link_to mock_interviews_path, class: 'active nav-link' do
                 %i.bi-search

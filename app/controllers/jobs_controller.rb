@@ -9,7 +9,7 @@ class JobsController < ApplicationController
   authorize_resource
 
   def index
-    @q = filtered_jobs.ransack(params[:q])  
+    @q = filtered_jobs.ransack(params[:q])
     @jobs = @q.result.page(params[:page]).per_page(15)
   end
 

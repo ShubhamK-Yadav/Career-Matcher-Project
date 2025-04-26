@@ -56,11 +56,23 @@ Rails.application.routes.draw do
   resources :careers do
     get :search, on: :collection
     get :match, on: :collection
+    get :what_if_match, on: :collection
     resources :career_promotions, only: [:create, :destroy]
     resources :career_adjacencies, only: [:create, :destroy]
     resource :bookmark, only: [:create, :destroy]
   end
 
+  get 'interview_questions', to: 'interview_questions#index'
+  
+  get 'interview_questions/show', to: 'interview_questions#show', as: 'interview_question_show'
+  get 'interview_questions/next', to: 'interview_questions#next', as: 'interview_question_next'
+  get 'interview_questions/start', to: 'interview_questions#start', as: 'interview_questions_start'
+  
+  get 'guides', to: 'guides#index'
+
+  get 'guides_pre_interview', to: 'guides#guides_pre_interview'
+  get 'guides_in_interview', to: 'guides#guides_in_interview'
+  
   resources :industries do
     post :search, on: :collection
   end
@@ -85,7 +97,7 @@ Rails.application.routes.draw do
   end
 
   resources :sfia_skills
-  
+
   resource :profile, only: [:show, :edit, :update] do
     get :edit_skills
     patch :update_skills
@@ -95,4 +107,5 @@ Rails.application.routes.draw do
 
   resources :jobs
 
+  get 'career_skills', to: 'users#career_skills'
 end

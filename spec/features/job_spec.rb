@@ -21,7 +21,8 @@ RSpec.context 'Interacting with the job page' do
     before { login_as user }
 
     let!(:mid_level_job) do
-      FactoryBot.create(:job, title: 'Mid Engineer', industry: industry, career: career, career_type: career_type, views_count: 10)
+      FactoryBot.create(:job, title: 'Mid Engineer', industry: industry, career: career, career_type: career_type,
+                              views_count: 10)
     end
 
     let!(:senior_job) do
@@ -33,7 +34,7 @@ RSpec.context 'Interacting with the job page' do
     let!(:research_job) do
       FactoryBot.create(:job, title: 'Researcher', industry: research_industry, career: career,
                               career_type: career_type)
-    end      
+    end
 
     specify 'I can search by job title' do
       visit '/jobs'
@@ -108,27 +109,27 @@ RSpec.context 'Interacting with the job page' do
 
     specify 'I can sort by job title in ascending order' do
       visit '/jobs?q[s]=title+asc'
-    
+
       job_titles = page.all('td a').map(&:text)
-    
+
       expect(job_titles).to include('Mid Engineer')
       expect(job_titles).to include('Senior Engineer')
       expect(job_titles).to include('Researcher')
-    
+
       # Assert that the job titles are in the correct ascending order
       expect(job_titles.index('Mid Engineer')).to be < job_titles.index('Researcher')
       expect(job_titles.index('Researcher')).to be < job_titles.index('Senior Engineer')
     end
-    
+
     specify 'I can sort by job title in descending order' do
       visit '/jobs?q[s]=title+desc'
-    
+
       job_titles = page.all('td a').map(&:text)
-    
+
       expect(job_titles).to include('Mid Engineer')
       expect(job_titles).to include('Senior Engineer')
       expect(job_titles).to include('Researcher')
-    
+
       # Assert that the job titles are in the correct descending order
       expect(job_titles.index('Senior Engineer')).to be < job_titles.index('Researcher')
       expect(job_titles.index('Researcher')).to be < job_titles.index('Mid Engineer')
@@ -156,7 +157,8 @@ RSpec.context 'Interacting with the job page' do
     let!(:product_owner) { create(:owner) }
 
     let!(:mid_level_job) do
-      FactoryBot.create(:job, title: 'Mid Engineer', industry: industry, career: career, career_type: career_type, views_count: 10)
+      FactoryBot.create(:job, title: 'Mid Engineer', industry: industry, career: career, career_type: career_type,
+                              views_count: 10)
     end
 
     let!(:senior_job) do
@@ -247,25 +249,25 @@ RSpec.context 'Interacting with the job page' do
 
     specify 'I can sort by job title in ascending order' do
       visit '/jobs?q[s]=title+asc'
-    
+
       job_titles = page.all('td a').map(&:text)
-    
+
       expect(job_titles).to include('Mid Engineer')
       expect(job_titles).to include('Senior Engineer')
-    
+
       expect(job_titles.index('Mid Engineer')).to be < job_titles.index('Senior Engineer')
     end
-    
+
     specify 'I can sort by job title in descending order' do
       visit '/jobs?q[s]=title+desc'
-    
+
       job_titles = page.all('td a').map(&:text)
-  
+
       expect(job_titles).to include('Mid Engineer')
       expect(job_titles).to include('Senior Engineer')
-    
+
       expect(job_titles.index('Senior Engineer')).to be < job_titles.index('Mid Engineer')
-    end    
+    end
 
     specify 'I can sort by views count in ascending order' do
       visit '/jobs?q[s]=views_count+asc'
@@ -282,7 +284,7 @@ RSpec.context 'Interacting with the job page' do
       visit '/jobs?q[s]=views_count+desc'
 
       job_titles = page.all('td a').map(&:text)
-    
+
       expect(job_titles).to include('Mid Engineer')
       expect(job_titles).to include('Senior Engineer')
 

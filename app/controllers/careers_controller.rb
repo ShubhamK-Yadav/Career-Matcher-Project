@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # Careers Controller
-class CareersController < ApplicationController
+class CareersController < ApplicationController # rubocop:disable Metrics/ClassLength
   before_action :set_career, only: %i[show edit update destroy]
 
   authorize_resource
@@ -44,7 +44,9 @@ class CareersController < ApplicationController
   end
 
   # GET /careers/1
-  def show; end
+  def show
+    @career = @career.decorate
+  end
 
   # GET /careers/new
   def new
@@ -90,6 +92,18 @@ class CareersController < ApplicationController
   def match
     matcher = CareerMatcher.new(current_user)
     @matches = matcher.ranked_matches(min_percent: 40)
+  end
+
+  def what_if_match
+    @level_increase = 2
+    current_skills = current_user.user_sfia_skills
+    better_skills = current_skills.dup
+    better_skills.map do |skill|
+      skill.sfia_level = [skill.sfia_level + @level_increase, 7].min
+    end
+    better_skills = better_skills.index_by(&:sfia_skill_id)
+    matcher = CareerMatcher.new(current_user, better_skills)
+    @matches = matcher.at_least_one_matches
   end
 
   private
