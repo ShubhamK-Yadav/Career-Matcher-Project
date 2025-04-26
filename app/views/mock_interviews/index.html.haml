@@ -1,11 +1,16 @@
 %h2.mb-4 My Mock Interviews
-= button_to "Create New Mock Interview", mock_interviews_path, method: :post, class: "btn btn-primary mb-3"
+.d-flex.gap-2.mb-3
+  = button_to "Create New Mock Interview", mock_interviews_path, method: :post, class: "btn btn-outline-primary"
 
 - if @mock_interviews.any?
   %ul.list-group
     - @mock_interviews.each do |interview|
-      %li.list-group-item
-        = link_to interview.question, mock_interview_path(interview)
-        %span.badge.bg-primary.rounded-pill Replies: #{interview.mock_replies.count}
+      %li.list-group-item.d-flex.justify-content-between.align-items-center
+        = link_to interview.question, mock_interview_path(interview), class: 'link-info link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover'
+        .btn-group.btn-group-sm
+          %span.badge.bg-primary.rounded-pill.me-2 Replies: #{interview.mock_replies.count}
+          = link_to 'View', mock_interview_path(interview), class: 'btn btn-outline-primary'
+          - if can?(:manage, MockInterview)
+            = link_to 'Delete', mock_interview_path(interview), data: { turbo: true, turbo_confirm: "Are you sure you want to delete this interview?", turbo_method: :delete }, class: 'btn btn-outline-danger'
 - else
   %p.text-muted No mock interviews yet.

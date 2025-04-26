@@ -58,11 +58,12 @@ Rails.application.routes.draw do
   get 'fvisit' => 'features#visit'
 
   resources :careers do
-    get :search, on: :collection
-    get :match, on: :collection
     resources :career_promotions, only: [:create, :destroy]
-    resources :career_adjacencies, only: [:create, :destroy]
     resource :bookmark, only: [:create, :destroy]
+    collection do
+      get :search
+      get :match
+    end
   end
 
   resources :industries do

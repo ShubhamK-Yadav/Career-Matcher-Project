@@ -23,6 +23,20 @@ class CareerQualification < ApplicationRecord
   belongs_to :qualification
 
   validates :career_id, uniqueness: { scope: :qualification_id, message: 'already has this qualification' }
+  validates :min_grade, presence: true, 
+                       numericality: { only_integer: true, greater_than_or_equal_to: 0, less_than_or_equal_to: 100, message: 'must be a valid grade', allow_nil: false}
+  validates :optional, inclusion: { in: [true, false] }
+
+  # Ensures we can't create duplicates on validation failure
+  before_validation :check_for_duplicates
+
+  def self.required
+    where(optional: false)
+  end
+
+  def self.optional
+    where(optional: true)
+  end
 
   # Weary about performance with the N+1 on the grade_text but it's an O(1) method, not a search, so if eager loading
   # works with the with_qualification scope should be fine.
@@ -33,4 +47,17 @@ class CareerQualification < ApplicationRecord
   end
 
   scope :with_qualification, -> { includes(:qualification) }
+
+  private
+
+  def check_for_duplicates
+    return unless career_id && qualification_id
+    existing = CareerQualification.where(career_id: career_id, qualification_id: qualification_id)
+                                .where.not(id: id)
+                                .first
+    if existing
+      errors.add(:career_id, 'already has this qualification')
+      throw(:abort)
+    end
+  end
 end

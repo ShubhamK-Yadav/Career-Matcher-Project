@@ -8,10 +8,11 @@
   = simple_form_for :search, url: search_users_path, method: :post do |f|
     .row.p-3
       .col-md-4
-        = f.input :email
+        = f.input :email, wrapper_html: { class: 'm-0' }
       .col-md-2.mt-auto
-        = f.submit 'Search', class: 'btn btn-outline-secondary'
-        = link_to 'Reset', users_path, class: 'btn btn-outline-secondary'
+        .d-flex.gap-2
+          = f.submit 'Search', class: 'btn btn-outline-primary'
+          = link_to 'Reset', users_path, class: 'btn btn-outline-secondary'
 
   %table.table
     %caption.visually-hidden Table of users and their associated roles
@@ -26,9 +27,8 @@
           %td.text-break.text-wrap.lh-sm{ 'data-label': 'Email' }= sanitize user.email
           %td.text-break.text-wrap.lh-sm{ 'data-label': 'Role' }= sanitize user.role 
           %td.text-end{ 'data-label': 'Actions' }
-            .btn-toolbar.justify-content-end
+            .btn-group.btn-group-sm
               - if can?(:edit, User)
-                = link_to 'Edit', edit_user_path(user), class: 'btn btn-outline-secondary btn-sm', title: "Edit #{user.email}", 'aria-label': "Edit user #{user.email}"
-              
+                = link_to 'Edit', edit_user_path(user), class: 'btn btn-outline-secondary', title: "Edit #{user.email}", 'aria-label': "Edit user #{user.email}"
               - if can?(:destroy, User)
-                = link_to 'Destroy', user, data: { turbo: true, turbo_confirm: "Are you sure you want to delete user #{user.email}?", turbo_method: :delete }, class: 'btn btn-outline-danger ms-1 btn-sm', title: "Destroy #{user.email}", 'aria-label': "Destroy user #{user.email}"
+                = link_to 'Destroy', user, data: { turbo: true, turbo_confirm: "Are you sure you want to delete user #{user.email}?", turbo_method: :delete }, class: 'btn btn-outline-danger', title: "Destroy #{user.email}", 'aria-label': "Destroy user #{user.email}"

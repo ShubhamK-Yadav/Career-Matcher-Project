@@ -28,9 +28,9 @@ RSpec.describe UserQualification, type: :model do
       expect(user_qualification).to be_valid
     end
 
-    it 'is valid without grade' do
+    it 'is not valid without grade' do
       user_qualification = build(:qualification_without_grade, user: user, qualification: qualification)
-      expect(user_qualification).to be_valid
+      expect(user_qualification).not_to be_valid
     end
 
     it 'is not valid with duplicate user and qualification combination' do
@@ -43,7 +43,7 @@ RSpec.describe UserQualification, type: :model do
     it 'is not valid with non-integer grade' do
       user_qualification = build(:user_qualification, user: user, qualification: qualification, grade: 'A')
       expect(user_qualification).not_to be_valid
-      expect(user_qualification.errors[:grade]).to include('is not a number')
+      expect(user_qualification.errors[:grade]).to include('must be a valid grade')
     end
   end
 

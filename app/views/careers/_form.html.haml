@@ -3,10 +3,120 @@
   .card-body
     = f.input :name, wrapper_html: { class: 'mb-3' }
     = f.input :description, wrapper_html: { class: 'mb-3' }
-    = f.input :level, wrapper_html: { class: 'mb-3' }, input_html: { max: 9, min: 1 }
+    = f.input :level, as: :numeric, wrapper_html: { class: 'mb-3' }, input_html: { min: 1, max: 9, step: 1, type: 'number' }
     = f.input :career_type_id, collection: CareerType.all, label_method: :title, value_method: :id, prompt: "Select a Career Type", wrapper_html: { class: 'mb-3' }
     = f.input :salary_upper, wrapper_html: { class: 'mb-3' }
     = f.input :salary_lower, wrapper_html: { class: 'mb-3' }
+
+    %hr
+    %h5.mb-3 Required Qualifications
+
+    #qualifications-container
+      .nested-qualification.card.mb-3.d-none#qualification-template
+        .card-body
+          .row.align-items-end
+            .col-md-4
+              = f.simple_fields_for :career_qualifications, CareerQualification.new do |template_form|
+                = template_form.input :qualification_id,
+                  as: :grouped_select,
+                  collection: @qualifications.group_by(&:prefix),
+                  group_method: :last,
+                  group_label_method: :first,
+                  label_method: :title,
+                  value_method: :id,
+                  include_blank: false,
+                  label: 'Qualification',
+                  input_html: { class: 'form-control qualification-selector', data: { grade_formats: @qualification_grades_map.to_json }, disabled: true }
+
+            .col-md-4
+              - # All grade inputs use the same :min_grade field but are shown/hidden based on qualification type
+              - # Percentage input (text field)
+              %div.grade-input.grade-format-0{ style: "display: none;" }
+                = f.simple_fields_for :career_qualifications, CareerQualification.new do |template_form|
+                  = template_form.input :min_grade,
+                    as: :numeric,
+                    label: 'Minimum Grade (%)',
+                    input_html: { class: 'form-control numeric-grade', min: 0, max: 100, placeholder: 'Enter percentage', disabled: true }
+              
+              - # Grade formats 1-5 (dropdowns for select grades))
+              - Qualification::GRADE_FORMATS.except(0).each do |format_id, format_grades|
+                %div{class: "grade-input grade-format-#{format_id}", style: "display: none;"}
+                  = f.simple_fields_for :career_qualifications, CareerQualification.new do |template_form|
+                    = template_form.input :min_grade,
+                      as: :select,
+                      collection: format_grades.map { |value, label| [label, value] }.sort_by(&:last).reverse,
+                      label: "Minimum Grade (#{['GCSE 9-1', 'GCSE/A-Level', 'BTEC', 'Pass/Fail', 'Degree'][format_id-1]})",
+                      input_html: { class: 'form-control dropdown-grade', disabled: true }
+
+            .col-md-3
+              = f.simple_fields_for :career_qualifications, CareerQualification.new do |template_form|
+                = template_form.input :optional,
+                  as: :boolean,
+                  label: 'Optional?',
+                  wrapper_html: { class: 'mb-0' },
+                  input_html: { disabled: true }
+
+            .col-md-1.text-end.pe-3
+              = f.simple_fields_for :career_qualifications, CareerQualification.new do |template_form|
+                = template_form.input :_destroy, as: :hidden, input_html: { disabled: true }
+                = button_tag 'Remove',
+                  type: 'button',
+                  class: 'btn btn-danger btn-sm remove-qualification',
+                  style: 'min-width: 70px',
+                  disabled: true
+
+      = f.simple_fields_for :career_qualifications do |qualifications_form|
+        .nested-qualification.card.mb-3
+          .card-body
+            .row.align-items-end
+              .col-md-4
+                = qualifications_form.input :qualification_id,
+                  as: :grouped_select,
+                  collection: @qualifications.group_by(&:prefix),
+                  group_method: :last,
+                  group_label_method: :first,
+                  label_method: :title,
+                  value_method: :id,
+                  include_blank: false,
+                  label: 'Qualification',
+                  input_html: { class: 'form-control qualification-selector', data: { grade_formats: @qualification_grades_map.to_json } }
+
+              .col-md-4
+                - # All grade inputs use the same :min_grade field but are shown/hidden based on qualification type
+                - # Percentage input (text field)
+                %div.grade-input.grade-format-0{ style: "display: none;" }
+                  = qualifications_form.input :min_grade,
+                    as: :numeric,
+                    label: 'Minimum Grade (%)',
+                    input_html: { class: 'form-control numeric-grade', min: 0, max: 100, placeholder: 'Enter percentage' }
+                
+                - # Grade formats 1-5 (dropdowns for select grades))
+                - Qualification::GRADE_FORMATS.except(0).each do |format_id, format_grades|
+                  %div{class: "grade-input grade-format-#{format_id}", style: "display: none;"}
+                    = qualifications_form.input :min_grade,
+                      as: :select,
+                      collection: format_grades.map { |value, label| [label, value] }.sort_by(&:last).reverse,
+                      label: "Minimum Grade (#{['GCSE 9-1', 'GCSE/A-Level', 'BTEC', 'Pass/Fail', 'Degree'][format_id-1]})",
+                      input_html: { class: 'form-control dropdown-grade' }
+
+              .col-md-1
+                = qualifications_form.input :optional,
+                  as: :boolean,
+                  label: 'Optional?',
+                  wrapper_html: { class: 'mb-0' },
+                  boolean_style: :inline
+
+              .col-md-2.text-end.pe-3
+                = qualifications_form.input :_destroy,
+                  as: :hidden,
+                  input_html: { class: 'destroy-flag' }
+                = button_tag 'Remove',
+                  type: 'button',
+                  class: 'btn btn-danger btn-sm remove-qualification',
+                  style: 'min-width: 70px'
+
+    .d-flex.justify-content-end.mt-3
+      = button_tag 'Add Another Qualification', type: 'button', class: 'btn btn-secondary', id: 'add-qualification'
 
   .card-footer.d-flex
     %button.btn.btn-primary{ type: 'submit' }

@@ -82,12 +82,32 @@ RSpec.describe CareerQualification, type: :model do
       end
     end
 
-    context 'with no minimum grade' do
+    context 'is not valid with' do
       let(:qualification) { create(:qualification) }
-      let(:career_qualification) { create(:career_qualification, qualification: qualification, min_grade: nil) }
 
-      it 'returns nil' do
-        expect(career_qualification.grade_text).to be_nil
+      it 'null minimum grade' do
+        career_qualification = build(:career_qualification, qualification: qualification, min_grade: nil)
+        expect(career_qualification).not_to be_valid
+        expect(career_qualification.errors[:min_grade]).to include("can't be blank")
+        expect(career_qualification.errors[:min_grade]).to include('must be a valid grade')
+      end
+
+      it 'non-integer minimum grade' do
+        career_qualification = build(:career_qualification, qualification: qualification, min_grade: 'A')
+        expect(career_qualification).not_to be_valid
+        expect(career_qualification.errors[:min_grade]).to include('must be a valid grade')
+      end
+
+      it 'minimum grade less than 0' do
+        career_qualification = build(:career_qualification, qualification: qualification, min_grade: -1)
+        expect(career_qualification).not_to be_valid
+        expect(career_qualification.errors[:min_grade]).to include('must be a valid grade')
+      end
+      
+      it 'minimum grade greater than 100' do
+        career_qualification = build(:career_qualification, qualification: qualification, min_grade: 101)
+        expect(career_qualification).not_to be_valid
+        expect(career_qualification.errors[:min_grade]).to include('must be a valid grade')
       end
     end
   end

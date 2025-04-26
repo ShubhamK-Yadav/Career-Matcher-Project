@@ -19,10 +19,10 @@
           %td{ 'data-label': 'Cost per month' }= number_to_currency(plan.cost_per_month, unit: "£")
           %td{ 'data-label': 'Max users' }= plan.max_users
           %td.text-end{ 'data-label': 'Actions' }
-            .btn-toolbar.justify-content-end
+            .btn-group.btn-group-sm
               - if can?(:show, Plan)
-                = link_to 'Show', plan, class: 'btn btn-outline-secondary btn-sm', title: "View details for #{plan.name}", 'aria-label': "View details for #{plan.name}"
+                = link_to 'Show', plan, class: 'btn btn-outline-primary', title: "View details for #{plan.name}", 'aria-label': "View details for #{plan.name}"
               - if can?(:edit, Plan)
-                = link_to 'Edit', edit_plan_path(plan), class: 'btn btn-outline-secondary ms-1 btn-sm', title: "Edit #{plan.name}", 'aria-label': "Edit #{plan.name}"
+                = link_to 'Edit', edit_plan_path(plan), class: 'btn btn-outline-secondary', title: "Edit #{plan.name}", 'aria-label': "Edit #{plan.name}"
               - if can?(:destroy, Plan)
-                = link_to 'Delete', plan, data: { turbo: true, turbo_confirm: "Are you sure you want to delete #{plan.name}?", turbo_method: :delete }, class: 'btn btn-outline-danger ms-1 btn-sm', title: "Delete #{plan.name}", 'aria-label': "Delete #{plan.name}"
+                = link_to 'Delete', plan, data: { turbo: true, turbo_confirm: "Are you sure you want to delete #{plan.name}?", turbo_method: :delete }, class: 'btn btn-outline-danger', title: "Delete #{plan.name}", 'aria-label': "Delete #{plan.name}"

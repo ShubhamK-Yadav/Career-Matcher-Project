@@ -3,10 +3,10 @@
   %td= skill.title
   %td= skill.acronym
   %td= link_to 'View Details', skill.link, target: '_blank'
-  %td
-    .btn-group
-      = link_to 'Show', skill, class: 'btn btn-sm btn-info'
+  %td.text-center{ 'data-label': 'Actions' }
+    .btn-group.btn-group-sm
+      = link_to 'Show', skill, class: 'btn btn-outline-primary', title: "View details for #{skill.title}", 'aria-label': "View details for #{skill.title}"
       - if can? :update, skill
-        = link_to 'Edit', edit_sfia_skill_path(skill), class: 'btn btn-sm btn-warning'
+        = link_to 'Edit', edit_sfia_skill_path(skill), class: 'btn btn-outline-secondary', title: "Edit #{skill.title}", 'aria-label': "Edit #{skill.title}"
       - if can? :destroy, skill
-        = link_to 'Destroy', skill, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-sm btn-danger'
+        = link_to 'Destroy', skill, data: { turbo: true, turbo_confirm: "Are you sure you want to delete #{skill.title}?", turbo_method: :delete }, class: 'btn btn-outline-danger', title: "Destroy #{skill.title}", 'aria-label': "Destroy #{skill.title}"

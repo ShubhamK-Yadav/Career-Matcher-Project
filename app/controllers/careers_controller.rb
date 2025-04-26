@@ -3,6 +3,8 @@
 # Careers Controller
 class CareersController < ApplicationController
   before_action :set_career, only: %i[show edit update destroy]
+  before_action :load_associations, only: %i[new edit create update]
+  before_action :load_qualifications, only: %i[new edit create update]
 
   authorize_resource
 
@@ -44,17 +46,12 @@ class CareersController < ApplicationController
   end
 
   # GET /careers/1/edit
-  def edit
-    @career_promotion = CareerPromotion.new
-    @career_adjacent = CareerAdjacency.new
-    @successor_careers = Career.where.not(id: @career.id)
-    @adjacent_careers = Career.where.not(id: @career.id)
-  end
+  def edit; end
 
   # POST /careers
   def create
     @career = Career.new(career_params)
-
+    
     if @career.save
       redirect_to @career, notice: 'Career was successfully created.'
     else
@@ -84,13 +81,44 @@ class CareersController < ApplicationController
 
   private
 
-  # Use callbacks to share common setup or constraints between actions.
   def set_career
-    @career = Career.with_industries.regroup_industries.find(params[:id])
+    @career = Career.with_industries
+                   .regroup_industries
+                   .includes(career_qualifications: :qualification)
+                   .find(params[:id])
   end
 
-  # Only allow a list of trusted parameters through.
   def career_params
-    params.require(:career).permit(:name, :description, :career_type_id, :level, :salary_upper, :salary_lower)
+    params.require(:career).permit(
+      :name, :description, :career_type_id, :level, :salary_upper, :salary_lower,
+      career_qualifications_attributes: %i[id qualification_id min_grade optional _destroy]
+    ).tap do |whitelisted|
+      if whitelisted[:career_qualifications_attributes]
+        # Remove any duplicate qualification entries, but keep ones marked for destruction
+        seen_qualifications = Set.new
+        whitelisted[:career_qualifications_attributes].reject! do |_, attrs|
+          next false if attrs[:_destroy] == '1' # Keep entries marked for destruction
+          qual_id = attrs[:qualification_id]
+          duplicate = seen_qualifications.include?(qual_id)
+          seen_qualifications.add(qual_id)
+          duplicate
+        end
+      end
+    end
+  end
+
+  def load_associations
+    @career_promotion = CareerPromotion.new
+    @career_adjacent = CareerAdjacency.new
+    @successor_careers = Career.where.not(id: @career&.id)
+    @adjacent_careers = Career.where.not(id: @career&.id)
+  end
+
+  def load_qualifications
+    @qualifications = Qualification.order(:title)
+    @qualification_grades_map = {}
+    @qualifications.each do |qual|
+      @qualification_grades_map[qual.id] = qual.grade_format
+    end
   end
 end

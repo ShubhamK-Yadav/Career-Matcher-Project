@@ -20,11 +20,12 @@
         class: 'form-control'
 
   .col-md-3.align-self-end
-    = submit_tag 'Search', class: 'btn btn-primary'
-    = link_to 'Reset', jobs_path, class: 'btn btn-outline-secondary ms-2'
+    .d-flex.gap-2
+      = submit_tag 'Search', class: 'btn btn-outline-primary'
+      = link_to 'Reset', jobs_path, class: 'btn btn-outline-secondary'
 
 - if can?(:manage, Job)
-  = link_to 'New Job', new_job_path, class: 'btn btn-primary mb-3'
+  = link_to 'New Job', new_job_path, class: 'btn btn-outline-secondary mb-3'
 
 - if @jobs.any?
   %table.table.table-bordered.table-striped
@@ -33,22 +34,22 @@
         %th Title
         %th Industry
         %th Career Type
-        %th Actions
+        %th.text-end Actions
     %tbody
       - @jobs.each do |job|
         %tr{ id: "job_#{job.id}" }
           %td= link_to job.title, job_path(job)
           %td= job.industry.name
           %td= job.career.career_type.title || 'N/A'
-          %td
-            .btn-toolbar.mx-auto.justify-content-center
-              = link_to 'Show', job_path(job), class: 'btn btn-outline-secondary btn-sm'
+          %td.text-end{ 'data-label': 'Actions' }
+            .btn-group.btn-group-sm
+              = link_to 'Show', job_path(job), class: 'btn btn-outline-primary', title: "View details for #{job.title}", 'aria-label': "View details for #{job.title}"
               - if can?(:manage, Job)
-                = link_to 'Edit', edit_job_path(job), class: 'btn btn-outline-secondary ms-1 btn-sm'
-                = link_to 'Delete', job_path(job), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'
+                = link_to 'Edit', edit_job_path(job), class: 'btn btn-outline-secondary', title: "Edit #{job.title}", 'aria-label': "Edit #{job.title}"
+                = link_to 'Delete', job_path(job), data: { turbo: true, turbo_confirm: "Are you sure you want to delete #{job.title}?", turbo_method: :delete }, class: 'btn btn-outline-danger', title: "Delete #{job.title}", 'aria-label': "Delete #{job.title}"
 - else
   %p.text-muted No jobs found.
 
-= will_paginate @jobs
+= will_paginate @jobs, renderer: BootstrapPagination::Rails
 
 

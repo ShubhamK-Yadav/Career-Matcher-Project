@@ -13,11 +13,11 @@
         = f.input :industry_id, collection: Industry.all, label_method: :name, value_method: :id, prompt: "Select an Industry", label: 'Industry', wrapper_html: { class: 'm-0' }
       .col-md-2
         = f.input :salary, as: :integer, label: 'Salary', wrapper_html: { class: 'm-0' }
-      .col-12.col-md-2
-        .d-grid.gap-2.d-md-flex.justify-content-md-end
-          = f.submit 'Search', class: 'btn btn-outline-secondary w-100'
-          = link_to 'Reset', careers_path, class: 'btn btn-outline-secondary w-100'
-          = link_to 'Career matches to profile', match_careers_path, class: 'btn btn-outline-secondary'
+      .col-12.col-md-3
+        .d-flex.gap-2
+          = f.submit 'Search', class: 'btn btn-outline-primary'
+          = link_to 'Reset', careers_path, class: 'btn btn-outline-secondary'
+          = link_to 'Career matches', match_careers_path, class: 'btn btn-outline-info'
 
   .table-responsive
     %table.table{ 'aria-label': 'Career Listings' }
@@ -40,4 +40,4 @@
   - if @careers.present?
     .d-flex.justify-content-center.my-4
       %nav{ 'aria-label': 'Career listing pagination' }
-        = will_paginate @careers
+        = will_paginate @careers, renderer: BootstrapPagination::Rails

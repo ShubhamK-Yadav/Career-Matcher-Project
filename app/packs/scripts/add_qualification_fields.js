@@ -1,17 +1,33 @@
 export function setupAddQualificationButton(containerId = "qualifications-container", buttonId = "add-qualification") {
   const addQualificationButton = document.getElementById(buttonId);
-  const qualificationsContainer = document.getElementById(containerId);
+  const container = document.getElementById(containerId);
+  let index = container.getElementsByClassName("nested-qualification").length;
 
-  if (!addQualificationButton || !qualificationsContainer) return;
-
-  let index = qualificationsContainer.querySelectorAll(".nested-qualification").length;
+  // Enables the remove buttons for existing qualifications
+  container.querySelectorAll(".remove-qualification").forEach(button => {
+    button.addEventListener("click", function() {
+      const qualificationBlock = this.closest(".nested-qualification");
+      const destroyInput = qualificationBlock.querySelector("input[name*='[_destroy]']");
+      if (destroyInput) {
+        destroyInput.value = "1";
+        qualificationBlock.style.display = "none";
+        
+        // Also disable the inputs to prevent validation errors
+        qualificationBlock.querySelectorAll("input:not([type='hidden']), select").forEach(input => {
+          input.disabled = true;
+        });
+      } else {
+        qualificationBlock.remove();
+      }
+    });
+  });
 
   function updateQualificationDropdowns() {
-    const selectedIds = Array.from(qualificationsContainer.querySelectorAll("select[name*='qualification_id']"))
+    const selectedIds = Array.from(container.querySelectorAll(".nested-qualification:not(#qualification-template) select[name*='qualification_id']"))
       .map((s) => s.value)
       .filter((val) => val !== "");
 
-    qualificationsContainer.querySelectorAll("select[name*='qualification_id']").forEach((dropdown) => {
+    container.querySelectorAll(".nested-qualification:not(#qualification-template) select[name*='qualification_id']").forEach((dropdown) => {
       const currentValue = dropdown.value;
       const options = Array.from(dropdown.options);
 
@@ -25,55 +41,100 @@ export function setupAddQualificationButton(containerId = "qualifications-contai
     });
   }
 
-  // Add New Qualification Block
+  // Adds a New Qualification Block by cloning the template
   addQualificationButton.addEventListener("click", () => {
-    const template = qualificationsContainer.querySelector(".nested-qualification");
-    if (!template) return;
+    const template = document.getElementById("qualification-template");
+    if (!template) {
+      console.error("No qualification template found to clone");
+      return;
+    }
 
     const clone = template.cloneNode(true);
+    clone.removeAttribute("id");
+    clone.classList.remove("d-none");
 
-    // Reset select names/ids
+    // Enable all form elements
+    clone.querySelectorAll("input, select, button").forEach((element) => {
+      element.disabled = false;
+    });
+
+    // Updates the remove button functionality
+    const removeButton = clone.querySelector(".remove-qualification");
+    if (removeButton) {
+      removeButton.addEventListener("click", function() {
+        const qualificationBlock = this.closest(".nested-qualification");
+        const destroyInput = qualificationBlock.querySelector("input[name*='[_destroy]']");
+        if (destroyInput) {
+          destroyInput.value = "1";
+          qualificationBlock.style.display = "none";
+        } else {
+          qualificationBlock.remove();
+        }
+      });
+    }
+
+    // Resets the select names/ids so the attribute corresponds 
     clone.querySelectorAll("select").forEach((select) => {
       const name = select.getAttribute("name");
+      if (!name) return;
       const newName = name.replace(/\d+/, index);
       select.setAttribute("name", newName);
       select.setAttribute(
         "id",
-        `user_user_qualifications_attributes_${index}_${select.getAttribute("name").split("[").pop().split("]")[0]}`
+        `career_career_qualifications_attributes_${index}_${select.getAttribute("name").split("[").pop().split("]")[0]}`
       );
       select.value = "";
     });
 
-    // Reset _destroy hidden field
-    const destroyInput = clone.querySelector("input[name*='_destroy']");
-    if (destroyInput) destroyInput.value = "false";
+    // Resets the numeric inputs
+    clone.querySelectorAll("input[type='number']").forEach((input) => {
+      const name = input.getAttribute("name");
+      if (!name) return;
+      const newName = name.replace(/\d+/, index);
+      input.setAttribute("name", newName);
+      input.setAttribute(
+        "id",
+        `career_career_qualifications_attributes_${index}_${input.getAttribute("name").split("[").pop().split("]")[0]}`
+      );
+      input.value = "";
+    });
 
-    qualificationsContainer.appendChild(clone);
-    index += 1;
+    // Resets the checkboxes and hidden fields
+    clone.querySelectorAll("input[type='checkbox'], input[type='hidden']").forEach((input) => {
+      const name = input.getAttribute("name");
+      if (!name) return;
+      const newName = name.replace(/\d+/, index);
+      input.setAttribute("name", newName);
+      
+      // Sets the ID based on field type, so we can handle the optional checkbox and destroy flag for the career_qualification and job_qualification
+      const fieldName = input.getAttribute("name").split("[").pop().split("]")[0];
+      input.setAttribute(
+        "id",
+        `career_career_qualifications_attributes_${index}_${fieldName}`
+      );
+
+      // Handle optional checkbox specifically
+      if (fieldName === 'optional') {
+        if (input.type === 'checkbox') {
+          input.checked = false;
+        } else if (input.type === 'hidden') {
+          input.value = '0';  // Default value for unchecked
+        }
+      } else if (fieldName === '_destroy') {
+        input.value = '0';
+      }
+    });
+
+    // Adds the new qualification block to the container
+    container.appendChild(clone);
+    index++;
 
     updateQualificationDropdowns();
   });
 
-  // Remove Qualification Block
-  qualificationsContainer.addEventListener("click", (event) => {
-    if (event.target.classList.contains("remove-qualification")) {
-      const qualificationBlock = event.target.closest(".nested-qualification");
-
-      const destroyField = qualificationBlock.querySelector("input[name*='_destroy']");
-      if (destroyField) {
-        destroyField.value = "1";
-        qualificationBlock.style.display = "none";
-      } else {
-        qualificationBlock.remove();
-      }
-
-      updateQualificationDropdowns();
-    }
-  });
-
   // Watch for changes in selects
-  qualificationsContainer.addEventListener("change", (e) => {
-    if (e.target.name.includes("qualification_id")) {
+  container.addEventListener("change", (e) => {
+    if (e.target.name && e.target.name.includes("qualification_id")) {
       updateQualificationDropdowns();
     }
   });

@@ -52,9 +52,9 @@
               = sanitize question.content
             %p.text-muted.mb-2.d-inline
               Question by: #{sanitize question.email}
-          .col-md-2.text-right
+          .col-md-2.text-end
             - if can?(:archive, question)
-              = link_to question.archived ? 'Unarchive' : 'Archive', archive_question_path(question), method: :get, class: 'btn btn-warning btn-sm'
+              = link_to question.archived ? 'Unarchive' : 'Archive', archive_question_path(question), class: 'btn btn-outline-warning btn-sm'
 
         %div.mt-3
           - if question.answer
@@ -65,38 +65,38 @@
 
         - if can?(:edit, question.answer)
           %div.mt-2
-            = link_to edit_question_answer_path(question, question.answer), class: 'btn btn-secondary btn-sm' do
-              %i.bi-pencil-fill
-              Edit Answer
+            .btn-group.btn-group-sm
+              = link_to edit_question_answer_path(question, question.answer), class: 'btn btn-outline-secondary' do
+                %i.bi-pencil-fill
+                Edit Answer
 
         - if can?(:create, Answer)
-          %div.mt-3
-            = form_with model: [question, Answer.new], local: true, class: 'answer-form', id: 'forms' do |f|
-              .form-group
-                = f.label :content, placeholder: "Your Answer", class: 'form-label'
-                = f.text_area :content, class: 'form-control', id: 'ans', rows: 3, required: true, placeholder: "Write your answer here..."
-              .form-group.mt-3
-                = f.submit "Submit Answer", class: 'btn btn-primary btn-sm'
+          = form_with model: [question, Answer.new], local: true, class: 'answer-form mt-3', id: 'forms' do |f|
+            .form-group
+              = f.label :content, placeholder: "Your Answer", class: 'form-label'
+              = f.text_area :content, class: 'form-control', id: 'ans', rows: 3, required: true, placeholder: "Write your answer here..."
+            .form-group.mt-3
+              = f.submit "Submit Answer", class: 'btn btn-outline-primary btn-sm'
 
         %div.mt-4.d-flex.align-items-center
           %p.mb-0.mr-3
             %span
               = "#{question.likes} Likes | #{question.dislikes} Dislikes | #{question.stars} Stars"
-          %div.btn-group.mx-auto
-            = link_to like_question_path(question), method: :get, class: 'btn btn-outline-primary btn-sm' do
+          .btn-group.btn-group-sm.mx-auto
+            = link_to like_question_path(question), class: 'btn btn-outline-primary' do
               %i.bi-hand-thumbs-up-fill
-                Thumbs Up
-            = link_to dislike_question_path(question), method: :get, class: 'btn btn-outline-danger btn-sm' do
+              Thumbs Up
+            = link_to dislike_question_path(question), class: 'btn btn-outline-secondary' do
               %i.bi-hand-thumbs-down-fill
-                Thumbs Down
+              Thumbs Down
 
-            = form_for question, url: star_question_path(question), method: :get do |f|
-              %div.star-rating.d-flex.align-items-center.mx-auto
-                %label.mr-2 Rate:
-                = f.select :stars, options_for_select([1, 2, 3, 4, 5], selected: question.stars), {}, class: 'star-rating-select form-control w-auto'
-                = f.submit 'Submit', class: 'btn btn-outline-warning btn-sm ml-3'
+            = form_for question, url: star_question_path(question), method: :get, html: { class: 'd-inline' } do |f|
+              .star-rating.d-flex.align-items-center
+                %label.me-2 Rate:
+                = f.select :stars, options_for_select([1, 2, 3, 4, 5], selected: question.stars), {}, class: 'form-select form-select-sm me-2'
+                = f.submit 'Submit', class: 'btn btn-outline-warning btn-sm'
 
   .text-center.mt-5
-    = link_to new_question_path, class: 'btn btn-success btn-lg' do
+    = link_to new_question_path, class: 'btn btn-outline-success btn-lg' do
       %i.bi-plus-circle-fill
       Add a Question

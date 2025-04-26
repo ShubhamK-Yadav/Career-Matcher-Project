@@ -22,16 +22,17 @@
             %td{ 'data-label': 'Country' }= ISO3166::Country[interest.country].common_name
             %td{ 'data-label': 'Registered At' }= l(interest.created_at, format: :long)
             %td.text-end{ 'data-label': 'Journey' }
-              %button.btn.btn-outline-secondary.btn-sm{
-                type: "button",
-                "data-bs-toggle": "collapse",
-                "data-bs-target": "#collapse#{interest.id}",
-                "aria-expanded": "false",
-                "aria-controls": "collapse#{interest.id}",
-                title: "View journey for #{interest.name}",
-                'aria-label': "View journey details for #{interest.name}"
-              }
-                Show Journey
+              .btn-group.btn-group-sm
+                %button.btn.btn-outline-primary{
+                  type: "button",
+                  "data-bs-toggle": "collapse",
+                  "data-bs-target": "#collapse#{interest.id}",
+                  "aria-expanded": "false",
+                  "aria-controls": "collapse#{interest.id}",
+                  title: "Show journey for #{interest.name}",
+                  'aria-label': "View journey details for #{interest.name}"
+                }
+                  Show Journey
               .collapse{id: "collapse#{interest.id}"}
                 .card.card-body.mt-2
                   = interest.journey.join(" → ")

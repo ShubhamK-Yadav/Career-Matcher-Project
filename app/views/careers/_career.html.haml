@@ -5,9 +5,9 @@
   %td{ 'data-label': 'Industries', style: 'min-width: 200px; max-width: 250px;' }
     = career.industry_pills(limit: 6)
   %td{ 'data-label': 'Salary' }= "£#{number_with_delimiter(career.salary_lower)} - £#{number_with_delimiter(career.salary_upper)}"
-  %td.text-end{ 'data-label': 'Actions' }
-    .btn-toolbar.justify-content-end
-      = link_to 'Show', career, class: 'btn btn-outline-secondary btn-sm', title: "View details for #{career.name}", 'aria-label': "Visit page for #{career.name}"
-      - if can?(:manage, Career)
-        = link_to 'Edit', edit_career_path(career), class: 'btn btn-outline-secondary ms-1 btn-sm', title: "Edit #{career.name}", 'aria-label': "Edit #{career.name}"
-        = link_to 'Destroy', career, data: { turbo: true, turbo_confirm: "Are you sure you want to delete #{career.name}?", turbo_method: :delete}, class: 'btn btn-outline-danger ms-1 btn-sm', title: "Destroy #{career.name}", 'aria-label': "Destroy #{career.name}"
+  %td.text-center{ 'data-label': 'Actions' }
+    .btn-group.btn-group-sm
+      = link_to 'Show', career, class: 'btn btn-outline-primary', title: "View details for #{career.name}", 'aria-label': "View details for #{career.name}"
+      - if can? :manage, Career
+        = link_to 'Edit', edit_career_path(career), class: 'btn btn-outline-secondary', title: "Edit #{career.name}", 'aria-label': "Edit #{career.name}"
+        = link_to 'Destroy', career, data: { turbo: true, turbo_confirm: "Are you sure you want to delete #{career.name}?", turbo_method: :delete }, class: 'btn btn-outline-danger', title: "Destroy #{career.name}", 'aria-label': "Destroy #{career.name}"

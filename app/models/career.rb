@@ -38,6 +38,7 @@ class Career < ApplicationRecord
   # Qualifications association
   has_many :career_qualifications, dependent: :destroy
   has_many :qualifications, through: :career_qualifications
+  accepts_nested_attributes_for :career_qualifications, allow_destroy: true, reject_if: :all_blank
 
   # Career promotions
   has_many :career_promotions, foreign_key: :career_id, class_name: 'CareerPromotion', dependent: :destroy

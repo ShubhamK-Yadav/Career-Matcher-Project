@@ -1,10 +1,11 @@
-%tr[career_type.object]
+%tr{ id: "career_type_#{career_type.id}" }
   %td.text-break.text-wrap.lh-sm{ 'data-label': 'Title' }= career_type.title
   %td.text-break.text-wrap.lh-sm{ 'data-label': 'Description', style: 'max-width: 300px' }= career_type.description
   %td.text-break.text-wrap.lh-sm{ 'data-label': 'Industries', style: 'min-width: 200px; max-width: 250px;' }
     = career_type.industry_pills(limit: 6)
-  %td.text-end{ 'data-label': 'Actions' }
-    .btn-toolbar.justify-content-end
+  %td.text-center{ 'data-label': 'Actions' }
+    .btn-group.btn-group-sm
       - if can?(:manage, CareerType)
-        = link_to 'Edit', edit_career_type_path(career_type), class: 'btn btn-outline-secondary btn-sm', title: "Edit #{career_type.title}", 'aria-label': "Edit career type #{career_type.title}"
-        = link_to 'Destroy', career_type, data: { turbo: true, turbo_confirm: "Are you sure you want to delete #{career_type.title}?", turbo_method: :delete }, class: 'btn btn-outline-danger ms-1 btn-sm', title: "Destroy #{career_type.title}", 'aria-label': "Destroy career type #{career_type.title}"
+        = link_to 'Show', career_type, class: 'btn btn-outline-primary', title: "View details for #{career_type.title}", 'aria-label': "View details for #{career_type.title}"
+        = link_to 'Edit', edit_career_type_path(career_type), class: 'btn btn-outline-secondary', title: "Edit #{career_type.title}", 'aria-label': "Edit #{career_type.title}"
+        = link_to 'Destroy', career_type, data: { turbo: true, turbo_confirm: "Are you sure you want to delete #{career_type.title}?", turbo_method: :delete }, class: 'btn btn-outline-danger', title: "Destroy #{career_type.title}", 'aria-label': "Destroy #{career_type.title}"

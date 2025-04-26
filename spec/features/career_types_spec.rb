@@ -34,7 +34,9 @@ RSpec.describe 'Interacting with the Career Types page' do
     end
 
     within "#career_type_#{research_scientist_type.id}" do
-      click_on 'Edit'
+      within '.text-center' do
+        click_on 'Edit'
+      end
     end
 
     expect(page).to have_content 'No adjacent career types'

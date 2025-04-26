@@ -8,10 +8,10 @@
   = simple_form_for :search, url: search_industries_path, method: :post do |f|
     .row.p-3
       .col-md-4
-        = f.input :name
+        = f.input :name, wrapper_html: { class: 'm-0' }
       .col-md-4.d-flex.align-items-end
-        .btn-group
-          = f.submit 'Search', class: 'btn btn-outline-secondary'
+        .d-flex.gap-2
+          = f.submit 'Search', class: 'btn btn-outline-primary'
           = link_to 'Reset', industries_path, class: 'btn btn-outline-secondary'
 
   %table.table
@@ -27,8 +27,8 @@
           %td{ 'data-label': 'Id' }= industry.id
           %td.text-break.text-wrap.lh-sm{ 'data-label': 'Name' }= industry.name
           %td.text-end{ 'data-label': 'Actions' }
-            .btn-toolbar.justify-content-end
-              = link_to 'Show', industry, class: 'btn btn-outline-secondary btn-sm', title: "View details for #{industry.name}", 'aria-label': "View details for #{industry.name}"
+            .btn-group.btn-group-sm
+              = link_to 'Show', industry, class: 'btn btn-outline-primary', title: "View details for #{industry.name}", 'aria-label': "View details for #{industry.name}"
               - if can?(:manage, Career)
-                = link_to 'Edit', edit_industry_path(industry), class: 'btn btn-outline-secondary ms-1 btn-sm', title: "Edit #{industry.name}", 'aria-label': "Edit #{industry.name}"
-                = link_to 'Destroy', industry, data: { turbo: true, turbo_confirm: "Are you sure you want to delete #{industry.name}?", turbo_method: :delete }, class: 'btn btn-outline-danger ms-1 btn-sm', title: "Destroy #{industry.name}", 'aria-label': "Destroy #{industry.name}"
+                = link_to 'Edit', edit_industry_path(industry), class: 'btn btn-outline-secondary', title: "Edit #{industry.name}", 'aria-label': "Edit #{industry.name}"
+                = link_to 'Destroy', industry, data: { turbo: true, turbo_confirm: "Are you sure you want to delete #{industry.name}?", turbo_method: :delete }, class: 'btn btn-outline-danger', title: "Destroy #{industry.name}", 'aria-label': "Destroy #{industry.name}"
