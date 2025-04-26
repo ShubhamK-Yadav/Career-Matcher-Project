@@ -103,6 +103,8 @@ Rails.application.routes.draw do
     patch :update_skills
     get :edit_password
     patch :update_password
+    patch :become_paid
+    patch :become_free
   end
 
   resources :jobs

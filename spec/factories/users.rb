@@ -22,6 +22,7 @@
 #  role                   :integer          default("normal")
 #  sign_in_count          :integer          default(0), not null
 #  unlock_token           :string
+#  user_type              :integer          default("free"), not null
 #  created_at             :datetime         not null
 #  updated_at             :datetime         not null
 #  career_goal_id         :bigint
@@ -41,7 +42,7 @@
 #
 FactoryBot.define do
   factory :user do
-    email { 'my.email.address@sheffield.ac.uk' }
+    sequence(:email) { |n| "my.email.address#{n}@sheffield.ac.uk" }
     password { 'GenesysPassword1234' }
     password_confirmation { 'GenesysPassword1234' }
     role { 0 }
@@ -58,6 +59,12 @@ FactoryBot.define do
   factory :owner, parent: :user do
     email { 'test_owner@sheffield.ac.uk' }
     role { 2 }
+  end
+
+  factory :paid_user, parent: :user do
+    email { 'test_paid@sheffield.ac.uk' }
+    role { 0 }
+    user_type { 1 }
   end
 
   after(:build) do |user, _evaluator|

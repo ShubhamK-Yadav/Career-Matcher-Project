@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_04_25_203027) do
+ActiveRecord::Schema[7.0].define(version: 2025_04_26_171132) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -296,6 +296,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_25_203027) do
     t.string "location"
     t.bigint "current_career_id"
     t.bigint "career_goal_id"
+    t.integer "user_type", default: 0, null: false
     t.index ["career_goal_id"], name: "index_users_on_career_goal_id"
     t.index ["current_career_id"], name: "index_users_on_current_career_id"
     t.index ["email"], name: "index_users_on_email", unique: true

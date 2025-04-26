@@ -44,6 +44,8 @@ RSpec.context 'View Reports:' do
 
   context 'When logged in as a reporter' do
     let!(:reporter) { FactoryBot.create(:reporter) }
+    let!(:owner) { FactoryBot.create(:owner) }
+    let!(:paid_user) { FactoryBot.create(:paid_user) }
 
     before do
       login_as reporter
@@ -53,6 +55,7 @@ RSpec.context 'View Reports:' do
     specify 'I can view the reports' do
       expect(page).to have_content 'Reports'
     end
+
     specify 'I can view the number of registrations in the last time frame' do
       interests_last_week = Interest.where('created_at >= ?', DateTime.now - 1.weeks).size
       interests_last_six_months = Interest.where('created_at >= ?', DateTime.now - 6.months).size
@@ -61,6 +64,10 @@ RSpec.context 'View Reports:' do
       expect(page).to have_content "In the last week we had: #{interests_last_week} registrations"
       expect(page).to have_content "In the last six months we had: #{interests_last_six_months} registrations"
       expect(page).to have_content "In the last 12 months we had: #{interests_last_twelve_months} registrations"
+    end
+
+    specify 'I can view the conversion rate of users' do
+      expect(page).to have_content 'Currently we are at: 33.33% paid users'
     end
 
     specify 'I can view the number of registrations for each plan' do

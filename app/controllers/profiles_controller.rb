@@ -44,6 +44,22 @@ class ProfilesController < ApplicationController
     end
   end
 
+  def become_paid
+    if @user.update(user_type: :paid)
+      redirect_to profile_path, notice: 'You are now a paid user!'
+    else
+      redirect_to profile_path, alert: 'Failed to upgrade to paid user.'
+    end
+  end
+
+  def become_free
+    if @user.update(user_type: :free)
+      redirect_to profile_path, notice: 'You are now a free user!'
+    else
+      redirect_to profile_path, alert: 'Failed to downgrade to free user.'
+    end
+  end
+
   private
 
   def set_user
