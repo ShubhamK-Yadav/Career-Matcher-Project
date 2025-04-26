@@ -64,11 +64,10 @@
                 = link_to career_skills_path, class: 'active nav-link' do
                   %i.bi-bar-chart-steps
                     Career Skills
-            - if current_user && can?(:read, Job)
-              .nav-item
-                = link_to jobs_path, class: 'active nav-link' do
-                  %i.bi-briefcase.me-1
-                  Jobs
+            .nav-item
+              = link_to jobs_path, class: 'active nav-link' do
+                %i.bi-briefcase.me-1
+                Jobs
             .nav-item
               = link_to interview_questions_path, class: 'active nav-link' do
                 %i.bi-search

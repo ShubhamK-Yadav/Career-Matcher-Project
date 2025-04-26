@@ -20,77 +20,119 @@ RSpec.context 'Interacting with the job page' do
 
     before { login_as user }
 
-    describe 'Searching and viewing jobs' do
-      let!(:mid_level_job) do
-        FactoryBot.create(:job, title: 'Mid Engineer', industry: industry, career: career, career_type: career_type)
+    let!(:mid_level_job) do
+      FactoryBot.create(:job, title: 'Mid Engineer', industry: industry, career: career, career_type: career_type,
+                              views_count: 10)
+    end
+
+    let!(:senior_job) do
+      FactoryBot.create(:job, title: 'Senior Engineer', industry: industry, career: career, career_type: career_type)
+    end
+
+    let!(:research_industry) { FactoryBot.create(:industry, name: 'Research') }
+
+    let!(:research_job) do
+      FactoryBot.create(:job, title: 'Researcher', industry: research_industry, career: career,
+                              career_type: career_type)
+    end
+
+    specify 'I can search by job title' do
+      visit '/jobs'
+      fill_in 'Title', with: mid_level_job.title
+      click_on 'Search'
+
+      expect(page).to have_content mid_level_job.title
+      expect(page).to_not have_content senior_job.title
+      expect(page).to_not have_content research_job.title
+    end
+
+    specify 'I can search by partial job title' do
+      visit '/jobs'
+      fill_in 'Title', with: mid_level_job.title[0..2]
+      click_on 'Search'
+
+      expect(page).to have_content mid_level_job.title
+      expect(page).to_not have_content senior_job.title
+      expect(page).to_not have_content research_job.title
+    end
+
+    specify 'I can filter by industry' do
+      visit '/jobs'
+      select 'Tech', from: 'search[industry_id]'
+      click_on 'Search'
+
+      expect(page).to have_content mid_level_job.title
+      expect(page).to have_content senior_job.title
+      expect(page).to_not have_content research_job.title
+    end
+
+    specify 'I can filter by Research industry' do
+      visit '/jobs'
+      select 'Research', from: 'search[industry_id]'
+      click_on 'Search'
+
+      expect(page).to have_content research_job.title
+      expect(page).to_not have_content mid_level_job.title
+      expect(page).to_not have_content senior_job.title
+    end
+
+    specify 'I can see a specific job' do
+      visit '/jobs'
+      within "#job_#{mid_level_job.id}" do
+        click_on 'Show'
       end
 
-      let!(:senior_job) do
-        FactoryBot.create(:job, title: 'Senior Engineer', industry: industry, career: career, career_type: career_type)
+      expect(page).to have_content mid_level_job.title
+      expect(page).to have_content mid_level_job.description
+      expect(page).to have_content mid_level_job.industry.name
+      expect(page).to have_content mid_level_job.career_type.title
+      expect(page).to have_content 'Back'
+
+      expect(page).to_not have_content senior_job.title
+      expect(page).to_not have_content research_job.title
+    end
+
+    specify 'Job view count increases when a normal user views a job' do
+      initial_views = mid_level_job.views_count || 0
+
+      visit '/jobs'
+      within "#job_#{mid_level_job.id}" do
+        click_on 'Show'
       end
 
-      let!(:research_industry) { FactoryBot.create(:industry, name: 'Research') }
+      mid_level_job.reload
 
-      let!(:research_job) do
-        FactoryBot.create(:job, title: 'Researcher', industry: research_industry, career: career,
-                                career_type: career_type)
-      end
+      expect(mid_level_job.views_count).to eq(initial_views + 1)
 
-      specify 'I can search by job title' do
-        visit '/jobs'
-        fill_in 'Title', with: mid_level_job.title
-        click_on 'Search'
+      expect(page).not_to have_content('Views:')
+    end
 
-        expect(page).to have_content mid_level_job.title
-        expect(page).to_not have_content senior_job.title
-        expect(page).to_not have_content research_job.title
-      end
+    specify 'I can sort by job title in ascending order' do
+      visit '/jobs?q[s]=title+asc'
 
-      specify 'I can search by partial job title' do
-        visit '/jobs'
-        fill_in 'Title', with: mid_level_job.title[0..2]
-        click_on 'Search'
+      job_titles = page.all('td a').map(&:text)
 
-        expect(page).to have_content mid_level_job.title
-        expect(page).to_not have_content senior_job.title
-        expect(page).to_not have_content research_job.title
-      end
+      expect(job_titles).to include('Mid Engineer')
+      expect(job_titles).to include('Senior Engineer')
+      expect(job_titles).to include('Researcher')
 
-      specify 'I can filter by industry' do
-        visit '/jobs'
-        select 'Tech', from: 'search[industry_id]'
-        click_on 'Search'
+      # Assert that the job titles are in the correct ascending order
+      expect(job_titles.index('Mid Engineer')).to be < job_titles.index('Researcher')
+      expect(job_titles.index('Researcher')).to be < job_titles.index('Senior Engineer')
+    end
 
-        expect(page).to have_content mid_level_job.title
-        expect(page).to have_content senior_job.title
-        expect(page).to_not have_content research_job.title
-      end
+    specify 'I can sort by job title in descending order' do
+      visit '/jobs?q[s]=title+desc'
 
-      specify 'I can filter by Research industry' do
-        visit '/jobs'
-        select 'Research', from: 'search[industry_id]'
-        click_on 'Search'
+      job_titles = page.all('td a').map(&:text)
 
-        expect(page).to have_content research_job.title
-        expect(page).to_not have_content mid_level_job.title
-        expect(page).to_not have_content senior_job.title
-      end
+      expect(job_titles).to include('Mid Engineer')
+      expect(job_titles).to include('Senior Engineer')
+      expect(job_titles).to include('Researcher')
 
-      specify 'I can see a specific job' do
-        visit '/jobs'
-        within "#job_#{mid_level_job.id}" do
-          click_on 'Show'
-        end
-
-        expect(page).to have_content mid_level_job.title
-        expect(page).to have_content mid_level_job.description
-        expect(page).to have_content mid_level_job.industry.name
-        expect(page).to have_content mid_level_job.career_type.title
-        expect(page).to have_content 'Back'
-
-        expect(page).to_not have_content senior_job.title
-        expect(page).to_not have_content research_job.title
-      end
+      # Assert that the job titles are in the correct descending order
+      expect(job_titles.index('Senior Engineer')).to be < job_titles.index('Researcher')
+      expect(job_titles.index('Researcher')).to be < job_titles.index('Mid Engineer')
     end
 
     specify 'I can view the jobs listing' do
@@ -113,6 +155,15 @@ RSpec.context 'Interacting with the job page' do
 
   context 'As a product owner' do
     let!(:product_owner) { create(:owner) }
+
+    let!(:mid_level_job) do
+      FactoryBot.create(:job, title: 'Mid Engineer', industry: industry, career: career, career_type: career_type,
+                              views_count: 10)
+    end
+
+    let!(:senior_job) do
+      FactoryBot.create(:job, title: 'Senior Engineer', industry: industry, career: career, career_type: career_type)
+    end
 
     before { login_as product_owner }
 
@@ -179,6 +230,65 @@ RSpec.context 'Interacting with the job page' do
         end
         expect(page).to_not have_content job.title
       end
+    end
+
+    specify 'I can see the view count but their own views do not increment it' do
+      job = FactoryBot.create(:job, title: 'Owner Job', industry: industry, career: career, career_type: career_type)
+
+      visit "/jobs/#{job.id}"
+
+      original_views = job.views_count || 0
+
+      job.reload
+
+      expect(job.views_count).to eq(original_views)
+
+      expect(page).to have_content('Views:')
+      expect(page).to have_content(original_views.to_s)
+    end
+
+    specify 'I can sort by job title in ascending order' do
+      visit '/jobs?q[s]=title+asc'
+
+      job_titles = page.all('td a').map(&:text)
+
+      expect(job_titles).to include('Mid Engineer')
+      expect(job_titles).to include('Senior Engineer')
+
+      expect(job_titles.index('Mid Engineer')).to be < job_titles.index('Senior Engineer')
+    end
+
+    specify 'I can sort by job title in descending order' do
+      visit '/jobs?q[s]=title+desc'
+
+      job_titles = page.all('td a').map(&:text)
+
+      expect(job_titles).to include('Mid Engineer')
+      expect(job_titles).to include('Senior Engineer')
+
+      expect(job_titles.index('Senior Engineer')).to be < job_titles.index('Mid Engineer')
+    end
+
+    specify 'I can sort by views count in ascending order' do
+      visit '/jobs?q[s]=views_count+asc'
+
+      job_titles = page.all('td a').map(&:text)
+
+      expect(job_titles).to include('Mid Engineer')
+      expect(job_titles).to include('Senior Engineer')
+
+      expect(job_titles.index('Senior Engineer')).to be < job_titles.index('Mid Engineer')
+    end
+
+    specify 'I can sort by views count in descending order' do
+      visit '/jobs?q[s]=views_count+desc'
+
+      job_titles = page.all('td a').map(&:text)
+
+      expect(job_titles).to include('Mid Engineer')
+      expect(job_titles).to include('Senior Engineer')
+
+      expect(job_titles.index('Mid Engineer')).to be < job_titles.index('Senior Engineer')
     end
   end
 

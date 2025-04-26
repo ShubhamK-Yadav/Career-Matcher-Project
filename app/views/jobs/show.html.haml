@@ -22,4 +22,9 @@
   - else
     %em No skills listed.
 
+- if viewing_own_job?(current_user, @job)
+  %p
+    %strong Views:
+    = @job.views_count
+
 = link_to 'Back to Jobs', jobs_path, class: 'btn btn-outline-secondary mt-3'
