@@ -29,13 +29,13 @@
 - if @jobs.any?
   %table.table.table-bordered.table-striped
     %thead
-      %tr
-        %th Title
-        %th Industry
-        %th Career Type
-        - if can?(:manage, Job)
-          %th Views
-        %th Actions
+    %tr
+      %th= sort_link(@q, :title, 'Title')
+      %th Industry
+      %th Career Type
+      - if can?(:manage, Job)
+        %th= sort_link(@q, :views_count, 'Views')
+      %th Actions
     %tbody
       - @jobs.each do |job|
         %tr{ id: "job_#{job.id}" }

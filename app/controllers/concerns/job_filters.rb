@@ -5,10 +5,10 @@ module JobFilters
   extend ActiveSupport::Concern
 
   def filtered_jobs
-    jobs = Job.includes(:industry, :career_type).all
-    jobs = filter_by_title(jobs)
-    jobs = filter_by_industry(jobs)
-    filter_by_career_type(jobs)
+    Job.includes(:industry, :career_type)
+        .yield_self { |jobs| filter_by_title(jobs) }
+        .yield_self { |jobs| filter_by_industry(jobs) }
+        .yield_self { |jobs| filter_by_career_type(jobs) }
   end
 
   private
