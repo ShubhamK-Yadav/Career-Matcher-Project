@@ -107,6 +107,15 @@ RSpec.context 'View Reports:' do
       expect(page).to have_content "In the last 12 months we had: #{visits_last_twelve_months} visits"
     end
 
+    specify 'Visitor to User Conversion Rate is displayed' do
+      FactoryBot.create_list(:geolocation_visit, 10)
+      FactoryBot.create_list(:user, 5)
+
+      visit reports_path
+
+      expect(page).to have_content('Visitor to User Conversion Rate: 80.0%')
+    end
+
     specify 'I can see the number of visits for each geolocation' do
       GeolocationVisit.all.each do |g|
         within('table', text: 'Geolocation Visits') do

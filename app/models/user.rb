@@ -70,4 +70,12 @@ class User < ApplicationRecord
 
     ((paid_users.to_f / (free_users + paid_users)) * 100).round(2)
   end
+
+  def self.visitor_to_user_conversion_rate
+    total_visitors = GeolocationVisit.count
+    total_users = User.count
+    return 0 if total_visitors.zero?
+
+    ((total_users.to_f / total_visitors) * 100).round(2)
+  end
 end

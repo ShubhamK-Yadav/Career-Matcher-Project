@@ -163,4 +163,33 @@ RSpec.describe User, type: :model do
       end
     end
   end
+
+  describe '.visitor_to_user_conversion_rate' do
+    context 'when there are no visitors' do
+      it 'returns 0' do
+        expect(User.visitor_to_user_conversion_rate).to eq(0)
+      end
+    end
+
+    context 'when there are no users' do
+      before do
+        FactoryBot.create_list(:geolocation_visit, 5)
+      end
+
+      it 'returns 0' do
+        expect(User.visitor_to_user_conversion_rate).to eq(0)
+      end
+    end
+
+    context 'when there are visitors and users' do
+      before do
+        FactoryBot.create_list(:geolocation_visit, 10)
+        FactoryBot.create_list(:user, 5)
+      end
+
+      it 'returns the correct conversion rate' do
+        expect(User.visitor_to_user_conversion_rate).to eq(50.0)
+      end
+    end
+  end
 end

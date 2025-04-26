@@ -14,6 +14,7 @@ class ReportsController < ApplicationController
     interest_reports_values(report_service)
     geolocation_reports_values(report_service)
     @conversion_rate = User.conversion_rate
+    @visitor_to_user_conversion_rate = User.visitor_to_user_conversion_rate
 
     @features = report_service.features
   end
