@@ -2,6 +2,7 @@
 
 class CertificatesController < ApplicationController # rubocop:disable Style/Documentation
   before_action :authenticate_user!, only: %i[new create edit]
+  before_action :set_certificate, only: %i[show edit update destroy]
   def index
     @certificates = Certificate.all
   end
@@ -60,6 +61,10 @@ class CertificatesController < ApplicationController # rubocop:disable Style/Doc
   end
 
   private
+
+  def set_certificate
+    @certificate = Certificate.find(params[:id])
+  end
 
   def certificate_params
     params.require(:certificate).permit(:name, :category, :description, :external_link, :guide, :related_areas)
