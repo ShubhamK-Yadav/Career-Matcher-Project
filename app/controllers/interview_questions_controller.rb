@@ -1,33 +1,44 @@
 # frozen_string_literal: true
 
-# Interest Controller
+# Interview Questions Controller
 class InterviewQuestionsController < ApplicationController
-  # before_action :authenticate_user!
+  before_action :authenticate_user!
+  before_action :ensure_field_session
+  helper_method :current_field
 
-  # index displays the questions
   def index
-    @user = current_user
-    session[:current_interview_question] = pick_random_question('') if session[:current_interview_question].nil?
-    @question = session[:current_interview_question]
+    @fields = InterviewQuestion.all_fields
+  end
+
+  def show
+    @question = current_question
     @show = params[:toggle] == 'true'
   end
 
   def next
-    session[:current_interview_question] = pick_random_question('')
-    redirect_to interview_questions_path
+    session[:current_interview_question] = InterviewQuestion.random_question_in_field(current_field)
+    redirect_to interview_question_show_path(toggle: 'false')
   end
 
-  def new
-    @question = InterviewQuestion.new
+  def start
+    session[:current_interview_question_field] = params[:field]
+    redirect_to interview_question_next_path
   end
 
   private
 
-  def pick_random_question(field)
-    InterviewQuestion.random_question_in_field(field)
+  def current_field
+    session[:current_interview_question_field]
   end
 
-  # Only allow a list of trusted parameters through.
+  def current_question
+    session[:current_interview_question]
+  end
+
+  def ensure_field_session
+    session[:current_interview_question_field] ||= ''
+  end
+
   def interview_question_params
     params.require(:interview_question).permit(:content, :answer, :field)
   end

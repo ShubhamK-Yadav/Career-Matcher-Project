@@ -4,7 +4,7 @@
     %div.text-break= career.description
   %td{ 'data-label': 'Industries', style: 'min-width: 200px; max-width: 250px;' }
     = career.industry_pills(limit: 6)
-  %td{ 'data-label': 'Salary' }= "£#{number_with_delimiter(career.salary_lower)} - £#{number_with_delimiter(career.salary_upper)}"
+  %td{ 'data-label': 'Salary' }= career.salary_combined
   %td.text-center{ 'data-label': 'Actions' }
     .btn-group.btn-group-sm
       = link_to 'Show', career, class: 'btn btn-outline-primary', title: "View details for #{career.name}", 'aria-label': "View details for #{career.name}"

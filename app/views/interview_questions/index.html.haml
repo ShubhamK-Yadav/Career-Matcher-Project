@@ -1,16 +1,17 @@
 .container.mt-5
-  .list-group-item.mb-5.p-4.shadow-sm.bg-light[@question]
-    .col-md-10
-      %h5.mb-3.font-weight-bold
-        = @question.content
-    - if !@show
-      .form-group.mt-3
-        .btn-group.btn-group-sm
-          = button_to "Show Example Answer", interview_questions_path, method: :get, params: {toggle: 'true'}, class: 'btn btn-outline-primary'
-    - else 
-      .list-group-item.mb-5.p-4.shadow-sm.bg-light
-        = @question.answer
-      .form-group.mt-3
-        .d-flex.gap-2
-          = button_to "Hide Example Answer", interview_questions_path, method: :get, params: {toggle: 'false'}, class: 'btn btn-outline-secondary'
-          = button_to "Next Question", next_interview_question_path, method: :get, params: {toggle: 'false'}, class: 'btn btn-outline-primary'
+  %h2.mb-4.text-center Click on the field you want to get practice on:
+
+  .card.shadow-sm.mb-5
+    .card-body
+      %table.table.table-hover.mb-0
+        %thead.table-light
+          %tr
+            %th Field
+            %th.text-center Action
+        %tbody
+          - @fields.each do |f|
+            - field_name = f.present? ? f : 'General Training'
+            %tr
+              %td= field_name
+              %td.text-center
+                = link_to 'Start Practice', interview_questions_start_path(field: f), class: 'btn btn-primary btn-sm'

@@ -3,14 +3,19 @@
 # Jobs Controller
 class JobsController < ApplicationController
   include JobFilters
+  include JobsHelper
+
   before_action :set_job, only: %i[show edit update destroy]
   authorize_resource
 
   def index
-    @jobs = filtered_jobs.order(:title).paginate(page: params[:page], per_page: 15)
+    @q = filtered_jobs.ransack(params[:q])
+    @jobs = @q.result.page(params[:page]).per_page(15)
   end
 
-  def show; end
+  def show
+    increment_views_count unless viewing_own_job?(current_user, @job)
+  end
 
   def new
     @job = Job.new
@@ -38,7 +43,7 @@ class JobsController < ApplicationController
   end
 
   def update
-    deduplicate_skills!
+    deduplicate_skills
     @job.assign_attributes(job_params)
 
     if @job.save
@@ -113,24 +118,19 @@ class JobsController < ApplicationController
   end
 
   # fail safe when the dynamic removal of selected skills from the dropdown does not work
-  def deduplicate_skills! # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
-    return unless params.dig(:job, :job_sfia_skills_attributes)
-
-    skill_attrs = params[:job][:job_sfia_skills_attributes].to_unsafe_h
-    existing_skills = @job.job_sfia_skills.index_by(&:sfia_skill_id)
+  def deduplicate_skills
+    return unless params[:job] && params[:job][:job_sfia_skills_attributes]
 
     seen = Set.new
-    deduped = skill_attrs.each_with_object({}) do |(key, attrs), result|
-      next if attrs['_destroy'] == '1'
-
-      sfia_id = attrs['sfia_skill_id'].to_i
-      next if seen.include?(sfia_id)
-
-      seen << sfia_id
-      attrs['id'] ||= existing_skills[sfia_id]&.id
-      result[key] = attrs
+    params[:job][:job_sfia_skills_attributes].reject! do |_, skill_attrs|
+      key = skill_attrs[:sfia_skill_id]
+      dup = seen.include?(key)
+      seen << key
+      dup
     end
+  end
 
-    params[:job][:job_sfia_skills_attributes] = deduped
+  def increment_views_count
+    @job.increment!(:views_count)
   end
 end

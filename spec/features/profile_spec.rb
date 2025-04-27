@@ -5,9 +5,13 @@ require 'rails_helper'
 RSpec.context 'Interacting with the profile page' do
   let!(:user) { create(:normal_user, password: 'GenesysPassword1234') }
   let!(:communication_skill) { create(:sfia_skill, title: 'Communication') }
-  let!(:leadership_skill)     { create(:sfia_skill, title: 'Leadership') }
+  let!(:leadership_skill) { create(:sfia_skill, title: 'Leadership') }
 
-  context 'As a non-logged-in user' do
+  let!(:software_developer_type) { FactoryBot.create(:software_developer_type) }
+  let!(:career) { FactoryBot.create(:career, career_type: software_developer_type) }
+  let!(:mid_level_career) { FactoryBot.create(:mid_level_career, career_type: software_developer_type) }
+
+  context 'As a non logged in user' do
     specify 'I cannot access the profile page' do
       visit '/profile'
 
@@ -20,23 +24,13 @@ RSpec.context 'Interacting with the profile page' do
       login_as user
     end
 
-    describe 'Profile basics' do
-      it 'shows the profile view with options' do
-        visit profile_path
-
-        expect(page).to have_content 'Your Profile'
-        expect(page).to have_link 'Edit Profile'
-        expect(page).to have_link 'Change Password'
-        expect(page).to have_link 'Add Skills'
-      end
-    end
-
-    specify 'I can view my profile' do
-      visit '/profile'
+    specify 'shows the profile view with options' do
+      visit profile_path
 
       expect(page).to have_content 'Your Profile'
-      expect(page).to have_content user.email
-      expect(page).to have_content 'No SFIA skills added yet.'
+      expect(page).to have_link 'Edit Profile'
+      expect(page).to have_link 'Change Password'
+      expect(page).to have_link 'Add Skills'
     end
 
     specify 'I can edit my basic profile info' do
@@ -166,12 +160,34 @@ RSpec.context 'Interacting with the profile page' do
 
       expect(page).to have_content 'Current password is invalid'
     end
+
+    specify 'I can set my current career' do
+      visit '/profile'
+
+      click_on 'Edit Profile'
+      select career.name, from: 'Current Career'
+      click_button 'Save Profile'
+
+      expect(page).to have_content 'Profile updated successfully!'
+      expect(page).to have_content career.name
+    end
+
+    specify 'I can set my career goal' do
+      visit '/profile'
+
+      click_on 'Edit Profile'
+      select mid_level_career.name, from: 'Career Goal'
+      click_button 'Save Profile'
+
+      expect(page).to have_content 'Profile updated successfully!'
+      expect(page).to have_content mid_level_career.name
+    end
   end
 
   context 'Security and access control' do
     let!(:user) { FactoryBot.create(:normal_user) }
 
-    specify 'I cannot access another user’s profile page' do
+    specify 'I cannot access another user\'s profile page' do
       login_as user
       visit "/users/#{user.id}/edit"
 

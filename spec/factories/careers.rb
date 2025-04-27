@@ -36,7 +36,7 @@ FactoryBot.define do
     after(:create) do |career, evaluator|
       if evaluator.create_associations
         create(:career_sfia_skill, career: career, sfia_skill: create(:programming_skill))
-        create(:career_qualification, career: career, qualification: create(:bachelors_degree))
+        create(:career_qualification, career: career, qualification: create(:bachelors_honours_degree))
       end
     end
 

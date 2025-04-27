@@ -17,24 +17,24 @@ RSpec.context 'Interacting with the job page' do
 
   context 'As a normal user' do
     let!(:user) { create(:normal_user) }
+    let!(:mid_level_job) do
+      FactoryBot.create(:job, title: 'Mid Engineer', industry: industry, career: career,
+                              views_count: 10)
+    end
+
+    let!(:senior_job) do
+      FactoryBot.create(:job, title: 'Senior Engineer', industry: industry, career: career)
+    end
+
+    let!(:research_industry) { FactoryBot.create(:industry, name: 'Research') }
+
+    let!(:research_job) do
+      FactoryBot.create(:job, title: 'Researcher', industry: research_industry, career: career)
+    end
 
     before { login_as user }
 
     describe 'Searching and viewing jobs' do
-      let!(:mid_level_job) do
-        FactoryBot.create(:job, title: 'Mid Engineer', industry: industry, career: career)
-      end
-
-      let!(:senior_job) do
-        FactoryBot.create(:job, title: 'Senior Engineer', industry: industry, career: career)
-      end
-
-      let!(:research_industry) { FactoryBot.create(:industry, name: 'Research') }
-
-      let!(:research_job) do
-        FactoryBot.create(:job, title: 'Researcher', industry: research_industry, career: career)
-      end
-
       specify 'I can search by job title' do
         visit '/jobs'
         fill_in 'Title', with: mid_level_job.title
@@ -74,7 +74,9 @@ RSpec.context 'Interacting with the job page' do
         expect(page).to_not have_content mid_level_job.title
         expect(page).to_not have_content senior_job.title
       end
+    end
 
+    describe 'Viewing job details' do
       specify 'I can see a specific job' do
         visit '/jobs'
         within "#job_#{mid_level_job.id}" do
@@ -84,33 +86,87 @@ RSpec.context 'Interacting with the job page' do
         expect(page).to have_content mid_level_job.title
         expect(page).to have_content mid_level_job.description
         expect(page).to have_content mid_level_job.industry.name
+        expect(page).to have_content mid_level_job.career_type.title
         expect(page).to have_content 'Back'
 
         expect(page).to_not have_content senior_job.title
         expect(page).to_not have_content research_job.title
       end
+
+      specify 'Job view count increases when a normal user views a job' do
+        initial_views = mid_level_job.views_count || 0
+
+        visit '/jobs'
+        within "#job_#{mid_level_job.id}" do
+          click_on 'Show'
+        end
+
+        mid_level_job.reload
+
+        expect(mid_level_job.views_count).to eq(initial_views + 1)
+        expect(page).not_to have_content('Views:')
+      end
     end
 
-    specify 'I can view the jobs listing' do
-      visit '/jobs'
-      expect(page).to have_content 'Job Listings'
+    describe 'Sorting jobs' do
+      specify 'I can sort by job title in ascending order' do
+        visit '/jobs?q[s]=title+asc'
+
+        job_titles = page.all('td a').map(&:text)
+
+        expect(job_titles).to include('Mid Engineer')
+        expect(job_titles).to include('Senior Engineer')
+        expect(job_titles).to include('Researcher')
+
+        expect(job_titles.index('Mid Engineer')).to be < job_titles.index('Researcher')
+        expect(job_titles.index('Researcher')).to be < job_titles.index('Senior Engineer')
+      end
+
+      specify 'I can sort by job title in descending order' do
+        visit '/jobs?q[s]=title+desc'
+
+        job_titles = page.all('td a').map(&:text)
+
+        expect(job_titles).to include('Mid Engineer')
+        expect(job_titles).to include('Senior Engineer')
+        expect(job_titles).to include('Researcher')
+
+        expect(job_titles.index('Senior Engineer')).to be < job_titles.index('Researcher')
+        expect(job_titles.index('Researcher')).to be < job_titles.index('Mid Engineer')
+      end
     end
 
-    specify 'I cannot see create, edit, or destroy actions' do
-      visit '/jobs'
-      expect(page).to_not have_content 'New Job'
-      expect(page).to_not have_content 'Edit'
-      expect(page).to_not have_content 'Destroy'
-    end
+    describe 'Access restrictions' do
+      specify 'I can view the jobs listing' do
+        visit '/jobs'
+        expect(page).to have_content 'Job Listings'
+      end
 
-    specify 'I cannot access job creation form' do
-      visit '/jobs/new'
-      expect(page).to have_content 'You are not authorized to access this page.'
+      specify 'I cannot see create, edit, or destroy actions' do
+        visit '/jobs'
+        expect(page).to_not have_content 'New Job'
+        expect(page).to_not have_content 'Edit'
+        expect(page).to_not have_content 'Destroy'
+      end
+
+      specify 'I cannot access job creation form' do
+        visit '/jobs/new'
+        expect(page).to have_content 'You are not authorized to access this page.'
+      end
     end
   end
 
   context 'As a product owner' do
     let!(:product_owner) { create(:owner) }
+
+    let!(:mid_level_job) do
+      FactoryBot.create(:job, title: 'Mid Engineer', industry: industry, career: career,
+                              views_count: 10)
+    end
+
+    let!(:senior_job) do
+      FactoryBot.create(:job, title: 'Senior Engineer', industry: industry, career: career)
+    end
 
     before { login_as product_owner }
 
@@ -159,12 +215,86 @@ RSpec.context 'Interacting with the job page' do
         expect(page).to have_content 'Updated Backend Engineer'
       end
 
+      specify 'I can edit an existing job skills', js: true do
+        visit "/jobs/#{job.id}/edit"
+
+        click_on 'Remove'
+
+        click_on 'Update Job'
+
+        expect(page).to have_content 'Job was successfully updated.'
+        expect(page).to_not have_content sfia_skill.title.to_s
+      end
+
       specify 'I can destroy a job' do
         visit '/jobs'
         within "#job_#{job.id}" do
           click_on 'Delete'
         end
         expect(page).to_not have_content job.title
+      end
+    end
+
+    describe 'Viewing jobs' do
+      specify 'I can see the view count but their own views do not increment it' do
+        job = FactoryBot.create(:job, title: 'Owner Job', industry: industry, career: career)
+
+        visit "/jobs/#{job.id}"
+
+        original_views = job.views_count || 0
+
+        job.reload
+
+        expect(job.views_count).to eq(original_views)
+
+        expect(page).to have_content('Views:')
+        expect(page).to have_content(original_views.to_s)
+      end
+    end
+
+    describe 'Sorting jobs' do
+      specify 'I can sort by job title in ascending order' do
+        visit '/jobs?q[s]=title+asc'
+
+        job_titles = page.all('td a').map(&:text)
+
+        expect(job_titles).to include('Mid Engineer')
+        expect(job_titles).to include('Senior Engineer')
+
+        expect(job_titles.index('Mid Engineer')).to be < job_titles.index('Senior Engineer')
+      end
+
+      specify 'I can sort by job title in descending order' do
+        visit '/jobs?q[s]=title+desc'
+
+        job_titles = page.all('td a').map(&:text)
+
+        expect(job_titles).to include('Mid Engineer')
+        expect(job_titles).to include('Senior Engineer')
+
+        expect(job_titles.index('Senior Engineer')).to be < job_titles.index('Mid Engineer')
+      end
+
+      specify 'I can sort by views count in ascending order' do
+        visit '/jobs?q[s]=views_count+asc'
+
+        job_titles = page.all('td a').map(&:text)
+
+        expect(job_titles).to include('Mid Engineer')
+        expect(job_titles).to include('Senior Engineer')
+
+        expect(job_titles.index('Senior Engineer')).to be < job_titles.index('Mid Engineer')
+      end
+
+      specify 'I can sort by views count in descending order' do
+        visit '/jobs?q[s]=views_count+desc'
+
+        job_titles = page.all('td a').map(&:text)
+
+        expect(job_titles).to include('Mid Engineer')
+        expect(job_titles).to include('Senior Engineer')
+
+        expect(job_titles.index('Mid Engineer')).to be < job_titles.index('Senior Engineer')
       end
     end
   end

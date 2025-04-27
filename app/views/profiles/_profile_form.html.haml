@@ -19,6 +19,18 @@
                 label: 'Location', 
                 input_html: { class: 'form-control' }, 
                 wrapper_html: { class: 'mb-3' }
+      
+      = f.association :current_career,
+                collection: Career.all,
+                label: 'Current Career', 
+                input_html: { class: 'form-control' }, 
+                wrapper_html: { class: 'mb-3' }
+      
+      = f.association :career_goal,
+                collection: Career.all,
+                label: 'Career Goal', 
+                input_html: { class: 'form-control' }, 
+                wrapper_html: { class: 'mb-3' }
 
     .card-footer.text-end
       = f.submit 'Save Profile', class: 'btn btn-primary'

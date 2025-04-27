@@ -11,13 +11,16 @@
         = f.input :name, label: 'Name', wrapper_html: { class: 'm-0' }
       .col-md-3
         = f.input :industry_id, collection: Industry.all, label_method: :name, value_method: :id, prompt: "Select an Industry", label: 'Industry', wrapper_html: { class: 'm-0' }
-      .col-md-2
-        = f.input :salary, as: :integer, label: 'Salary', wrapper_html: { class: 'm-0' }
+      .col-12.col-md-3
+        = f.input :min_salary, as: :integer, label: 'Minimum Salary', wrapper_html: { class: 'm-0' }, input_html: { min: 0 }
+      .col-12.col-md-3
+        = f.input :max_salary, as: :integer, label: 'Maximum Salary', wrapper_html: { class: 'm-0' }, input_html: { min: 0 }
       .col-12.col-md-3
         .d-flex.gap-2
           = f.submit 'Search', class: 'btn btn-outline-primary'
           = link_to 'Reset', careers_path, class: 'btn btn-outline-secondary'
           = link_to 'Career matches', match_careers_path, class: 'btn btn-outline-info'
+          = link_to 'What if career matches', what_if_match_careers_path, class: 'btn btn-outline-info'
 
   .table-responsive
     %table.table{ 'aria-label': 'Career Listings' }

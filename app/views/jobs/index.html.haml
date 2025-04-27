@@ -30,17 +30,21 @@
 - if @jobs.any?
   %table.table.table-bordered.table-striped
     %thead
-      %tr
-        %th Title
-        %th Industry
-        %th Career Type
-        %th.text-end Actions
+    %tr
+      %th= sort_link(@q, :title, 'Title')
+      %th Industry
+      %th Career Type
+      - if can?(:manage, Job)
+        %th= sort_link(@q, :views_count, 'Views')
+      %th Actions
     %tbody
       - @jobs.each do |job|
         %tr{ id: "job_#{job.id}" }
           %td= link_to job.title, job_path(job)
           %td= job.industry.name
-          %td= job.career.career_type.title || 'N/A'
+          %td= job.career_type&.title || 'N/A'
+          - if can?(:manage, Job)
+            %td{ 'data-label': 'Views' }= job.views_count || 0
           %td.text-end{ 'data-label': 'Actions' }
             .btn-group.btn-group-sm
               = link_to 'Show', job_path(job), class: 'btn btn-outline-primary', title: "View details for #{job.title}", 'aria-label': "View details for #{job.title}"

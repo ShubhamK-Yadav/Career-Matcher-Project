@@ -94,7 +94,7 @@ RSpec.context 'Interacting with the career page' do
         click_on 'Search Careers'
       end
 
-      fill_in 'Salary', with: ((mid_level_career.salary_lower + mid_level_career.salary_upper) / 2)
+      fill_in 'Minimum Salary', with: ((mid_level_career.salary_lower + mid_level_career.salary_upper) / 2)
       click_on 'Search'
 
       expect(page).to_not have_content career.name.to_s
@@ -120,6 +120,21 @@ RSpec.context 'Interacting with the career page' do
       expect(page).to_not have_content devops_career.name.to_s
     end
 
+    specify 'I can filter careers by salary range' do
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Search Careers'
+      end
+
+      # Enter salary range
+      fill_in 'Minimum Salary', with: mid_level_career.salary_lower
+      fill_in 'Maximum Salary', with: mid_level_career.salary_lower
+
+      click_on 'Search'
+
+      expect(page).to have_content mid_level_career.name.to_s
+      expect(page).to_not have_content senior_career.name.to_s
+    end
     specify 'I can filter by Researcher industry' do
       visit '/'
       within '.navbar', text: 'Career' do
@@ -405,6 +420,8 @@ RSpec.context 'Interacting with the career page' do
       FactoryBot.create(:devops_software_engineer_adjacency, career_type: software_developer_type,
                                                              adjacent: department_manager_type)
     end
+    let!(:sfia_skill) { FactoryBot.create(:sfia_skill, title: 'Programming') }
+
     before do
       login_as product_owner
     end
@@ -448,7 +465,7 @@ RSpec.context 'Interacting with the career page' do
 
       expect(page).to have_content 'A test career'
       expect(page).to have_content 'A test career you can\'t get'
-      expect(page).to have_content '£8 - £1337'
+      expect(page).to have_content '£8 - £1,337'
     end
 
     specify 'I can create a new Career' do
@@ -472,7 +489,7 @@ RSpec.context 'Interacting with the career page' do
       expect(page).to have_content 'Career was successfully created.'
       expect(page).to have_content 'A test career'
       expect(page).to have_content 'A test career you can\'t get'
-      expect(page).to have_content '£8 - £1337'
+      expect(page).to have_content '£8 - £1,337'
     end
 
     specify 'I can create a new Career with sensible values' do
@@ -505,15 +522,19 @@ RSpec.context 'Interacting with the career page' do
 
       click_on 'Save'
 
+      
       expect(page).to have_content 'Career was successfully created.'
       expect(page).to have_content 'A test career'
       expect(page).to have_content 'A test career you can\'t get'
-      expect(page).to have_content '£8 - £1337'
+      expect(page).to have_content '£8 - £1,337'
     end
 
-    specify 'I can edit a Career' do
+    specify 'I can edit a Career', js: true do
       visit '/'
-      within '.navbar', text: 'Career' do
+      within '.navbar' do
+        expect(page).to have_content 'Career'
+        click_on 'Career'
+        expect(page).to have_content 'Search Careers'
         click_on 'Search Careers'
       end
 
@@ -527,12 +548,16 @@ RSpec.context 'Interacting with the career page' do
       fill_in 'Salary upper', with: '13370'
       fill_in 'Salary lower', with: '80'
 
+      buttons = all('button').map(&:text)
+
+
       click_on 'Save'
 
+      expect(page).to have_current_path(career_path(career))
       expect(page).to have_content 'Career was successfully updated.'
       expect(page).to have_content 'An edited test career'
       expect(page).to have_content 'An edited test career you can\'t get'
-      expect(page).to have_content '£80 - £13370'
+      expect(page).to have_content '£80 - £13,370'
     end
 
     specify 'I can add a Career Successor' do
@@ -571,10 +596,35 @@ RSpec.context 'Interacting with the career page' do
 
       click_on 'Edit'
 
-      click_on 'Remove'
+      click_on 'Remove Successor'
 
       expect(page).to have_content 'Career successor was successfully destroyed.'
       expect(page).to_not have_link mid_level_career.name.to_s
+    end
+
+    specify 'I can edit a Career Skills', js: true do
+      visit '/'
+
+      find('button.dropdown-toggle', text: 'Career').click
+
+      click_on 'Search Careers'
+
+      within "#career_#{career.id}" do
+        click_on 'Edit'
+      end
+
+      expect(page).to have_content sfia_skill.title.to_s
+      click_on 'Remove'
+      
+      # Wait for skill to be no longer visible
+      expect(page).to have_selector(".nested-skill", visible: false)
+      
+      # Some reason, clicking Save doesn't work in Tests, so we'll force a proper form submission
+      find('form').find('button[type="submit"]').click
+      
+      expect(page).to have_content('Career was successfully updated')
+      expect(page).to have_current_path(career_path(career))
+      expect(page).to_not have_content sfia_skill.title.to_s
     end
 
     specify 'I can destroy a Career ' do
