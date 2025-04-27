@@ -1,4 +1,4 @@
-%h3 Find a certificate that you related to your field:
+%h3 Find a certificate that relates to your field:
 .card
   = simple_form_for :search, url: search_certificates_path, method: :post do |f|
     .row.p-3
@@ -8,6 +8,8 @@
         .btn-group
           = f.submit 'Search', class: 'btn btn-outline-secondary'
           = link_to 'Reset', certificates_path, class: 'btn btn-outline-secondary'
+          - if can?(:manage, Certificate)
+            = link_to 'Create New', new_certificate_path, class: 'btn btn-link ms-auto'
 
   %table.table
     %thead

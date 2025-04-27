@@ -114,6 +114,5 @@ class JobsController < ApplicationController
 
   def job_skills_params
     params.require(:job).permit(job_sfia_skills_attributes: %i[id sfia_skill_id sfia_level _destroy])
->>>>>>> origin/user-skills
   end
 end

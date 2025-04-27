@@ -11,6 +11,6 @@
 #  updated_at  :datetime         not null
 #
 class PracticeProject < ApplicationRecord
-  has_many :practice_project_sfia_skills
+  has_many :practice_project_sfia_skills, dependent: :destroy
   has_many :sfia_skills, through: :practice_project_sfia_skills
 end

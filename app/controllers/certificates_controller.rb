@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 class CertificatesController < ApplicationController # rubocop:disable Style/Documentation
+  before_action :authenticate_user!, only: %i[new create edit]
   def index
     @certificates = Certificate.all
   end
@@ -21,5 +22,46 @@ class CertificatesController < ApplicationController # rubocop:disable Style/Doc
 
   def show
     @certificate = Certificate.find(params[:id])
+  end
+
+  def new
+    @certificate = Certificate.new
+  end
+
+  # GET /certificate/1/edit
+  def edit
+    @certificate = Certificate.find(params[:id])
+  end
+
+  # PATCH/PUT /certificate/1
+  def update
+    if @certificate.update(certificate_params)
+      redirect_to @certificate, notice: 'Certificate was successfully updated.', status: :see_other
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
+  # POST /certificate
+  def create
+    @certificate = Certificate.new(certificate_params)
+
+    if @certificate.save
+      redirect_to @certificate, notice: 'Certificate was successfully created.'
+    else
+      render :new, status: :unprocessable_entity
+    end
+  end
+
+  # DELETE /certificate/:id
+  def destroy
+    Certificate.find(params[:id]).destroy
+    redirect_to certificates_path, notice: 'Certificate was successfully destroyed.', status: :see_other
+  end
+
+  private
+
+  def certificate_params
+    params.require(:certificate).permit(:name, :category, :description, :external_link, :guide, :related_areas)
   end
 end

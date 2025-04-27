@@ -46,5 +46,8 @@ class Ability
     can %i[read update], :profile
     can [:manage], MockInterview
     can [:manage], MockReply
+    can [:manage], InterviewQuestion
+    can [:manage], Certificate
+    can [:manage], PracticeProject
   end
 end

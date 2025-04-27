@@ -105,11 +105,11 @@ Rails.application.routes.draw do
 
   resources :jobs
 
-  resources :certificates, only: [:index, :show] do
+  resources :certificates do
     post :search, on: :collection
   end
 
-  resources :practice_projects, only: [:index, :show] do
+  resources :practice_projects do
     post :search, on: :collection
   end
 end

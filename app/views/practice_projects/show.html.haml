@@ -1,3 +1,14 @@
-%h3= @project.name
+.row.justify-content-center
+  .col-sm-8.col-lg-6
+    .card
+      .card-header
+        %h4= @project.name
+      .card-body
+        %dl.row.mb-0
+          %dt.col-md-3 Description:
+          %dd.col-md-9= @project.description
 
-%p= @project.description
+      .card-footer.d-flex
+        - if can?(:manage, PracticeProject)
+          = link_to 'Edit', edit_practice_project_path(@project), class: 'btn btn-link' 
+          = link_to 'Destroy', practice_project_path(@project), class: 'btn btn-link', method: :delete

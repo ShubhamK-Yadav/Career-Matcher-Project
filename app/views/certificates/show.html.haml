@@ -1,7 +1,18 @@
-%h3= @certificate.name
+.row.justify-content-center
+  .col-sm-8.col-lg-6
+    .card
+      .card-header
+        %h4= @certificate.name
+      .card-body
+        %dl.row.mb-0
+          %dt.col-md-3 Description:
+          %dd.col-md-9= @certificate.description
+          %dt.col-md-3 
+          %dd.col-md-9= @certificate.guide
+          %dt.col-md-3 To know more:
+          %dd.col-md-9= @certificate.external_link
 
-%strong More information: 
-%href= @certificate.external_link
-
-%p= @certificate.description
-%p= @certificate.guide 
+      .card-footer.d-flex
+        - if can?(:manage, Certificate)
+          = link_to 'Edit', edit_certificate_path(@certificate), class: 'btn btn-link' 
+          = link_to 'Destroy', certificate_path(@certificate), class: 'btn btn-link', method: :delete

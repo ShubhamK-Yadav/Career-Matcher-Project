@@ -7,6 +7,8 @@
         .btn-group
           = f.submit 'Search', class: 'btn btn-outline-secondary'
           = link_to 'Reset', practice_projects_path, class: 'btn btn-outline-secondary'
+          - if can?(:manage, PracticeProject)
+            = link_to 'Create New', new_practice_project_path, class: 'btn btn-link ms-auto'
 
   %table.table
     %thead

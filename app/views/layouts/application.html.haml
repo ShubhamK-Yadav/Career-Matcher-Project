@@ -16,7 +16,7 @@
     = csp_meta_tag
 
     = stylesheet_pack_tag 'styles', media: 'all'
-    = javascript_pack_tag 'application'
+    = javascript_pack_tag 'application', 'data-turbo-track': 'reload'
 
   %body
     %header.navbar.navbar-expand-lg.bg-light.mb-3
@@ -127,7 +127,7 @@
                       %i.bi-person-circle
                       Profile
                   %li
-                    = link_to 'Log out', destroy_user_session_path, class: 'dropdown-item', method: :delete
+                    = link_to 'Log out', destroy_user_session_path, class: 'dropdown-item', method: :delete, data: { turbo: false }
               - else
                 = link_to 'Log in', new_user_session_path, class: 'nav-link'
 
