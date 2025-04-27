@@ -12,7 +12,7 @@
           %dt.col-md-3 Industries:
           %dd.col-md-9= @career.industry_names.join(", ")
           %dt.col-md-3 Salary:
-          %dd.col-md-9= "£" + @career.salary_lower.to_s + " - " + "£" + @career.salary_upper.to_s
+          %dd.col-md-9= @career.salary_combined
 
           - if @career.sfia_skills.any?
             %dt.col-md-3 Skills:

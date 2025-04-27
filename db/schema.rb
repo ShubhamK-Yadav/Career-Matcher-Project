@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_04_20_134006) do
+ActiveRecord::Schema[7.0].define(version: 2025_04_25_203027) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -62,7 +62,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_20_134006) do
     t.index ["optional"], name: "index_career_qualifications_on_optional"
   end
 
-  create_table "career_sfia_skills", id: false, force: :cascade do |t|
+  create_table "career_sfia_skills", force: :cascade do |t|
     t.bigint "career_id", null: false
     t.bigint "sfia_skill_id", null: false
     t.integer "sfia_level"
@@ -190,6 +190,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_20_134006) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "career_id", null: false
+    t.integer "views_count", default: 0, null: false
     t.index ["career_id"], name: "index_jobs_on_career_id"
     t.index ["career_type_id"], name: "index_jobs_on_career_type_id"
     t.index ["industry_id"], name: "index_jobs_on_industry_id"
@@ -320,6 +321,10 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_20_134006) do
     t.string "name"
     t.text "bio"
     t.string "location"
+    t.bigint "current_career_id"
+    t.bigint "career_goal_id"
+    t.index ["career_goal_id"], name: "index_users_on_career_goal_id"
+    t.index ["current_career_id"], name: "index_users_on_current_career_id"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
@@ -345,4 +350,6 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_20_134006) do
   add_foreign_key "practice_project_sfia_skills", "sfia_skills"
   add_foreign_key "user_sfia_skills", "sfia_skills"
   add_foreign_key "user_sfia_skills", "users"
+  add_foreign_key "users", "careers", column: "career_goal_id"
+  add_foreign_key "users", "careers", column: "current_career_id"
 end

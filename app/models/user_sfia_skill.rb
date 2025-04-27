@@ -27,4 +27,5 @@ class UserSfiaSkill < ApplicationRecord
   belongs_to :sfia_skill
 
   validates :user_id, uniqueness: { scope: :sfia_skill_id }
+  validates :sfia_skill_id, uniqueness: { scope: :user_id, message: 'has already been added' }
 end

@@ -18,17 +18,23 @@
 
             %p.mb-1.text-muted
               %strong Salary Range:
-              = "#{number_to_currency(match.career.salary_lower, unit: '£')} – #{number_to_currency(match.career.salary_upper, unit: '£')}"
+              = match.career.salary_combined
 
             - if match.matched_skills.any?
               %p.mb-1.text-success
                 %strong Matched Skills:
                 = match.matched_skills.map { |ms| "#{ms.sfia_skill.title} (Level #{ms.sfia_level})" }.to_sentence
 
+            - if match.underleveled_skills.any?
+              %p.mb-1.text-warning
+                %strong Skills Below Required Level:
+                = match.underleveled_skills.map { |us| "#{us.sfia_skill.title} (Level #{us.sfia_level})" }.to_sentence
+
             - if match.missing_skills.any?
               %p.mb-1.text-danger
                 %strong Missing Skills:
                 = match.missing_skills.map { |ms| "#{ms.sfia_skill.title} (Level #{ms.sfia_level})" }.to_sentence
+
 
             - if match.career.description.present?
               %p.mt-2= truncate(match.career.description, length: 160)

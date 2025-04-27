@@ -61,6 +61,13 @@
                 = link_to bookmarks_path, class: 'active nav-link' do
                   %i.bi-bookmark-fill
                     Bookmarks
+                = link_to career_skills_path, class: 'active nav-link' do
+                  %i.bi-bar-chart-steps
+                    Career Skills
+            .nav-item
+              = link_to jobs_path, class: 'active nav-link' do
+                %i.bi-briefcase.me-1
+                Jobs
             .nav-item
               = link_to interview_questions_path, class: 'active nav-link' do
                 %i.bi-search
@@ -102,12 +109,7 @@
               .nav-item
                 = link_to sfia_skills_path, class: 'active nav-link' do
                   %i.bi-award
-                  Skills
-            - if current_user && can?(:read, Job)
-              .nav-item
-                = link_to jobs_path, class: 'nav-link' do
-                  %i.bi-briefcase.me-1
-                  Jobs                
+                  Skills                
             - if can?(:manage, CareerType)
               .nav-item
                 = link_to career_types_path, class: 'active nav-link' do

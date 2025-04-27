@@ -2,14 +2,20 @@
 
 # Jobs Controller
 class JobsController < ApplicationController
+  include JobFilters
+  include JobsHelper
+
   before_action :set_job, only: %i[show edit update destroy]
   authorize_resource
 
   def index
-    @jobs = filtered_jobs.order(:title).paginate(page: params[:page], per_page: 15)
+    @q = filtered_jobs.ransack(params[:q])
+    @jobs = @q.result.page(params[:page]).per_page(15)
   end
 
-  def show; end
+  def show
+    increment_views_count unless viewing_own_job?(current_user, @job)
+  end
 
   def new
     @job = Job.new
@@ -22,6 +28,7 @@ class JobsController < ApplicationController
 
   def create
     @job = Job.new(job_params)
+    @job.career_type = @job.career&.career_type
 
     if @job.save
       redirect_to @job, notice: 'Job was successfully created.'
@@ -31,27 +38,20 @@ class JobsController < ApplicationController
     end
   end
 
-  def update
-    if @job.update(job_params)
-      redirect_to @job, notice: 'Job was successfully updated.', status: :see_other
-    else
-      load_associations
-      render :edit, status: :unprocessable_entity
-    end
-  end
-
   def edit_skills
-    @sfia_skills = SfiaSkill.order(:title)
-    @sfia_levels = (1..7).map { |level| ["Level #{level}", level] }
+    load_skills
     @job.job_sfia_skills.build if @job.job_sfia_skills.empty?
   end
 
-  def update_skills
-    if @job.update(job_skills_params)
-      redirect_to job_path, notice: 'Skills updated successfully!'
+  def update
+    deduplicate_skills
+    @job.assign_attributes(job_params)
+    @job.career_type = @job.career&.career_type
+
+    if @job.save
+      redirect_to @job, notice: 'Job was successfully updated.', status: :see_other
     else
-      @sfia_skills = SfiaSkill.order(:title)
-      @sfia_levels = (1..7).map { |level| ["Level #{level}", level] }
+      load_associations
       render :edit, status: :unprocessable_entity
     end
   end
@@ -69,37 +69,14 @@ class JobsController < ApplicationController
 
   def load_associations
     @industries = Industry.order(:name)
-    @career_types = CareerType.order(:title)
-    @sfia_skills = SfiaSkill.order(:title)
-    @sfia_levels = (1..7).map { |level| ["Level #{level}", level] }
-
+    @careers = Career.order(:name)
+    load_skills
     @job.job_sfia_skills.build if @job.job_sfia_skills.empty?
   end
 
-  def filtered_jobs
-    jobs = Job.includes(:industry, :career_type).all
-    jobs = filter_by_title(jobs)
-    jobs = filter_by_industry(jobs)
-    filter_by_career_type(jobs)
-  end
-
-  def filter_by_title(jobs)
-    return jobs unless params.dig(:search, :title).present?
-
-    title = Job.sanitize_sql_like(params[:search][:title])
-    jobs.where('jobs.title ILIKE ?', "%#{title}%")
-  end
-
-  def filter_by_industry(jobs)
-    return jobs unless params.dig(:search, :industry_id).present?
-
-    jobs.where(industry_id: params[:search][:industry_id])
-  end
-
-  def filter_by_career_type(jobs)
-    return jobs unless params.dig(:search, :career_type_id).present?
-
-    jobs.where(career_type_id: params[:search][:career_type_id])
+  def load_skills
+    @sfia_skills = SfiaSkill.order(:title)
+    @sfia_levels = (1..7).map { |level| ["Level #{level}", level] }
   end
 
   def job_params
@@ -107,12 +84,29 @@ class JobsController < ApplicationController
       :title,
       :description,
       :industry_id,
-      :career_type_id,
+      :career_id,
       job_sfia_skills_attributes: %i[id sfia_skill_id sfia_level _destroy]
     )
   end
 
   def job_skills_params
     params.require(:job).permit(job_sfia_skills_attributes: %i[id sfia_skill_id sfia_level _destroy])
+  end
+
+  # fail safe when the dynamic removal of selected skills from the dropdown does not work
+  def deduplicate_skills
+    return unless params[:job] && params[:job][:job_sfia_skills_attributes]
+
+    seen = Set.new
+    params[:job][:job_sfia_skills_attributes].reject! do |_, skill_attrs|
+      key = skill_attrs[:sfia_skill_id]
+      dup = seen.include?(key)
+      seen << key
+      dup
+    end
+  end
+
+  def increment_views_count
+    @job.increment!(:views_count)
   end
 end

@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # Careers Controller
-class CareersController < ApplicationController
+class CareersController < ApplicationController # rubocop:disable Metrics/ClassLength
   before_action :set_career, only: %i[show edit update destroy]
 
   authorize_resource
@@ -23,10 +23,18 @@ class CareersController < ApplicationController
       industry_id = params[:search][:industry_id].to_i
       @careers = @careers.matching_industry(industry_id)
     end
-    if params[:search][:salary].present?
-      @careers = @careers.where('? BETWEEN salary_lower AND salary_upper',
-                                params[:search][:salary].to_i)
+
+    min_salary = params[:search][:min_salary]
+    max_salary = params[:search][:max_salary]
+
+    if min_salary.present? && max_salary.present?
+      @careers = @careers.where('salary_lower <= ? AND salary_upper >= ?', max_salary.to_i, min_salary.to_i)
+    elsif min_salary.present?
+      @careers = @careers.where('salary_upper >= ? AND salary_lower <= ?', min_salary.to_i, min_salary.to_i)
+    elsif max_salary.present?
+      @careers = @careers.where('salary_lower <= ?', max_salary.to_i)
     end
+
     @careers = @careers.with_industries
     @careers = @careers.regroup_industries
     @q = @careers.ransack(params[:q])
@@ -36,19 +44,19 @@ class CareersController < ApplicationController
   end
 
   # GET /careers/1
-  def show; end
+  def show
+    @career = @career.decorate
+  end
 
   # GET /careers/new
   def new
     @career = Career.new
+    load_associations
   end
 
   # GET /careers/1/edit
   def edit
-    @career_promotion = CareerPromotion.new
-    @career_adjacent = CareerAdjacency.new
-    @successor_careers = Career.where.not(id: @career.id)
-    @adjacent_careers = Career.where.not(id: @career.id)
+    load_associations
   end
 
   # POST /careers
@@ -58,15 +66,19 @@ class CareersController < ApplicationController
     if @career.save
       redirect_to @career, notice: 'Career was successfully created.'
     else
+      load_associations
       render :new, status: :unprocessable_entity
     end
   end
 
   # PATCH/PUT /careers/1
   def update
-    if @career.update(career_params)
+    deduplicate_skills
+    @career.assign_attributes(career_params)
+    if @career.save
       redirect_to @career, notice: 'Career was successfully updated.', status: :see_other
     else
+      load_associations
       render :edit, status: :unprocessable_entity
     end
   end
@@ -82,6 +94,18 @@ class CareersController < ApplicationController
     @matches = matcher.ranked_matches(min_percent: 40)
   end
 
+  def what_if_match
+    @level_increase = 2
+    current_skills = current_user.user_sfia_skills
+    better_skills = current_skills.dup
+    better_skills.map do |skill|
+      skill.sfia_level = [skill.sfia_level + @level_increase, 7].min
+    end
+    better_skills = better_skills.index_by(&:sfia_skill_id)
+    matcher = CareerMatcher.new(current_user, better_skills)
+    @matches = matcher.at_least_one_matches
+  end
+
   private
 
   # Use callbacks to share common setup or constraints between actions.
@@ -89,8 +113,32 @@ class CareersController < ApplicationController
     @career = Career.with_industries.regroup_industries.find(params[:id])
   end
 
+  def load_associations
+    @career_promotion = CareerPromotion.new
+    @career_adjacent = CareerAdjacency.new
+    @successor_careers = Career.where.not(id: @career.id)
+    @adjacent_careers = Career.where.not(id: @career.id)
+    @sfia_skills = SfiaSkill.order(:title)
+    @sfia_levels = (1..7).map { |level| ["Level #{level}", level] }
+    @career.career_sfia_skills.build if @career.career_sfia_skills.empty?
+  end
+
   # Only allow a list of trusted parameters through.
   def career_params
-    params.require(:career).permit(:name, :description, :career_type_id, :level, :salary_upper, :salary_lower)
+    params.require(:career).permit(:name, :description, :career_type_id, :level, :salary_upper, :salary_lower,
+                                   career_sfia_skills_attributes: %i[id sfia_skill_id sfia_level _destroy])
+  end
+
+  # fail safe when the dynamic removal of selected skills from the dropdown does not work
+  def deduplicate_skills
+    return unless params[:career] && params[:career][:career_sfia_skills_attributes]
+
+    seen = Set.new
+    params[:career][:career_sfia_skills_attributes].reject! do |_, skill_attrs|
+      key = skill_attrs[:sfia_skill_id]
+      dup = seen.include?(key)
+      seen << key
+      dup
+    end
   end
 end

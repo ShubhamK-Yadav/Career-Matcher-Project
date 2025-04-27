@@ -4,6 +4,7 @@
 #
 # Table name: career_sfia_skills
 #
+#  id            :bigint           not null, primary key
 #  sfia_level    :integer
 #  career_id     :bigint           not null
 #  sfia_skill_id :bigint           not null
@@ -21,4 +22,5 @@ class CareerSfiaSkill < ApplicationRecord
 
   validates :sfia_level, numericality: { only_integer: true }, allow_nil: true
   validates :career_id, uniqueness: { scope: :sfia_skill_id, message: 'already has this SFIA skill' }
+  validates :sfia_skill_id, uniqueness: { scope: :career_id }
 end
