@@ -31,6 +31,7 @@ RSpec.context 'As any user' do
     visit '/'
 
     click_on 'Training'
+    click_on 'Interview Questions'
     click_on 'Start'
 
     expect(page).to_not have_content(interview_question1.answer)
@@ -45,6 +46,7 @@ RSpec.context 'As any user' do
     visit '/'
 
     click_on 'Training'
+    click_on 'Interview Questions'
     click_on 'Start'
     click_on 'Show Example Answer'
 

@@ -68,18 +68,26 @@
               = link_to jobs_path, class: 'active nav-link' do
                 %i.bi-briefcase.me-1
                 Jobs
-            .nav-item
-              = link_to interview_questions_path, class: 'active nav-link' do
-                %i.bi-search
+            .nav-item.dropdown
+              %button.btn.py-8.px-0.dropdown-toggle{"aria-expanded" => "false", "data-bs-toggle" => "dropdown"}
+                %i.bi-journal
                 Training
-            .nav-item
-              = link_to guides_path, class: 'active nav-link' do
-                %i.bi-search
-                Guides
-            .nav-item
-              = link_to mock_interviews_path, class: 'active nav-link' do
-                %i.bi-search
-                Mock Interviews
+              %ul.dropdown-menu
+                = link_to interview_questions_path, class: 'active nav-link' do
+                  %i.bi-journal-text
+                  Interview Questions
+                = link_to guides_path, class: 'active nav-link' do
+                  %i.bi-journal-text
+                  Guides
+                = link_to mock_interviews_path, class: 'active nav-link' do
+                  %i.bi-journal-text
+                  Mock Interviews
+                = link_to certificates_path, class: 'active nav-link' do
+                  %i.bi-journal-text
+                  Certificates
+                = link_to practice_projects_path, class: 'active nav-link' do
+                  %i.bi-journal-text
+                  Practice Projects
             .nav-item.dropdown
               %button.btn.py-8.px-0.dropdown-toggle{"aria-expanded" => "false", "data-bs-toggle" => "dropdown"}
                 %i.bi-journal
