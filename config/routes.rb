@@ -57,6 +57,7 @@ Rails.application.routes.draw do
     get :search, on: :collection
     get :match, on: :collection
     get :what_if_match, on: :collection
+    get :graph, on: :collection
     resources :career_promotions, only: [:create, :destroy]
     resources :career_adjacencies, only: [:create, :destroy]
     resource :bookmark, only: [:create, :destroy]

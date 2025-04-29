@@ -13,7 +13,7 @@ class Ability
     can :share, :feature
 
     if user.normal?
-      can %i[read search match what_if_match], Career
+      can %i[read search match what_if_match graph], Career
       can %i[read search], Industry
       can %i[read create destroy], Bookmark, user: user
       can %i[read], InterviewQuestion

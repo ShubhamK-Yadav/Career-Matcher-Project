@@ -106,6 +106,11 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
     @matches = matcher.at_least_one_matches
   end
 
+  def graph
+    careers = Career.all.includes(:successors, :adjacent_careers)
+    @graph_data = CareerGraphService.new(careers).generate_graph
+  end
+
   private
 
   # Use callbacks to share common setup or constraints between actions.
