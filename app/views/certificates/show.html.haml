@@ -1,0 +1,24 @@
+.row.justify-content-center
+  .col-sm-8.col-lg-6
+    .card
+      .card-header
+        %h4= @certificate.name
+      .card-body
+        %dl.row.mb-0
+          %dt.col-md-3 Description:
+          %dd.col-md-9= @certificate.description
+          %dt.col-md-3 Guide:
+          %dd.col-md-9= @certificate.guide
+          %dt.col-md-3  Related Areas:
+          %dd.col-md-9= @certificate.related_areas 
+          %dt.col-md-3  Category:
+          %dd.col-md-9= @certificate.category  
+          %dt.col-md-3 To know more:
+          %dd.col-md-9= @certificate.external_link
+
+      .card-footer.d-flex
+        - if can?(:manage, Certificate)
+          = link_to 'Edit', edit_certificate_path(@certificate), class: 'btn btn-link' 
+          = link_to 'Destroy', certificate_path(@certificate), class: 'btn btn-link', method: :delete
+
+          = link_to 'Back', certificates_path, class: 'btn btn-link ms-auto'
