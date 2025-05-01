@@ -78,12 +78,21 @@ class Career < ApplicationRecord
     Arel.sql("string_agg(industries.name, ', ' ORDER BY industries.name)")
   end
 
+  ransacker :lower_name do
+    Arel.sql('LOWER(careers.name)')
+  end
+
+  ransacker :job_count do
+    query = '(SELECT COUNT(jobs.id) FROM jobs WHERE jobs.career_id = careers.id)'
+    Arel.sql(query)
+  end
+
   def similar_level_adjacent_careers
     adjacent_careers.select { |career| career.level == level }
   end
 
   def self.ransackable_attributes(_auth_object = nil)
-    %w[created_at description id name career_type salary_lower salary_upper updated_at lower_name]
+    %w[created_at description id name career_type salary_lower salary_upper updated_at lower_name job_count]
   end
 
   scope :matching_industry, lambda { |industry_id|
@@ -128,7 +137,8 @@ class Career < ApplicationRecord
     successors.where('level > ?', level)
   end
 
-  ransacker :lower_name do
-    Arel.sql('LOWER(careers.name)')
+  def job_count
+    # Assuming you have a Job model that has a career_id column
+    Job.where(career_id: id).count
   end
 end

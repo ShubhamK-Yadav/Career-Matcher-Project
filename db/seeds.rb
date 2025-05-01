@@ -88,7 +88,6 @@ adjacent_careers.each do |career_title, adjacent_titles|
   end
 end
 
-
 industry_career_maps = {
   'Recruiter' => ['Healthcare', 'Finance & Banking', 'Government', 'Education', 'Technology', 'Research', 'Manufacturing', 'Retail', 'Hospitality', 'Media & Entertainment', 'Transportation', 'Energy & Utilities', 'Telecommunications', 'Real Estate', 'Nonprofit', 'Other'],
   'Software Engineer' => ['Healthcare', 'Finance & Banking', 'Government', 'Education', 'Technology', 'Manufacturing', 'Retail', 'Hospitality', 'Media & Entertainment', 'Transportation', 'Energy & Utilities', 'Telecommunications', 'Real Estate', 'Nonprofit', 'Other'],
@@ -114,7 +113,6 @@ industry_career_maps = {
 
 all_industries = industry_career_maps.values.flatten.uniq
 industry_maps = all_industries.map { |name| [name, Industry.create!(name: name)] }.to_h
-
 
 categories = {"Apprentice" => {level: 1, minimum_salary: 15000, maximum_salary: 25000, prelim: "Entry-level through an apprenticeship program, learning on the job and primarily focusing on training program moving up the ranks. "}, "Junior" => {level: 2, minimum_salary: 20000, maximum_salary: 30_000, prelim: "A junior role with some expected experience in the field, but is still supported by team and colleagues for on the job learning. "}, "Mid-Level" => {level: 3, minimum_salary: 30_000, maximum_salary: 40_000, prelim: "A mid-level role where one is expected to have enough knowledge to perform independently but is not making ma"}, "Senior" => {level: 4, minimum_salary: 40_000, maximum_salary: 60_000, prelim: "A senior role where an individuals expertise is trusted to make larger scale decisions and plans for the organisation. "}, "Lead" => {level: 5, minimum_salary: 50000, maximum_salary: 90000, prelim: "A lead role where one is managing a team of people who fit the following specification: "}, "Managing" => {level: 6, minimum_salary: 60000, maximum_salary: 100000, prelim: "This is a departmental role making decisions for potentially multiple teams and projects focusing on the following specialities of being: "}}
 
@@ -349,6 +347,9 @@ end
 
 sfia_skills = SfiaSkill.all
 
+job_counter = 0
+job_counts = [1, 1, 2, 3, 5]
+
 careers.each_with_index do |career, i|
   career_type_title = career.career_type.title
   valid_industries = industry_career_maps[career_type_title]
@@ -371,13 +372,19 @@ careers.each_with_index do |career, i|
     - #{selected_skills.map(&:title).join(', ')}
   TEXT
 
-  job = Job.create!(
-    title: title,
-    description: description,
-    career: career,
-    career_type: career.career_type,
-    industry: industry
-  )
+  current_job_count = job_counts[job_counter % job_counts.size]
+
+  for current_job in 0..current_job_count do 
+    job = Job.create!(
+      title: title + " #{current_job}",
+      description: description,
+      career: career,
+      career_type: career.career_type,
+      industry: industry
+    )
+  end
+
+  job_counter += 1
 
   selected_skills.each do |skill|
     level = CareerSfiaSkill.find_by(career: career, sfia_skill: skill)&.sfia_level
