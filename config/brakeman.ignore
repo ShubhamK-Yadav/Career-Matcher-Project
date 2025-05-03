@@ -1,13 +1,46 @@
 {
   "ignored_warnings": [
     {
+      "warning_type": "Cross-Site Scripting",
+      "warning_code": 4,
+      "fingerprint": "1878e39814ef99c58b518b9a723151d6d55b2fbd2f9e2e31da01c167c39749c4",
+      "check_name": "LinkToHref",
+      "message": "Potentially unsafe model attribute in `link_to` href",
+      "file": "app/views/sfia_skills/_sfia_skill.html.haml",
+      "line": 4,
+      "link": "https://brakemanscanner.org/docs/warning_types/link_to_href",
+      "code": "link_to(\"View\", (Unresolved Model).new.link, :target => \"_blank\")",
+      "render_path": [
+        {
+          "type": "template",
+          "name": "sfia_skills/index",
+          "line": 26,
+          "file": "app/views/sfia_skills/index.html.haml",
+          "rendered": {
+            "name": "sfia_skills/_sfia_skill",
+            "file": "app/views/sfia_skills/_sfia_skill.html.haml"
+          }
+        }
+      ],
+      "location": {
+        "type": "template",
+        "template": "sfia_skills/_sfia_skill"
+      },
+      "user_input": "(Unresolved Model).new.link",
+      "confidence": "Weak",
+      "cwe_id": [
+        79
+      ],
+      "note": "Safe to ignore"
+    },
+    {
       "warning_type": "Mass Assignment",
       "warning_code": 105,
       "fingerprint": "3983ab100b32af481f4ea42e00560b35e33221c3cf7950aaee60242acf54ee34",
       "check_name": "PermitAttributes",
       "message": "Potentially dangerous key allowed for mass assignment",
       "file": "app/controllers/users_controller.rb",
-      "line": 71,
+      "line": 80,
       "link": "https://brakemanscanner.org/docs/warning_types/mass_assignment/",
       "code": "params.require(:user).permit(:email, :password, :password_confirmation, :role)",
       "render_path": null,
@@ -64,7 +97,7 @@
       "check_name": "EOLRails",
       "message": "Support for Rails 7.0.8.7 ended on 2025-04-01",
       "file": "Gemfile.lock",
-      "line": 271,
+      "line": 274,
       "link": "https://brakemanscanner.org/docs/warning_types/unmaintained_dependency/",
       "code": null,
       "render_path": null,
