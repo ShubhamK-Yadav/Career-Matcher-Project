@@ -19,6 +19,7 @@ class CareerMatcher
                     .order('matched_skills_count DESC')
 
     matches.map do |career|
+      career = Career.includes(:career_sfia_skills).find(career.id)
       calculate_match(career)
     end
   end
@@ -32,6 +33,7 @@ class CareerMatcher
                     .order('matched_skills_count DESC')
 
     matches.map do |career|
+      career = Career.includes(:career_sfia_skills).find(career.id)
       calculate_match(career)
     end
   end
