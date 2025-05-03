@@ -27,13 +27,16 @@ class CareerMatcher
   def calculate_match(career)
     return nil if career.nil? || career.career_sfia_skills.empty?
 
-    required_skills = career.career_sfia_skills
+    # career = Career.includes(:sfia_skills).find(career.id)
 
-    matched, missing, underleveled = categorize_skills(required_skills)
+    required_skills = CareerSfiaSkill.includes(:sfia_skill)
+                                     .where(career_id: career.id)
+
+    matched, missing, under_levelled = categorize_skills(required_skills)
     match_percent = calculate_percentage(matched.size, required_skills.size)
     at_least_one = matched.any?
 
-    MatchResult.new(career.decorate, match_percent, missing, matched, underleveled, at_least_one)
+    MatchResult.new(career.decorate, match_percent, missing, matched, under_levelled, at_least_one)
   end
 
   def categorize_skills(required_skills)
@@ -42,7 +45,7 @@ class CareerMatcher
     end
   end
 
-  def categorize_skill(req, (matched, missing, underleveled))
+  def categorize_skill(req, (matched, missing, under_levelled))
     user_skill = @user_skills[req.sfia_skill_id]
 
     if user_skill.nil?
@@ -50,7 +53,7 @@ class CareerMatcher
     elsif user_skill.sfia_level >= req.sfia_level
       matched << req
     else
-      underleveled << req
+      under_levelled << req
     end
   end
 

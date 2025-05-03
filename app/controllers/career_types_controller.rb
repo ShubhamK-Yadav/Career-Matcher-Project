@@ -6,7 +6,7 @@ class CareerTypesController < ApplicationController
   authorize_resource
 
   def index
-    @career_types = CareerType.includes(:industries).page(params[:page]).per_page(10).decorate
+    @career_types = CareerType.includes(:industries).page(params[:page]).per_page(10)
   end
 
   def show; end
