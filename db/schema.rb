@@ -87,6 +87,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_25_203027) do
     t.datetime "updated_at", null: false
     t.integer "level"
     t.bigint "career_type_id", null: false
+    t.integer "job_count"
     t.index ["career_type_id"], name: "index_careers_on_career_type_id"
     t.index ["level"], name: "index_careers_on_level"
   end
