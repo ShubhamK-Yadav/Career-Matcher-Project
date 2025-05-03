@@ -11,23 +11,33 @@ class CareerMatcher
   end
 
   def ranked_matches(min_percent: 0)
-    careers = Career.includes(:career_sfia_skills, :sfia_skills)
-    matches = careers.map { |career| calculate_match(career) }.compact
-    matches.select { |match| match.match_percent >= min_percent }
-           .sort_by { |match| -match.match_percent }
+    matches = Career.joins(:career_sfia_skills)
+                    .select('careers.*, COUNT(career_sfia_skills.id) AS total_skills, SUM(CASE WHEN user_sfia_skills.sfia_level >= career_sfia_skills.sfia_level THEN 1 ELSE 0 END) AS matched_skills_count')
+                    .joins("LEFT JOIN user_sfia_skills ON user_sfia_skills.sfia_skill_id = career_sfia_skills.sfia_skill_id AND user_sfia_skills.user_id = #{@user.id}")
+                    .group('careers.id')
+                    .having('SUM(CASE WHEN user_sfia_skills.sfia_level >= career_sfia_skills.sfia_level THEN 1 ELSE 0 END) / COUNT(career_sfia_skills.id)::float * 100 >= ?', min_percent)
+                    .order('matched_skills_count DESC')
+
+    matches.map do |career|
+      calculate_match(career)
+    end
   end
 
   def at_least_one_matches
-    careers = Career.includes(:career_sfia_skills, :sfia_skills)
-    matches = careers.map { |career| calculate_match(career) }.compact
-    filtered = matches.select(&:at_least_one)
-    filtered.sort_by { |match| -match.match_percent }
+    matches = Career.joins(:career_sfia_skills)
+                    .select('careers.*, COUNT(career_sfia_skills.id) AS total_skills, SUM(CASE WHEN user_sfia_skills.sfia_level >= career_sfia_skills.sfia_level THEN 1 ELSE 0 END) AS matched_skills_count')
+                    .joins("LEFT JOIN user_sfia_skills ON user_sfia_skills.sfia_skill_id = career_sfia_skills.sfia_skill_id AND user_sfia_skills.user_id = #{@user.id}")
+                    .group('careers.id')
+                    .having('SUM(CASE WHEN (user_sfia_skills.sfia_level + 2) >= career_sfia_skills.sfia_level THEN 1 ELSE 0 END) > 0')
+                    .order('matched_skills_count DESC')
+
+    matches.map do |career|
+      calculate_match(career)
+    end
   end
 
   def calculate_match(career)
     return nil if career.nil? || career.career_sfia_skills.empty?
-
-    # career = Career.includes(:sfia_skills).find(career.id)
 
     required_skills = CareerSfiaSkill.includes(:sfia_skill)
                                      .where(career_id: career.id)
