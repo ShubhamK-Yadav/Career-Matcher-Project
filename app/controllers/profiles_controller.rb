@@ -47,7 +47,7 @@ class ProfilesController < ApplicationController
   private
 
   def set_user
-    @user = current_user
+    @user = User.includes(user_sfia_skills: :sfia_skill).find(current_user.id)
   end
 
   def load_skills
