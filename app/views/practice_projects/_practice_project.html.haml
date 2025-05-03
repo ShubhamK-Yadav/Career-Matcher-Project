@@ -1,0 +1,7 @@
+%tr[practice_project] 
+  %td= link_to practice_project.name, practice_project_path(practice_project), class: 'btn btn-outline-secondary btn-sm'
+  %td
+    - if practice_project.sfia_skills.any?
+      = practice_project.sfia_skills.map{ |skill| "#{skill.title} (#{skill.acronym})"}.join(', ')
+    - else
+      No skills

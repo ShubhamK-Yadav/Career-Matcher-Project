@@ -4,6 +4,7 @@ class PracticeProjectsController < ApplicationController # rubocop:disable Style
   before_action :authenticate_user!, only: %i[new create edit]
   def index
     @projects = PracticeProject.includes(:sfia_skills).all
+    @projects = @projects.page(params[:page]).per_page(10)
   end
 
   def search # rubocop:disable Metrics/AbcSize,Metrics/MethodLength
@@ -21,6 +22,7 @@ class PracticeProjectsController < ApplicationController # rubocop:disable Style
       @by_skill = PracticeProject.joins(:sfia_skills).where(sfia_skills: { id: @skills.pluck(:id) }).distinct
     end
     @projects = @by_name.or(@by_skill)
+    @projects = @projects.page(params[:page]).per_page(10)
 
     render :index
   end

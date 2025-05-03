@@ -18,9 +18,5 @@
         %th Related Areas
         %th Category
     %tbody
-      - @certificates.each do |c|
-        %tr 
-          %td= link_to c.name, certificate_path(c.id), class: 'btn btn-outline-secondary btn-sm'
-          %td= c.related_areas 
-          %td= c.category 
-
+      = render partial: 'certificate', collection: @certificates
+  = will_paginate @certificates

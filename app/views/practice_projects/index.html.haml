@@ -16,14 +16,5 @@
         %th Name
         %th Related Skills
     %tbody
-      - @projects.each do |p|
-        %tr 
-          %td= link_to p.name, practice_project_path(p), class: 'btn btn-outline-secondary btn-sm'
-          %td
-            - if p.sfia_skills.any?
-              = p.sfia_skills.map{ |skill| "#{skill.title} (#{skill.acronym})"}.join(', ')
-            - else
-              No skills
-
-            
-
+      = render partial: 'practice_project', collection: @projects
+  = will_paginate @projects

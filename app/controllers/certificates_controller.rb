@@ -5,6 +5,7 @@ class CertificatesController < ApplicationController # rubocop:disable Style/Doc
   before_action :set_certificate, only: %i[show edit update destroy]
   def index
     @certificates = Certificate.all
+    @certificates = @certificates.page(params[:page]).per_page(10)
   end
 
   def search # rubocop:disable Metrics/AbcSize,Metrics/MethodLength
@@ -18,6 +19,7 @@ class CertificatesController < ApplicationController # rubocop:disable Style/Doc
                                          "%#{Certificate.sanitize_sql_like(params[:search][:search_field])}%")
     end
     @certificates = @by_name.or(@by_area).or(@by_category)
+    @certificates = @certificates.page(params[:page]).per_page(10)
     render :index
   end
 
