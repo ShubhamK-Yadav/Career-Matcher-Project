@@ -1,0 +1,11 @@
+%tr[sfia_skill]
+  %td= sfia_skill.title
+  %td= sfia_skill.acronym
+  %td= link_to 'View', sfia_skill.link, target: '_blank'
+  %td
+    = link_to 'Show', sfia_skill_path(sfia_skill), class: 'btn btn-outline-secondary btn-sm'
+    = link_to 'Edit', edit_sfia_skill_path(sfia_skill), class: 'btn btn-outline-secondary ms-1 btn-sm'
+    = link_to 'Destroy', sfia_skill_path(sfia_skill),
+              method: :delete,
+              data: { confirm: 'Are you sure?' },
+              class: 'btn btn-outline-danger ms-1 btn-sm'

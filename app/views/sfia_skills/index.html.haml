@@ -23,18 +23,7 @@
       %th Link
       %th Actions
   %tbody
-    - @sfia_skills.each do |skill|
-      %tr
-        %td= skill.title
-        %td= skill.acronym
-        %td= link_to 'View', skill.link, target: '_blank'
-        %td
-          = link_to 'Show', sfia_skill_path(skill), class: 'btn btn-outline-secondary btn-sm'
-          = link_to 'Edit', edit_sfia_skill_path(skill), class: 'btn btn-outline-secondary ms-1 btn-sm'
-          = link_to 'Destroy', sfia_skill_path(skill),
-                    method: :delete,
-                    data: { confirm: 'Are you sure?' },
-                    class: 'btn btn-outline-danger ms-1 btn-sm'
+    = render partial: 'sfia_skill', collection: @sfia_skills
 
 .text-center.mt-4
-  = will_paginate @sfia_skills, renderer: BootstrapPagination::Rails
+  = will_paginate @sfia_skills
