@@ -2,12 +2,13 @@
 %p.lead= @mock_interview.question
 
 %h3.mb-3 Replies:
-- if @mock_interview.mock_replies.any?
+- if @mock_replies.any?
   %ul.list-group
-    - @mock_interview.mock_replies.each do |reply|
+    - @mock_replies.each do |reply|
       %li.list-group-item
         %strong= reply.user.email
         = ": #{reply.content}"
+  = will_paginate @mock_replies
 - else
   %p.text-muted No replies yet.
 

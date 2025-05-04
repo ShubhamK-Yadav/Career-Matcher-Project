@@ -7,10 +7,12 @@ class MockInterviewsController < ApplicationController
   authorize_resource
 
   def index
-    @mock_interviews = MockInterview.accessible_by(current_ability)
+    @mock_interviews = MockInterview.accessible_by(current_ability).page(params[:page]).per_page(10)
   end
 
-  def show; end
+  def show
+    @mock_replies = @mock_interview.mock_replies.page(params[:page]).per_page(10)
+  end
 
   def create
     default_question = 'What is recent problem you had and how did you fix it?'

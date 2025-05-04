@@ -7,5 +7,6 @@
       %li.list-group-item
         = link_to interview.question, mock_interview_path(interview)
         %span.badge.bg-primary.rounded-pill Replies: #{interview.mock_replies.count}
+  = will_paginate @mock_interviews
 - else
   %p.text-muted No mock interviews yet.
