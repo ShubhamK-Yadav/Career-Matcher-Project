@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # Career Matcher Service to allow users to match with careers
-class CareerMatcher
+class CareerMatcherService
   MatchResult = Struct.new(:career, :match_percent, :missing_skills, :matched_skills, :underleveled_skills,
                            :at_least_one)
 
