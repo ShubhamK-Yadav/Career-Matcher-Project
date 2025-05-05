@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_04_25_203027) do
+ActiveRecord::Schema[7.0].define(version: 2025_05_05_211944) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -78,6 +78,13 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_25_203027) do
     t.index ["title"], name: "index_career_types_on_title", unique: true
   end
 
+  create_table "career_types_tool_and_techniques", id: false, force: :cascade do |t|
+    t.bigint "career_type_id", null: false
+    t.bigint "tool_and_technique_id", null: false
+    t.index ["career_type_id", "tool_and_technique_id"], name: "index_career_type_tool"
+    t.index ["tool_and_technique_id", "career_type_id"], name: "index_tool_career_type"
+  end
+
   create_table "careers", force: :cascade do |t|
     t.string "name"
     t.text "description"
@@ -87,6 +94,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_25_203027) do
     t.datetime "updated_at", null: false
     t.integer "level"
     t.bigint "career_type_id", null: false
+    t.integer "job_count"
     t.index ["career_type_id"], name: "index_careers_on_career_type_id"
     t.index ["level"], name: "index_careers_on_level"
   end
@@ -288,6 +296,15 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_25_203027) do
     t.string "link"
     t.index ["acronym"], name: "index_sfia_skills_on_acronym"
     t.index ["title"], name: "index_sfia_skills_on_title"
+  end
+
+  create_table "tool_and_techniques", force: :cascade do |t|
+    t.string "name"
+    t.text "description"
+    t.string "url"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "user_sfia_skills", force: :cascade do |t|

@@ -624,4 +624,22 @@ PracticeProjectSfiaSkill.create!([
   {practice_project_id: pp3.id, sfia_skill: SfiaSkill.where(acronym: "RLMT").first},
 ])
 
+software_engineer = CareerType.find_by(title: "Software Engineer")
+software_engineer_tools = [ { name: "Probability and Statistics", category: "Mathematics" },
+  { name: "Version Control (Git)", category: "Tools" }]
+
+software_engineer_tools.each do |tool_data|
+  tool = ToolAndTechnique.create(tool_data)
+  software_engineer.tool_and_techniques << tool
+end
+
+data_scientist = CareerType.find_by(title: "Data Scientist")
+data_scientist_tools = [ { name: "Distribution", category: "Statistical Methods" },
+  { name: "Regression analysis", category: "Statistical Methods" }]
+  
+data_scientist_tools.each do |tool_data|
+  tool = ToolAndTechnique.create(tool_data)
+  data_scientist.tool_and_techniques << tool
+end
+
 puts "DB Seeded!"

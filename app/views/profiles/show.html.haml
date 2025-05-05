@@ -24,6 +24,13 @@
           %dt.col-md-4.text-muted Career Goal:
           %dd.col-md-8= @user.career_goal&.name || "No career goal set"
 
+          %dt.col-md-4.text-muted Career Type:
+          %dd.col-md-8= @user.current_career&.career_type&.title
+
+          -# %dd.col-md-8 
+          -# - @user.current_career.career_type.tool_and_techniques.each do |tool|
+          -#   %li= tool.name
+
         - if @user.user_sfia_skills.any?
           %h5.mt-4.text-primary SFIA Skills
           %ul.list-group.mb-4
@@ -33,6 +40,7 @@
                 %span.badge.bg-secondary.ms-auto Level #{skill.sfia_level}
         - else
           %p.text-muted.mt-3 No SFIA skills added yet.
+
 
       .card-footer.bg-light.text-end
         = link_to (current_user.user_sfia_skills.any? ? "Edit Skills" : "Add Skills"),
