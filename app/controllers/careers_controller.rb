@@ -94,7 +94,7 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
     @matches = matcher.ranked_matches(min_percent: 40)
   end
 
-  def what_if_match
+  def potential_career_match
     @level_increase = 2
     current_skills = current_user.user_sfia_skills
     better_skills = current_skills.dup
