@@ -80,3 +80,8 @@ export function setupAddSkillButton(containerId = "skills-container", buttonId =
 
   updateSkillDropdowns(); // Initial run
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+  setupAddSkillButton();
+  console.log("setupAddSkillButton() loaded and ready!");
+});
