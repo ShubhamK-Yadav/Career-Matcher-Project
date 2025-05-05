@@ -101,6 +101,13 @@ ActiveRecord::Schema[7.0].define(version: 2025_05_12_163639) do
     t.index ["title"], name: "index_career_types_on_title", unique: true
   end
 
+  create_table "career_types_tool_and_techniques", id: false, force: :cascade do |t|
+    t.bigint "career_type_id", null: false
+    t.bigint "tool_and_technique_id", null: false
+    t.index ["career_type_id", "tool_and_technique_id"], name: "index_career_type_tool"
+    t.index ["tool_and_technique_id", "career_type_id"], name: "index_tool_career_type"
+  end
+
   create_table "careers", force: :cascade do |t|
     t.string "name"
     t.text "description"
@@ -337,6 +344,14 @@ ActiveRecord::Schema[7.0].define(version: 2025_05_12_163639) do
     t.index ["qualification_id"], name: "index_user_qualifications_on_qualification_id"
     t.index ["user_id", "qualification_id"], name: "index_user_qualifications_on_user_id_and_qualification_id", unique: true
     t.index ["user_id"], name: "index_user_qualifications_on_user_id"
+  end
+  create_table "tool_and_techniques", force: :cascade do |t|
+    t.string "name"
+    t.text "description"
+    t.string "url"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "user_sfia_skills", force: :cascade do |t|

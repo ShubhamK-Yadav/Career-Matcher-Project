@@ -1593,6 +1593,25 @@ subject_career_mapping.each do |subject, career_mappings|
   end
 end
 
+
+software_engineer = CareerType.find_by(title: "Software Engineer")
+software_engineer_tools = [ { name: "Probability and Statistics", category: "Mathematics" },
+  { name: "Version Control (Git)", category: "Tools" }]
+
+software_engineer_tools.each do |tool_data|
+  tool = ToolAndTechnique.create(tool_data)
+  software_engineer.tool_and_techniques << tool
+end
+
+data_scientist = CareerType.find_by(title: "Data Scientist")
+data_scientist_tools = [ { name: "Distribution", category: "Statistical Methods" },
+  { name: "Regression analysis", category: "Statistical Methods" }]
+  
+data_scientist_tools.each do |tool_data|
+  tool = ToolAndTechnique.create(tool_data)
+  data_scientist.tool_and_techniques << tool
+end
+
 CareerHopDistanceService.new.recalculate_all
 
 puts "DB Seeded!"
