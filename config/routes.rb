@@ -14,7 +14,7 @@ Rails.application.routes.draw do
   get 'interests/new'
   get 'interests/create'
   resources :plans
-  devise_for :users, controllers: { registrations: 'users/registrations' }
+  devise_for :users, controllers: { registrations: 'registrations' }
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   root 'landing_page#home'
