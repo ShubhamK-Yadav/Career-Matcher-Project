@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+# Registration Controller
 class RegistrationsController < Devise::RegistrationsController
   # before_action :configure_sign_up_params, only: [:create]
   # before_action :configure_account_update_params, only: [:update]
@@ -51,9 +52,10 @@ class RegistrationsController < Devise::RegistrationsController
   # end
 
   # The path used after sign up.
-  def after_sign_up_path_for(resource)
-    Rails.logger.info "[DEBUG] RegistrationsController#after_sign_up_path_for called"
-    flash[:notice] = 'Welcome! Please take a moment to complete your profile so we can tailor your experience and recommendations.'
+  def after_sign_up_path_for(_resource)
+    Rails.logger.info '[DEBUG] RegistrationsController#after_sign_up_path_for called'
+    flash[:notice] =
+      'Welcome! Please take a moment to complete your profile so we can tailor your experience.'
     edit_profile_path
   end
 
