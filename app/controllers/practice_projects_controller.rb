@@ -2,6 +2,8 @@
 
 class PracticeProjectsController < ApplicationController # rubocop:disable Style/Documentation
   before_action :authenticate_user!, only: %i[new create edit]
+  authorize_resource
+
   def index
     @projects = PracticeProject.includes(:sfia_skills).all
   end
@@ -9,18 +11,16 @@ class PracticeProjectsController < ApplicationController # rubocop:disable Style
   def search # rubocop:disable Metrics/AbcSize,Metrics/MethodLength
     @projects = PracticeProject.includes(:sfia_skills).all
     @skills = SfiaSkill.all
+    @practice_project_skills = PracticeProject.joins(:sfia_skills)
     if params[:search][:search_field].present?
-      @by_name = @projects.where('name ILIKE ?',
-                                 "%#{PracticeProject.sanitize_sql_like(params[:search][:search_field])}%")
-      @skills_by_name = @skills.where('name ILIKE ?',
-                                      "%#{PracticeProjectSfiaSkill.sanitize_sql_like(params[:search][:search_field])}%")
-      @skills_by_acronym = @skills.where('acronym ILIKE ?',
-                                         "%#{PracticeProjectSfiaSkill.sanitize_sql_like
-                                             params[:search][:search_field]}%")
-      @skills = @skills_by_name.or(@skills_by_acronym)
-      @by_skill = PracticeProject.joins(:sfia_skills).where(sfia_skills: { id: @skills.pluck(:id) }).distinct
+      @by_name = @practice_project_skills.where('practice_projects.name ILIKE ?',
+                                                "%#{PracticeProject.sanitize_sql_like(params[:search][:search_field])}%")
+      @skills_by_name = @practice_project_skills.where('sfia_skills.title ILIKE ?',
+                                                       "%#{PracticeProjectSfiaSkill.sanitize_sql_like(params[:search][:search_field])}%") # rubocop:disable Layout/LineLength
+      @skills_by_acronym = @practice_project_skills.where('sfia_skills.acronym ILIKE ?',
+                                                          "%#{PracticeProjectSfiaSkill.sanitize_sql_like(params[:search][:search_field])}%") # rubocop:disable Layout/LineLength
     end
-    @projects = @by_name.or(@by_skill)
+    @projects = @by_name.or(@skills_by_name).or(@skills_by_acronym).distinct
 
     render :index
   end
