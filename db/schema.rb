@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_05_07_093346) do
+ActiveRecord::Schema[7.0].define(version: 2025_05_07_124332) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -297,6 +297,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_05_07_093346) do
     t.string "acronym"
     t.text "description"
     t.string "link"
+    t.integer "time_estimation_in_weeks"
     t.index ["acronym"], name: "index_sfia_skills_on_acronym"
     t.index ["title"], name: "index_sfia_skills_on_title"
   end

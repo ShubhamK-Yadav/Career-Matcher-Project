@@ -21,6 +21,11 @@
         - if @current_career_match.missing_skills.any?
           - @current_career_match.missing_skills.each do |ms|
             %span.badge.bg-danger.me-1= "#{ms.sfia_skill.title} (L#{ms.sfia_level})"
+          
+          - total_time = SfiaSkill.total_time_estimation_in_weeks(@current_career_match.missing_skills.map(&:sfia_skill))
+          %p.text-info.mt-3
+            %strong Total Time Estimation to Improve Skills:
+            %span.badge.bg-info.me-1= total_time
         - else
           %span.text-muted None — you're fully qualified!
     - else
@@ -47,6 +52,10 @@
         - if @career_goal_match.missing_skills.any?
           - @career_goal_match.missing_skills.each do |ms|
             %span.badge.bg-danger.me-1= "#{ms.sfia_skill.title} (L#{ms.sfia_level})"
+          - total_time = SfiaSkill.total_time_estimation_in_weeks(@current_career_match.missing_skills.map(&:sfia_skill))
+          %p.text-info.mt-3
+            %strong Total Time Estimation to Improve Skills:
+            %span.badge.bg-info.me-1= total_time
         - else
           %span.text-muted None — you're fully qualified!
     - else
