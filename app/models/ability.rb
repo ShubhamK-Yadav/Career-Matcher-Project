@@ -22,7 +22,8 @@ class Ability
       can %i[read update], :profile
       can [:read], Job
       can [:career_skills], User
-      can [:read], ToolAndTechnique
+      # puts "DEBUG: current_career_id=#{user.current_career&.career_type_id}"
+      can [:read], ToolAndTechnique, career_types: { id: user.current_career&.career_type_id }
     end
 
     if user.reporter?

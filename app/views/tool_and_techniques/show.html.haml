@@ -6,5 +6,11 @@
       .card-body
         %dl.row.mb-0
           %dt.col-md-3 Name:
-          %dd.col-md-9= @tool&.name
+          %dd.col-md-9= @tool.name
+          %dt.col-md-3 Description:
+          %dd.col-md-9= @tool.description
+          %dt.col-md-3 Category:
+          %dd.col-md-9= @tool.category
+          %dt.col-md-3 Url:
+          %dd.col-md-9= @tool.url
       .card-footer.d-flex
