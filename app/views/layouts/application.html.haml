@@ -128,6 +128,11 @@
                 = link_to users_path, class: 'active nav-link' do
                   %i.bi-person-fill
                   Users
+            - if can?(:manage, ToolAndTechnique)
+              .nav-item
+                = link_to tool_and_techniques_path, class: 'active nav-link' do
+                  %i.bi-tools
+                  Tools
             .nav-item.dropdown
               - if user_signed_in?
                 = link_to current_user.email, '#', class: 'nav-link dropdown-toggle', role: 'button', data: { bs_toggle: 'dropdown' }, aria: { expanded: 'false' }
@@ -140,7 +145,7 @@
                     = link_to 'Log out', destroy_user_session_path, class: 'dropdown-item', method: :delete, data: { turbo: false }
               - else
                 = link_to 'Log in', new_user_session_path, class: 'nav-link'
-
+            
     - if flash.present?
       .container-fluid.flash-messages
         - flash.each do |message_type, message|

@@ -27,7 +27,8 @@
           %dt.col-md-4.text-muted Career Type:
           %dd.col-md-8= @user.current_career&.career_type&.title
 
-          -# %dd.col-md-8 
+          %dd.col-md-8= link_to 'View tools', tool_and_techniques_view_path
+          
           -# - @user.current_career.career_type.tool_and_techniques.each do |tool|
           -#   %li= tool.name
 

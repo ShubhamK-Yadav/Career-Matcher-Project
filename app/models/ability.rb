@@ -22,6 +22,7 @@ class Ability
       can %i[read update], :profile
       can [:read], Job
       can [:career_skills], User
+      can [:read], ToolAndTechnique
     end
 
     if user.reporter?
@@ -52,5 +53,6 @@ class Ability
     can [:manage], InterviewQuestion
     can [:manage], Certificate
     can [:manage], PracticeProject
+    can [:manage], ToolAndTechnique
   end
 end

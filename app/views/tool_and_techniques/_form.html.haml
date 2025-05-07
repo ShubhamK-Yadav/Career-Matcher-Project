@@ -1,0 +1,19 @@
+-# frozen_string_literal: true
+= simple_form_for(@tool) do |f|
+  .card-body
+    = f.input :name, wrapper_html: { class: 'mb-3' }
+    = f.input :description, wrapper_html: { class: 'mb-3' }
+    = f.input :url, wrapper_html: { class: 'mb-3' }
+    = f.input :category, as: :select, 
+        collection: ['Tool', 'Technique'], wrapper_html: { class: 'mb-3' }
+    = f.association :career_types, 
+        as: :select, 
+        collection: CareerType.all, 
+        label_method: :title, 
+        value_method: :id,
+        wrapper_html: { class: 'mb-3' }
+
+  .card-footer.d-flex
+    %button.btn.btn-primary{ type: 'submit' }
+      Save
+    = link_to 'Back', tool_and_techniques_path, class: 'btn btn-link ms-auto'
