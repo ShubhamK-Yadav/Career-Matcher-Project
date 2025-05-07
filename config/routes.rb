@@ -102,7 +102,6 @@ Rails.application.routes.draw do
     patch :update_skills
     get :edit_password
     patch :update_password
-    get :career_histories
   end
 
   resources :jobs
@@ -116,4 +115,5 @@ Rails.application.routes.draw do
   end
 
   get 'career_skills', to: 'users#career_skills'
+  get 'career_histories', to: 'users#career_histories'
 end

@@ -5,7 +5,7 @@ require 'rails_helper'
 RSpec.context 'Interacting with the career history page' do
   context 'As a non logged in user' do
     specify 'I cannot access the career history page' do
-      visit '/profile/career_histories'
+      visit '/career_histories'
 
       expect(page).to have_content 'You need to sign in or sign up before continuing.'
     end
@@ -42,7 +42,7 @@ RSpec.context 'Interacting with the career history page' do
       select career.name, from: 'Current Career'
       click_button 'Save Profile'
 
-      visit '/profile/career_histories'
+      visit '/career_histories'
 
       expect(page).to have_content career.name
     end
@@ -58,7 +58,7 @@ RSpec.context 'Interacting with the career history page' do
       select mid_level_career.name, from: 'Current Career'
       click_button 'Save Profile'
 
-      visit '/profile/career_histories'
+      visit '/career_histories'
 
       expect(page.body.index(mid_level_career.name)).to be < page.body.index(career.name)
     end
@@ -78,7 +78,7 @@ RSpec.context 'Interacting with the career history page' do
       select '', from: 'Current Career'
       click_button 'Save Profile'
 
-      visit '/profile/career_histories'
+      visit '/career_histories'
 
       expect(page.body.index(mid_level_career.name)).to be < page.body.index(career.name)
     end

@@ -48,12 +48,6 @@ class ProfilesController < ApplicationController
     end
   end
 
-  def career_histories
-    @q = CareerHistory.where(user: @user).order(changed_at: :desc).ransack(params[:q])
-    @career_histories = @q.result
-    @career_histories = @career_histories.page(params[:page]).per_page(10).includes(:career).decorate
-  end
-
   private
 
   def set_user
