@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_04_25_203027) do
+ActiveRecord::Schema[7.0].define(version: 2025_05_07_093346) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -39,6 +39,16 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_25_203027) do
     t.index ["adjacent_id"], name: "index_career_adjacencies_on_adjacent_id"
     t.index ["career_type_id", "adjacent_id"], name: "index_career_adjacencies_on_career_type_id_and_adjacent_id", unique: true
     t.index ["career_type_id"], name: "index_career_adjacencies_on_career_type_id"
+  end
+
+  create_table "career_histories", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "career_id", null: false
+    t.datetime "changed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["career_id"], name: "index_career_histories_on_career_id"
+    t.index ["user_id"], name: "index_career_histories_on_user_id"
   end
 
   create_table "career_promotions", force: :cascade do |t|
@@ -87,6 +97,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_25_203027) do
     t.datetime "updated_at", null: false
     t.integer "level"
     t.bigint "career_type_id", null: false
+    t.integer "job_count"
     t.index ["career_type_id"], name: "index_careers_on_career_type_id"
     t.index ["level"], name: "index_careers_on_level"
   end
@@ -334,6 +345,8 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_25_203027) do
   add_foreign_key "bookmarks", "users"
   add_foreign_key "career_adjacencies", "career_types"
   add_foreign_key "career_adjacencies", "career_types", column: "adjacent_id"
+  add_foreign_key "career_histories", "careers"
+  add_foreign_key "career_histories", "users"
   add_foreign_key "career_promotions", "careers"
   add_foreign_key "career_promotions", "careers", column: "successor_id"
   add_foreign_key "careers", "career_types"

@@ -102,6 +102,7 @@ Rails.application.routes.draw do
     patch :update_skills
     get :edit_password
     patch :update_password
+    get :career_histories
   end
 
   resources :jobs
