@@ -7,7 +7,13 @@ class ToolAndTechniquesController < ApplicationController
   authorize_resource
 
   def index
-    @tools = ToolAndTechnique.includes(:career_types)
+    @tools = if current_user.product_owner?
+               ToolAndTechnique.includes(:career_types)
+             else
+               ToolAndTechnique.joins(:career_types)
+                               .where(career_types: { id: current_user.current_career&.career_type_id })
+                               .distinct
+             end
   end
 
   def show; end
@@ -39,6 +45,13 @@ class ToolAndTechniquesController < ApplicationController
   def destroy
     @tool.destroy
     redirect_to tool_and_techniques_path, notice: 'Tool was successfully destroyed.', status: :see_other
+  end
+
+  def user_tools
+    authorize! :read, ToolAndTechnique
+    @tools = ToolAndTechnique.joins(:career_types)
+                             .where(career_types: { id: current_user.current_career&.career_type_id })
+                             .distinct
   end
 
   private
