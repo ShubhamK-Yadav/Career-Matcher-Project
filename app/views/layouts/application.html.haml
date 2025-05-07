@@ -164,6 +164,11 @@
                       = link_to career_types_path, class: 'dropdown-item' do
                         %i.bi-briefcase-fill.me-2
                         Career Types
+                  - if can?(:manage, ToolAndTechnique)
+                    %li
+                      = link_to tool_and_techniques_path, class: 'active nav-link' do
+                        %i.bi-tools
+                        Tools
                   - if can?(:read, User)
                     %li
                       = link_to users_path, class: 'dropdown-item' do

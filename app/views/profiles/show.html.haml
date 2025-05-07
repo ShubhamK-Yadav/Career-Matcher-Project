@@ -33,6 +33,9 @@
             %dt.col-sm-4.text-muted Current Career
             %dd.col-sm-8= @user.career&.name || "Not set"
 
+          %dd.col-md-8= link_to 'View tools', tool_and_techniques_view_path
+
+
             %dt.col-sm-4.text-muted Career Goal
             %dd.col-sm-8= @user.career_goal&.name || "Not set"
 
