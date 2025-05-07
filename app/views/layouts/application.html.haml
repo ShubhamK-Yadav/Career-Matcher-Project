@@ -19,37 +19,37 @@
     = javascript_pack_tag 'application', 'data-turbo-track': 'reload'
 
   %body
-    %header.navbar.navbar-expand-lg.bg-light.mb-3
+    %header.navbar.navbar-expand-lg.gradient-bg.mb-3
       .container-fluid
         = link_to '#', class: 'navbar-brand' do
-          = image_pack_tag 'images/logo.png', height: 40
+          = image_pack_tag 'images/careerTreeLogo.png', height: 40
         %button.navbar-toggler{ type: :button, data: { bs_toggle: :collapse, bs_target: '#navbar-content' }, aria: { controls: 'navbar-content', expanded: 'false', label: 'Toggle navigation' } }
           %span.navbar-toggler-icon
         #navbar-content.navbar-collapse.collapse
           %nav.navbar-nav       
             .nav-item
-              = link_to '/', class: 'active nav-link' do
+              = link_to '/', class: 'active nav-link text-white' do
                 %i.bi-house-fill
                 Home
             .nav-item
-              = link_to reviews_path, class: 'active nav-link' do
+              = link_to reviews_path, class: 'active nav-link text-white' do
                 %i.bi-stars
                 Reviews
             .nav-item
-              = link_to landing_page_pricing_path, class: 'active nav-link' do
+              = link_to landing_page_pricing_path, class: 'active nav-link text-white' do
                 %i.bi-currency-pound
                 Pricing
             .nav-item
-              = link_to questions_path, class: 'active nav-link' do
+              = link_to questions_path, class: 'active nav-link text-white' do
                 %i.bi-question-circle
                 FAQ
             .nav-item
-              = link_to share_path, class: 'active nav-link' do
+              = link_to share_path, class: 'active nav-link text-white' do
                 %i.bi-share
                 Share
             .nav-item.dropdown
-              %button.btn.dropdown-toggle{"aria-expanded" => "false", "data-bs-toggle" => "dropdown"}
-                %i.bi-briefcase-fill
+              %button.btn.dropdown-toggle.text-white{"aria-expanded" => "false", "data-bs-toggle" => "dropdown"}
+                %i.bi-briefcase-fill.text-white
                 Career
               %ul.dropdown-menu
                 = link_to careers_path, class: 'active nav-link' do
@@ -65,11 +65,11 @@
                   %i.bi-bar-chart-steps
                     Career Skills
             .nav-item
-              = link_to jobs_path, class: 'active nav-link' do
-                %i.bi-briefcase.me-1
+              = link_to jobs_path, class: 'active nav-link text-white' do
+                %i.bi-briefcase.me-1.text-white
                 Jobs
             .nav-item.dropdown
-              %button.btn.py-8.px-0.dropdown-toggle{"aria-expanded" => "false", "data-bs-toggle" => "dropdown"}
+              %button.btn.py-8.px-0.dropdown-toggle.text-white{"aria-expanded" => "false", "data-bs-toggle" => "dropdown"}
                 %i.bi-journal
                 Training
               %ul.dropdown-menu
@@ -89,7 +89,7 @@
                   %i.bi-journal-text
                   Practice Projects
             .nav-item.dropdown
-              %button.btn.py-8.px-0.dropdown-toggle{"aria-expanded" => "false", "data-bs-toggle" => "dropdown"}
+              %button.btn.py-8.px-0.dropdown-toggle.text-white{"aria-expanded" => "false", "data-bs-toggle" => "dropdown"}
                 %i.bi-journal
                 Portfolio
               %ul.dropdown-menu
@@ -105,32 +105,32 @@
           %nav.navbar-nav.ms-auto
             - if can?(:index, :report)
               .nav-item
-                = link_to reports_path, class: 'active nav-link' do
+                = link_to reports_path, class: 'active nav-link text-white' do
                   %i.bi-file-earmark-text
                   Reports
             - if can?(:read, Interest)
               .nav-item
-                = link_to interests_path, class: 'active nav-link' do
+                = link_to interests_path, class: 'active nav-link text-white' do
                   %i.bi-file-earmark-text
                   Interests
             - if can?(:index, SfiaSkill)
               .nav-item
-                = link_to sfia_skills_path, class: 'active nav-link' do
+                = link_to sfia_skills_path, class: 'active nav-link text-white' do
                   %i.bi-award
                   Skills                
             - if can?(:manage, CareerType)
               .nav-item
-                = link_to career_types_path, class: 'active nav-link' do
+                = link_to career_types_path, class: 'active nav-link text-white' do
                   %i.bi-briefcase-fill
                   Career Types
             - if can?(:read, User)
               .nav-item
-                = link_to users_path, class: 'active nav-link' do
+                = link_to users_path, class: 'active nav-link text-white' do
                   %i.bi-person-fill
                   Users
             .nav-item.dropdown
               - if user_signed_in?
-                = link_to current_user.email, '#', class: 'nav-link dropdown-toggle', role: 'button', data: { bs_toggle: 'dropdown' }, aria: { expanded: 'false' }
+                = link_to current_user.email, '#', class: 'nav-link dropdown-toggle text-white', role: 'button', data: { bs_toggle: 'dropdown' }, aria: { expanded: 'false' }
                 %nav.dropdown-menu.dropdown-menu-md-end
                   %li
                     = link_to profile_path, class: 'dropdown-item' do
@@ -139,7 +139,7 @@
                   %li
                     = link_to 'Log out', destroy_user_session_path, class: 'dropdown-item', method: :delete, data: { turbo: false }
               - else
-                = link_to 'Log in', new_user_session_path, class: 'nav-link'
+                = link_to 'Log in', new_user_session_path, class: 'nav-link text-white'
 
     - if flash.present?
       .container-fluid.flash-messages
