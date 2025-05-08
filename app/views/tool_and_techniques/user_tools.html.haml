@@ -6,6 +6,6 @@
       .card-body
         %dl.row.mb-0
           %dd.col-md-9
-          - @user.current_career.career_type.tool_and_techniques.each do |tool|
+          - @tools.each do |tool|
             %li= link_to tool.name, tool
       .card-footer.d-flex

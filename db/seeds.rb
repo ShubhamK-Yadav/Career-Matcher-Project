@@ -1591,7 +1591,6 @@ subject_career_mapping.each do |subject, career_mappings|
       end
     end
   end
-end
 
 
 software_engineer = CareerType.find_by(title: "Software Engineer")
@@ -1603,7 +1602,7 @@ software_engineer_tools = [
   { name: "SQL", category: "Tools" }
 ]
 software_engineer_tools.each do |tool_data|
-  tool = ToolAndTechnique.create(tool_data)
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
   software_engineer.tool_and_techniques << tool
 end
 
@@ -1616,7 +1615,7 @@ data_scientist_tools = [
   { name: "Logistic Regression", category: "Techniques" }
 ]
 data_scientist_tools.each do |tool_data|
-  tool = ToolAndTechnique.create(tool_data)
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
   data_scientist.tool_and_techniques << tool
 end
 
@@ -1626,7 +1625,7 @@ project_manager_tools = [
   { name: "Unit Testing", category: "Tools" }
 ]
 project_manager_tools.each do |tool_data|
-  tool = ToolAndTechnique.create(tool_data)
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
   project_manager.tool_and_techniques << tool
 end
 
@@ -1636,7 +1635,7 @@ cybersecurity_engineer_tools = [
   { name: "Unit Testing", category: "Tools" }
 ]
 cybersecurity_engineer_tools.each do |tool_data|
-  tool = ToolAndTechnique.create(tool_data)
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
   cybersecurity_engineer.tool_and_techniques << tool
 end
 
@@ -1646,7 +1645,7 @@ devops_engineer_tools = [
   { name: "Unit Testing", category: "Tools" }
 ]
 devops_engineer_tools.each do |tool_data|
-  tool = ToolAndTechnique.create(tool_data)
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
   devops_engineer.tool_and_techniques << tool
 end
 
@@ -1656,7 +1655,7 @@ business_consultant_tools = [
   { name: "Version Control (Git)", category: "Tools" }
 ]
 business_consultant_tools.each do |tool_data|
-  tool = ToolAndTechnique.create(tool_data)
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
   business_consultant.tool_and_techniques << tool
 end
 
@@ -1666,7 +1665,7 @@ research_scientist_tools = [
   { name: "Neural Networks", category: "Techniques" }
 ]
 research_scientist_tools.each do |tool_data|
-  tool = ToolAndTechnique.create(tool_data)
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
   research_scientist.tool_and_techniques << tool
 end
 
@@ -1675,7 +1674,7 @@ business_analyst_tools = [
   { name: "SQL", category: "Tools" }
 ]
 business_analyst_tools.each do |tool_data|
-  tool = ToolAndTechnique.create(tool_data)
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
   business_analyst.tool_and_techniques << tool
 end
 
@@ -1684,7 +1683,7 @@ secondary_school_teacher_tools = [
   { name: "Unit Testing", category: "Tools" }
 ]
 secondary_school_teacher_tools.each do |tool_data|
-  tool = ToolAndTechnique.create(tool_data)
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
   secondary_school_teacher.tool_and_techniques << tool
 end
 
@@ -1693,7 +1692,7 @@ university_professor_tools = [
   { name: "SQL", category: "Tools" }
 ]
 university_professor_tools.each do |tool_data|
-  tool = ToolAndTechnique.create(tool_data)
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
   university_professor.tool_and_techniques << tool
 end
 
@@ -1702,7 +1701,7 @@ electrical_engineer_tools = [
   { name: "Unit Testing", category: "Tools" }
 ]
 electrical_engineer_tools.each do |tool_data|
-  tool = ToolAndTechnique.create(tool_data)
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
   electrical_engineer.tool_and_techniques << tool
 end
 
@@ -1711,7 +1710,7 @@ mechanical_engineer_tools = [
   { name: "Unit Testing", category: "Tools" }
 ]
 mechanical_engineer_tools.each do |tool_data|
-  tool = ToolAndTechnique.create(tool_data)
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
   mechanical_engineer.tool_and_techniques << tool
 end
 
@@ -1720,7 +1719,7 @@ civil_engineer_tools = [
   { name: "Unit Testing", category: "Tools" }
 ]
 civil_engineer_tools.each do |tool_data|
-  tool = ToolAndTechnique.create(tool_data)
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
   civil_engineer.tool_and_techniques << tool
 end
 
@@ -1729,7 +1728,7 @@ systems_architect_tools = [
   { name: "Version Control (Git)", category: "Tools" }
 ]
 systems_architect_tools.each do |tool_data|
-  tool = ToolAndTechnique.create(tool_data)
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
   systems_architect.tool_and_techniques << tool
 end
 
@@ -1738,7 +1737,7 @@ network_engineer_tools = [
   { name: "Version Control (Git)", category: "Tools" }
 ]
 network_engineer_tools.each do |tool_data|
-  tool = ToolAndTechnique.create(tool_data)
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
   network_engineer.tool_and_techniques << tool
 end
 
@@ -1747,7 +1746,7 @@ data_engineer_tools = [
   { name: "SQL", category: "Tools" }
 ]
 data_engineer_tools.each do |tool_data|
-  tool = ToolAndTechnique.create(tool_data)
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
   data_engineer.tool_and_techniques << tool
 end
 
@@ -1756,7 +1755,7 @@ data_analyst_tools = [
   { name: "SQL", category: "Tools" }
 ]
 data_analyst_tools.each do |tool_data|
-  tool = ToolAndTechnique.create(tool_data)
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
   data_analyst.tool_and_techniques << tool
 end
 
@@ -1765,7 +1764,7 @@ computer_forensic_analyst_tools = [
   { name: "Version Control (Git)", category: "Tools" }
 ]
 computer_forensic_analyst_tools.each do |tool_data|
-  tool = ToolAndTechnique.create(tool_data)
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
   computer_forensic_analyst.tool_and_techniques << tool
 end
 
@@ -1774,7 +1773,7 @@ site_reliability_engineer_tools = [
   { name: "Version Control (Git)", category: "Tools" }
 ]
 site_reliability_engineer_tools.each do |tool_data|
-  tool = ToolAndTechnique.create(tool_data)
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
   site_reliability_engineer.tool_and_techniques << tool
 end
 
