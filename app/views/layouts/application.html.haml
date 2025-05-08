@@ -12,16 +12,16 @@
 
     %title= ["Project", content_for(:title)].compact.join(' - ')
 
+    %link{ href: "https://fonts.googleapis.com/css2?family=Lexend&display=swap", rel: "stylesheet" }
     = csrf_meta_tags
     = csp_meta_tag
-
     = stylesheet_pack_tag 'styles', media: 'all'
     = javascript_pack_tag 'application', 'data-turbo-track': 'reload'
 
   %body
-    %header.navbar.navbar-expand-lg.gradient-bg.mb-3
+    %header.navbar.navbar-expand-lg.gradient-bg.mb-3.text-white
       .container-fluid
-        = link_to '#', class: 'navbar-brand' do
+        = link_to '/', class: 'navbar-brand' do
           = image_pack_tag 'images/careerTreeLogo.png', height: 40
         %button.navbar-toggler{ type: :button, data: { bs_toggle: :collapse, bs_target: '#navbar-content' }, aria: { controls: 'navbar-content', expanded: 'false', label: 'Toggle navigation' } }
           %span.navbar-toggler-icon
@@ -47,6 +47,7 @@
               = link_to share_path, class: 'active nav-link text-white' do
                 %i.bi-share
                 Share
+                
             .nav-item.dropdown
               %button.btn.dropdown-toggle.text-white{"aria-expanded" => "false", "data-bs-toggle" => "dropdown"}
                 %i.bi-briefcase-fill.text-white
@@ -151,7 +152,9 @@
       .container-fluid
         = yield
 
-    %footer
-      .container-fluid
-        .d-flex.p-3
-          Career Tree 2024
+  %footer.footer.bg-dark.text-white
+    .container-fluid.py-4
+      .row
+        .col-12.text-center
+          %p.mb-0
+            CareerTree &copy; 2024 — Helping you grow your career, one step at a time.
