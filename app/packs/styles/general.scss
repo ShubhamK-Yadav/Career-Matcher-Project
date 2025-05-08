@@ -108,7 +108,7 @@ footer.bg-primary {
 }
 
 .text-info {
-  color: #118AB2 !important;
+  color: #135b7d !important;
 }
 
 .container-lg,
@@ -175,7 +175,7 @@ footer.bg-primary {
 }
 
 .hero p {
-  color: rgba(255, 255, 255, 0.85);
+  color: #ffffff;
 }
 
 .hero::before {
@@ -342,13 +342,12 @@ h1 {
 }
 
 .btn-warning {
-  background-color: #ffc107;
-  color: white;
-  transition: background-color 0.3s;
+  background-color: #F4B400;
+  color: #1A1A1A; // Use dark text instead of white
 }
-
 .btn-warning:hover {
-  background-color: #e0a800;
+  background-color: darken(#F4B400, 10%);
+  color: #000;
 }
 
 .btn-primary {

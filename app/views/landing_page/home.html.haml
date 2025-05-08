@@ -8,12 +8,11 @@
     .container-lg.hero-content.position-relative{ style: "z-index: 2;" }
       %h1.display-3.fw-bold.mb-4.text-shadow-lg
         Explore and Nurture Your Career Path
-      %p.lead.mb-5.text-white-50
+      %p.lead.mb-5.text-white
         We are a student organisation that offers holistic support for professionals and those aspiring to become professionals.
 
       .d-flex.justify-content-center.gap-3
         = link_to 'Get Started', new_user_session_path, class: 'btn btn-warning btn-lg shadow'
-        -# = link_to 'Learn More', '#', class: 'btn btn-outline-light btn-lg shadow'
 
   / ---------- VISION ----------
   %section.py-5
@@ -27,14 +26,15 @@
     .container
       .row.align-items-start
         .col-md-6
-          %h3.fw-bold.text-info.mb-3 The Problem
+          %h3.text-info.mb-3 The Problem
           %p.text-dark
-            As students, we observe the hardship many face when reaching graduation or changing careers. It can be overwhelming to find clear guidance or a structured plan to follow.
+            As students, we observe the hardship many face when reaching graduation or changing careers.
+            It can be overwhelming to find clear guidance or a structured plan to follow.
           %p.text-dark
             With so many skills required in a field and so little time, people often lose confidence and feel stuck.
 
         .col-md-6
-          %h3.fw-bold.text-info.mb-3 Our Solution
+          %h3.text-info.mb-3 Our Solution
           %p.text-dark
             CareerTree offers structured career path planning, time estimation, resource discovery, and skill assessment.
             Premium users also gain access to personalised career support and field-specific counselling.
@@ -55,12 +55,12 @@
           .col-md-4
             .card.text-center.shadow-sm.h-100
               .card-body
-                %h5.text-primary
+                %h4.text-primary
                   = link_to sanitize(feature.name), fvisit_path(selected: feature.id), class: 'text-decoration-none'
                 %p.text-muted= sanitize feature.description
               .card-footer.bg-secondary.text-white
                 .d-flex.justify-content-center.align-items-center{ style: "height: 100px;" }
-                  %i.bi.bi-film.fs-2
+                  %i.bi.bi-film.fs-2{ aria_hidden: true }
 
       %h3.text-info.mt-5 Choose Your Path
       %p.text-dark
@@ -79,5 +79,5 @@
   / ---------- CALL TO ACTION FOOTER ----------
   %section.py-5.text-center.text-white{ style: "background-color: #2DA5A0; margin-bottom: 0;" }
     .container
-      %h2.mb-3 Ready to Start Your Career Path?
+      %h3.mb-3 Ready to Start Your Career Path?
       = link_to 'Get Started Now', new_user_session_path, class: 'btn btn-warning btn-lg'
