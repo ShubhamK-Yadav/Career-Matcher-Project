@@ -28,4 +28,3 @@ RSpec.describe 'Interacting with the Career Types page' do
     expect(page).to have_content 'You are not authorized to access this page.'
   end
 end
-

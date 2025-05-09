@@ -185,4 +185,3 @@ RSpec.describe 'Interacting with the Career Types page' do
     expect(page).to have_content 'Software Engineers write code'
   end
 end
-

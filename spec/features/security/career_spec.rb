@@ -166,4 +166,3 @@ RSpec.context 'Interacting with the career page' do
     end
   end
 end
-

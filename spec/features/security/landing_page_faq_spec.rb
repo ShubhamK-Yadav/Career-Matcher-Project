@@ -96,4 +96,3 @@ RSpec.context 'FAQ page security tests' do
     expect(page).to have_content 'TestAnswer'
   end
 end
-

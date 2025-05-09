@@ -42,4 +42,3 @@ RSpec.context 'View Reports:' do
     end
   end
 end
-

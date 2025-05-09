@@ -51,4 +51,3 @@ RSpec.context 'Interacting with the industry page' do
     end
   end
 end
-

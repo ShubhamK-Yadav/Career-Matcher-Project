@@ -23,7 +23,7 @@ RSpec.context 'Interacting with the profile page' do
     before do
       login_as user
     end
-    
+
     specify 'I cannot update password with wrong current password' do
       visit '/profile/edit_password'
 
@@ -48,4 +48,3 @@ RSpec.context 'Interacting with the profile page' do
     end
   end
 end
-

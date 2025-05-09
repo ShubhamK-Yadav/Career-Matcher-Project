@@ -11,4 +11,3 @@ RSpec.context 'Interacting with the career what if match page' do
     end
   end
 end
-

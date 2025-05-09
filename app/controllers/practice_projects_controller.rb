@@ -14,7 +14,7 @@ class PracticeProjectsController < ApplicationController # rubocop:disable Style
     @practice_project_skills = PracticeProject.joins(:sfia_skills)
     if params[:search][:search_field].present?
       @by_name = @practice_project_skills.where('practice_projects.name ILIKE ?',
-                                                "%#{PracticeProject.sanitize_sql_like(params[:search][:search_field])}%")
+                                                "%#{PracticeProject.sanitize_sql_like(params[:search][:search_field])}%") # rubocop:disable Layout/LineLength
       @skills_by_name = @practice_project_skills.where('sfia_skills.title ILIKE ?',
                                                        "%#{PracticeProjectSfiaSkill.sanitize_sql_like(params[:search][:search_field])}%") # rubocop:disable Layout/LineLength
       @skills_by_acronym = @practice_project_skills.where('sfia_skills.acronym ILIKE ?',

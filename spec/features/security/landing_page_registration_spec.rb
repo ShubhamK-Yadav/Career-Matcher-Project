@@ -19,4 +19,3 @@ RSpec.context 'Interacting registration as a user -' do
     end
   end
 end
-
