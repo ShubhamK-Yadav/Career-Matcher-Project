@@ -234,21 +234,6 @@ class Career < ApplicationRecord
     distance&.hop_distance || -1
   end
 
-  private
-
-  # Uses the CareerHopDistanceUpdateJob to update the hop distances for a career
-  # Remember this will only be a 2N change, as otherwise if we performed a full update we would be performing N^2 updates
-  # And also temporarily break the graph page/hop functionality, so we choose not to do a full update to protect user experience
-  def enqueue_hop_distance_update
-    CareerHopDistanceUpdateJob.perform_later(id)
-  end
-
-  def update_related_hop_distances
-    # When a career is destroyed, update all careers that were connected to it
-    affected_career_ids = (successors + predecessors + adjacent_careers).uniq.map(&:id)
-    CareerHopDistanceUpdateJob.perform_later(affected_career_ids)
-  end
-
   def self.sort_by_hop_distance(careers, current_career_id, direction = 'asc')
     return careers unless current_career_id
 
@@ -268,5 +253,20 @@ class Career < ApplicationRecord
 
     # Extracts just the career objects in the sorted order
     sorted_pairs.map(&:first)
+  end
+
+  private
+
+  # Uses the CareerHopDistanceUpdateJob to update the hop distances for a career
+  # Remember this will only be a 2N change, as otherwise if we performed a full update we would be performing N^2 updates
+  # And also temporarily break the graph page/hop functionality, so we choose not to do a full update to protect user experience
+  def enqueue_hop_distance_update
+    CareerHopDistanceUpdateJob.perform_later(id)
+  end
+
+  def update_related_hop_distances
+    # When a career is destroyed, update all careers that were connected to it
+    affected_career_ids = (successors + predecessors + adjacent_careers).uniq.map(&:id)
+    CareerHopDistanceUpdateJob.perform_later(affected_career_ids)
   end
 end

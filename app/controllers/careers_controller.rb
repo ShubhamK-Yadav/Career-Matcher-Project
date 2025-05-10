@@ -115,28 +115,10 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
   # GET /careers/graph
   def graph
     # Check if hop recalculation is in progress
-    status = Rails.cache.read('career_hop_recalculation_status')
-    if status && status[:status] == 'running'
-      render :maintenance
-      return
-    end
+    return render :maintenance if hop_recalculation_in_progress?
 
     @graph_data = CareerGraphService.new(Career.all).generate_graph(current_user&.career_id)
-
-    # Gets the skills of the current user so can compare them to the skills of the careers in the graph
-    @user_skills = if current_user
-                     current_user.user_sfia_skills.includes(:sfia_skill).map do |skill|
-                       {
-                         id: skill.sfia_skill_id,
-                         title: skill.sfia_skill.title,
-                         level: skill.sfia_level
-                       }
-                     end
-
-                   # WIP, Needs qualifications
-                   else
-                     []
-                   end
+    @user_skills = load_user_skills
     @user_qualifications = []
 
     # This renders the graph.html.haml view and the json through the @graph_data variable
@@ -181,6 +163,25 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
       dup = seen.include?(key)
       seen << key
       dup
+    end
+  end
+
+  # Check if hop recalculation is running
+  def hop_recalculation_in_progress?
+    status = Rails.cache.read('career_hop_recalculation_status')
+    status && status[:status] == 'running'
+  end
+
+  # Load skills for the current user
+  def load_user_skills
+    return [] unless current_user
+
+    current_user.user_sfia_skills.includes(:sfia_skill).map do |skill|
+      {
+        id: skill.sfia_skill_id,
+        title: skill.sfia_skill.title,
+        level: skill.sfia_level
+      }
     end
   end
 end

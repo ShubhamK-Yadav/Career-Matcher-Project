@@ -30,7 +30,7 @@ class CareerHopDistanceService
 
     puts "Starting distance calculations for #{career.name}" if @debug
     calculate_career_distances(career, connections)
-    calculate_career_distances(career, reverse_connections, true)
+    calculate_career_distances(career, reverse_connections, reverse_connections: true)
   end
 
   def recalculate_for_career_type(career_type)
