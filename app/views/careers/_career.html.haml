@@ -2,7 +2,8 @@
     %td= career.name
     %td= career.description
     %td= career.industry_names.join(", ")
-    %td= career.salary_range
+    %td= career.salary_combined
+    %td= career.job_count
     - if current_user&.career
         %td
             - if current_user&.career
@@ -18,7 +19,7 @@
                 %span.badge.bg-secondary N/A
     %td
         .btn-toolbar.float-end
-            = link_to 'Show', career, class: 'btn btn-outline-secondary btn-sm'
+            = link_to 'Show', career, class: 'btn btn-outline-secondary btn-sm', aria: {label: 'Show'}
             - if can?(:manage, Career)
-                = link_to 'Edit', edit_career_path(career), class: 'btn btn-outline-secondary ms-1 btn-sm'
-                = link_to 'Destroy', career, data: { turbo: true, turbo_confirm: 'Are you sure you want to delete this career?', turbo_method: :delete}, class: 'btn btn-outline-danger ms-1 btn-sm'
+                = link_to 'Edit', edit_career_path(career), class: 'btn btn-outline-secondary ms-1 btn-sm', aria: {label: 'Edit'}
+                = link_to 'Destroy', career, data: { turbo: true, turbo_confirm: 'Are you sure you want to delete this career?', turbo_method: :delete}, class: 'btn btn-outline-danger ms-1 btn-sm', aria: {label: 'Destroy'}

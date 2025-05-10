@@ -30,6 +30,31 @@ RSpec.context 'Interacting with the career page' do
       FactoryBot.create(:devops_software_engineer_adjacency, career_type: devops_engineer_type,
                                                              adjacent: software_developer_type)
     end
+    let!(:industry) { FactoryBot.create(:industry, name: 'Tech') }
+    let!(:junior_level_job1) do
+      FactoryBot.create(:job, title: 'Jun Engineer 1', industry: industry, career: career,
+                              career_type: software_developer_type)
+    end
+    let!(:junior_level_job2) do
+      FactoryBot.create(:job, title: 'Jun Engineer 2', industry: industry, career: career,
+                              career_type: software_developer_type)
+    end
+    let!(:junior_level_job3) do
+      FactoryBot.create(:job, title: ' Jun Engineer 3', industry: industry, career: career,
+                              career_type: software_developer_type)
+    end
+    let!(:mid_level_job1) do
+      FactoryBot.create(:job, title: 'Mid Engineer 1', industry: industry, career: mid_level_career,
+                              career_type: software_developer_type)
+    end
+    let!(:mid_level_job2) do
+      FactoryBot.create(:job, title: 'Mid Engineer 2', industry: industry, career: mid_level_career,
+                              career_type: software_developer_type)
+    end
+    let!(:senior_job) do
+      FactoryBot.create(:job, title: 'Senior Engineer', industry: industry, career: senior_career,
+                              career_type: software_developer_type)
+    end
 
     before do
       login_as normal_user
@@ -267,18 +292,6 @@ RSpec.context 'Interacting with the career page' do
       expect(page).to have_content 'You are not authorized to access this page.'
     end
 
-    specify 'I can sort careers by salary ascendingly' do
-      visit '/'
-      within '.navbar', text: 'Career' do
-        click_on 'Search Careers'
-      end
-
-      click_on 'Salary'
-
-      expect(page.body.index(career.name)).to be < page.body.index(mid_level_career.name)
-      expect(page.body.index(mid_level_career.name)).to be < page.body.index(senior_career.name)
-    end
-
     specify 'I can sort careers by salary descendingly' do
       visit '/'
       within '.navbar', text: 'Career' do
@@ -286,10 +299,22 @@ RSpec.context 'Interacting with the career page' do
       end
 
       click_on 'Salary'
-      click_on 'Salary'
 
       expect(page.body.index(senior_career.name)).to be < page.body.index(mid_level_career.name)
       expect(page.body.index(mid_level_career.name)).to be < page.body.index(career.name)
+    end
+
+    specify 'I can sort careers by salary ascendingly' do
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Search Careers'
+      end
+
+      click_on 'Salary'
+      click_on 'Salary'
+
+      expect(page.body.index(career.name)).to be < page.body.index(mid_level_career.name)
+      expect(page.body.index(mid_level_career.name)).to be < page.body.index(senior_career.name)
     end
 
     specify 'I can sort careers by name ascendingly' do
@@ -404,6 +429,31 @@ RSpec.context 'Interacting with the career page' do
       visit '/bookmarks'
 
       expect(page).to_not have_content career.name
+    end
+
+    specify 'I can sort careers by number of jobs descendingly' do
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Search Careers'
+      end
+
+      click_on 'N of Jobs'
+
+      expect(page.body.index(career.name)).to be < page.body.index(mid_level_career.name)
+      expect(page.body.index(mid_level_career.name)).to be < page.body.index(senior_career.name)
+    end
+
+    specify 'I can sort careers by number of jobs ascendingly' do
+      visit '/'
+      within '.navbar', text: 'Career' do
+        click_on 'Search Careers'
+      end
+
+      click_on 'N of Jobs'
+      click_on 'N of Jobs'
+
+      expect(page.body.index(senior_career.name)).to be < page.body.index(mid_level_career.name)
+      expect(page.body.index(mid_level_career.name)).to be < page.body.index(career.name)
     end
   end
 

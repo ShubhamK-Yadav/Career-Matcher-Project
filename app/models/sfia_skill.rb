@@ -22,5 +22,8 @@ class SfiaSkill < ApplicationRecord
   has_many :user_sfia_skills, dependent: :destroy
   has_many :users, through: :user_sfia_skills
 
+  has_many :practice_project_sfia_skills, dependent: :destroy
+  has_many :practice_projects, through: :practice_project_sfia_skills
+
   validates :title, :acronym, presence: true
 end

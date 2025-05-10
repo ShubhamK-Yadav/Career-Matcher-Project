@@ -1,0 +1,29 @@
+.card
+  = simple_form_for :search, url: search_practice_projects_path, method: :post do |f|
+    .row.p-3
+      .col-md-4
+        = f.input :search_field
+      .col-md-4.d-flex.align-items-end
+        .btn-group
+          = f.submit 'Search', class: 'btn btn-outline-secondary'
+          = link_to 'Reset', practice_projects_path, class: 'btn btn-outline-secondary'
+          - if can?(:manage, PracticeProject)
+            = link_to 'Create New', new_practice_project_path, class: 'btn btn-link ms-auto'
+
+  %table.table
+    %thead
+      %tr
+        %th Name
+        %th Related Skills
+    %tbody
+      - @projects.each do |p|
+        %tr 
+          %td= link_to p.name, practice_project_path(p), class: 'btn btn-outline-secondary btn-sm'
+          %td
+            - if p.sfia_skills.any?
+              = p.sfia_skills.map{ |skill| "#{skill.title} (#{skill.acronym})"}.join(', ')
+            - else
+              No skills
+
+            
+

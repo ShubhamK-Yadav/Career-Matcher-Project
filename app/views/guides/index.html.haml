@@ -1,15 +1,10 @@
-- # tutorial page, all static
-- # contains links to specific tutorial pages
-- # back button
-
-.container.mt-5
-    %h1 Guides
-    %h5 contains a range of guides with how to use CareerTree services and to support your career aspirations.
-    
-    %ul 
-        %li 
-            = link_to 'Pre-interview Preparations', guides_pre_interview_path
-        %li 
-            = link_to 'On the Day of the Interview', guides_in_interview_path
-    %ul
-
+.row.justify-content-center
+  .col-sm-8.col-lg-6
+    .card
+      .card-header
+        %h1 Guides
+        %h5 Contains a range of guides with how to use CareerTree services and to support your career aspirations.
+      .card-body
+        .btn-group.w-100
+          = link_to 'Pre-interview Preparations', guides_pre_interview_path, class: 'btn btn-outline-dark', aria: {label: 'Pre-interview Preparations'}
+          = link_to 'On the Day of the Interview', guides_in_interview_path, class: 'btn btn-outline-dark', aria: {label: 'On the Day of the Interview'}

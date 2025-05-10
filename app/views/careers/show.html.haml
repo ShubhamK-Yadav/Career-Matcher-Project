@@ -28,9 +28,9 @@
         - if can?(:manage, Career)
           = link_to 'Edit', edit_career_path(@career), class: 'btn btn-link'
         - if !current_user.bookmarked_careers.include?(@career)
-          = button_to "Bookmark Career", career_bookmark_path(@career), method: :post, class: "btn btn-success"
+          = button_to "Bookmark Career", career_bookmark_path(@career), method: :post, class: "btn btn-success", aria: {label: 'Bookmark #{@career.name}'}
         - else
-          = button_to "Remove Bookmark", career_bookmark_path(@career), method: :delete, class: "btn btn-danger"
+          = button_to "Remove Bookmark", career_bookmark_path(@career), method: :delete, class: "btn btn-danger", aria: {label: 'Remove Bookmark #{@career.name}'}
         = link_to 'Back', careers_path, class: 'btn btn-link ms-auto'
 
     %h2.pt-4 More information
