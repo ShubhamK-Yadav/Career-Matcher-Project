@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+# Career Graph Service to generate the graph for the career graph
 class CareerGraphService
   def initialize(careers)
     @careers = careers.includes(

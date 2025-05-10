@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+# Career Hop Distance Service to calculate the hop distance between careers
 class CareerHopDistanceService
   BATCH_SIZE = 200
   MAX_HOPS = 4
