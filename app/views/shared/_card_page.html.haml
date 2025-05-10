@@ -1,0 +1,16 @@
+-# Usage: render 'shared/card_page', title: ..., icon: ..., footer: ... do ... end
+.row.justify-content-center
+  .col-sm-10.col-lg-8
+    .card.shadow.border-0
+      .card-header.bg-primary.text-white.text-center.py-3
+        %h4.mb-0.fw-bold
+          - if local_assigns[:icon]
+            %i{ class: "bi-#{icon} me-2" }
+          = title
+
+      .card-body.pt-4
+        = yield
+
+      - if local_assigns[:footer]
+        .card-footer.bg-white.text-end.border-top-0
+          = footer

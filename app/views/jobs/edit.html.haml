@@ -1,5 +1,8 @@
-.row.justify-content-center
-  .col-sm-8.col-lg-8
-    %h1 Edit Job
-    = render 'form'
-    = link_to 'Back', job_path(@job), class: 'btn btn-outline-secondary mt-3 w-100'
+- back_button = link_to job_path(@job), class: 'btn btn-outline-secondary btn-sm' do
+  %i.bi-arrow-left.me-1
+  Back to Job
+
+= render 'shared/card_page',
+         title: 'Edit Job',
+         icon: 'pencil-square' do
+  = render 'form'

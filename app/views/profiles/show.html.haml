@@ -1,40 +1,50 @@
 .row.justify-content-center
   .col-sm-10.col-lg-8
-    .card.shadow-lg
-      .card-header.bg-primary.text-white.text-center
-        %h4.mb-0 Your Profile
+    .card.shadow.border-0
+      .card-header.bg-primary.text-white.text-center.py-3
+        %h4.mb-0.fw-bold
+          %i.bi-person-circle.me-2
+          Your Profile
 
       .card-body
-        %dl.row.mb-4
-          %dt.col-md-4.text-muted Name:
-          %dd.col-md-8= @user.name.presence || "No name yet"
+        %div.mb-4
+          %h5.text-secondary.fw-semibold.mb-3 Personal Info
 
-          %dt.col-md-4.text-muted Email:
-          %dd.col-md-8= @user.email
+          %dl.row
+            %dt.col-sm-4.text-muted Name
+            %dd.col-sm-8= @user.name.presence || "No name yet"
 
-          %dt.col-md-4.text-muted Location:
-          %dd.col-md-8= @user.location.presence || "Not set"
+            %dt.col-sm-4.text-muted Email
+            %dd.col-sm-8= @user.email
 
-          %dt.col-md-4.text-muted Bio:
-          %dd.col-md-8= @user.bio.presence || "No bio yet"
+            %dt.col-sm-4.text-muted Location
+            %dd.col-sm-8= @user.location.presence || "Not set"
 
-          %dt.col-md-4.text-muted Current Career:
-          %dd.col-md-8= @user.current_career&.name || "No current career set"
+            %dt.col-sm-4.text-muted Bio
+            %dd.col-sm-8= @user.bio.presence || "No bio yet"
 
-          %dt.col-md-4.text-muted Career Goal:
-          %dd.col-md-8= @user.career_goal&.name || "No career goal set"
+        %div.mb-4
+          %h5.text-secondary.fw-semibold.mb-3 Career Summary
 
-        - if @user.user_sfia_skills.any?
-          %h5.mt-4.text-primary SFIA Skills
-          %ul.list-group.mb-4
-            - @user.user_sfia_skills.each do |skill|
-              %li.list-group-item.d-flex.justify-content-between.align-items-center
-                = skill.sfia_skill.title
-                %span.badge.bg-secondary.ms-auto Level #{skill.sfia_level}
-        - else
-          %p.text-muted.mt-3 No SFIA skills added yet.
+          %dl.row
+            %dt.col-sm-4.text-muted Current Career
+            %dd.col-sm-8= @user.current_career&.name || "No current career set"
 
-      .card-footer.bg-light.text-end
+            %dt.col-sm-4.text-muted Career Goal
+            %dd.col-sm-8= @user.career_goal&.name || "No career goal set"
+
+        %div
+          %h5.text-secondary.fw-semibold.mb-3 SFIA Skills
+          - if @user.user_sfia_skills.any?
+            %ul.list-group.mb-4
+              - @user.user_sfia_skills.each do |skill|
+                %li.list-group-item.d-flex.justify-content-between.align-items-center
+                  = skill.sfia_skill.title
+                  %span.badge.bg-secondary.ms-auto Level #{skill.sfia_level}
+          - else
+            %p.text-muted No SFIA skills added yet.
+
+      .card-footer.bg-white.border-top-0.text-end
         = link_to edit_skills_profile_path, class: 'btn btn-outline-secondary btn-sm me-2' do
           %i.bi-plus-circle.me-1
           = current_user.user_sfia_skills.any? ? "Edit Skills" : "Add Skills"

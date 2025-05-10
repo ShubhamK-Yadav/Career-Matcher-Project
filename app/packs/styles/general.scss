@@ -1,11 +1,11 @@
-$text:       #1A1A1A;
-$background: #ffffff;
 $primary:    #002B45;
 $secondary:  #006D77;
+$text:       #1A1A1A;
+$background: #ffffff;
 $success:    #157347;
-$warning:    #F4B400;
-$danger:     #911f1f; 
-$info:       #2E86AB;
+$warning:    #7a5200;
+$danger:     #911f1f;
+$info:       #1f6f90;
 
 /* General navbar styling */
 .navbar {
@@ -85,7 +85,7 @@ $info:       #2E86AB;
 }
 
 .flash-messages {
-  background: $primary;
+  background: rgba(0, 0, 0, 0.3);
 
   margin-bottom: 0 !important;
 
@@ -197,7 +197,6 @@ footer.bg-primary {
   align-items: center;
   justify-content: center;
   text-align: center;
-  // padding-top: 6rem; // needed if navbar is fixed
   position: relative;
   overflow: hidden;
 }
