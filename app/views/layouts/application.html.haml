@@ -19,7 +19,7 @@
     = javascript_pack_tag 'application', 'data-turbo-track': 'reload'
 
   %body
-    %header.navbar.navbar-expand-lg.gradient-bg.mb-3.text-white
+    %header.navbar.navbar-expand-lg.gradient-bg.mb-0.text-white
       .container-fluid
         = link_to root_path, class: 'navbar-brand' do
           = image_pack_tag 'images/careerTreeLogo.png', height: 40, alt: 'Career Tree Logo'
@@ -148,7 +148,7 @@
           - next unless message_type == 'alert' || message_type == 'notice'
           .alert{ class: "alert-#{ message_type == 'notice' ? 'success' : 'danger' }" }= message
 
-    %main
+    %main.mt-3
       .container-fluid
         = yield
 
