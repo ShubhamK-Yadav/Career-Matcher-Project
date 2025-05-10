@@ -27,7 +27,7 @@ class CareerHopDistanceUpdateJob < ApplicationJob
     Rails.logger.info "Completed hop distance update for career #{job.arguments.first}"
   end
 
-  def perform(career) # rubocop:disable Metrics/AbcSize,Metrics/MethodLength
+  def perform(career)
     service = CareerHopDistanceService.new
 
     # Get all careers that need their hop distances updated
@@ -65,8 +65,7 @@ class CareerHopDistanceUpdateJob < ApplicationJob
     )
 
     # Log success
-    Rails.logger.info "Successfully updated hop distances for career #{career_id} " \
-                      "and #{affected_careers.size} affected careers"
+    Rails.logger.info "Successfully updated hop distances for career #{career_id} and #{affected_careers.size} affected careers"
   rescue ActiveRecord::RecordNotFound => e
     # Update status to failed
     update_status(

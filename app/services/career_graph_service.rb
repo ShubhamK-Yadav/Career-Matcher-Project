@@ -16,7 +16,7 @@ class CareerGraphService # rubocop:disable Metrics/ClassLength
     )
   end
 
-  def generate_graph(current_career_id = nil) # rubocop:disable Metrics/MethodLength,Metrics/AbcSize
+  def generate_graph(current_career_id = nil) # rubocop:disable Metrics/MethodLength
     return generate_full_graph unless current_career_id
 
     current_career = find_current_career(current_career_id)
@@ -134,7 +134,7 @@ class CareerGraphService # rubocop:disable Metrics/ClassLength
     end
   end
 
-  def build_node(career, hop_distance_map, current_career_id) # rubocop:disable Metrics/MethodLength
+  def build_node(career, hop_distance_map, current_career_id)
     {
       id: career.id,
       name: career.name,
