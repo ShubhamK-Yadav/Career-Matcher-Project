@@ -2,9 +2,9 @@ $text:       #1A1A1A;
 $background: #ffffff;
 $primary:    #002B45;
 $secondary:  #2DA5A0;
-$success:    #2F8F7F;
+$success:    #157347;
 $warning:    #F4B400;
-$danger:     #D64550;
+$danger:     #911f1f; 
 $info:       #2E86AB;
 
 /* General navbar styling */
@@ -16,6 +16,7 @@ $info:       #2E86AB;
   padding-top: 1rem;
   padding-bottom: 0.5rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: #1A1A1A;
 }
 
 .navbar .nav-item {
@@ -83,13 +84,24 @@ $info:       #2E86AB;
   background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba%28255,255,255,0.7%29' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
 }
 
+.flash-messages {
+  background: $primary;
+
+  margin-bottom: 0 !important;
+
+  .alert {
+    margin-bottom: 0 !important;
+  }
+}
+
 .alert-success {
-  background-color: #3CAEA3;
+  background-color: $success;
   color: white;
   border: none;
 }
+
 .alert-danger {
-  background-color: #EF476F;
+  background-color: $danger;
   color: white;
   border: none;
 }
@@ -101,11 +113,11 @@ footer.bg-primary {
 }
 
 .text-primary {
-  color: #001D29 !important;
+  color: $text !important;
 }
 
 .text-info {
-  color: #135b7d !important;
+  color: $info !important;
 }
 
 .container-lg,
@@ -129,7 +141,7 @@ footer.bg-primary {
 }
 
 .gradient-bg {
-  background: linear-gradient(180deg, #002B45, #005F73);
+  background: linear-gradient(180deg, $primary, #005F73);
 }
 
 .problem {
@@ -154,7 +166,7 @@ footer.bg-primary {
 }
 
 .hero {
-  background-image: linear-gradient(180deg, #002B45, #2DA5A0);
+  background-image: linear-gradient(180deg, $primary, $secondary);
   min-height: 100vh;
   margin-top: -1rem;
   display: flex;
@@ -285,7 +297,7 @@ footer.bg-primary {
     align-items: center;
 }
 
-@media screen and (max-width:1000px) {
+@media screen and (max-width:1170px) {
    .features{
     display: block;
    } 

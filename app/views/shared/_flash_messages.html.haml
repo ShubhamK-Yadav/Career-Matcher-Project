@@ -1,0 +1,17 @@
+.container-fluid.flash-messages
+  - flash.each do |type, message|
+    - if type.to_sym == :alert
+      .alert.alert-danger.alert-dismissible.fade.show.d-flex.align-items-center.gap-2{role: "alert"}
+        %i.bi.bi-exclamation-triangle-fill.fs-4
+        = message
+        %button.btn-close.ms-auto{"aria-label" => "Close", "data-bs-dismiss" => "alert", type: "button"}
+    - elsif type.to_sym == :notice
+      .alert.alert-success.alert-dismissible.fade.show.d-flex.align-items-center.gap-2{role: "alert"}
+        %i.bi.bi-check-circle-fill.fs-4
+        = message
+        %button.btn-close.ms-auto{"aria-label" => "Close", "data-bs-dismiss" => "alert", type: "button"}
+    - else
+      .alert.alert-info.alert-dismissible.fade.show.d-flex.align-items-center.gap-2{role: "alert"}
+        %i.bi.bi-info-circle-fill.fs-4
+        = message
+        %button.btn-close.ms-auto{"aria-label" => "Close", "data-bs-dismiss" => "alert", type: "button"}
