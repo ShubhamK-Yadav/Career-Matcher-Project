@@ -522,7 +522,6 @@ RSpec.context 'Interacting with the career page' do
 
       click_on 'Save'
 
-      
       expect(page).to have_content 'Career was successfully created.'
       expect(page).to have_content 'A test career'
       expect(page).to have_content 'A test career you can\'t get'
@@ -550,10 +549,27 @@ RSpec.context 'Interacting with the career page' do
 
       buttons = all('button').map(&:text)
 
+      #save_and_open_page
+      #sleep_for_js(sleep_time: 1)
+      #js_code = get_application_javascript(page.driver.browser.current_url)
+      #logs = get_js_logs(page)
+
+
+      #puts "JS Logs: #{logs}"
+      #puts "JS Code: #{js_code}"      
 
       click_on 'Save'
 
+
+      sleep_for_js(sleep_time: 1)
+      # Check the model to ensure the career was updated
+      career.reload
+
+      
       expect(page).to have_current_path(career_path(career))
+      # Wait for new page to load
+      expect(page).to have_selector('.navbar', text: 'Career')
+
       expect(page).to have_content 'Career was successfully updated.'
       expect(page).to have_content 'An edited test career'
       expect(page).to have_content 'An edited test career you can\'t get'
@@ -572,6 +588,8 @@ RSpec.context 'Interacting with the career page' do
 
       select mid_level_career.name.to_s, from: 'career_promotion_successor_id'
 
+      save_and_open_page
+      expect(page).to have_content mid_level_career.name.to_s
       click_on 'Add Successor'
 
       expect(page).to have_content 'Career successor was successfully added.'
@@ -615,13 +633,15 @@ RSpec.context 'Interacting with the career page' do
 
       expect(page).to have_content sfia_skill.title.to_s
       click_on 'Remove'
-      
+
       # Wait for skill to be no longer visible
-      expect(page).to have_selector(".nested-skill", visible: false)
-      
+      expect(page).to have_selector('.nested-skill', visible: false)
+
       # Some reason, clicking Save doesn't work in Tests, so we'll force a proper form submission
       find('form').find('button[type="submit"]').click
-      
+
+      click_on 'Save'
+
       expect(page).to have_content('Career was successfully updated')
       expect(page).to have_current_path(career_path(career))
       expect(page).to_not have_content sfia_skill.title.to_s

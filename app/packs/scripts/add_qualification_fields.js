@@ -1,6 +1,7 @@
 export function setupAddQualificationButton(containerId = "qualifications-container", buttonId = "add-qualification") {
   const addQualificationButton = document.getElementById(buttonId);
   const container = document.getElementById(containerId);
+  if (!addQualificationButton || !container) return;
   let index = container.getElementsByClassName("nested-qualification").length;
 
   // Enables the remove buttons for existing qualifications

@@ -133,3 +133,28 @@ Capybara.automatic_label_click = true
 def sleep_for_js(sleep_time: 0.5)
   sleep sleep_time
 end
+
+def to_base_url(url)
+    split_url = url.split(':')
+    split_url[2] = split_url[2].split('/')[0]
+    base_url = split_url.join(':')
+    return base_url
+end
+
+
+def get_application_javascript(url)
+    new_path = "#{to_base_url(url)}/packs-test/js/application.js"
+    uri = URI.parse(new_path)
+    response = Net::HTTP.get_response(uri)
+    return response.body
+end
+
+def get_js_logs(page)
+  logs = page.driver.browser.logs.get(:browser)
+
+  result = []
+  logs.each do |log|
+    result << log.message
+  end
+  return result
+end
