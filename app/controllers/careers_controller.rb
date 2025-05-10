@@ -9,11 +9,11 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
   # GET /careers
   def index
     @q = Career
-              .with_industries
-              .with_hop_distances_for_sort(current_user&.career_id)
-              .regroup_industries
-              .ransack(params[:q], auth_object: current_user&.id)
-    
+         .with_industries
+         .with_hop_distances_for_sort(current_user&.career_id)
+         .regroup_industries
+         .ransack(params[:q], auth_object: current_user&.id)
+
     @careers = @q.result.page(params[:page]).per_page(10).decorate
     @industries = Industry.all
   end
@@ -45,12 +45,12 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
     @q = @careers.ransack(params[:q])
     @careers = @q.result
     @careers = @careers.with_hop_distances(current_user&.career_id)
-                      .page(params[:page]).per_page(10).decorate
+                       .page(params[:page]).per_page(10).decorate
     render :index
   end
 
   # GET /careers/1
-  def show  
+  def show
     @career = @career.decorate
   end
 
@@ -112,7 +112,6 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
     @matches = matcher.at_least_one_matches
   end
 
-
   # GET /careers/graph
   def graph
     # Check if hop recalculation is in progress
@@ -123,24 +122,23 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
     end
 
     @graph_data = CareerGraphService.new(Career.all).generate_graph(current_user&.career_id)
-    
+
     # Gets the skills of the current user so can compare them to the skills of the careers in the graph
-    if current_user
-      @user_skills = current_user.user_sfia_skills.includes(:sfia_skill).map do |skill|
-        {
-          id: skill.sfia_skill_id,
-          title: skill.sfia_skill.title,
-          level: skill.sfia_level
-        }
-      end
-      
-      # WIP, Needs qualifications
-      @user_qualifications = []
-    else
-      @user_skills = []
-      @user_qualifications = []
-    end
-    
+    @user_skills = if current_user
+                     current_user.user_sfia_skills.includes(:sfia_skill).map do |skill|
+                       {
+                         id: skill.sfia_skill_id,
+                         title: skill.sfia_skill.title,
+                         level: skill.sfia_level
+                       }
+                     end
+
+                   # WIP, Needs qualifications
+                   else
+                     []
+                   end
+    @user_qualifications = []
+
     # This renders the graph.html.haml view and the json through the @graph_data variable
     respond_to do |format|
       format.html

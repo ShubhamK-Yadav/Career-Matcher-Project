@@ -119,7 +119,7 @@ RSpec.describe CareerHopDistance, type: :model do
       # Run the job
       distance_service.recalculate_for_career(career_a)
 
-      new_distances = hop_distances_for_careers([career_a, career_b])
+      hop_distances_for_careers([career_a, career_b])
     end
   end
 end

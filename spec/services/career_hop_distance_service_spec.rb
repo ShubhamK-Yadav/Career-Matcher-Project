@@ -4,7 +4,7 @@ require 'rails_helper'
 
 RSpec.describe CareerHopDistanceService do
   let(:career_type) { create(:career_type, title: 'Software Development') }
-  let(:career_type_2) { create(:career_type, title: 'DevOps') }
+  let(:career_type2) { create(:career_type, title: 'DevOps') }
 
   # Create a chain of careers in Software Development
   let(:junior_dev) { create(:career, career_type: career_type, name: 'Junior Developer', level: 1) }
@@ -12,9 +12,9 @@ RSpec.describe CareerHopDistanceService do
   let(:senior_dev) { create(:career, career_type: career_type, name: 'Senior Developer', level: 3) }
 
   # Create a chain of careers in DevOps
-  let(:junior_devops) { create(:career, career_type: career_type_2, name: 'Junior DevOps', level: 1) }
-  let(:mid_devops) { create(:career, career_type: career_type_2, name: 'Mid DevOps', level: 2) }
-  let(:senior_devops) { create(:career, career_type: career_type_2, name: 'Senior DevOps', level: 3) }
+  let(:junior_devops) { create(:career, career_type: career_type2, name: 'Junior DevOps', level: 1) }
+  let(:mid_devops) { create(:career, career_type: career_type2, name: 'Mid DevOps', level: 2) }
+  let(:senior_devops) { create(:career, career_type: career_type2, name: 'Senior DevOps', level: 3) }
 
   before do
     # Set up career promotions
@@ -24,7 +24,7 @@ RSpec.describe CareerHopDistanceService do
     create(:career_promotion, career: mid_devops, successor: senior_devops)
 
     # Set up adjacent career types
-    create(:career_adjacency, career_type: career_type, adjacent: career_type_2)
+    create(:career_adjacency, career_type: career_type, adjacent: career_type2)
   end
 
   describe '#recalculate_all' do

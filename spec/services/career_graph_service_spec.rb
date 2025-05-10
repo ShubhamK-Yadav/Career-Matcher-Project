@@ -4,17 +4,17 @@ require 'rails_helper'
 
 RSpec.describe CareerGraphService do
   let(:career_type) { create(:career_type, title: 'Software Development') } # Career Type ID #1
-  let(:career_type_2) { create(:career_type, title: 'DevOps') } # Career Type ID #2
-  
+  let(:career_type2) { create(:career_type, title: 'DevOps') } # Career Type ID #2
+
   # Create a chain of careers in Software Development
   let(:junior_dev) { create(:career, career_type: career_type, name: 'Junior Developer', level: 1) } # Career ID #1
   let(:mid_dev) { create(:career, career_type: career_type, name: 'Mid Developer', level: 2) } # Career ID #2
   let(:senior_dev) { create(:career, career_type: career_type, name: 'Senior Developer', level: 3) } # Career ID #3
-  
+
   # Create a chain of careers in DevOps
-  let(:junior_devops) { create(:career, career_type: career_type_2, name: 'Junior DevOps', level: 1) } # Career ID #4
-  let(:mid_devops) { create(:career, career_type: career_type_2, name: 'Mid DevOps', level: 2) }       # Career ID #5
-  let(:senior_devops) { create(:career, career_type: career_type_2, name: 'Senior DevOps', level: 3) } # Career ID #6
+  let(:junior_devops) { create(:career, career_type: career_type2, name: 'Junior DevOps', level: 1) } # Career ID #4
+  let(:mid_devops) { create(:career, career_type: career_type2, name: 'Mid DevOps', level: 2) }       # Career ID #5
+  let(:senior_devops) { create(:career, career_type: career_type2, name: 'Senior DevOps', level: 3) } # Career ID #6
 
   # Create some skills and qualifications
   let(:programming_skill) { create(:sfia_skill, title: 'Programming', acronym: 'PROG') }
@@ -29,8 +29,8 @@ RSpec.describe CareerGraphService do
     create(:career_promotion, career: mid_devops, successor: senior_devops) # Link 5-6
 
     # Set up adjacent career types
-    create(:career_adjacency, career_type: career_type, adjacent: career_type_2)
-    # Links 
+    create(:career_adjacency, career_type: career_type, adjacent: career_type2)
+    # Links
     # 1 - 4, 2 - 5, 3 -6
 
     # Add skills to careers
@@ -135,4 +135,4 @@ RSpec.describe CareerGraphService do
       end
     end
   end
-end 
+end

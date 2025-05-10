@@ -1,11 +1,12 @@
 # frozen_string_literal: true
 
+# Job to update hop distances for a career and its affected careers
 class CareerHopDistanceUpdateJob < ApplicationJob
   queue_as :low_priority
 
   # Retry up to 3 times with exponential backoff
   retry_on StandardError, wait: :exponentially_longer, attempts: 3
-  
+
   # Discard job if deserialization fails
   discard_on ActiveJob::DeserializationError
 
@@ -28,11 +29,11 @@ class CareerHopDistanceUpdateJob < ApplicationJob
 
   def perform(career)
     service = CareerHopDistanceService.new
-    
+
     # Get all careers that need their hop distances updated
     affected_careers = (career.successors + career.predecessors + career.adjacent_careers).uniq
     total_careers = affected_careers.size + 1 # +1 for the current career
-    
+
     # Set initial status
     update_status(
       status: 'running',
@@ -42,17 +43,17 @@ class CareerHopDistanceUpdateJob < ApplicationJob
       progress: 0,
       total: total_careers
     )
-    
+
     # Update hop distances for this career
     service.recalculate_for_career(career)
     update_progress(1)
-    
+
     # Update hop distances for affected careers
     affected_careers.each_with_index do |other_career, index|
       service.recalculate_for_career(other_career)
       update_progress(index + 2) # +2 because we've already processed the current career
     end
-    
+
     # Update status to completed
     update_status(
       status: 'completed',
@@ -62,7 +63,7 @@ class CareerHopDistanceUpdateJob < ApplicationJob
       progress: total_careers,
       total: total_careers
     )
-    
+
     # Log success
     Rails.logger.info "Successfully updated hop distances for career #{career_id} and #{affected_careers.size} affected careers"
   rescue ActiveRecord::RecordNotFound => e
@@ -120,4 +121,4 @@ class CareerHopDistanceUpdateJob < ApplicationJob
       total: 0
     }
   end
-end 
+end

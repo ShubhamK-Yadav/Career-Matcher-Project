@@ -6,4 +6,4 @@ FactoryBot.define do
     association :career_b, factory: :career
     hop_distance { 1 }
   end
-end 
+end

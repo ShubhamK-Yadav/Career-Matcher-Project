@@ -3,21 +3,20 @@
 require 'rails_helper'
 
 RSpec.context 'Interacting with the career graph page' do
-
   let!(:normal_user) { FactoryBot.create(:normal_user) }
 
   let(:career_type) { create(:career_type, title: 'Software Development') }
-  let(:career_type_2) { create(:career_type, title: 'DevOps') }
-  
+  let(:career_type2) { create(:career_type, title: 'DevOps') }
+
   # Create a chain of careers in Software Development
   let(:junior_dev) { create(:career, career_type: career_type, name: 'Junior Developer', level: 1) }
   let(:mid_dev) { create(:career, career_type: career_type, name: 'Mid Developer', level: 2) }
   let(:senior_dev) { create(:career, career_type: career_type, name: 'Senior Developer', level: 3) }
-  
+
   # Create a chain of careers in DevOps
-  let(:junior_devops) { create(:career, career_type: career_type_2, name: 'Junior DevOps', level: 1) }
-  let(:mid_devops) { create(:career, career_type: career_type_2, name: 'Mid DevOps', level: 2) }
-  let(:senior_devops) { create(:career, career_type: career_type_2, name: 'Senior DevOps', level: 3) }
+  let(:junior_devops) { create(:career, career_type: career_type2, name: 'Junior DevOps', level: 1) }
+  let(:mid_devops) { create(:career, career_type: career_type2, name: 'Mid DevOps', level: 2) }
+  let(:senior_devops) { create(:career, career_type: career_type2, name: 'Senior DevOps', level: 3) }
 
   # Create some skills and qualifications
   let(:programming_skill) { create(:sfia_skill, title: 'Programming', acronym: 'PROG') }
@@ -32,7 +31,7 @@ RSpec.context 'Interacting with the career graph page' do
     create(:career_promotion, career: mid_devops, successor: senior_devops)
 
     # Set up adjacent career types
-    create(:career_adjacency, career_type: career_type, adjacent: career_type_2)
+    create(:career_adjacency, career_type: career_type, adjacent: career_type2)
 
     # Add skills to careers
     create(:career_sfia_skill, career: junior_dev, sfia_skill: programming_skill, sfia_level: 3)
@@ -62,12 +61,11 @@ RSpec.context 'Interacting with the career graph page' do
   end
 
   context 'As a normal user', js: true do
-
     before do
       login_as normal_user
       visit '/'
     end
-    
+
     def navigate_to_career_graph
       within '.navbar' do
         click_on 'Career'
@@ -86,7 +84,7 @@ RSpec.context 'Interacting with the career graph page' do
       click_button 'Save Profile'
     end
 
-    def set_skills
+    def set_skills # rubocop:disable Metrics/AbcSize,Metrics/MethodLength
       visit '/profile/edit_skills'
 
       within all('.nested-skill').first do
@@ -106,7 +104,7 @@ RSpec.context 'Interacting with the career graph page' do
 
     specify 'I can view the career graph and some links between nodes' do
       navigate_to_career_graph
-      
+
       expect(page).to have_content 'Graph Navigation'
       expect(page).to have_css('#career-graph-svg')
       expect(page).to have_css('#career-node-12')
@@ -116,7 +114,7 @@ RSpec.context 'Interacting with the career graph page' do
 
     specify 'I can view node data' do
       navigate_to_career_graph
-      
+
       find('#career-node-2').click
       sleep_for_js
 
@@ -129,9 +127,9 @@ RSpec.context 'Interacting with the career graph page' do
 
     specify 'I can tab node data' do
       navigate_to_career_graph
-      
+
       find('#career-graph-svg').click.send_keys(:tab).send_keys(:tab).send_keys(:tab).send_keys(:enter)
-      
+
       sleep_for_js
 
       find('.career-content') do
@@ -145,7 +143,7 @@ RSpec.context 'Interacting with the career graph page' do
       navigate_to_career_graph
 
       sleep_for_js
-      
+
       expect(page).to have_content 'No Current Career Set'
     end
 
@@ -154,7 +152,7 @@ RSpec.context 'Interacting with the career graph page' do
       navigate_to_career_graph
 
       sleep_for_js
-      
+
       find('.main-circle.user') do
         expect(page).to have_selector('circle[fill="#2ecc71"]')
       end
@@ -174,7 +172,7 @@ RSpec.context 'Interacting with the career graph page' do
       find('.career-content') do
         expect(page).to have_content 'Not Qualified'
         expect(page).to have_content 'You need to acquire all the required skills for this role.'
-        expect(page).to have_content "Programming (Level 5)"
+        expect(page).to have_content 'Programming (Level 5)'
         expect(page).to have_link 'View Full Career Details', href: "/careers/#{senior_dev.id}"
       end
     end
@@ -198,7 +196,7 @@ RSpec.context 'Interacting with the career graph page' do
       navigate_to_career_graph
 
       sleep_for_js
-      
+
       find('.main-circle.user') do
         expect(page).to have_selector('circle[fill="#2ecc71"]')
       end
@@ -213,7 +211,7 @@ RSpec.context 'Interacting with the career graph page' do
       navigate_to_career_graph
 
       sleep_for_js
-      
+
       find('.main-circle.user') do
         expect(page).to have_selector('circle[fill="#2ecc71"]')
       end
@@ -222,8 +220,5 @@ RSpec.context 'Interacting with the career graph page' do
         expect(page).to have_selector('circle[fill="#f39c12"]')
       end
     end
-
-
   end
-  
 end

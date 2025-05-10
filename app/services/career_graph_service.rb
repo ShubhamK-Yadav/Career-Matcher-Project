@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class CareerGraphService
   def initialize(careers)
     @careers = careers.includes(
@@ -13,7 +15,7 @@ class CareerGraphService
 
   def generate_graph(current_career_id = nil)
     return generate_full_graph unless current_career_id
-  
+
     current_career = Career.includes(
       :career_type,
       successors: [],
@@ -21,72 +23,70 @@ class CareerGraphService
       career_qualifications: :qualification,
       career_sfia_skills: :sfia_skill
     ).find(current_career_id)
-  
+
     all_careers = Career.includes(:career_type).to_a
-    career_map = all_careers.index_by(&:id)
-  
+    all_careers.index_by(&:id)
+
     # Preload all successors
     promotions = CareerPromotion.where(career_id: all_careers.map(&:id)).pluck(:career_id, :successor_id)
     successor_map = promotions.group_by(&:first).transform_values { |pairs| pairs.map(&:last) }
-  
+
     # Preload all adjacents  with career_type and matching levels
     adjacents = CareerAdjacency
-      .joins('INNER JOIN careers AS src ON src.career_type_id = career_adjacencies.career_type_id')
-      .joins('INNER JOIN careers AS dst ON dst.career_type_id = career_adjacencies.adjacent_id')
-      .where('src.level = dst.level')
-      .pluck('src.id', 'dst.id')
+                .joins('INNER JOIN careers AS src ON src.career_type_id = career_adjacencies.career_type_id')
+                .joins('INNER JOIN careers AS dst ON dst.career_type_id = career_adjacencies.adjacent_id')
+                .where('src.level = dst.level')
+                .pluck('src.id', 'dst.id')
     adjacent_map = adjacents.group_by(&:first).transform_values { |pairs| pairs.map(&:last) }
-  
+
     included_career_ids = Set.new([current_career.id])
     edges = []
     visited = Set.new([current_career.id])
     queue = [[current_career.id, 0]]
-  
+
     # Performs BFS through the extraccted maps, creates edge relations for us to use in the graph
     while queue.any?
       career_id, distance = queue.shift
       next if distance >= CareerHopDistanceService::MAX_HOPS
-  
+
       # Successor edges
       (successor_map[career_id] || []).each do |succ_id|
         edges << { source: career_id, target: succ_id, type: 'successor' }
         next if visited.include?(succ_id)
-  
+
         visited.add(succ_id)
         included_career_ids << succ_id
         queue << [succ_id, distance + 1]
       end
-  
+
       # Adjacent edges
       (adjacent_map[career_id] || []).each do |adj_id|
         edges << { source: career_id, target: adj_id, type: 'adjacent' }
         next if visited.include?(adj_id)
-  
+
         visited.add(adj_id)
         included_career_ids << adj_id
         queue << [adj_id, distance + 1]
       end
     end
-  
+
     # Preload all hop distances for involved careers in one go
     hop_distances = CareerHopDistance
-      .where(career_a_id: included_career_ids.to_a, career_b_id: included_career_ids.to_a)
-      .pluck(:career_a_id, :career_b_id, :hop_distance)
-  
+                    .where(career_a_id: included_career_ids.to_a, career_b_id: included_career_ids.to_a)
+                    .pluck(:career_a_id, :career_b_id, :hop_distance)
+
     hop_distance_map = {}
     hop_distances.each do |a_id, b_id, dist|
       hop_distance_map[[a_id, b_id]] = dist
     end
-  
 
-    # Load all node metadata in one query 
+    # Load all node metadata in one query
     node_careers = Career.includes(
       :career_type,
-      career_qualifications: :qualification,
-    
-    # Generate nodes with hop distances for each career
+      career_qualifications: :qualification
+      # Generate nodes with hop distances for each career
     ).where(id: included_career_ids.to_a)
-  
+
     # Creates node from each career that can be used with graph
     nodes = node_careers.map do |career|
       {
@@ -113,10 +113,10 @@ class CareerGraphService
         end
       }
     end
-  
+
     { nodes: nodes, edges: edges }
   end
-  
+
   private
 
   def generate_full_graph
@@ -211,15 +211,15 @@ class CareerGraphService
 
       while queue.any?
         current = queue.shift
-        adjacency_list[current].each do |neighbor|
-          next if visited.include?(neighbor)
+        adjacency_list[current].each do |neighbour|
+          next if visited.include?(neighbour)
 
           new_distance = general_distances[current] + 1
           next unless new_distance <= 7 # Cap at 7 hops
 
-          general_distances[neighbor] = new_distance
-          visited.add(neighbor)
-          queue << neighbor
+          general_distances[neighbour] = new_distance
+          visited.add(neighbour)
+          queue << neighbour
         end
       end
 

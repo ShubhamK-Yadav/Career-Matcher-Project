@@ -196,21 +196,21 @@ RSpec.describe Career, type: :model do
 
   describe 'graph updates with 2n affectiveness' do
     let(:career_type) { create(:career_type, title: 'Software Development') }
-    let(:career_type_2) { create(:career_type, title: 'DevOps') }
+    let(:career_type2) { create(:career_type, title: 'DevOps') }
 
     let(:junior_dev) { create(:career, career_type: career_type, name: 'Junior Developer', level: 1) }
     let(:mid_dev) { create(:career, career_type: career_type, name: 'Mid Developer', level: 2) }
     let(:senior_dev) { create(:career, career_type: career_type, name: 'Senior Developer', level: 3) }
 
-    let(:junior_devops) { create(:career, career_type: career_type_2, name: 'Junior DevOps', level: 1) }
-    let(:mid_devops) { create(:career, career_type: career_type_2, name: 'Mid DevOps', level: 2) }
+    let(:junior_devops) { create(:career, career_type: career_type2, name: 'Junior DevOps', level: 1) }
+    let(:mid_devops) { create(:career, career_type: career_type2, name: 'Mid DevOps', level: 2) }
 
     before do
       # Initial setup with some existing relationships
       create(:career_promotion, career: junior_dev, successor: mid_dev)
       create(:career_promotion, career: mid_dev, successor: senior_dev)
       create(:career_promotion, career: junior_devops, successor: mid_devops)
-      create(:career_adjacency, career_type: career_type, adjacent: career_type_2)
+      create(:career_adjacency, career_type: career_type, adjacent: career_type2)
 
       # Calculate initial hop distances
       career_distance_service.recalculate_all
@@ -252,7 +252,7 @@ RSpec.describe Career, type: :model do
     it 'updates only forward and backward relationships when adding an adjacency' do
       # Create a new career type and career
       new_career_type = create(:career_type, title: 'Data Science')
-      new_career = create(:career, career_type: new_career_type, name: 'Data Scientist', level: 2)
+      create(:career, career_type: new_career_type, name: 'Data Scientist', level: 2)
 
       # Add adjacency between career_type and new_career_type
       create(:career_adjacency, career_type: career_type, adjacent: new_career_type)
@@ -275,13 +275,12 @@ RSpec.describe Career, type: :model do
 
       expect(CareerHopDistance.where('career_b_id = ?', senior_dev.id)
           .where('updated_at > ?', 1.minute.ago)).to exist
-      
+
       expect(CareerHopDistance.where('career_b_id = ?', junior_devops.id)
           .where('updated_at > ?', 1.minute.ago)).to exist
 
       expect(CareerHopDistance.where('career_b_id = ?', mid_devops.id)
           .where('updated_at > ?', 1.minute.ago)).to exist
-
     end
 
     it 'maintains correct hop distances in forward and backward relationships' do
@@ -299,9 +298,9 @@ RSpec.describe Career, type: :model do
 
       # Verify backward relationships
       expect(CareerHopDistance.find_by(
-        'career_a_id = ? AND career_b_id = ?',
-        new_senior_dev.id, junior_dev.id
-      )).to be_nil
+               'career_a_id = ? AND career_b_id = ?',
+               new_senior_dev.id, junior_dev.id
+             )).to be_nil
 
       # Verify relationships between unaffected careers remain unchanged
       expect(CareerHopDistance.find_by(

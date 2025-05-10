@@ -81,7 +81,7 @@ class Career < ApplicationRecord
   ransacker :industry_names do
     Arel.sql("string_agg(industries.name, ', ' ORDER BY industries.name)")
   end
-  
+
   def similar_level_adjacent_careers
     adjacent_careers.select { |career| career.level == level }
   end
@@ -90,8 +90,9 @@ class Career < ApplicationRecord
     %w[created_at description id name career_type salary_lower salary_upper updated_at lower_name hop_distance]
   end
 
-  def self.ransackable_associations(auth_object = nil)
-    ["adjacent_career_types", "adjacent_careers", "bookmarks", "career_adjacencies", "career_promotions", "career_qualifications", "career_sfia_skills", "career_type", "hop_distances_as_a", "hop_distances_as_b", "industries", "industry_careers", "predecessors", "qualifications", "reverse_career_promotions", "sfia_skills", "successors", "users"]
+  def self.ransackable_associations(_auth_object = nil)
+    %w[adjacent_career_types adjacent_careers bookmarks career_adjacencies career_promotions
+       career_qualifications career_sfia_skills career_type hop_distances_as_a hop_distances_as_b industries industry_careers predecessors qualifications reverse_career_promotions sfia_skills successors users]
   end
 
   # Scope for getting careers that match an industry
@@ -118,17 +119,17 @@ class Career < ApplicationRecord
   scope :with_level, ->(level) { where(level: level) }
 
   # This scope code isn't ideal for using manual queries but it works for using two joins for same table
-  scope :with_hop_distances, ->(current_career_id) {
+  scope :with_hop_distances, lambda { |current_career_id|
     if current_career_id
-      joins("LEFT JOIN career_hop_distances ON (careers.id = career_hop_distances.career_a_id AND career_hop_distances.career_b_id = :current_id) OR (careers.id = career_hop_distances.career_b_id AND career_hop_distances.career_a_id = :current_id)", current_id: current_career_id)
+      joins('LEFT JOIN career_hop_distances ON (careers.id = career_hop_distances.career_a_id AND career_hop_distances.career_b_id = :current_id) OR (careers.id = career_hop_distances.career_b_id AND career_hop_distances.career_a_id = :current_id)', current_id: current_career_id)
         .select(
           'careers.*',
           # The coalesce basically returns the first non null value in the list, so we get the career_hop_distance which if null is replaced with -1
           # This is done inside the SQL so we can reduce amount of queries
           Arel::Nodes::NamedFunction.new('coalesce', [
-            Arel::Nodes::SqlLiteral.new('career_hop_distances.hop_distance'),
-            Arel::Nodes::SqlLiteral.new('-1')
-          ]).as('hop_distance')
+                                           Arel::Nodes::SqlLiteral.new('career_hop_distances.hop_distance'),
+                                           Arel::Nodes::SqlLiteral.new('-1')
+                                         ]).as('hop_distance')
         )
         .group('careers.id, career_hop_distances.hop_distance')
     else
@@ -136,7 +137,7 @@ class Career < ApplicationRecord
     end
   }
 
-  scope :with_hop_distances_for_sort, ->(current_career_id) {
+  scope :with_hop_distances_for_sort, lambda { |current_career_id|
     # We can't sort hop distances without a current career id, otherwise we just get all careers
     if current_career_id
       # Performs a left join between the career table and the career_hop_distances table, which joins with an or between two columns
@@ -147,9 +148,9 @@ class Career < ApplicationRecord
           # The coalesce basically returns the first non null value in the list, so we get the career_hop_distance which if null is replaced with -1
           # This is done inside the SQL so we can reduce amount of queries
           Arel::Nodes::NamedFunction.new('coalesce', [
-            Arel::Nodes::SqlLiteral.new('career_hop_distances.hop_distance'),
-            Arel::Nodes::SqlLiteral.new('-1')
-          ]).as('hop_distance')
+                                           Arel::Nodes::SqlLiteral.new('career_hop_distances.hop_distance'),
+                                           Arel::Nodes::SqlLiteral.new('-1')
+                                         ]).as('hop_distance')
         )
         .group('careers.id, career_hop_distances.hop_distance')
     else
@@ -157,7 +158,7 @@ class Career < ApplicationRecord
     end
   }
 
-  scope :sorted_by_hop_distance, ->(current_career_id, direction = 'asc') {
+  scope :sorted_by_hop_distance, lambda { |current_career_id, direction = 'asc'|
     return all unless current_career_id
 
     with_hop_distances(current_career_id)
@@ -202,9 +203,9 @@ class Career < ApplicationRecord
       # The cases are done to return the sort criteria which is hop_distance after some preconversion has occured
       # This is done in SQL so ransacker can be used same as other columns
       Arel::Nodes::Case.new
-        .when(Arel::Nodes::SqlLiteral.new('hop_distance = -1'))
-        .then(Arel::Nodes::SqlLiteral.new('999999'))
-        .else(Arel::Nodes::SqlLiteral.new('hop_distance'))
+                       .when(Arel::Nodes::SqlLiteral.new('hop_distance = -1'))
+                       .then(Arel::Nodes::SqlLiteral.new('999999'))
+                       .else(Arel::Nodes::SqlLiteral.new('hop_distance'))
     else
       Arel::Nodes::SqlLiteral.new('0')
     end
@@ -216,22 +217,22 @@ class Career < ApplicationRecord
   # Gets the hop distance between two careers from the GraphHopDistance table
   def hop_distance_to(other_career)
     return 0 if id == other_career.id
-    
+
     # If the data is already loaded into memory eagerly, then we use this
     if hop_distances_as_a.loaded? || hop_distances_as_b.loaded?
       distance = hop_distances_as_a.find { |d| d.career_b_id == other_career.id } ||
                  hop_distances_as_b.find { |d| d.career_a_id == other_career.id }
       return distance.hop_distance if distance
     end
-    
+
     # Worst case we have to perform a manual query which should be avoided, but to prevent errors we have this fallback
     distance = CareerHopDistance.find_by(
       '(career_a_id = ? AND career_b_id = ?) OR (career_a_id = ? AND career_b_id = ?)',
       id, other_career.id, other_career.id, id
     )
-    
+
     distance&.hop_distance || -1
-  end 
+  end
 
   private
 
@@ -254,17 +255,17 @@ class Career < ApplicationRecord
     # Get careers with hop distances included in a single query
     careers_with_hops = with_hop_distances(current_career_id)
                         .where(id: careers.pluck(:id))
-    
+
     # Map to [career, sort_value] pairs for sorting
     sorted_pairs = careers_with_hops.map do |career|
       hop_distance = career.attributes['hop_distance'] || -1
       sort_value = hop_distance == -1 ? Float::INFINITY : hop_distance
       [career, sort_value]
     end
-    
+
     # Sort by hop distance
     sorted_pairs.sort_by! { |_, hop| direction == 'desc' ? -hop : hop }
-    
+
     # Extracts just the career objects in the sorted order
     sorted_pairs.map(&:first)
   end
