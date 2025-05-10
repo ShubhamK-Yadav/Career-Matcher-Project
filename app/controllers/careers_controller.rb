@@ -8,12 +8,7 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
 
   # GET /careers
   def index
-    @q = Career
-         .with_industries
-         .with_hop_distances_for_sort(current_user&.career_id)
-         .regroup_industries
-         .ransack(params[:q], auth_object: current_user&.id)
-
+    @q = build_career_query(params[:q])
     @careers = @q.result.page(params[:page]).per_page(10).decorate
     @industries = Industry.all
   end
@@ -183,5 +178,13 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
         level: skill.sfia_level
       }
     end
+  end
+
+  def build_career_query(query_params)
+    Career
+      .with_industries
+      .with_hop_distances_for_sort(current_user&.career_id)
+      .regroup_industries
+      .ransack(query_params, auth_object: current_user&.id)
   end
 end
