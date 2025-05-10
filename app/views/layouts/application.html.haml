@@ -64,10 +64,6 @@
                     %i.bi-search
                     Search Industries
                 %li
-                  = link_to bookmarks_path, class: 'dropdown-item' do
-                    %i.bi-bookmark-fill
-                    Bookmarks
-                %li
                   = link_to career_skills_path, class: 'dropdown-item' do
                     %i.bi-bar-chart-steps
                     Career Skills
@@ -161,6 +157,10 @@
                     = link_to profile_path, class: 'dropdown-item' do
                       %i.bi-person-circle
                       Profile
+                  %li
+                  = link_to bookmarks_path, class: 'dropdown-item' do
+                    %i.bi-bookmark-fill
+                    My Bookmarks
                   %li
                     = link_to 'Log out', destroy_user_session_path, class: 'dropdown-item', method: :delete, data: { turbo: false }
               - else
