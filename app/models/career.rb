@@ -143,6 +143,7 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
     end
   }
 
+  # Joins dont have parameters, so we dont use direct user intput so safe from sql injection
   scope :with_hop_distances_for_sort, lambda { |current_career_id|
     # We can't sort hop distances without a current career id, otherwise we just get all careers
     if current_career_id

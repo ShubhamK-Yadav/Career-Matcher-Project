@@ -127,51 +127,90 @@ class CareerHopDistanceService # rubocop:disable Metrics/ClassLength
     # Has maximum hop iteration of max_hops and continously adds newly processed careers to the queue
     # until all careers are processed or the maximum hops are reached
     while hop_count < @max_hops && queue.any?
-      next_queue = []
-
-      queue.each do |current_career| # rubocop:disable Metrics/BlockLength
-        next if connections[current_career.id].nil?
-
-        connections[current_career.id].each do |successor_id| # rubocop:disable Metrics/BlockLength
-          next if visited_ids.include?(successor_id)
-
-          distance = hop_count + 1
-          visited_ids.add(successor_id)
-
-          existing = existing_distances[successor_id]
-          # Reverses connections to save the distance in the opposite direction encase of a reverse connection via
-          #  the get_all_reverse_connections method
-          if existing
-            existing.hop_distance = distance
-          else
-            distances_to_save << if reverse_connections
-                                   {
-                                     career_a_id: successor_id,
-                                     career_b_id: career.id,
-                                     hop_distance: distance,
-                                     created_at: Time.current,
-                                     updated_at: Time.current
-                                   }
-                                 else
-                                   {
-                                     career_a_id: career.id,
-                                     career_b_id: successor_id,
-                                     hop_distance: distance,
-                                     created_at: Time.current,
-                                     updated_at: Time.current
-                                   }
-                                 end
-          end
-
-          next_queue << @career_map[successor_id]
-        end
-      end
-
+      next_queue = process_queue_level(queue, hop_count, connections, career, visited_ids, distances_to_save,
+                                       existing_distances, reverse_connections)
       queue = next_queue
       hop_count += 1
     end
 
     # Bulk insert or update
+    bulk_insert_distances(distances_to_save)
+  end
+
+  def process_queue_level(queue, hop_count, connections, career, visited_ids, distances_to_save, existing_distances, # rubocop:disable Metrics/MethodLength,Metrics/ParameterLists
+                          reverse_connections)
+    next_queue = []
+
+    queue.each do |current_career|
+      process_connections(
+        current_career,
+        connections,
+        career,
+        hop_count + 1,
+        visited_ids,
+        distances_to_save,
+        existing_distances,
+        next_queue,
+        reverse_connections
+      )
+    end
+
+    next_queue
+  end
+
+  def process_connections(current_career, connections, source_career, distance, visited_ids, distances_to_save, # rubocop:disable Metrics/MethodLength,Metrics/ParameterLists
+                          existing_distances, next_queue, reverse_connections)
+    return if connections[current_career.id].nil?
+
+    connections[current_career.id].each do |successor_id|
+      next if visited_ids.include?(successor_id)
+
+      visited_ids.add(successor_id)
+
+      process_distance(
+        source_career,
+        successor_id,
+        distance,
+        distances_to_save,
+        existing_distances,
+        reverse_connections
+      )
+
+      next_queue << @career_map[successor_id]
+    end
+  end
+
+  def process_distance(source_career, target_id, distance, distances_to_save, existing_distances, reverse_connections) # rubocop:disable Metrics/ParameterLists
+    existing = existing_distances[target_id]
+
+    if existing
+      existing.hop_distance = distance
+    else
+      distances_to_save << build_distance_hash(source_career.id, target_id, distance, reverse_connections)
+    end
+  end
+
+  def build_distance_hash(source_id, target_id, distance, reverse_connections) # rubocop:disable Metrics/MethodLength
+    if reverse_connections
+      {
+        career_a_id: target_id,
+        career_b_id: source_id,
+        hop_distance: distance,
+        created_at: Time.current,
+        updated_at: Time.current
+      }
+    else
+      {
+        career_a_id: source_id,
+        career_b_id: target_id,
+        hop_distance: distance,
+        created_at: Time.current,
+        updated_at: Time.current
+      }
+    end
+  end
+
+  def bulk_insert_distances(distances_to_save)
     CareerHopDistance.upsert_all(distances_to_save, unique_by: %i[career_a_id career_b_id]) if distances_to_save.any?
   end
 
