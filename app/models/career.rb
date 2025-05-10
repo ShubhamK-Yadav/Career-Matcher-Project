@@ -92,7 +92,9 @@ class Career < ApplicationRecord
 
   def self.ransackable_associations(_auth_object = nil)
     %w[adjacent_career_types adjacent_careers bookmarks career_adjacencies career_promotions
-       career_qualifications career_sfia_skills career_type hop_distances_as_a hop_distances_as_b industries industry_careers predecessors qualifications reverse_career_promotions sfia_skills successors users]
+       career_qualifications career_sfia_skills career_type hop_distances_as_a
+       hop_distances_as_b industries industry_careers predecessors qualifications
+       reverse_career_promotions sfia_skills successors users]
   end
 
   # Scope for getting careers that match an industry
@@ -109,7 +111,8 @@ class Career < ApplicationRecord
     joins(career_type: { industry_careers: :industry })
   }
 
-  # Scope to regroup industries into a json array, to be used in combination with the with_industries or matching_industry scopes
+  # Scope to regroup industries into a json array, to be used in combination with the
+  # with_industries or matching_industry scopes
   scope :regroup_industries, lambda {
     select('careers.*, json_agg(DISTINCT industries) AS industries')
       .group(Arel.sql('careers.id'))
@@ -121,10 +124,13 @@ class Career < ApplicationRecord
   # This scope code isn't ideal for using manual queries but it works for using two joins for same table
   scope :with_hop_distances, lambda { |current_career_id|
     if current_career_id
-      joins('LEFT JOIN career_hop_distances ON (careers.id = career_hop_distances.career_a_id AND career_hop_distances.career_b_id = :current_id) OR (careers.id = career_hop_distances.career_b_id AND career_hop_distances.career_a_id = :current_id)', current_id: current_career_id)
+      joins('LEFT JOIN career_hop_distances ON (careers.id = career_hop_distances.career_a_id AND ' \
+            'career_hop_distances.career_b_id = :current_id) OR (careers.id = career_hop_distances.career_b_id AND ' \
+            'career_hop_distances.career_a_id = :current_id)', current_id: current_career_id)
         .select(
           'careers.*',
-          # The coalesce basically returns the first non null value in the list, so we get the career_hop_distance which if null is replaced with -1
+          # The coalesce basically returns the first non null value in the list,
+          # so we get the career_hop_distance which if null is replaced with -1
           # This is done inside the SQL so we can reduce amount of queries
           Arel::Nodes::NamedFunction.new('coalesce', [
                                            Arel::Nodes::SqlLiteral.new('career_hop_distances.hop_distance'),
@@ -140,12 +146,16 @@ class Career < ApplicationRecord
   scope :with_hop_distances_for_sort, lambda { |current_career_id|
     # We can't sort hop distances without a current career id, otherwise we just get all careers
     if current_career_id
-      # Performs a left join between the career table and the career_hop_distances table, which joins with an or between two columns
+      # Performs a left join between the career table and the career_hop_distances table,
+      # which joins with an or between two columns
       # This is easier to write in SQL than in rails
-      joins("LEFT JOIN career_hop_distances ON (careers.id = career_hop_distances.career_a_id AND career_hop_distances.career_b_id = #{current_career_id}) OR (careers.id = career_hop_distances.career_b_id AND career_hop_distances.career_a_id = #{current_career_id})")
+      joins('LEFT JOIN career_hop_distances ON (careers.id = career_hop_distances.career_a_id AND ' \
+            "career_hop_distances.career_b_id = #{current_career_id}) OR (careers.id = " \
+            "career_hop_distances.career_b_id AND career_hop_distances.career_a_id = #{current_career_id})")
         .select(
           'careers.*',
-          # The coalesce basically returns the first non null value in the list, so we get the career_hop_distance which if null is replaced with -1
+          # The coalesce basically returns the first non null value in the list,
+          # so we get the career_hop_distance which if null is replaced with -1
           # This is done inside the SQL so we can reduce amount of queries
           Arel::Nodes::NamedFunction.new('coalesce', [
                                            Arel::Nodes::SqlLiteral.new('career_hop_distances.hop_distance'),
@@ -163,7 +173,8 @@ class Career < ApplicationRecord
 
     with_hop_distances(current_career_id)
       .order(
-        # These case statements replace result values of -1 with 99999, and still allow us to perform the search without leaving SQL
+        # These case statements replace result values of -1 with 99999,
+        # and still allow us to perform the search without leaving SQL
         Arel::Nodes::Case.new
           .when(Arel::Nodes::SqlLiteral.new('hop_distance = -1'))
           .then(Arel::Nodes::SqlLiteral.new('999999'))
@@ -184,9 +195,8 @@ class Career < ApplicationRecord
     return 'Not specified' if salary_lower.nil? || salary_upper.nil?
 
     # Format numbers with commas for thousands and add £ symbol
-    "£#{salary_lower.to_s.reverse.gsub(/(\d{3})(?=\d)/,
-                                       '\\1,').reverse} - £#{salary_upper.to_s.reverse.gsub(/(\d{3})(?=\d)/,
-                                                                                            '\\1,').reverse}"
+    "£#{salary_lower.to_s.reverse.gsub(/(\d{3})(?=\d)/, '\\1,').reverse} - " \
+      "£#{salary_upper.to_s.reverse.gsub(/(\d{3})(?=\d)/, '\\1,').reverse}"
   end
 
   def next_level_careers
@@ -200,8 +210,8 @@ class Career < ApplicationRecord
   ransacker :hop_distance do |parent|
     # Only apply hop distance sorting if there's a current user
     if parent.table[:current_user_id].present?
-      # The cases are done to return the sort criteria which is hop_distance after some preconversion has occured
-      # This is done in SQL so ransacker can be used same as other columns
+      # The cases are done to return the sort criteria which is hop_distance after some
+      # preconversion has occured. This is done in SQL so ransacker can be used same as other columns
       Arel::Nodes::Case.new
                        .when(Arel::Nodes::SqlLiteral.new('hop_distance = -1'))
                        .then(Arel::Nodes::SqlLiteral.new('999999'))
