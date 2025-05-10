@@ -1,7 +1,7 @@
 $text:       #1A1A1A;
 $background: #ffffff;
 $primary:    #002B45;
-$secondary:  #2DA5A0;
+$secondary:  #006D77;
 $success:    #157347;
 $warning:    #F4B400;
 $danger:     #911f1f; 
@@ -152,6 +152,22 @@ footer.bg-primary {
   background: linear-gradient(180deg, $primary, #005F73);
 }
 
+.btn-primary {
+  background-color: #002B45 !important;
+  border-color: #002B45;
+
+  &:hover,
+  &:focus {
+    background-color: darken(#002B45, 7%) !important; // or use a specific hex
+    border-color: darken(#002B45, 7%) !important;
+  }
+
+  &:active {
+    background-color: darken(#002B45, 10%) !important;
+    border-color: darken(#002B45, 10%) !important;
+  }
+}
+
 .problem {
     width: 100%;
     height: 100%;
@@ -159,6 +175,7 @@ footer.bg-primary {
     margin-left: auto;
     margin-right: auto;
 }
+
 .pagination {
   gap: 0.5rem;
   justify-content: center;

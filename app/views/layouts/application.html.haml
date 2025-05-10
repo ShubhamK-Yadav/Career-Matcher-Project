@@ -163,7 +163,9 @@
                     %i.bi-bookmark-fill
                     My Bookmarks
                   %li
-                    = link_to 'Log out', destroy_user_session_path, class: 'dropdown-item', method: :delete, data: { turbo: false }
+                    = link_to destroy_user_session_path, class: 'dropdown-item', method: :delete, data: { turbo: false } do
+                      %i.bi-box-arrow-right.me-1
+                      Log Out
               - else
                 %li.nav-item
                   = link_to 'Log in', new_user_session_path, class: 'nav-link text-white'

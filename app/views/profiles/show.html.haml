@@ -1,7 +1,7 @@
 .row.justify-content-center
   .col-sm-10.col-lg-8
     .card.shadow-lg
-      .card-header.bg-primary.text-white
+      .card-header.bg-primary.text-white.text-center
         %h4.mb-0 Your Profile
 
       .card-body
@@ -35,9 +35,14 @@
           %p.text-muted.mt-3 No SFIA skills added yet.
 
       .card-footer.bg-light.text-end
-        = link_to (current_user.user_sfia_skills.any? ? "Edit Skills" : "Add Skills"),
-                  edit_skills_profile_path,
-                  class: 'btn btn-outline-secondary btn-sm me-2'
+        = link_to edit_skills_profile_path, class: 'btn btn-outline-secondary btn-sm me-2' do
+          %i.bi-plus-circle.me-1
+          = current_user.user_sfia_skills.any? ? "Edit Skills" : "Add Skills"
 
-        = link_to "Change Password", edit_password_profile_path, class: 'btn btn-outline-secondary btn-sm me-2'
-        = link_to "Edit Profile", edit_profile_path, class: 'btn btn-primary btn-sm'
+        = link_to edit_password_profile_path, class: 'btn btn-outline-secondary btn-sm me-2' do
+          %i.bi-shield-lock.me-1
+          Change Password
+
+        = link_to edit_profile_path, class: 'btn btn-primary btn-sm' do
+          %i.bi-pencil-square.me-1
+          Edit Profile
