@@ -60,7 +60,6 @@ FactoryBot.define do
     level { 2 }
     salary_upper { 40_000 }
     salary_lower { 30_000 }
-    association :career_type, factory: :software_developer_type
   end
 
   factory :senior_career, parent: :career do
@@ -69,16 +68,6 @@ FactoryBot.define do
     level { 3 }
     salary_upper { 60_000 }
     salary_lower { 40_000 }
-    association :career_type, factory: :software_developer_type
-  end
-
-  factory :head_of_engineering, parent: :career do
-    name { 'Head of Engineering' }
-    description { 'A Senior Leadership Role in Engineering' }
-    level { 5 }
-    salary_upper { 100_000 }
-    salary_lower { 80_000 }
-    association :career_type, factory: :department_manager_type
   end
 
   factory :researcher, parent: :career do

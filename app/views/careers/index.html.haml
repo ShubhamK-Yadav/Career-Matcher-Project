@@ -29,7 +29,8 @@
         %th= sort_link(@q, 'lower_name', "Name", default_order: :asc)
         %th Description
         %th Industries
-        %th= sort_link(@q, :salary_upper, "Salary", default_order: :asc)
+        %th= sort_link(@q, :salary_upper, "Salary", default_order: :desc)
+        %th= sort_link(@q, :job_count, "N of Jobs", default_order: :desc) 
         %th
     %tbody
       - if @careers.blank?

@@ -1,0 +1,26 @@
+%h3 Find a certificate that relates to your field:
+.card
+  = simple_form_for :search, url: search_certificates_path, method: :post do |f|
+    .row.p-3
+      .col-md-4
+        = f.input :search_field
+      .col-md-4.d-flex.align-items-end
+        .btn-group
+          = f.submit 'Search', class: 'btn btn-outline-secondary'
+          = link_to 'Reset', certificates_path, class: 'btn btn-outline-secondary'
+          - if can?(:manage, Certificate)
+            = link_to 'Create New', new_certificate_path, class: 'btn btn-link ms-auto'
+
+  %table.table
+    %thead
+      %tr
+        %th Name
+        %th Related Areas
+        %th Category
+    %tbody
+      - @certificates.each do |c|
+        %tr 
+          %td= link_to c.name, certificate_path(c.id), class: 'btn btn-outline-secondary btn-sm'
+          %td= c.related_areas 
+          %td= c.category 
+

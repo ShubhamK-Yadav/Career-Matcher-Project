@@ -16,7 +16,7 @@
     = csp_meta_tag
 
     = stylesheet_pack_tag 'styles', media: 'all'
-    = javascript_pack_tag 'application'
+    = javascript_pack_tag 'application', 'data-turbo-track': 'reload'
 
   %body
     %header.navbar.navbar-expand-lg.bg-light.mb-3
@@ -64,23 +64,30 @@
                 = link_to career_skills_path, class: 'active nav-link' do
                   %i.bi-bar-chart-steps
                     Career Skills
-            - if current_user && can?(:read, Job)
-              .nav-item
-                = link_to jobs_path, class: 'active nav-link' do
-                  %i.bi-briefcase.me-1
-                  Jobs
             .nav-item
-              = link_to interview_questions_path, class: 'active nav-link' do
-                %i.bi-search
-                Interview Questions
-            .nav-item
-              = link_to guides_path, class: 'active nav-link' do
-                %i.bi-search
-                Guides
-            .nav-item
-              = link_to mock_interviews_path, class: 'active nav-link' do
-                %i.bi-search
-                Mock Interviews
+              = link_to jobs_path, class: 'active nav-link' do
+                %i.bi-briefcase.me-1
+                Jobs
+            .nav-item.dropdown
+              %button.btn.py-8.px-0.dropdown-toggle{"aria-expanded" => "false", "data-bs-toggle" => "dropdown"}
+                %i.bi-journal
+                Training
+              %ul.dropdown-menu
+                = link_to interview_questions_path, class: 'active nav-link' do
+                  %i.bi-journal-text
+                  Interview Questions
+                = link_to guides_path, class: 'active nav-link' do
+                  %i.bi-journal-text
+                  Guides
+                = link_to mock_interviews_path, class: 'active nav-link' do
+                  %i.bi-journal-text
+                  Mock Interviews
+                = link_to certificates_path, class: 'active nav-link' do
+                  %i.bi-journal-text
+                  Certificates
+                = link_to practice_projects_path, class: 'active nav-link' do
+                  %i.bi-journal-text
+                  Practice Projects
             .nav-item.dropdown
               %button.btn.py-8.px-0.dropdown-toggle{"aria-expanded" => "false", "data-bs-toggle" => "dropdown"}
                 %i.bi-journal
@@ -130,7 +137,7 @@
                       %i.bi-person-circle
                       Profile
                   %li
-                    = link_to 'Log out', destroy_user_session_path, class: 'dropdown-item', method: :delete
+                    = link_to 'Log out', destroy_user_session_path, class: 'dropdown-item', method: :delete, data: { turbo: false }
               - else
                 = link_to 'Log in', new_user_session_path, class: 'nav-link'
 

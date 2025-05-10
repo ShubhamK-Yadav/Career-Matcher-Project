@@ -62,6 +62,10 @@ Rails.application.routes.draw do
     resource :bookmark, only: [:create, :destroy]
   end
 
+  resources :industries do
+    post :search, on: :collection
+  end
+  
   get 'interview_questions', to: 'interview_questions#index'
   
   get 'interview_questions/show', to: 'interview_questions#show', as: 'interview_question_show'
@@ -72,15 +76,10 @@ Rails.application.routes.draw do
 
   get 'guides_pre_interview', to: 'guides#guides_pre_interview'
   get 'guides_in_interview', to: 'guides#guides_in_interview'
-  
-  resources :industries do
-    post :search, on: :collection
-  end
 
+  resource :profile, only: [:show, :edit, :update]
   resources :bookmarks, only: [:index]
 
-  resources :interview_questions, only: [:index, :new]
-  get "next_interview_question" => "interview_questions#next"
   
   resources :career_types, only: [:index, :new, :create, :edit, :update, :destroy] do
     resources :career_adjacencies, only: [:create, :destroy]
@@ -106,6 +105,14 @@ Rails.application.routes.draw do
   end
 
   resources :jobs
+
+  resources :certificates do
+    post :search, on: :collection
+  end
+
+  resources :practice_projects do
+    post :search, on: :collection
+  end
 
   get 'career_skills', to: 'users#career_skills'
 end

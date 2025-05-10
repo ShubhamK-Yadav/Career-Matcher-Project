@@ -7,6 +7,7 @@
 #  id             :bigint           not null, primary key
 #  description    :text
 #  title          :string
+#  views_count    :integer          default(0), not null
 #  created_at     :datetime         not null
 #  updated_at     :datetime         not null
 #  career_id      :bigint           not null
@@ -35,4 +36,18 @@ class Job < ApplicationRecord
 
   accepts_nested_attributes_for :job_sfia_skills, allow_destroy: true
   validates :title, :description, presence: true
+
+  ransacker :lower_title do
+    Arel.sql('LOWER(jobs.title)')
+  end
+
+  def self.ransackable_attributes(_auth = nil)
+    %w[
+      title description created_at updated_at views_count
+    ]
+  end
+
+  def self.ransackable_associations(_auth_object = nil)
+    %w[career]
+  end
 end

@@ -1,0 +1,22 @@
+.row.justify-content-center
+  .col-sm-8.col-lg-6
+    .card
+      .card-header
+        %h4= @project.name
+      .card-body
+        %dl.row.mb-0
+          %dt.col-md-3 Description:
+          %dd.col-md-9= @project.description
+          %dt.col-md-3 Related Skills
+          %dd.col-md-9
+            - if @project.sfia_skills.any?
+              = @project.sfia_skills.map{ |skill| "#{skill.title} (#{skill.acronym})"}.join(', ')
+            - else
+              No skills
+
+      .card-footer.d-flex
+        - if can?(:manage, PracticeProject)
+          = link_to 'Edit', edit_practice_project_path(@project), class: 'btn btn-link' 
+          = link_to 'Destroy', practice_project_path(@project), class: 'btn btn-link', method: :delete
+
+          = link_to 'Back', practice_projects_path, class: 'btn btn-link ms-auto'
