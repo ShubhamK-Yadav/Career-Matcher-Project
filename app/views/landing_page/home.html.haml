@@ -1,4 +1,5 @@
 - content_for :no_margin_top, true
+- content_for :full_width_layout, true
 
 %html
   = stylesheet_pack_tag 'styles', media: 'all'
@@ -7,14 +8,15 @@
   %section.hero.position-relative.text-white.d-flex.align-items-center.justify-content-center.text-center{ style: "min-height: 100vh; padding-top: 5rem;" }
     .position-absolute.top-0.start-0.w-100.h-100{ style: "background-color: rgba(0,0,0,0.3); z-index: 1;" }
 
-    .container-lg.hero-content.position-relative{ style: "z-index: 2;" }
-      %h1.display-3.fw-bold.mb-4.text-shadow-lg
-        Explore and Nurture Your Career Path
-      %p.lead.mb-5.text-white
-        We are a student organisation that offers holistic support for professionals and those aspiring to become professionals.
+    .container-fluid.full-width-no-padding
+      .container-lg.full-width-no-padding.hero-content.position-relative{ style: "z-index: 2;" }
+        %h1.display-3.fw-bold.mb-4.text-shadow-lg
+          Explore and Nurture Your Career Path
+        %p.lead.mb-5.text-white
+          We are a student organisation that offers holistic support for professionals and those aspiring to become professionals.
 
-      .d-flex.justify-content-center.gap-3
-        = link_to 'Get Started', new_user_session_path, class: 'btn btn-warning btn-lg shadow' , aria: {label: '#{new_user_session_path}'}
+        .d-flex.justify-content-center.gap-3
+          = link_to 'Get Started', new_user_session_path, class: 'btn btn-warning btn-lg shadow' , aria: {label: '#{new_user_session_path}'}
 
   / ---------- VISION ----------
   %section.py-5
@@ -80,6 +82,7 @@
 
   / ---------- CALL TO ACTION FOOTER ----------
   %section.py-5.text-center.text-white{ style: "background-color: #002B45; margin-bottom: 0;" }
-    .container
-      %h3.mb-3 Ready to Start Your Career Path?
-      = link_to 'Get Started Now', new_user_session_path, class: 'btn btn-warning btn-lg', aria: {label: '#{new_user_session_path}'}
+    .container-fluid.full-width-no-padding
+      .container
+        %h3.mb-3 Ready to Start Your Career Path?
+        = link_to 'Get Started Now', new_user_session_path, class: 'btn btn-warning btn-lg', aria: {label: '#{new_user_session_path}'}

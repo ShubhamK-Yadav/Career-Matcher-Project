@@ -172,8 +172,11 @@
       = render 'shared/flash_messages'
 
     %main{ class: content_for?(:no_margin_top) ? nil : 'mt-3' }
-      .container-fluid
+      - if content_for?(:full_width_layout)
         = yield
+      - else
+        .container-fluid
+          = yield
 
     %footer.footer.bg-dark.text-white
       .container-fluid.py-4
