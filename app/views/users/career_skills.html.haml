@@ -31,7 +31,7 @@
     %h5.mb-0 Career Goal Skill Breakdown
   .card-body
     - if current_user.career_goal.present?
-      %p= current_user.current_career.name
+      %p= current_user.career_goal.name
       %p.text-success
         %strong Adequate Skills:
       %p
