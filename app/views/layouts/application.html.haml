@@ -48,7 +48,7 @@
                 %i.bi-share
                 Share
             .nav-item.dropdown
-              %button.btn.dropdown-toggle{"aria-expanded" => "false", "data-bs-toggle" => "dropdown"}
+              %button.btn.dropdown-toggle{ "aria-expanded": "false", "aria-label": "Toggle Career Menu", "data-bs-toggle": "dropdown", tabindex: "0" }
                 %i.bi-briefcase-fill
                 Career
               %ul.dropdown-menu
@@ -84,7 +84,7 @@
                 %i.bi-search
                 Mock Interviews
             .nav-item.dropdown
-              %button.btn.py-8.px-0.dropdown-toggle{"aria-expanded" => "false", "data-bs-toggle" => "dropdown"}
+              %button.btn.py-8.px-0.dropdown-toggle{ "aria-expanded": "false", "aria-label": "Toggle Portfolio Menu", "data-bs-toggle": "dropdown", tabindex: "0" }
                 %i.bi-journal
                 Portfolio
               %ul.dropdown-menu
@@ -136,11 +136,7 @@
               - else
                 = link_to 'Log in', new_user_session_path, class: 'nav-link'
 
-    - if flash.present?
-      .container-fluid.flash-messages
-        - flash.each do |message_type, message|
-          - next unless message_type == 'alert' || message_type == 'notice'
-          .alert{ class: "alert-#{ message_type == 'notice' ? 'success' : 'danger' }" }= message
+    = render 'shared/flash_messages'
 
     %main
       .container-fluid

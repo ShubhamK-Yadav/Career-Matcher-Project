@@ -8,9 +8,14 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
 
   # GET /careers
   def index
-    @q = Career.with_industries.regroup_industries.ransack(params[:q])
-    @careers = @q.result
-    @careers = @careers.page(params[:page]).per_page(10).decorate
+    @q = Career
+              .with_industries
+              .with_hop_distances_for_sort(current_user&.career_id)
+              .regroup_industries
+              .ransack(params[:q], auth_object: current_user&.id)
+    
+    @careers = @q.result.page(params[:page]).per_page(10).decorate
+    @industries = Industry.all
   end
 
   def search # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
@@ -39,12 +44,13 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
     @careers = @careers.regroup_industries
     @q = @careers.ransack(params[:q])
     @careers = @q.result
-    @careers = @careers.page(params[:page]).per_page(10).decorate
+    @careers = @careers.with_hop_distances(current_user&.career_id)
+                      .page(params[:page]).per_page(10).decorate
     render :index
   end
 
   # GET /careers/1
-  def show
+  def show  
     @career = @career.decorate
   end
 
@@ -106,16 +112,49 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
     @matches = matcher.at_least_one_matches
   end
 
+
+  # GET /careers/graph
   def graph
-    careers = Career.all.includes(:successors, :adjacent_careers)
-    @graph_data = CareerGraphService.new(careers).generate_graph
+    # Check if hop recalculation is in progress
+    status = Rails.cache.read('career_hop_recalculation_status')
+    if status && status[:status] == 'running'
+      render :maintenance
+      return
+    end
+
+    @graph_data = CareerGraphService.new(Career.all).generate_graph(current_user&.career_id)
+    
+    # Gets the skills of the current user so can compare them to the skills of the careers in the graph
+    if current_user
+      @user_skills = current_user.user_sfia_skills.includes(:sfia_skill).map do |skill|
+        {
+          id: skill.sfia_skill_id,
+          title: skill.sfia_skill.title,
+          level: skill.sfia_level
+        }
+      end
+      
+      # WIP, Needs qualifications
+      @user_qualifications = []
+    else
+      @user_skills = []
+      @user_qualifications = []
+    end
+    
+    # This renders the graph.html.haml view and the json through the @graph_data variable
+    respond_to do |format|
+      format.html
+      format.json { render json: @graph_data }
+    end
   end
 
   private
 
   # Use callbacks to share common setup or constraints between actions.
   def set_career
-    @career = Career.with_industries.regroup_industries.find(params[:id])
+    @career = Career.find(params[:id])
+    # Add industry data separately to avoid issues with regroup_industries and hop_distance
+    @career = Career.with_industries.where(id: @career.id).regroup_industries.first
   end
 
   def load_associations

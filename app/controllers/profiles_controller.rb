@@ -10,7 +10,7 @@ class ProfilesController < ApplicationController
   def edit; end
 
   def update
-    if @user.update(profile_params)
+    if @user.update(user_params)
       redirect_to profile_path, notice: 'Profile updated successfully!'
     else
       render :edit, status: :unprocessable_entity
@@ -55,8 +55,8 @@ class ProfilesController < ApplicationController
     @sfia_levels = (1..7).map { |level| ["Level #{level}", level] }
   end
 
-  def profile_params
-    params.require(:user).permit(:name, :bio, :location, :current_career_id, :career_goal_id)
+  def user_params
+    params.require(:user).permit(:name, :bio, :location, :career_id, :career_goal_id)
   end
 
   def password_params

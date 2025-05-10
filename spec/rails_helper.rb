@@ -46,6 +46,7 @@ RSpec.configure do |config|
   config.include Rails.application.routes.url_helpers
   config.include Devise::Test::ControllerHelpers, type: :controller
   config.include IndustryHelpers, type: :feature
+  config.include DistanceHelpers
 
   # Ensure our database is definitely empty before running the suite
   # (e.g. if a process got killed and things weren't cleaned up)

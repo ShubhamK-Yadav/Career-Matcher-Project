@@ -1,0 +1,341 @@
+#career-graph {
+  .node {
+    cursor: pointer;
+    
+    &.highlight {
+      stroke: #ff0000;
+      stroke-width: 2px;
+    }
+  }
+  
+  .relationship {
+    cursor: pointer;
+    
+    &.highlight {
+      stroke: #ff0000;
+      stroke-width: 2px;
+    }
+  }
+  
+  .outline {
+    stroke: #000;
+    stroke-width: 1px;
+  }
+  
+  .ring {
+    fill: none;
+    stroke: #000;
+    stroke-width: 1px;
+  }
+  
+  .text {
+    font-family: sans-serif;
+    font-size: 12px;
+    fill: #000;
+  }
+  
+  .relationship {
+    &.successor {
+      &.active {
+        stroke: #673AB7;
+        stroke-width: 2;
+      }
+      &.inactive {
+        stroke: #9E9E9E;
+        stroke-width: 1;
+        stroke-dasharray: 0;
+      }
+    }
+    &.adjacent {
+      &.active {
+        stroke: #2196F3;
+        stroke-width: 2;
+        stroke-dasharray: 5,5;
+      }
+      &.inactive {
+        stroke: #9E9E9E;
+        stroke-width: 1;
+        stroke-dasharray: 5,5;
+      }
+    }
+    &.highlight {
+      stroke-width: 3;
+      stroke-opacity: 1;
+    }
+  }
+
+  .node-group {
+    circle {
+      transition: all 0.3s ease;
+    }
+    &.highlight {
+      circle {
+        stroke: #000;
+        stroke-width: 3;
+        filter: drop-shadow(0 0 5px rgba(0,0,0,0.3));
+      }
+    }
+    &:hover {
+      circle {
+        stroke: #000;
+        stroke-width: 2;
+      }
+    }
+    &.selected {
+      circle {
+        fill: #4CAF50;
+        stroke: #388E3C;
+        stroke-width: 2;
+      }
+    }
+    &.accessible-with-skills {
+      circle {
+        fill: #4CAF50;
+      }
+      &.selected {
+        circle {
+          fill: #2E7D32;
+          stroke: #1B5E20;
+        }
+      }
+    }
+    &.accessible-needs-skills {
+      circle {
+        fill: #FFC107;
+      }
+      &.selected {
+        circle {
+          fill: #FFA000;
+          stroke: #FF6F00;
+        }
+      }
+    }
+    &.below-grade {
+      circle {
+        fill: #F44336;
+      }
+      &.selected {
+        circle {
+          fill: #D32F2F;
+          stroke: #B71C1C;
+        }
+      }
+    }
+    &.not-in-path {
+      circle {
+        fill: #9E9E9E;
+      }
+      &.selected {
+        circle {
+          fill: #757575;
+          stroke: #616161;
+        }
+      }
+    }
+  }
+  
+  svg {
+    outline: none;
+    user-select: none;
+  }
+  
+  .zoom-level-indicator {
+    font-size: 14px;
+    font-weight: bold;
+    fill: #333;
+    pointer-events: none;
+  }
+  
+  .links {
+    path {
+      fill: none;
+      stroke-opacity: 1;
+      
+      &.goal-path {
+        stroke: #f1c40f;
+        stroke-width: 8;
+        stroke-dasharray: none;
+      }
+      
+      &.user-path {
+        &.adjacent {
+          stroke: #2ecc71;
+          stroke-width: 4;
+          stroke-dasharray: 8,8;
+        }
+        
+        &.successor {
+          stroke: #3498db;
+          stroke-width: 5;
+          stroke-dasharray: none;
+        }
+      }
+      
+      &.regular-path {
+        &.adjacent {
+          stroke-dasharray: 8,8;
+          stroke-width: 4;
+        }
+        
+        &.successor {
+          stroke-dasharray: none;
+          stroke-width: 5;
+        }
+        
+        // For regular paths (not from user career), add faded colors based on hop distance
+        &.hop-0, &.hop-1, &.hop-2, &.hop-3 {
+          &.adjacent {
+            // Green fade for adjacent connections
+            &.hop-0 { stroke: rgb(0, 199, 0); }
+            &.hop-1 { stroke: rgb(0, 153, 0); }
+            &.hop-2 { stroke: rgb(0, 107, 0); }
+            &.hop-3 { stroke: rgb(0, 61, 0); }
+          }
+          
+          &.successor {
+            // Blue fade for successor connections
+            &.hop-0 { stroke: rgb(0, 0, 200); }
+            &.hop-1 { stroke: rgb(0, 0, 170); }
+            &.hop-2 { stroke: rgb(0, 0, 140); }
+            &.hop-3 { stroke: rgb(0, 0, 110); }
+          }
+        }
+      }
+      
+      cursor: pointer;
+    }
+  }
+  
+  .nodes {
+    .background-circle {
+      opacity: 0.5;
+      stroke: #666;
+      stroke-width: 0.5;
+      
+      &.user {
+        fill: #2ecc71 !important;
+      }
+      
+      &.goal {
+        fill: #f1c40f !important;
+      }
+    }
+    
+    .main-circle {
+      opacity: 0.7;
+      
+      &.user {
+        fill: #2ecc71 !important;
+        stroke: #27ae60;
+        stroke-width: 3;
+      }
+      
+      &.goal {
+        fill: #f1c40f !important;
+        stroke: #f39c12;
+        stroke-width: 2;
+      }
+      
+      &.regular {
+        stroke: #95a5a6;
+        stroke-width: 1;
+      }
+    }
+    
+    .node-text {
+      font-weight: bold;
+      text-anchor: middle;
+      dominant-baseline: middle;
+      pointer-events: none;
+    }
+  }
+}
+
+// Career info panel styles
+#career-info-panel {
+  transition: right 0.3s ease, bottom 0.3s ease, opacity 0.3s ease;
+  position: absolute;
+  z-index: 1000;
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  display: block;
+  
+  // Desktop positioning
+  &.desktop {
+    right: -50%;
+    top: 0;
+    height: 100%;
+    width: 50%;
+    transition: right 0.3s ease, opacity 0.3s ease;
+    
+    &.active {
+      right: 0;
+    }
+  }
+  
+  // Mobile positioning
+  &.mobile {
+    bottom: -50%;
+    left: 0;
+    height: 50%;
+    width: 100%;
+    transition: bottom 0.3s ease, opacity 0.3s ease;
+    
+    &.active {
+      bottom: 0;
+    }
+  }
+  
+  // Common active state
+  &.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  
+  &:not(.active) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  
+  &.closing {
+    transition: right 0.3s ease, bottom 0.3s ease, opacity 0.3s ease;
+  }
+
+  .card-body {
+    padding: 1.5rem;
+  }
+  
+  .btn-close {
+    opacity: 0.6;
+    z-index: 1010;
+    
+    &:hover {
+      opacity: 1;
+    }
+  }
+  
+  .career-name {
+    padding-right: 30px;
+    margin-top: 0.5rem;
+    font-weight: 600;
+    font-size: 1.5rem;
+  }
+  
+  .career-status {
+    .badge {
+      font-size: 0.85rem;
+      padding: 0.5em 0.8em;
+    }
+  }
+  
+  .career-requirements {
+    background: rgba(245, 245, 245, 0.5);
+    padding: 1rem;
+    border-radius: 5px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    max-height: 50vh;
+    overflow-y: auto;
+  }
+} 
