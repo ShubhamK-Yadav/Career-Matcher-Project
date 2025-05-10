@@ -23,7 +23,7 @@
 #
 #  fk_rails_...  (career_type_id => career_types.id)
 #
-class Career < ApplicationRecord
+class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
   belongs_to :career_type
 
   # Industry association - using the join table
@@ -231,6 +231,27 @@ class Career < ApplicationRecord
     find_in_memory_distance(other_career) || find_database_distance(other_career) || -1
   end
 
+  def self.sort_by_hop_distance(careers, current_career_id, direction = 'asc')
+    return careers unless current_career_id
+
+    # Get careers with hop distances included in a single query
+    careers_with_hops = with_hop_distances(current_career_id)
+                        .where(id: careers.pluck(:id))
+
+    # Map to [career, sort_value] pairs for sorting
+    sorted_pairs = careers_with_hops.map do |career|
+      hop_distance = career.attributes['hop_distance'] || -1
+      sort_value = hop_distance == -1 ? Float::INFINITY : hop_distance
+      [career, sort_value]
+    end
+
+    # Sort by hop distance
+    sorted_pairs.sort_by! { |_, hop| direction == 'desc' ? -hop : hop }
+
+    # Extracts just the career objects in the sorted order
+    sorted_pairs.map(&:first)
+  end
+
   private
 
   def find_in_memory_distance(other_career)
@@ -264,26 +285,5 @@ class Career < ApplicationRecord
     # When a career is destroyed, update all careers that were connected to it
     affected_career_ids = (successors + predecessors + adjacent_careers).uniq.map(&:id)
     CareerHopDistanceUpdateJob.perform_later(affected_career_ids)
-  end
-
-  def self.sort_by_hop_distance(careers, current_career_id, direction = 'asc')
-    return careers unless current_career_id
-
-    # Get careers with hop distances included in a single query
-    careers_with_hops = with_hop_distances(current_career_id)
-                        .where(id: careers.pluck(:id))
-
-    # Map to [career, sort_value] pairs for sorting
-    sorted_pairs = careers_with_hops.map do |career|
-      hop_distance = career.attributes['hop_distance'] || -1
-      sort_value = hop_distance == -1 ? Float::INFINITY : hop_distance
-      [career, sort_value]
-    end
-
-    # Sort by hop distance
-    sorted_pairs.sort_by! { |_, hop| direction == 'desc' ? -hop : hop }
-
-    # Extracts just the career objects in the sorted order
-    sorted_pairs.map(&:first)
   end
 end

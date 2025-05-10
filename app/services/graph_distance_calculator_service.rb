@@ -83,7 +83,7 @@ class GraphDistanceCalculatorService
     distances
   end
 
-  def calculate_distances_bfs(queue, visited, adjacency_list, distances, max_distance: nil)
+  def calculate_distances_bfs(queue, visited, adjacency_list, distances, max_distance: nil) # rubocop:disable Metrics/MethodLength
     while queue.any?
       current = queue.shift
 

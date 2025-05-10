@@ -16,7 +16,7 @@ class CareerGraphService # rubocop:disable Metrics/ClassLength
     )
   end
 
-  def generate_graph(current_career_id = nil) # rubocop:disable Metrics/MethodLength
+  def generate_graph(current_career_id = nil) # rubocop:disable Metrics/MethodLength,Metrics/AbcSize
     return generate_full_graph unless current_career_id
 
     current_career = find_current_career(current_career_id)
@@ -24,13 +24,17 @@ class CareerGraphService # rubocop:disable Metrics/ClassLength
     successor_map = load_successors(all_careers)
     adjacent_map = load_adjacents
 
-    context = GraphContext.new(
+    graph_context = {
       current_career_id: current_career.id,
       successor_map: successor_map,
-      adjacent_map: adjacent_map
-    )
+      adjacent_map: adjacent_map,
+      included_career_ids: Set.new([current_career.id]),
+      edges: [],
+      visited: Set.new([current_career.id]),
+      queue: [[current_career.id, 0]]
+    }
 
-    included_career_ids, edges = build_graph_traversal(context)
+    included_career_ids, edges = build_graph_traversal(graph_context)
     hop_distance_map = load_hop_distances(included_career_ids, current_career.id)
     nodes = build_nodes(included_career_ids, hop_distance_map, current_career.id)
 
@@ -38,22 +42,6 @@ class CareerGraphService # rubocop:disable Metrics/ClassLength
   end
 
   private
-
-  # Holds state for graph traversal operations
-  class GraphContext
-    attr_reader :current_career_id, :successor_map, :adjacent_map
-    attr_accessor :included_career_ids, :edges, :visited, :queue
-
-    def initialize(current_career_id:, successor_map:, adjacent_map:)
-      @current_career_id = current_career_id
-      @successor_map = successor_map
-      @adjacent_map = adjacent_map
-      @included_career_ids = Set.new([current_career_id])
-      @edges = []
-      @visited = Set.new([current_career_id])
-      @queue = [[current_career_id, 0]]
-    end
-  end
 
   def find_current_career(career_id)
     Career.includes(
@@ -81,41 +69,41 @@ class CareerGraphService # rubocop:disable Metrics/ClassLength
 
   def build_graph_traversal(context)
     # Performs BFS through the extracted maps, creates edge relations for us to use in the graph
-    while context.queue.any?
-      career_id, distance = context.queue.shift
+    while context[:queue].any?
+      career_id, distance = context[:queue].shift
       next if distance >= MAX_HOPS
 
       process_successors(context, career_id, distance)
       process_adjacents(context, career_id, distance)
     end
 
-    [context.included_career_ids, context.edges]
+    [context[:included_career_ids], context[:edges]]
   end
 
   def process_successors(context, career_id, distance)
-    (context.successor_map[career_id] || []).each do |succ_id|
-      context.edges << { source: career_id, target: succ_id, type: 'successor' }
+    (context[:successor_map][career_id] || []).each do |succ_id|
+      context[:edges] << { source: career_id, target: succ_id, type: 'successor' }
 
-      next if context.visited.include?(succ_id)
+      next if context[:visited].include?(succ_id)
 
       update_traversal_state(context, succ_id, distance)
     end
   end
 
   def process_adjacents(context, career_id, distance)
-    (context.adjacent_map[career_id] || []).each do |adj_id|
-      context.edges << { source: career_id, target: adj_id, type: 'adjacent' }
+    (context[:adjacent_map][career_id] || []).each do |adj_id|
+      context[:edges] << { source: career_id, target: adj_id, type: 'adjacent' }
 
-      next if context.visited.include?(adj_id)
+      next if context[:visited].include?(adj_id)
 
       update_traversal_state(context, adj_id, distance)
     end
   end
 
   def update_traversal_state(context, target_id, distance)
-    context.visited.add(target_id)
-    context.included_career_ids << target_id
-    context.queue << [target_id, distance + 1]
+    context[:visited].add(target_id)
+    context[:included_career_ids] << target_id
+    context[:queue] << [target_id, distance + 1]
   end
 
   def load_hop_distances(included_career_ids, _current_career_id)
@@ -134,7 +122,7 @@ class CareerGraphService # rubocop:disable Metrics/ClassLength
     hop_distance_map
   end
 
-  def build_nodes(included_career_ids, hop_distance_map, current_career_id) # rubocop:disable Metrics/MethodLength
+  def build_nodes(included_career_ids, hop_distance_map, current_career_id)
     node_careers = Career.includes(
       :career_type,
       career_sfia_skills: :sfia_skill,
@@ -142,18 +130,48 @@ class CareerGraphService # rubocop:disable Metrics/ClassLength
     ).where(id: included_career_ids.to_a)
 
     node_careers.map do |career|
-      CareerNodeBuilderService.new(
-        career,
-        hop_distance_map: hop_distance_map,
-        current_career_id: current_career_id
-      ).build
+      build_node(career, hop_distance_map, current_career_id)
+    end
+  end
+
+  def build_node(career, hop_distance_map, current_career_id) # rubocop:disable Metrics/MethodLength
+    {
+      id: career.id,
+      name: career.name,
+      level: career.level,
+      career_type: career.career_type.title,
+      salary_lower: career.salary_lower,
+      salary_upper: career.salary_upper,
+      description: career.description,
+      hop_distance: hop_distance_map[[current_career_id, career.id]],
+      sfia_skills: extract_sfia_skills(career),
+      qualifications: extract_qualifications(career)
+    }
+  end
+
+  def extract_sfia_skills(career)
+    career.career_sfia_skills.map do |cs|
+      {
+        id: cs.sfia_skill.id,
+        title: cs.sfia_skill.title,
+        level: cs.sfia_level
+      }
+    end
+  end
+
+  def extract_qualifications(career)
+    career.career_qualifications.map do |cq|
+      {
+        id: cq.qualification.id,
+        title: cq.qualification.title
+      }
     end
   end
 
   def generate_full_graph
     # Load all careers with their associations in a single query
     careers = load_all_careers
-    nodes = careers.map { |career| CareerNodeBuilderService.new(career).build }
+    nodes = careers.map { |career| build_full_graph_node(career) }
     edges = build_full_graph_edges(careers)
 
     { nodes: nodes, edges: edges }
@@ -169,6 +187,25 @@ class CareerGraphService # rubocop:disable Metrics/ClassLength
       successors: [],
       adjacent_careers: []
     ).all
+  end
+
+  def build_full_graph_node(career)
+    build_node_base(career).merge(
+      sfia_skills: extract_sfia_skills(career),
+      qualifications: extract_qualifications(career)
+    )
+  end
+
+  def build_node_base(career)
+    {
+      id: career.id,
+      name: career.name,
+      level: career.level,
+      career_type: career.career_type.title,
+      salary_lower: career.salary_lower,
+      salary_upper: career.salary_upper,
+      description: career.description
+    }
   end
 
   def build_full_graph_edges(careers)
