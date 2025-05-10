@@ -17,15 +17,15 @@ class CareerHopDistanceService
     puts 'WARNING: This operation will calculate hop distances.' if @debug
     puts 'This is optimized for sparse graphs using per-node BFS.' if @debug
     CareerHopDistance.delete_all
-    connections = get_all_connections
+    connections = all_connections
     calculate_all_distances(connections)
   end
 
   def recalculate_for_career(career)
     puts "Recalculating distances for #{career.name}" if @debug
     puts "Deleting existing distances for career #{career.id}" if @debug
-    connections = get_all_connections
-    reverse_connections = get_all_reverse_connections
+    connections = all_connections
+    reverse_connections = all_reverse_connections
     CareerHopDistance.where('career_a_id = ? OR career_b_id = ?', career.id, career.id).delete_all
 
     puts "Starting distance calculations for #{career.name}" if @debug
@@ -40,7 +40,7 @@ class CareerHopDistanceService
                             career_type.careers.pluck(:id)).delete_all
 
     puts "Starting distance calculations for #{career_type.title}" if @debug
-    connections = get_all_connections
+    connections = all_connections
     career_type.careers.each do |career|
       calculate_career_distances(career, connections)
     end
@@ -48,48 +48,60 @@ class CareerHopDistanceService
 
   private
 
-  def get_all_connections
-    all_successor_connections = CareerPromotion.pluck(:career_id,
-                                                      :successor_id).group_by(&:first).transform_values do |pairs|
-      pairs.map(&:last)
-    end
+  def all_connections
+    successor_connections = fetch_successor_connections
+    adjacent_connections = fetch_adjacent_connections
 
-    # Get all career IDs for each career type and its adjacent career types
-    all_adjacent_connections = CareerAdjacency
-                               .joins(career_type: :careers)
-                               .joins('INNER JOIN careers adjacent_careers ON adjacent_careers.career_type_id = career_adjacencies.adjacent_id')
-                               .where('careers.level = adjacent_careers.level')
-                               .pluck('careers.id', 'adjacent_careers.id')
-                               .group_by(&:first)
-                               .transform_values do |pairs|
-      pairs.map(&:last)
-    end
-
-    all_successor_connections.merge(all_adjacent_connections) do |_, successors, adjacents|
+    successor_connections.merge(adjacent_connections) do |_, successors, adjacents|
       successors + adjacents
     end
   end
 
-  def get_all_reverse_connections
-    all_successor_connections = CareerPromotion.pluck(:successor_id,
-                                                      :career_id).group_by(&:first).transform_values do |pairs|
-      pairs.map(&:last)
-    end
+  def fetch_successor_connections
+    CareerPromotion.pluck(:career_id, :successor_id)
+                   .group_by(&:first)
+                   .transform_values { |pairs| pairs.map(&:last) }
+  end
 
-    # Get all career IDs for each career type and its adjacent career types
-    all_adjacent_connections = CareerAdjacency
-                               .joins(adjacent: :careers)
-                               .joins('INNER JOIN careers original_careers ON original_careers.career_type_id = career_adjacencies.career_type_id')
-                               .where('careers.level = original_careers.level')
-                               .pluck('careers.id', 'original_careers.id')
-                               .group_by(&:first)
-                               .transform_values do |pairs|
-      pairs.map(&:last)
-    end
+  def fetch_adjacent_connections
+    CareerAdjacency
+      .joins(career_type: :careers)
+      .joins(
+        'INNER JOIN careers adjacent_careers ON ' \
+        'adjacent_careers.career_type_id = career_adjacencies.adjacent_id'
+      )
+      .where('careers.level = adjacent_careers.level')
+      .pluck('careers.id', 'adjacent_careers.id')
+      .group_by(&:first)
+      .transform_values { |pairs| pairs.map(&:last) }
+  end
 
-    all_successor_connections.merge(all_adjacent_connections) do |_, successors, adjacents|
+  def all_reverse_connections
+    reverse_successor_connections = fetch_reverse_successor_connections
+    reverse_adjacent_connections = fetch_reverse_adjacent_connections
+
+    reverse_successor_connections.merge(reverse_adjacent_connections) do |_, successors, adjacents|
       successors + adjacents
     end
+  end
+
+  def fetch_reverse_successor_connections
+    CareerPromotion.pluck(:successor_id, :career_id)
+                   .group_by(&:first)
+                   .transform_values { |pairs| pairs.map(&:last) }
+  end
+
+  def fetch_reverse_adjacent_connections
+    CareerAdjacency
+      .joins(adjacent: :careers)
+      .joins(
+        'INNER JOIN careers original_careers ON ' \
+        'original_careers.career_type_id = career_adjacencies.career_type_id'
+      )
+      .where('careers.level = original_careers.level')
+      .pluck('careers.id', 'original_careers.id')
+      .group_by(&:first)
+      .transform_values { |pairs| pairs.map(&:last) }
   end
 
   def calculate_all_distances(connections)
