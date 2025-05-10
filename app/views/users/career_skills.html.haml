@@ -6,13 +6,13 @@
       .card-header.bg-primary.text-white
         %h5.mb-0 Current Career Skill Breakdown
       .card-body
-        - if current_user.current_career.present?
-          %p= current_user.current_career.name
+        - if current_user.career.present?
+          %p= current_user.career.name
           %p.text-success
             %strong Adequate Skills:
           %p
-            - if @current_career_match.matched_skills.any?
-              - @current_career_match.matched_skills.each do |ms|
+            - if @career_match.matched_skills.any?
+              - @career_match.matched_skills.each do |ms|
                 %span.badge.bg-success.me-1= "#{ms.sfia_skill.title} (L#{ms.sfia_level})"
             - else
               %span.text-muted None yet.
@@ -20,8 +20,8 @@
           %p.text-danger.mt-3
             %strong Skills To Improve On:
           %p
-            - if @current_career_match.missing_skills.any?
-              - @current_career_match.missing_skills.each do |ms|
+            - if @career_match.missing_skills.any?
+              - @career_match.missing_skills.each do |ms|
                 %span.badge.bg-danger.me-1= "#{ms.sfia_skill.title} (L#{ms.sfia_level})"
             - else
               %span.text-muted None — you're fully qualified!

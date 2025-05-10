@@ -96,7 +96,8 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
   end
 
   def self.ransackable_attributes(_auth_object = nil)
-    %w[created_at description id name career_type salary_lower salary_upper updated_at lower_name job_count hop_distance]
+    %w[created_at description id name career_type salary_lower salary_upper updated_at lower_name job_count
+       hop_distance]
   end
 
   def self.ransackable_associations(_auth_object = nil)

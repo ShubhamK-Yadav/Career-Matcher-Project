@@ -1,4 +1,5 @@
-require.context('../images', true);
+// Import images explicitly instead of using require.context
+import '../images';
 import 'bootstrap-icons/font/bootstrap-icons';
 import '../styles/twitter_bootstrap';
 import '../styles/layout';
