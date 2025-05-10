@@ -1,15 +1,15 @@
 -# frozen_string_literal: true
 = simple_form_for(@review) do |f|
   .card-body
-    = f.input :content, wrapper_html: { class: 'mb-3' }
-    = f.input :name, wrapper_html: { class: 'mb-3' }
-    = f.input :stars, collection: 1..5, selected: 5, wrapper_html: { class: 'mb-3' }
+    = f.input :content, wrapper_html: { class: 'mb-3' , aria: { label: 'Content' }}
+    = f.input :name, wrapper_html: { class: 'mb-3' , aria: { label: 'Name' }}
+    = f.input :stars, collection: 1..5, selected: 5, wrapper_html: { class: 'mb-3' , aria: { label: 'Stars' }}
     - if can?(:archive, Review)
-      = f.input :likes, wrapper_html: { class: 'mb-3' }
-      = f.input :dislikes, wrapper_html: { class: 'mb-3' }
-      = f.input :archived, wrapper_html: { class: 'mb-3' }
+      = f.input :likes, wrapper_html: { class: 'mb-3' , aria: { label: 'Likes' }}
+      = f.input :dislikes, wrapper_html: { class: 'mb-3' , aria: { label: 'Dislikes' }}
+      = f.input :archived, wrapper_html: { class: 'mb-3', aria: { label: 'Archived' }}
 
   .card-footer.d-flex
-    %button.btn.btn-primary{ type: 'submit' }
+    %button.btn.btn-primary{ type: 'submit' ,aria: {label: 'Submit'}}
       Save
-    = link_to 'Back', reviews_path, class: 'btn btn-link ms-auto'
+    = link_to 'Back', reviews_path, class: 'btn btn-link ms-auto', aria: {label: 'Back'}

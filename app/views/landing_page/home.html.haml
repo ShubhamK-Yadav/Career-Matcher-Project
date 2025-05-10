@@ -12,7 +12,7 @@
         We are a student organisation that offers holistic support for professionals and those aspiring to become professionals.
 
       .d-flex.justify-content-center.gap-3
-        = link_to 'Get Started', new_user_session_path, class: 'btn btn-warning btn-lg shadow'
+        = link_to 'Get Started', new_user_session_path, class: 'btn btn-warning btn-lg shadow' , aria: {label: '#{new_user_session_path}'}
 
   / ---------- VISION ----------
   %section.py-5
@@ -80,4 +80,4 @@
   %section.py-5.text-center.text-white{ style: "background-color: #002B45; margin-bottom: 0;" }
     .container
       %h3.mb-3 Ready to Start Your Career Path?
-      = link_to 'Get Started Now', new_user_session_path, class: 'btn btn-warning btn-lg'
+      = link_to 'Get Started Now', new_user_session_path, class: 'btn btn-warning btn-lg', aria: {label: '#{new_user_session_path}'}
