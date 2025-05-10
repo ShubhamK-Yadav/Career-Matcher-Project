@@ -40,13 +40,11 @@ stages:
       function sanitize_message() {
         local message="$1"
         local limit="$2"
-        # Remove control characters and escape special characters for JSON
-        local clean_msg=$(echo "$message" | sed 's/[[:cntrl:]]//g' | sed 's/"/\\"/g' | sed 's/\\/\\\\/g' | sed "s/'/\\'/g")
-        # Trims the string if too long
-        if [ ${#clean_msg} -gt "$limit" ]; then
-          clean_msg="${clean_msg:0:$limit}..."
+        message=$(echo "$message" | sed 's/[\x00-\x1F]/ /g')
+        if [ ${#message} -gt "$limit" ]; then
+          message="${message:0:$limit}..."
         fi
-        echo "$clean_msg"
+        echo "$message" | jq -Rsa . | sed 's/^"\(.*\)"$/\1/'
       }
   rules:
     - when: always
@@ -202,12 +200,13 @@ brakeman:
     - bundle check --path vendor/gems
     - bundle exec brakeman --color -o /dev/stdout -o brakeman/index.html
 
-# Discord notifications
 discord_success:
   extends: .discord_notification_template
   stage: notifications
   rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" || $CI_PIPELINE_SOURCE == "push"
+    - if: '$CI_COMMIT_REF_NAME == "main"'
+      when: never
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" || $CI_PIPELINE_SOURCE == "push"'
       when: on_success
   script:
     - |
@@ -230,7 +229,9 @@ discord_failure:
   extends: .discord_notification_template
   stage: notifications
   rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" || $CI_PIPELINE_SOURCE == "push"
+    - if: '$CI_COMMIT_REF_NAME == "main"'
+      when: never
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" || $CI_PIPELINE_SOURCE == "push"'
       when: on_failure
   script:
     - |
@@ -276,7 +277,9 @@ discord_mr_open:
   extends: .discord_notification_template
   stage: notifications
   rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: '$CI_COMMIT_REF_NAME == "main"'
+      when: never
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
       when: on_success
   script:
     - |
