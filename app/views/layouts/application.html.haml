@@ -115,39 +115,40 @@
                 %li
                   = link_to industry_specific_path, class: 'dropdown-item' do
                     %i.bi-journal-text
-                    Industry Specific
-
+                    Industry Specific 
+          
           %ul.navbar-nav.ms-auto
-            %li.nav-item.dropdown
-              %button.btn.btn-dark.dropdown-toggle{ type: "button", data: { bs_toggle: "dropdown" }, aria: { expanded: "false" } }
-                %i.bi-person-gear.me-1
-                Admin
-              %ul.dropdown-menu.dropdown-menu-end
-                - if can?(:index, :report)
-                  %li
-                    = link_to reports_path, class: 'dropdown-item' do
-                      %i.bi-bar-chart.me-2
-                      Reports
-                - if can?(:read, Interest)
-                  %li
-                    = link_to interests_path, class: 'dropdown-item' do
-                      %i.bi-star-fill.me-2
-                      Interests
-                - if can?(:index, SfiaSkill)
-                  %li
-                    = link_to sfia_skills_path, class: 'dropdown-item' do
-                      %i.bi-award-fill.me-2
-                      Skills
-                - if can?(:manage, CareerType)
-                  %li
-                    = link_to career_types_path, class: 'dropdown-item' do
-                      %i.bi-briefcase-fill.me-2
-                      Career Types
-                - if can?(:read, User)
-                  %li
-                    = link_to users_path, class: 'dropdown-item' do
-                      %i.bi-people-fill.me-2
-                      Users
+            - if current_user&.reporter? || current_user&.product_owner?
+              %li.nav-item.dropdown
+                %button.btn.btn-dark.dropdown-toggle{ type: "button", data: { bs_toggle: "dropdown" }, aria: { expanded: "false" } }
+                  %i.bi-person-gear.me-1
+                  Admin
+                %ul.dropdown-menu.dropdown-menu-end
+                  - if can?(:index, :report)
+                    %li
+                      = link_to reports_path, class: 'dropdown-item' do
+                        %i.bi-bar-chart.me-2
+                        Reports
+                  - if can?(:read, Interest)
+                    %li
+                      = link_to interests_path, class: 'dropdown-item' do
+                        %i.bi-star-fill.me-2
+                        Interests
+                  - if can?(:index, SfiaSkill)
+                    %li
+                      = link_to sfia_skills_path, class: 'dropdown-item' do
+                        %i.bi-award-fill.me-2
+                        Skills
+                  - if can?(:manage, CareerType)
+                    %li
+                      = link_to career_types_path, class: 'dropdown-item' do
+                        %i.bi-briefcase-fill.me-2
+                        Career Types
+                  - if can?(:read, User)
+                    %li
+                      = link_to users_path, class: 'dropdown-item' do
+                        %i.bi-people-fill.me-2
+                        Users
 
             %li.nav-item.dropdown
               - if user_signed_in?
@@ -170,13 +171,12 @@
     - if flash.present?
       = render 'shared/flash_messages'
 
-    %main.mt-3
+    %main{ class: content_for?(:no_margin_top) ? nil : 'mt-3' }
       .container-fluid
         = yield
 
     %footer.footer.bg-dark.text-white
       .container-fluid.py-4
-        .row
-          .col-12.text-center
-            %p.mb-0
-              CareerTree &copy; 2024 — Helping you grow your career, one step at a time.
+        .text-center
+          %p.mb-0
+            CareerTree &copy; 2024 — Helping you grow your career, one step at a time.
