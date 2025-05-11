@@ -1,7 +1,8 @@
 .section.bg-light.p-4.rounded.shadow-sm
-  %h1.text-center.mb-4.text-primary.fw-bold Job Listings
+  -# %h1.text-center.mb-4.text-primary.fw-bold Job Listings
 
   = form_with url: jobs_path, method: :get, local: true, class: 'row g-4 mb-5 p-4 border rounded shadow-sm bg-white' do
+    %h1.text-center.mb-4.text-primary.fw-bold Job Listings
     .col-md-3
       = label_tag :search_title, 'Search by Title', class: 'fw-bold text-secondary'
       = text_field_tag 'search[title]', params.dig(:search, :title), placeholder: 'e.g. Software Engineer', class: 'form-control border-info shadow-sm'
