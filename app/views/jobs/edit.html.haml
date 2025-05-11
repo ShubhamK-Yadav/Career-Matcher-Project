@@ -1,13 +1,13 @@
 = simple_form_for @job do |f|
   - footer_buttons = capture do
     .d-flex.justify-content-end.align-items-center.gap-2
-      = button_tag type: 'submit', class: 'btn btn-primary btn-sm' do
+      = button_tag type: 'submit', class: 'btn btn-success btn-sm' do
         %i.bi-save.me-1
         Update Job
 
       = link_to job_path(@job), class: 'btn btn-outline-secondary btn-sm' do
         %i.bi-arrow-left.me-1
-        Back to Job
+        Back
 
   = render 'shared/card_page',
     title: 'Edit Job',
