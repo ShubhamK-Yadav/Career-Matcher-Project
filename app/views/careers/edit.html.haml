@@ -1,47 +1,54 @@
-- footer_buttons = capture do
-  .d-flex.justify-content-end.gap-2
-    = button_tag type: 'submit', class: 'btn btn-primary btn-sm' do
-      %i.bi-save.me-1
-      Save
-    = link_to careers_path, class: 'btn btn-outline-secondary btn-sm' do
-      %i.bi-arrow-left.me-1
-      Back
-
 .row.justify-content-center
   .col-sm-10.col-lg-8
 
-    .card.shadow.border-0
-      .card-header.bg-primary.text-white.text-center.py-3
-        %h4.mb-0.fw-bold
-          %i.bi-briefcase.me-2
-          Edit Career
+    / === Main Edit Career Card ===
+    = simple_form_for @career do |f|
+      .card.shadow.border-0.mb-4
+        .card-header.bg-primary.text-white.text-center.py-3
+          %h4.mb-0.fw-bold
+            %i.bi-pencil-square.me-2
+            Edit Career
 
-      .card-body
-        = simple_form_for @career do |f|
+        .card-body
           = render 'form', f: f
 
-          %hr
+        .card-footer.d-flex.flex-wrap.justify-content-end.gap-2.mx-0.my-0
+          = button_tag type: 'submit', class: 'btn btn-primary btn-sm' do
+            %i.bi-save.me-1
+            Update Career
+          = link_to careers_path, class: 'btn btn-outline-secondary btn-sm' do
+            %i.bi-arrow-left.me-1
+            Back
 
-          %h5.mt-4.text-secondary.fw-semibold Current Successors
-          - if @career.successors.any?
-            - @career.successors.each do |successor|
-              %p.d-flex.align-items-center.justify-content-between.mb-2
-                = successor.name
-                = link_to career_career_promotion_path(@career, successor),
-                          method: :delete,
-                          data: { confirm: 'Are you sure?' },
-                          class: 'btn btn-outline-danger btn-sm ms-2' do
-                  %i.bi-x-lg.me-1
-                  Remove Successor
-          - else
-            %p.text-muted No successors added yet.
+    / === Successor Management Card ===
+    .card.shadow.border-0
+      .card-header.bg-secondary.text-white.text-center.py-3
+        %h5.mb-0.fw-bold
+          %i.bi-link-45deg.me-2
+          Manage Successors
 
-        %h5.mt-4.text-secondary.fw-semibold Add a Successor
+      .card-body
+        %h6.text-secondary.fw-semibold.mb-3 Current Successors
+        - if @career.successors.any?
+          - @career.successors.each do |successor|
+            %p.d-flex.align-items-center.justify-content-between.mb-2
+              = successor.name
+              = link_to career_career_promotion_path(@career, successor),
+                        method: :delete,
+                        data: { confirm: 'Are you sure?' },
+                        class: 'btn btn-outline-danger btn-sm ms-2' do
+                %i.bi-x-lg.me-1
+                Remove
+        - else
+          %p.text-muted No successors added yet.
 
-        = simple_form_for [@career, @career_promotion] do |f|
+        %hr
+
+        %h6.text-secondary.fw-semibold.mb-3 Add a Successor
+        = simple_form_for [@career, @career_promotion], html: { class: 'mt-2' } do |promo_f|
           .row.g-2.align-items-end
             .col-md-9
-              = f.input :successor_id,
+              = promo_f.input :successor_id,
                   collection: @successor_careers,
                   label: false,
                   prompt: "Choose a career",
@@ -51,7 +58,3 @@
               = button_tag type: 'submit', class: 'btn btn-outline-primary btn-sm w-100' do
                 %i.bi-plus-circle.me-1
                 Add Successor
-
-
-      .card-footer
-        = footer_buttons

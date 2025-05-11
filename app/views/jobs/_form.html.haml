@@ -1,21 +1,27 @@
-.card-body
-  = f.input :name, wrapper_html: { class: 'mb-3' }
-  = f.input :description, wrapper_html: { class: 'mb-3' }
-  = f.input :level, wrapper_html: { class: 'mb-3' }, input_html: { max: 9, min: 1 }
-  = f.input :career_type_id, collection: CareerType.all, label_method: :title, value_method: :id, prompt: "Select a Career Type", wrapper_html: { class: 'mb-3' }
-  = f.input :salary_upper, wrapper_html: { class: 'mb-3' }
-  = f.input :salary_lower, wrapper_html: { class: 'mb-3' }
+.mb-4
+  = f.input :title, label: 'Job Title', input_html: { class: 'form-control' }
+  = f.input :description, as: :text, input_html: { rows: 4, class: 'form-control' }
 
-  %hr
-  %h5.mb-3.text-secondary.fw-semibold SFIA Skills
+  = f.association :industry,
+      collection: @industries,
+      label_method: :name,
+      input_html: { class: 'form-control' }
 
-  #skills-container
-    = f.simple_fields_for :career_sfia_skills do |skill_form|
-      .nested-skill.card.mb-3.shadow-sm
-        .card-body
-          .row
-            .col-md-6
-              = skill_form.input :sfia_skill_id,
+  = f.association :career,
+      collection: @careers,
+      label_method: :name,
+      input_html: { class: 'form-control' }
+
+%hr
+%h5.mb-3.text-secondary.fw-semibold SFIA Skills
+
+#skills-container
+  = f.simple_fields_for :job_sfia_skills do |skill_form|
+    .nested-skill.card.mb-3.shadow-sm
+      .card-body
+        .row
+          .col-md-6
+            = skill_form.input :sfia_skill_id,
                 as: :select,
                 collection: @sfia_skills,
                 label_method: :title,
@@ -24,8 +30,8 @@
                 label: 'Skill',
                 input_html: { class: 'form-control' }
 
-            .col-md-4
-              = skill_form.input :sfia_level,
+          .col-md-4
+            = skill_form.input :sfia_level,
                 as: :select,
                 collection: @sfia_levels,
                 label_method: :first,
@@ -34,13 +40,13 @@
                 label: 'Level',
                 input_html: { class: 'form-control' }
 
-            .col-md-2.d-flex.align-items-end
-              = skill_form.input :_destroy, as: :hidden
-              = button_tag type: 'button', class: 'btn btn-danger btn-sm remove-skill w-100' do
-                %i.bi-x-circle.me-1
-                Remove
+          .col-md-2.d-flex.align-items-end
+            = skill_form.input :_destroy, as: :hidden
+            = button_tag type: 'button', class: 'btn btn-danger btn-sm remove-skill w-100' do
+              %i.bi-x-circle.me-1
+              Remove
 
-  .text-end.mt-3
-    = button_tag type: 'button', class: 'btn btn-outline-secondary btn-sm', id: 'add-skill' do
-      %i.bi-plus-circle.me-1
-      Add Another Skill
+.text-end.mt-3
+  = button_tag type: 'button', class: 'btn btn-outline-secondary btn-sm', id: 'add-skill' do
+    %i.bi-plus-circle.me-1
+    Add Another Skill

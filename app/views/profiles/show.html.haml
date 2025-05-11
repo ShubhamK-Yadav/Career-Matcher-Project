@@ -36,11 +36,9 @@
         %div
           %h5.text-secondary.fw-semibold.mb-3 SFIA Skills
           - if @user.user_sfia_skills.any?
-            %ul.list-group.mb-4
+            %div.d-flex.flex-wrap.gap-2.mb-4
               - @user.user_sfia_skills.each do |skill|
-                %li.list-group-item.d-flex.justify-content-between.align-items-center
-                  = skill.sfia_skill.title
-                  %span.badge.bg-secondary.ms-auto Level #{skill.sfia_level}
+                %span.badge.bg-success.text-white.py-2.px-3.fw-semibold.fs-6= "#{skill.sfia_skill.title} (L#{skill.sfia_level})"
           - else
             %p.text-muted No SFIA skills added yet.
 

@@ -24,47 +24,59 @@
          footer: footer_content do
 
   %h5.text-secondary.fw-semibold.mb-3 Details
-  %dl.row.mb-4
-    %dt.col-md-3.text-muted Name:
-    %dd.col-md-9= @career.name
 
-    %dt.col-md-3.text-muted Description:
-    %dd.col-md-9= @career.description
+  .mb-3
+    %p.mb-1.text-muted.fw-semibold Name
+    %p= @career.name
 
-    %dt.col-md-3.text-muted Industries:
-    %dd.col-md-9= @career.industry_names.join(", ")
+  .mb-3
+    %p.mb-1.text-muted.fw-semibold Description
+    %p= @career.description
 
-    %dt.col-md-3.text-muted Salary:
-    %dd.col-md-9= @career.salary_combined
+  .mb-3
+    %p.mb-1.text-muted.fw-semibold Industries
+    %div.d-flex.flex-wrap.gap-2
+      - @career.industries.each do |industry|
+        %span.badge.bg-info.text-white.py-2.px-3.fw-semibold.fs-6= industry.name
 
-    %dt.col-md-3.text-muted Skills:
-    %dd.col-md-9
-      - if @career.sfia_skills.any?
-        %ul.mb-0
-          - @career.career_sfia_skills.includes(:sfia_skill).each do |css|
-            %li= "#{css.sfia_skill.title} (Level #{css.sfia_level || 'N/A'})"
-      - else
-        %span.text-muted No skills assigned.
+  .mb-3
+    %p.mb-1.text-muted.fw-semibold Salary
+    %p= @career.salary_combined
+
+  .mb-3
+    %p.mb-1.text-muted.fw-semibold Skills
+    - if @career.sfia_skills.any?
+      %div.d-flex.flex-wrap.gap-2
+        - @career.career_sfia_skills.includes(:sfia_skill).each do |css|
+          %span.badge.bg-danger.text-white.py-2.px-3.fw-semibold.fs-6= "#{css.sfia_skill.title} (L#{css.sfia_level || 'N/A'})"
+    - else
+      %span.text-muted No skills assigned.
 
   %hr
 
   %h5.text-secondary.fw-semibold.mb-2 Successors
   - if @career.successors.exists?
-    - @career.successors.each do |successor|
-      %p.mb-1= link_to successor.name, career_path(successor), class: 'link-info link-underline-opacity-25 link-underline-opacity-100-hover'
+    %div.d-flex.flex-wrap.gap-2.py-1
+      - @career.successors.each do |successor|
+        = link_to successor.name, career_path(successor),
+          class: 'badge bg-primary text-white py-2 px-3 fw-semibold fs-6 text-decoration-none'
   - else
     %p.text-muted No successors
 
   %h5.text-secondary.fw-semibold.mb-2 Predecessors
   - if @career.predecessors.exists?
-    - @career.predecessors.each do |predecessor|
-      %p.mb-1= link_to predecessor.name, career_path(predecessor), class: 'link-info link-underline-opacity-25 link-underline-opacity-100-hover'
+    %div.d-flex.flex-wrap.gap-2.py-1
+      - @career.predecessors.each do |predecessor|
+        = link_to predecessor.name, career_path(predecessor),
+          class: 'badge bg-secondary text-white py-2 px-3 fw-semibold fs-6 text-decoration-none'
   - else
     %p.text-muted No predecessors
 
   %h5.text-secondary.fw-semibold.mb-2 Adjacents
   - if @career.similar_level_adjacent_careers.any?
-    - @career.similar_level_adjacent_careers.each do |adjacent|
-      %p.mb-1= link_to adjacent.name, career_path(adjacent), class: 'link-info link-underline-opacity-25 link-underline-opacity-100-hover'
+    %div.d-flex.flex-wrap.gap-2.py-1
+      - @career.similar_level_adjacent_careers.each do |adjacent|
+        = link_to adjacent.name, career_path(adjacent),
+          class: 'badge bg-warning text-white py-2 px-3 fw-semibold fs-6 text-decoration-none'
   - else
     %p.text-muted No adjacent careers

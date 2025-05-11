@@ -9,7 +9,7 @@
 
   .mb-3
     %p.mb-1.text-muted.fw-semibold Industry
-    %p= @job.industry.name
+    %span.badge.bg-info.text-white.py-2.px-3.fw-semibold.fs-6= @job.industry.name
 
   - if @job.career_type
     .mb-3
@@ -25,7 +25,7 @@
     - if @job.job_sfia_skills.any?
       %div.d-flex.flex-wrap.gap-2
         - @job.job_sfia_skills.each do |skill|
-          %span.badge.bg-success.text-white= "#{skill.sfia_skill.title} (L#{skill.sfia_level})"
+          %span.badge.bg-danger.text-white.py-2.px-3.fw-semibold.fs-6= "#{skill.sfia_skill.title} (L#{skill.sfia_level})"
     - else
       %span.text-muted No skills listed.
 
