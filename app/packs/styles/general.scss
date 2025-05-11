@@ -4,6 +4,7 @@ $text:       #1A1A1A;
 $background: #ffffff;
 $success:    #157347;
 $warning:    #7a5200;
+$warning-light: #F4B400;
 $danger:     #911f1f;
 $info:       #1f6f90;
 
@@ -380,6 +381,15 @@ h1 {
 }
 .btn-warning:hover {
   background-color: darken($warning, 10%);
+  color: #000;
+}
+
+.btn-warning-light {
+  background-color: $warning-light;
+  color: #1A1A1A; // Use dark text instead of white
+}
+.btn-warning-light:hover {
+  background-color: darken($warning-light, 10%);
   color: #000;
 }
 
