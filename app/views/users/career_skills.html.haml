@@ -1,55 +1,71 @@
 .row.justify-content-center
-  .col-sm-8.col-lg-6
-    %h1.mb-4.text-center Career Skills
+  .col-sm-10.col-lg-8
+    %h1.mb-4.text-center.text-primary.fw-bold
+      %i.bi-bar-chart.me-2
+      Career Skills Overview
 
-    .card.mb-4
+    / === Current Career Skills Card ===
+    .card.shadow.border-0.mb-4
       .card-header.bg-primary.text-white
-        %h5.mb-0 Current Career Skill Breakdown
+        %h4.mb-0.fw-semibold
+          %i.bi-briefcase.me-2
+          Current Career Skill Breakdown
+
       .card-body
         - if current_user.current_career.present?
-          %p= current_user.current_career.name
-          %p.text-success
-            %strong Adequate Skills:
-          %p
-            - if @current_career_match.matched_skills.any?
+          %p.fw-semibold.text-dark.mb-2= current_user.current_career.name
+
+          %p.text-success.fw-semibold.mb-1
+            %i.bi-check-circle.me-1
+            Adequate Skills:
+          - if @current_career_match.matched_skills.any?
+            %div.d-flex.flex-wrap.gap-2.mb-3
               - @current_career_match.matched_skills.each do |ms|
-                %span.badge.bg-success.me-1= "#{ms.sfia_skill.title} (L#{ms.sfia_level})"
-            - else
-              %span.text-muted None yet.
+                %span.badge.bg-success.text-white.fs-6.fw-semibold= "#{ms.sfia_skill.title} (L#{ms.sfia_level})"
+          - else
+            %p.text-muted No matching skills yet.
 
-          %p.text-danger.mt-3
-            %strong Skills To Improve On:
-          %p
-            - if @current_career_match.missing_skills.any?
+          %p.text-danger.fw-semibold.mb-1
+            %i.bi-exclamation-triangle.me-1
+            Skills To Improve On:
+          - if @current_career_match.missing_skills.any?
+            %div.d-flex.flex-wrap.gap-2
               - @current_career_match.missing_skills.each do |ms|
-                %span.badge.bg-danger.me-1= "#{ms.sfia_skill.title} (L#{ms.sfia_level})"
-            - else
-              %span.text-muted None — you're fully qualified!
+                %span.badge.bg-danger.text-white.fs-6.fw-semibold= "#{ms.sfia_skill.title} (L#{ms.sfia_level})"
+          - else
+            %p.text-muted You're fully qualified — no gaps!
         - else
-          %p.text-muted No current career chosen.
+          %p.text-muted No current career selected.
 
-    .card
+    / === Career Goal Skills Card ===
+    .card.shadow.border-0
       .card-header.bg-primary.text-white
-        %h5.mb-0 Career Goal Skill Breakdown
+        %h4.mb-0.fw-semibold
+          %i.bi-bullseye.me-2
+          Career Goal Skill Breakdown
+
       .card-body
         - if current_user.career_goal.present?
-          %p= current_user.current_career.name
-          %p.text-success
-            %strong Adequate Skills:
-          %p
-            - if @career_goal_match.matched_skills.any?
-              - @career_goal_match.matched_skills.each do |ms|
-                %span.badge.bg-success.me-1= "#{ms.sfia_skill.title} (L#{ms.sfia_level})"
-            - else
-              %span.text-muted None yet.
+          %p.fw-semibold.text-dark.mb-2= current_user.career_goal.name
 
-          %p.text-danger.mt-3
-            %strong Skills To Improve On:
-          %p
-            - if @career_goal_match.missing_skills.any?
+          %p.text-success.fw-semibold.mb-1
+            %i.bi-check-circle.me-1
+            Adequate Skills:
+          - if @career_goal_match.matched_skills.any?
+            %div.d-flex.flex-wrap.gap-2.mb-3
+              - @career_goal_match.matched_skills.each do |ms|
+                %span.badge.bg-success.text-white.fs-6.fw-semibold= "#{ms.sfia_skill.title} (L#{ms.sfia_level})"
+          - else
+            %p.text-muted No matching skills yet.
+
+          %p.text-danger.fw-semibold.mb-1
+            %i.bi-exclamation-triangle.me-1
+            Skills To Improve On:
+          - if @career_goal_match.missing_skills.any?
+            %div.d-flex.flex-wrap.gap-2
               - @career_goal_match.missing_skills.each do |ms|
-                %span.badge.bg-danger.me-1= "#{ms.sfia_skill.title} (L#{ms.sfia_level})"
-            - else
-              %span.text-muted None — you're fully qualified!
+                %span.badge.bg-danger.text-white.fs-6.fw-semibold= "#{ms.sfia_skill.title} (L#{ms.sfia_level})"
+          - else
+            %p.text-muted You're fully qualified — no gaps!
         - else
-          %p.text-muted No career goal chosen.
+          %p.text-muted No career goal selected.
