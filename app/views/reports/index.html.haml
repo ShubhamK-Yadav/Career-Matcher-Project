@@ -9,59 +9,63 @@
 
   %h2 Plans
   %div
-    %table.table
-      %thead
-        %tr
-        %th Plans
-        %th Registration Count
-        %th
-      %tbody
-        - @interests_plans.each do |plan, count|
+    .table-responsive
+      %table.table
+        %thead
           %tr
-            %td= plan.name
-            %td= count
+          %th Plans
+          %th Registration Count
+          %th
+        %tbody
+          - @interests_plans.each do |plan, count|
+            %tr
+              %td= plan.name
+              %td= count
 
   %h2 Locations
   %div
-    %table.table
-      %thead
-        %tr
-        %th Location
-        %th Registration Count
-        %th
-      %tbody
-        - @interests_counts.each do |country, count|
+    .table-responsive
+      %table.table
+        %thead
           %tr
-            %td= ISO3166::Country.find_country_by_alpha2(country).common_name 
-            %td= count
+          %th Location
+          %th Registration Count
+          %th
+        %tbody
+          - @interests_counts.each do |country, count|
+            %tr
+              %td= ISO3166::Country.find_country_by_alpha2(country).common_name 
+              %td= count
 
   %h2 Feature Sharing
   %div
-    %table.table
-      %thead
-        %tr
-        %th Feature Name
-        %th Share Count 
-        %th
-      %tbody
-        - @features.each do |feature|
+    .table-responsive
+      %table.table
+        %thead
           %tr
-            %td= feature.name
-            %td= feature.shares
+          %th Feature Name
+          %th Share Count 
+          %th
+        %tbody
+          - @features.each do |feature|
+            %tr
+              %td= feature.name
+              %td= feature.shares
 
   %h2 Feature Visits
   %div
-    %table.table
-      %thead
-        %tr
-        %th Feature Name
-        %th Visit Count
-        %th
-      %tbody
-        - @features.each do |feature|
+    .table-responsive
+      %table.table
+        %thead
           %tr
-            %td= feature.name
-            %td= feature.visits
+          %th Feature Name
+          %th Visit Count
+          %th
+        %tbody
+          - @features.each do |feature|
+            %tr
+              %td= feature.name
+              %td= feature.visits
 
   %h2 Landing Page Visits
   %div
@@ -72,15 +76,16 @@
 
   %h2 Geolocation Visits
   %div
-    %table.table
-      %thead
-        %tr
-        %th Feature Name
-        %th Visit Count
-        %th
-      %tbody
-        - @geolocation_visit.each do |country, count|
+    .table-responsive
+      %table.table
+        %thead
           %tr
-            %td= ISO3166::Country.find_country_by_alpha2(country).common_name
-            %td= count
+          %th Feature Name
+          %th Visit Count
+          %th
+        %tbody
+          - @geolocation_visit.each do |country, count|
+            %tr
+              %td= ISO3166::Country.find_country_by_alpha2(country).common_name
+              %td= count
   

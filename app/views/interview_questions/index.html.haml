@@ -1,15 +1,16 @@
 .container.mt-5
   %p Click on the field you want to get practice on: 
 
-  %table.table.table-hover.table-bordered.shadow-sm
-    %thead.table-light
-      %tr
-        %th Field
-        %th.text-center Action
-    %tbody
-      - @fields.each do |f|
-        - field_name = f.present? ? f : 'General Training'
+  .table-responsive
+    %table.table.table-hover.table-bordered.shadow-sm
+      %thead.table-light
         %tr
-          %td= field_name
-          %td.text-center
-            = link_to 'Start', interview_questions_start_path(field: f), class: 'btn btn-primary btn-sm', aria: {label: 'Start interview question'}
+          %th Field
+          %th.text-center Action
+      %tbody
+        - @fields.each do |f|
+          - field_name = f.present? ? f : 'General Training'
+          %tr
+            %td= field_name
+            %td.text-center
+              = link_to 'Start', interview_questions_start_path(field: f), class: 'btn btn-primary btn-sm', aria: {label: 'Start interview question'}

@@ -2,29 +2,30 @@
   %h1.text-center.mb-4 Product Owners - Registered Interests
 
   - if @interests.any?
-    %table.table.table-striped
-      %thead
-        %tr
-          %th Name
-          %th Email
-          %th Plan
-          %th Country
-          %th Registered At
-          %th Journey
-      %tbody
-        - @interests.each do |interest|
+    .table-responsive
+      %table.table.table-striped
+        %thead
           %tr
-            %td= interest.name
-            %td= interest.email
-            %td= interest.plan.name
-            %td= ISO3166::Country[interest.country].common_name
-            %td= l(interest.created_at, format: :long)
-            %td
-              %a.btn.btn-primary{"aria-controls" => "collapse#{interest.id}", "aria-expanded" => "true", "data-bs-toggle" => "collapse", href: "#collapse#{interest.id}", role: "button"}
-                Show Journey
-              %div.collapse{:id => "collapse#{interest.id}"}
-                .card.card-body
-                  = interest.journey.join(" -> ")
+            %th Name
+            %th Email
+            %th Plan
+            %th Country
+            %th Registered At
+            %th Journey
+        %tbody
+          - @interests.each do |interest|
+            %tr
+              %td= interest.name
+              %td= interest.email
+              %td= interest.plan.name
+              %td= ISO3166::Country[interest.country].common_name
+              %td= l(interest.created_at, format: :long)
+              %td
+                %a.btn.btn-primary{"aria-controls" => "collapse#{interest.id}", "aria-expanded" => "true", "data-bs-toggle" => "collapse", href: "#collapse#{interest.id}", role: "button"}
+                  Show Journey
+                %div.collapse{:id => "collapse#{interest.id}"}
+                  .card.card-body
+                    = interest.journey.join(" -> ")
       
   - else
     %p.text-center No interests registered yet.

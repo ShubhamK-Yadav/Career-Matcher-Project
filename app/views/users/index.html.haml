@@ -14,23 +14,24 @@
         = f.submit 'Search', class: 'btn btn-outline-secondary'
         = link_to 'Reset', users_path, class: 'btn btn-outline-secondary'
 
-  %table.table
-    %thead
-      %tr
-        %th Email
-        %th Role
-        %th
-    %tbody
-      - @users.each do |user|
+  .table-responsive
+    %table.table
+      %thead
         %tr
-          %td= sanitize user.email
-          %td= sanitize user.role 
-          %td
-            .btn-toolbar.float-end
-              -# = link_to 'Show', user, class: 'btn btn-outline-secondary btn-sm'
-              
-              - if can?(:edit, User)
-                = link_to 'Edit', edit_user_path(user), class: 'btn btn-outline-secondary ms-1 btn-sm'
-              
-              - if can?(:destroy, User)
-                = link_to 'Destroy', user, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'
+          %th Email
+          %th Role
+          %th
+      %tbody
+        - @users.each do |user|
+          %tr
+            %td= sanitize user.email
+            %td= sanitize user.role 
+            %td
+              .btn-toolbar.float-end
+                -# = link_to 'Show', user, class: 'btn btn-outline-secondary btn-sm'
+                
+                - if can?(:edit, User)
+                  = link_to 'Edit', edit_user_path(user), class: 'btn btn-outline-secondary ms-1 btn-sm'
+                
+                - if can?(:destroy, User)
+                  = link_to 'Destroy', user, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'

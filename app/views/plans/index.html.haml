@@ -4,24 +4,25 @@
 
     = link_to 'New Plan', new_plan_path, class: 'btn btn-outline-secondary ms-auto'
 
-  %table.table
-    %thead
-      %tr
-        %th Name
-        %th Cost per month
-        %th Max users
-        %th
-    %tbody
-      - @plans.each do |plan|
+  .table-responsive
+    %table.table
+      %thead
         %tr
-          %td= sanitize plan.name
-          %td= plan.cost_per_month
-          %td= plan.max_users
-          %td
-            .btn-toolbar.float-end
-            - if can?(:show, Plan)
-              = link_to 'Show', plan, class: 'btn btn-outline-secondary btn-sm'
-            - if can?(:edit, Plan)
-              = link_to 'Edit', edit_plan_path(plan), class: 'btn btn-outline-secondary ms-1 btn-sm'
-            - if can?(:destroy, Plan)
-              = link_to 'Destroy', plan, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'
+          %th Name
+          %th Cost per month
+          %th Max users
+          %th
+      %tbody
+        - @plans.each do |plan|
+          %tr
+            %td= sanitize plan.name
+            %td= plan.cost_per_month
+            %td= plan.max_users
+            %td
+              .btn-toolbar.float-end
+              - if can?(:show, Plan)
+                = link_to 'Show', plan, class: 'btn btn-outline-secondary btn-sm'
+              - if can?(:edit, Plan)
+                = link_to 'Edit', edit_plan_path(plan), class: 'btn btn-outline-secondary ms-1 btn-sm'
+              - if can?(:destroy, Plan)
+                = link_to 'Destroy', plan, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'

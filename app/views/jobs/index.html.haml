@@ -37,37 +37,38 @@
           New Job
 
     - if @jobs.any?
-      %table.table.table-hover.table-striped.border.shadow-sm
-        %thead.text-white.bg-primary.align-middle
-          %tr
-            %th= sort_link(@q, :title, 'Title')
-            %th.text Industry
-            %th.text Career Type
-            - if can?(:manage, Job)
-              %th.text-white= sort_link(@q, :views_count, 'Views')
-            %th.text-white.text-center Actions
-
-        %tbody
-          - @jobs.each do |job|
-            %tr{ id: "job_#{job.id}" }
-              %td.align-middle
-                = link_to job.title, job_path(job), class: 'text-primary fw-semibold'
-              %td.align-middle= job.industry.name
-              %td.align-middle= job.career_type&.title || "N/A"
+      .table-responsive
+        %table.table.table-hover.table-striped.border.shadow-sm
+          %thead.text-white.bg-primary.align-middle
+            %tr
+              %th= sort_link(@q, :title, 'Title')
+              %th.text Industry
+              %th.text Career Type
               - if can?(:manage, Job)
-                %td.align-middle.text-muted= job.views_count || 0
-              %td.align-middle.text-center
-                .btn-toolbar.justify-content-center
-                  = link_to job_path(job), class: 'btn btn-outline-info btn-sm me-1', aria: { label: "Show job #{job.title}" } do
-                    %i.bi-eye.me-1
-                    Show
-                  - if can?(:manage, Job)
-                    = link_to edit_job_path(job), class: 'btn btn-outline-warning btn-sm me-1' do
-                      %i.bi-pencil.me-1
-                      Edit
-                    = link_to job_path(job), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger btn-sm' do
-                      %i.bi-trash.me-1
-                      Delete
+                %th.text-white= sort_link(@q, :views_count, 'Views')
+              %th.text-white.text-center Actions
+
+          %tbody
+            - @jobs.each do |job|
+              %tr{ id: "job_#{job.id}" }
+                %td.align-middle
+                  = link_to job.title, job_path(job), class: 'text-primary fw-semibold'
+                %td.align-middle= job.industry.name
+                %td.align-middle= job.career_type&.title || "N/A"
+                - if can?(:manage, Job)
+                  %td.align-middle.text-muted= job.views_count || 0
+                %td.align-middle.text-center
+                  .btn-toolbar.justify-content-center
+                    = link_to job_path(job), class: 'btn btn-outline-info btn-sm me-1', aria: { label: "Show job #{job.title}" } do
+                      %i.bi-eye.me-1
+                      Show
+                    - if can?(:manage, Job)
+                      = link_to edit_job_path(job), class: 'btn btn-outline-warning btn-sm me-1' do
+                        %i.bi-pencil.me-1
+                        Edit
+                      = link_to job_path(job), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger btn-sm' do
+                        %i.bi-trash.me-1
+                        Delete
     - else
       %p.text-muted.text-center.mt-5.fs-5.fw-light No jobs found.
 
