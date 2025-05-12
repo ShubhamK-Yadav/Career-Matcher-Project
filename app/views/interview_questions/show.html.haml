@@ -1,18 +1,47 @@
 .container.mt-5
-  .card.shadow-sm.mb-5
-    .card-body
-      %h5.card-title.font-weight-bold.mb-3= @question.content
+  .row.justify-content-center
+    .col-md-10.col-lg-12
+      .card.shadow.border-0
+        .card-header.bg-primary.text-white.text-center.py-3
+          %h4.mb-0.fw-bold
+            %i.bi-chat-left-dots.me-2
+            Interview Practice
 
-      - if @show
-        .card.bg-light.p-3.mb-4{ style: "min-height: 150px;" }
-          = @question.answer
+        .card-body
+          %h5.fw-semibold.mb-4= @question.content
 
-        .d-flex.gap-2
-          = button_to "Hide Example Answer", interview_question_show_path, method: :get, params: { toggle: 'false' }, class: 'btn btn-outline-secondary btn-sm'
-          = button_to "Next Question", interview_question_next_path, method: :get, params: { toggle: 'false' }, class: 'btn btn-primary btn-sm'
+          - if @show
+            .card.bg-light.p-3.mb-4.shadow-sm
+              = @question.answer
 
-      - else
-        .card.bg-light.p-3.mb-4{ style: "min-height: 150px;" }
-          %em.text-muted Answer hidden. Click the button below to reveal it.
+            .d-flex.justify-content-between.flex-wrap.gap-2
+              = link_to interview_questions_path, class: 'btn btn-outline-secondary btn-sm' do
+                %i.bi-arrow-left.me-1
+                Back To Interviews
 
-        = button_to "Show Example Answer", interview_question_show_path, method: :get, params: { toggle: 'true' }, class: 'btn btn-primary btn-sm mt-2', aria: {label: 'Reveal Answer'}
+              .d-flex.gap-2
+                = button_to interview_question_show_path, method: :get, params: { toggle: 'false' },
+                  class: 'btn btn-outline-secondary btn-sm', aria: { label: 'Hide Answer' } do
+                  %i.bi-eye-slash.me-1
+                  Hide Example Answer
+
+                = button_to interview_question_next_path, method: :get, params: { toggle: 'false' },
+                  class: 'btn btn-primary btn-sm', aria: { label: 'Next Question' } do
+                  %i.bi-arrow-right-circle.me-1
+                  Next Question
+
+          - else
+            .card.bg-light.p-3.mb-4.shadow-sm
+              %em.text-muted.d-block.mb-0 Answer hidden. Click the button below to reveal it.
+
+            .d-flex.justify-content-between.flex-wrap.gap-2
+              = link_to interview_questions_path, class: 'btn btn-outline-secondary btn-sm' do
+                %i.bi-arrow-left.me-1
+                Back To Interviews
+
+              = button_to interview_question_show_path, method: :get, params: { toggle: 'true' },
+                class: 'btn btn-success btn-sm', aria: { label: 'Reveal Answer' } do
+                %i.bi-eye.me-1
+                Show Example Answer
+
+
