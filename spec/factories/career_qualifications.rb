@@ -6,6 +6,7 @@
 #
 # Table name: career_qualifications
 #
+#  id               :bigint           not null, primary key
 #  grade_format     :integer
 #  min_grade        :integer
 #  optional         :boolean
