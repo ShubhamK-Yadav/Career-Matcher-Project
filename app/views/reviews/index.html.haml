@@ -1,40 +1,52 @@
-.card
-  .card-header
-    %span Listing Reviews
+.row.justify-content-center
+  .col-lg-12
+    .card.shadow.border-0
+      .card-header.bg-primary.text-white.d-flex.align-items-center.justify-content-between
+        %h5.mb-0.fw-bold
+          %i.bi-chat-left-dots.me-2
+          Listing Reviews
 
-    = link_to 'New Review', new_review_path, class: 'btn btn-outline-secondary ms-auto'
+        = link_to new_review_path, class: 'btn btn-outline-light btn-sm' do
+          %i.bi-plus-circle.me-1
+          New Review
 
-    - if can?(:archive, Review)
-      = simple_form_for :sort, url: sort_reviews_path, method: :post do |f|
-        .row.p-3
-          .col-md-4
-            = f.input :type, collection: ["Stars", "Likes", "Dislikes"], selected: "Stars"
-          .col-md-4
-            = f.input :order, collection: ["Asc", "Desc"], selected: "Desc"
-          .col-md-2.mt-auto
-            = f.submit 'Sort', class: 'btn btn-outline-secondary'
-            = link_to 'Reset', reviews_path, class: 'btn btn-outline-secondary'
+      .card-body
+        - if can?(:archive, Review)
+          = simple_form_for :sort, url: sort_reviews_path, method: :post, html: { class: 'row g-3 align-items-end mb-4' } do |f|
+            .col-md-4
+              = f.input :type, collection: ["Stars", "Likes", "Dislikes"], selected: "Stars", label: "Sort By"
+            .col-md-4
+              = f.input :order, collection: ["Asc", "Desc"], selected: "Desc", label: "Order"
+            .col-md-4.text-end
+              = f.submit 'Sort', class: 'btn btn-outline-primary me-2'
+              = link_to 'Reset', reviews_path, class: 'btn btn-outline-secondary'
 
-    %div.card-group.pt-3
-      - @reviews.each do |review|
-        %div.card[review]
-          %div.card-body
-            %h5.card-title A review by #{sanitize review.name}
-            %p.card-text= sanitize review.content
-            - if can?(:archive, Review)
-              %p.card-text Archive status = #{review.archived}
+        .row.row-cols-1.row-cols-md-2.row-cols-lg-3.g-4
+          - @reviews.each do |review|
+            .col
+              .card.h-100.shadow-sm
+                .card-body
+                  %h5.card-title.fw-semibold A review by #{sanitize review.name}
+                  %p.card-text.text-muted= sanitize review.content
+                  - if can?(:archive, Review)
+                    %p.mb-1.small.text-muted
+                      %strong Archived:
+                      = review.archived ? "Yes" : "No"
 
-          %div.card-footer
-            
-            %p #{review.stars} stars
-            %a.btn.btn-outline-secondary.btn-sm{href: review_like_path(review)}
-              %p= review.likes
-              %i.bi-hand-thumbs-up
-            %a.btn.btn-outline-secondary.btn-sm{href: review_dislike_path(review)}
-              %p= review.dislikes
-              %i.bi-hand-thumbs-down
-            - if can?(:archive, Review)
-              %a.btn.btn-outline-secondary.btn-sm{href: review_archive_path(review)}
-                %i.bi-archive
-                
-          
+                .card-footer.d-flex.flex-wrap.align-items-center.justify-content-between.gap-2
+                  %span.text-muted
+                    %i.bi-star-fill.text-warning-light.me-1
+                    = "#{review.stars} stars"
+
+                  .d-flex.gap-2
+                    = link_to review_like_path(review), class: 'btn btn-outline-success btn-sm', title: 'Like' do
+                      %i.bi-hand-thumbs-up.me-1
+                      = review.likes
+
+                    = link_to review_dislike_path(review), class: 'btn btn-outline-danger btn-sm', title: 'Dislike' do
+                      %i.bi-hand-thumbs-down.me-1
+                      = review.dislikes
+
+                    - if can?(:archive, Review)
+                      = link_to review_archive_path(review), class: 'btn btn-outline-secondary btn-sm', title: 'Archive' do
+                        %i.bi-archive

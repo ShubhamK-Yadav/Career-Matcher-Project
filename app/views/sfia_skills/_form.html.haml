@@ -1,13 +1,23 @@
 -# frozen_string_literal: true
-= simple_form_for(sfia_skill) do |f|
-  .card
-    .card-body
-      = f.input :title, wrapper_html: { class: 'mb-3' }
-      = f.input :acronym, wrapper_html: { class: 'mb-3' }
-      = f.input :description, as: :text, wrapper_html: { class: 'mb-3' }
-      = f.input :link, wrapper_html: { class: 'mb-3' }
 
-    .card-footer.d-flex
-      %button.btn.btn-primary{ type: 'submit' }
-        Save
-      = link_to 'Cancel', sfia_skills_path, class: 'btn btn-link ms-auto'
+- submit_label ||= 'Save Skill'
+
+- footer_buttons = capture do
+  .d-flex.justify-content-end.gap-2
+    = button_tag type:'submit', class: 'btn btn-success btn-sm' do
+      %i.bi-check-circle.me-1
+      = submit_label
+    = link_to sfia_skills_path, class: 'btn btn-outline-secondary btn-sm' do
+      %i.bi-arrow-left.me-1
+      Cancel
+
+= simple_form_for sfia_skill do |f|
+  = render 'shared/card_page',
+    title: form_title || 'SFIA Skill Form',
+    icon: 'lightbulb',
+    footer: footer_buttons do
+
+    = f.input :title, wrapper_html: { class: 'mb-3' }
+    = f.input :acronym, wrapper_html: { class: 'mb-3' }
+    = f.input :description, as: :text, wrapper_html: { class: 'mb-3' }
+    = f.input :link, wrapper_html: { class: 'mb-3' }

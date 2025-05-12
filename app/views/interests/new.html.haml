@@ -1,24 +1,43 @@
 %div.container.mt-5
-    %h1.text-center.mb-4 Register Your Interest
+  .row.justify-content-center
+    .col-sm-12.col-md-12.col-lg-12.col-xl-12
+      .card.shadow.border-0
+        .card-header.bg-primary.text-white.text-center.py-3
+          %h4.mb-0.fw-bold
+            %i.bi-envelope-paper-heart.me-2
+            Register Your Interest
 
-    = form_tag(interests_path, method: :post, class: 'simple-form') do
-        - if @plan
-            %div.mb-4
-                %label{for: "plan", class: 'form-label'} Interested Plan:
-                %p.text-primary.fw-bold= @plan.name
+        .card-body.text-center
+          = form_tag(interests_path, method: :post) do
+            - if @plan
+              .mb-3
+                %label.form-label{ for: 'plan' } Interested Plan:
+                %p.text-primary.fw-semibold= @plan.name
                 = hidden_field_tag 'interest[plan_id]', @plan.id
 
-            %div.mb-4
-                %label{for: "name", class: 'form-label'} Your Name:
-                = text_field_tag 'interest[name]', nil, class: 'form-control', required: true, placeholder: 'Enter your full name'
+              .mb-3
+                = label_tag 'interest[name]', 'Your Name', class: 'form-label fw-semibold'
+                = text_field_tag 'interest[name]', nil,
+                    class: 'form-control',
+                    required: true,
+                    placeholder: 'Enter your full name'
 
-            %div.mb-4
-                %label{for: "email", class: 'form-label'} Email Address:
-                = email_field_tag 'interest[email]', nil, class: 'form-control', required: true, placeholder: 'Enter your email address'
+              .mb-3
+                = label_tag 'interest[email]', 'Email Address', class: 'form-label fw-semibold'
+                = email_field_tag 'interest[email]', nil,
+                    class: 'form-control',
+                    required: true,
+                    placeholder: 'Enter your email address'
 
-            %div.mb-4
-                %label{for: "country", class: 'form-label'} Country:
-                = country_select 'interest', 'country', priority_countries: ["US", "GB"], include_blank: 'Select a country', class: 'form-control'
+              .mb-4
+                = label_tag 'interest[country]', 'Country', class: 'form-label fw-semibold'
+                .w-100{ style: 'max-width: 100%;' }
+                  = country_select 'interest', 'country',
+                      priority_countries: ['US', 'GB'],
+                      include_blank: 'Select a country',
+                      class: 'form-select'
 
-            %div.text-center
-                = submit_tag 'Submit Interest', class: 'btn btn-primary w-100', style: 'max-width: 250px;'
+              .text-center.mt-4
+                = button_tag type:'submit', class: 'btn btn-success btn-sm' do
+                  %i.bi-check-circle.me-1
+                  Submit Interest
