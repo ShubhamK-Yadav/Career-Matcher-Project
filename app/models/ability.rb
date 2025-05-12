@@ -21,7 +21,8 @@ class Ability
       can %i[create], MockReply
       can %i[read update], :profile
       can [:read], Job
-      can [:career_skills], User
+      can %i[career_skills career_histories], User
+      can :read, CareerHistory, user_id: user.id
     end
 
     if user.reporter?
@@ -46,7 +47,7 @@ class Ability
     can [:manage], CareerType
     can [:manage], SfiaSkill
     can [:manage], Job
-    can %i[read update], :profile
+    can %i[read update career_histories], :profile
     can [:manage], MockInterview
     can [:manage], MockReply
     can [:manage], InterviewQuestion

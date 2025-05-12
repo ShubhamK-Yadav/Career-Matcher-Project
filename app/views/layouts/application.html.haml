@@ -137,6 +137,10 @@
                       %i.bi-person-circle
                       Profile
                   %li
+                    = link_to career_histories_path, class: 'dropdown-item' do
+                      %i.bi-clock-history
+                      Career History
+                  %li
                     = link_to 'Log out', destroy_user_session_path, class: 'dropdown-item', method: :delete, data: { turbo: false }
               - else
                 = link_to 'Log in', new_user_session_path, class: 'nav-link'

@@ -115,4 +115,5 @@ Rails.application.routes.draw do
   end
 
   get 'career_skills', to: 'users#career_skills'
+  get 'career_histories', to: 'users#career_histories'
 end
