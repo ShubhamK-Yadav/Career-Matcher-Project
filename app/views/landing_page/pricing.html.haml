@@ -7,7 +7,7 @@
     .row.text-center.row-cols-1.row-cols-md-3.g-4
       - @plans.each do |plan|
         .col
-          .card.h-100.shadow-sm
+          .card.h-100.shadow-sm.hover-shadow
             .card-body.d-flex.flex-column.justify-content-between
               %h2.card-title.text-primary.fw-bold= plan.name
               .h3.text-dark.fw-light.mt-3.mb-4

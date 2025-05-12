@@ -3,7 +3,7 @@
 
     / === Main Edit Career Card ===
     = simple_form_for @career do |f|
-      .card.shadow.border-0.mb-4
+      .card.shadow.border-0.hover-shadow.mb-4
         .card-header.bg-primary.text-white.text-center.py-3
           %h4.mb-0.fw-bold
             %i.bi-pencil-square.me-2
@@ -21,7 +21,7 @@
             Back
 
     / === Successor Management Card ===
-    .card.shadow.border-0
+    .card.shadow.border-0.hover-shadow
       .card-header.bg-secondary.text-white.text-center.py-3
         %h5.mb-0.fw-bold
           %i.bi-link-45deg.me-2
@@ -58,3 +58,4 @@
               = button_tag type: 'submit', class: 'btn btn-outline-primary btn-sm w-100' do
                 %i.bi-plus-circle.me-1
                 Add Successor
+z

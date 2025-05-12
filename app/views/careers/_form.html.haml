@@ -11,7 +11,7 @@
 
   #skills-container
     = f.simple_fields_for :career_sfia_skills do |skill_form|
-      .nested-skill.card.mb-3.shadow-sm
+      .nested-skill.card.mb-3.shadow-sm.hover-shadow
         .card-body
           .row
             .col-md-6
@@ -44,3 +44,36 @@
     = button_tag type: 'button', class: 'btn btn-outline-secondary btn-sm', id: 'add-skill' do
       %i.bi-plus-circle.me-1
       Add Another Skill
+
+  - if f.object.persisted?
+    %hr
+    %h5.mb-3.text-secondary.fw-semibold Successors
+
+    .mb-3
+      %h6.text-secondary.fw-semibold.mb-3 Current Successors
+      - if f.object.successors.any?
+        - f.object.successors.each do |successor|
+          %p.d-flex.align-items-center.justify-content-between.mb-2
+            = successor.name
+            = link_to career_career_promotion_path(f.object, successor), method: :delete, data: { turbo_method: :delete, turbo_confirm: 'Are you sure you want to remove this successor?', class: 'btn btn-outline-danger btn-sm ms-2' } do
+              %i.bi-x-lg.me-1
+              Remove
+      - else
+        %p.text-muted No successors added yet.
+
+      %hr
+
+      %h6.text-secondary.fw-semibold.mb-3 Add a Successor
+      = simple_form_for [f.object, @career_promotion], html: { class: 'mt-2', data: { controller: 'form', action: 'submit->form#submitSuccessor' } } do |promo_f|
+        .row.g-2.align-items-end
+          .col-md-9
+            = promo_f.input :successor_id,
+                collection: @successor_careers,
+                label: false,
+                prompt: "Choose a career",
+                input_html: { class: 'form-select' }
+
+          .col-md-3
+            = button_tag type: 'submit', class: 'btn btn-outline-primary btn-sm w-100', data: { disable_with: '<i class="bi-arrow-repeat spin"></i> Adding...' } do
+              %i.bi-plus-circle.me-1
+              Add Successor

@@ -2,4 +2,8 @@
   .col-sm-8.col-lg-6
     .card
       .card-header New Career
-      = render 'form'
+      = simple_form_for @career do |f|
+        = render 'form', f: f
+        .card-footer.d-flex
+          = f.button :submit, class: 'btn btn-primary'
+          = link_to 'Cancel', careers_path, class: 'btn btn-link ms-auto'

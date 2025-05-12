@@ -57,7 +57,7 @@
       .row.justify-content-center.g-4
         - @features.each do |feature|
           .col-md-4
-            .card.text-center.shadow-sm.h-100
+            .card.text-center.shadow-sm.hover-shadow.h-100
               .card-body
                 %h4.text-primary
                   = link_to sanitize(feature.name), fvisit_path(selected: feature.id), class: 'text-decoration-none'

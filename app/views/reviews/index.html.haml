@@ -1,4 +1,4 @@
-.card
+.card.shadow-sm
   .card-header
     %span Listing Reviews
 
@@ -17,7 +17,7 @@
 
     %div.card-group.pt-3
       - @reviews.each do |review|
-        %div.card[review]
+        %div.card.shadow-sm.hover-shadow[review]
           %div.card-body
             %h5.card-title A review by #{sanitize review.name}
             %p.card-text= sanitize review.content
