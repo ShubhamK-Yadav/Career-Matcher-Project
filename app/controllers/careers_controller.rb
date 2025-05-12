@@ -64,8 +64,8 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
 
   # PATCH/PUT /careers/1
   def update
-    deduplicate_skills
-    deduplicate_qualifications
+    DeduplicatorService.deduplicate!(params[:career][:career_sfia_skills_attributes], key: :sfia_skill_id)
+    DeduplicatorService.deduplicate!(params[:career][:career_qualifications_attributes], key: :qualification_id)
 
     @career.assign_attributes(career_params)
     if @career.save

@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # Jobs Controller
-class JobsController < ApplicationController # rubocop:disable Metrics/ClassLength
+class JobsController < ApplicationController
   include JobFilters
   include JobsHelper
 
@@ -43,9 +43,9 @@ class JobsController < ApplicationController # rubocop:disable Metrics/ClassLeng
     @job.job_sfia_skills.build if @job.job_sfia_skills.empty?
   end
 
-  def update
-    deduplicate_skills
-    deduplicate_qualifications
+  def update # rubocop:disable Metrics/AbcSize
+    DeduplicatorService.deduplicate!(params[:job][:job_sfia_skills_attributes], key: :sfia_skill_id)
+    DeduplicatorService.deduplicate!(params[:job][:job_qualifications_attributes], key: :qualification_id)
     @job.assign_attributes(job_params)
     @job.career_type = @job.career&.career_type
 
@@ -102,31 +102,6 @@ class JobsController < ApplicationController # rubocop:disable Metrics/ClassLeng
 
   def job_skills_params
     params.require(:job).permit(job_sfia_skills_attributes: %i[id sfia_skill_id sfia_level _destroy])
-  end
-
-  # fail safe when the dynamic removal of selected skills from the dropdown does not work
-  def deduplicate_skills
-    return unless params[:job] && params[:job][:job_sfia_skills_attributes]
-
-    seen = Set.new
-    params[:job][:job_sfia_skills_attributes].reject! do |_, skill_attrs|
-      key = skill_attrs[:sfia_skill_id]
-      dup = seen.include?(key)
-      seen << key
-      dup
-    end
-  end
-
-  def deduplicate_qualifications
-    return unless params[:career] && params[:career][:career_qualifications_attributes]
-
-    seen = Set.new
-    params[:career][:career_qualifications_attributes].reject! do |_, skill_attrs|
-      key = skill_attrs[:qualification_id]
-      dup = seen.include?(key)
-      seen << key
-      dup
-    end
   end
 
   def increment_views_count
