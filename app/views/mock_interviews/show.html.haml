@@ -1,20 +1,36 @@
-%h2.mb-3 Question:
-%p.lead= @mock_interview.question
+.row.justify-content-center
+  .col-sm-10.col-lg-8
+    .card.shadow.border-0
+      .card-header.bg-primary.text-white.text-center.py-3
+        %h4.mb-0.fw-bold
+          %i.bi-chat-left-dots.me-2
+          Mock Interview
 
-%h3.mb-3 Replies:
-- if @mock_interview.mock_replies.any?
-  %ul.list-group
-    - @mock_interview.mock_replies.each do |reply|
-      %li.list-group-item
-        %strong= reply.user.email
-        = ": #{reply.content}"
-- else
-  %p.text-muted No replies yet.
+      .card-body
+        %h5.text-secondary.fw-semibold.mb-2 Question:
+        %p.lead.mb-4= @mock_interview.question
 
-%h3.mt-4 Add a Reply:
-= form_with model: [@mock_interview, MockReply.new], local: true do |f|
-  .mb-3
-    = f.text_area :content, placeholder: "Your reply...", class: "form-control"
-  = f.submit "Reply", class: "btn btn-success mt-2"
+        %h5.text-secondary.fw-semibold.mb-2 Replies:
+        - if @mock_interview.mock_replies.any?
+          .list-group.mb-4
+            - @mock_interview.mock_replies.each do |reply|
+              .list-group-item
+                %strong= reply.user.email
+                = ": #{reply.content}"
+        - else
+          .alert.alert-info.text-center.mb-4
+            %i.bi-info-circle.me-2
+            No replies yet.
 
-= link_to "Back to My Interviews", mock_interviews_path, class: "btn btn-secondary mt-3"
+        %h5.text-secondary.fw-semibold.mb-2 Add a Reply:
+        = form_with model: [@mock_interview, MockReply.new], local: true do |f|
+          .mb-3
+            = f.text_area :content, placeholder: "Your reply...", class: "form-control", rows: 4
+          = button_tag type:'submit', class: "btn btn-success btn-sm" do
+            %i.bi-send.me-1
+            Reply
+
+      .card-footer.text-end
+        = link_to mock_interviews_path, class: "btn btn-outline-secondary btn-sm" do
+          %i.bi-arrow-left.me-1
+          Back to My Interviews

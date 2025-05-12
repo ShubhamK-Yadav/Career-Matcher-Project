@@ -1,11 +1,26 @@
-%h2.mb-4 My Mock Interviews
-= button_to "Create New Mock Interview", mock_interviews_path, method: :post, class: "btn btn-primary mb-3"
+.row.justify-content-center
+  .col-sm-10.col-lg-8
+    .card.shadow.border-0
+      .card-header.bg-primary.text-white.text-center.py-3
+        %h4.mb-0.fw-bold
+          %i.bi-mic.me-2
+          My Mock Interviews
 
-- if @mock_interviews.any?
-  %ul.list-group
-    - @mock_interviews.each do |interview|
-      %li.list-group-item
-        = link_to interview.question, mock_interview_path(interview)
-        %span.badge.bg-primary.rounded-pill Replies: #{interview.mock_replies.count}
-- else
-  %p.text-muted No mock interviews yet.
+      .card-body
+        - if @mock_interviews.any?
+          .list-group
+            - @mock_interviews.each do |interview|
+              = link_to mock_interview_path(interview), class: 'list-group-item list-group-item-action d-flex justify-content-between align-items-center text-decoration-none' do
+                %span.fw-semibold.text-primary= interview.question
+                %span.badge.bg-secondary.rounded-pill
+                  %i.bi-chat-left-text.me-1
+                  Replies: #{interview.mock_replies.count}
+        - else
+          .alert.alert-info.text-center
+            %i.bi-info-circle.me-2
+            No mock interviews yet.
+
+        .text-end.mb-1
+          = button_to mock_interviews_path, method: :post, class: "btn btn-success btn-sm" do
+            %i.bi-plus-circle.me-1
+            Create New
