@@ -61,6 +61,7 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
   has_many :hop_distances_as_b, class_name: 'CareerHopDistance', foreign_key: :career_b_id, dependent: :destroy
 
   accepts_nested_attributes_for :career_sfia_skills, allow_destroy: true
+  accepts_nested_attributes_for :career_qualifications, allow_destroy: true
 
   validates :name, presence: true, uniqueness: true
   validates :description, presence: true
