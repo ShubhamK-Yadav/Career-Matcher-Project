@@ -81,7 +81,7 @@ Rails.application.routes.draw do
   resources :bookmarks, only: [:index]
 
   
-  resources :career_types, only: [:index, :new, :create, :edit, :update, :destroy] do
+  resources :career_types, only: [:index, :new, :create, :show, :edit, :update, :destroy] do
     resources :career_adjacencies, only: [:create, :destroy]
   end
   
