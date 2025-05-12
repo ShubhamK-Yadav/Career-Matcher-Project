@@ -23,4 +23,5 @@ class CareerQualification < ApplicationRecord
   belongs_to :qualification
 
   validates :career_id, uniqueness: { scope: :qualification_id, message: 'already has this qualification' }
+  validates :min_grade, presence: true
 end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_05_12_121428) do
+ActiveRecord::Schema[7.0].define(version: 2025_05_12_163639) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -170,6 +170,18 @@ ActiveRecord::Schema[7.0].define(version: 2025_05_12_121428) do
     t.string "field"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "job_qualifications", force: :cascade do |t|
+    t.integer "grade_format"
+    t.integer "min_grade"
+    t.boolean "optional"
+    t.bigint "job_id", null: false
+    t.bigint "qualification_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["job_id"], name: "index_job_qualifications_on_job_id"
+    t.index ["qualification_id"], name: "index_job_qualifications_on_qualification_id"
   end
 
   create_table "job_sfia_skills", force: :cascade do |t|
@@ -351,6 +363,8 @@ ActiveRecord::Schema[7.0].define(version: 2025_05_12_121428) do
   add_foreign_key "career_promotions", "careers", column: "successor_id"
   add_foreign_key "careers", "career_types"
   add_foreign_key "interests", "plans"
+  add_foreign_key "job_qualifications", "jobs"
+  add_foreign_key "job_qualifications", "qualifications"
   add_foreign_key "job_sfia_skills", "jobs"
   add_foreign_key "job_sfia_skills", "sfia_skills"
   add_foreign_key "jobs", "career_types"

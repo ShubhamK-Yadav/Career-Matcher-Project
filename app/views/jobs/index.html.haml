@@ -38,7 +38,7 @@
       %th Actions
     %tbody
       - @jobs.each do |job|
-        %tr{ id: "job_#{job.id}" }
+        %tr[job]
           %td= link_to job.title, job_path(job)
           %td= job.industry.name
           %td= job.career_type&.title || "N/A"
