@@ -101,6 +101,31 @@ RSpec.describe CareerHopDistanceService do
     end
   end
 
+  describe '#recalculate_for_career_type' do
+    it 'recalculates hop distances for all careers in a career type' do
+      service = described_class.new
+      CareerHopDistance.delete_all
+
+      career_type3 = create(:career_type, title: 'Security')
+
+      junior_sec = create(:career, career_type: career_type3, name: 'Junior Sec', level: 1)
+
+      create(:career_adjacency, career_type: career_type3, adjacent: career_type)
+
+      # Recalculate for career_type
+      service.recalculate_for_career_type(career_type3)
+      # Check that hop distances were recalculated for all careers in career_type
+      career_ids = career_type3.careers.pluck(:id)
+      expect(CareerHopDistance.where('career_a_id IN (?) OR career_b_id IN (?)', career_ids,
+                                     career_ids).count).to be > 0
+      # Verify specific distances (e.g., junior_dev to mid_dev)
+      expect(CareerHopDistance.find_by(
+        '(career_a_id = ? AND career_b_id = ?) OR (career_a_id = ? AND career_b_id = ?)',
+        junior_dev.id, junior_sec.id, junior_sec.id, junior_dev.id
+      ).hop_distance).to eq(1)
+    end
+  end
+
   describe 'hop distance limits' do
     it 'respects MAX_HOPS limit' do
       # Create a long chain of careers

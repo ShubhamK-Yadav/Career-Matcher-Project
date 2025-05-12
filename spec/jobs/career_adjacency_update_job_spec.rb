@@ -37,7 +37,7 @@ RSpec.describe CareerAdjacencyUpdateJob, type: :job do
         # Set up adjacent relationships between careers at the same level
         create(:career_adjacency, career_type: software_engineer.career_type, adjacent: devops_engineer.career_type)
         create(:career_adjacency, career_type: data_engineer.career_type, adjacent: principal_engineer.career_type)
-        CareerHopDistanceService.new(debug: true).recalculate_all
+        CareerHopDistanceService.new.recalculate_all
       end
 
       it 'updates distances for adjacent careers' do
@@ -45,20 +45,11 @@ RSpec.describe CareerAdjacencyUpdateJob, type: :job do
         initial = hop_distances_for_careers([software_engineer, devops_engineer, data_engineer, principal_engineer])
         expect(initial).not_to be_empty
 
-        puts "\nInitial hop distances:"
-        initial.each do |(id1, id2), distance|
-          puts "#{Career.find(id1).name} -> #{Career.find(id2).name}: #{distance}"
-        end
-
         # Add a new adjacency to trigger updates
         create(:career_adjacency, career_type: software_engineering_type, adjacent: data_science_type)
         described_class.perform_now(software_engineering_type.id)
 
         updated = hop_distances_for_careers([software_engineer, devops_engineer, data_engineer, principal_engineer])
-        puts "\nUpdated hop distances:"
-        updated.each do |(id1, id2), distance|
-          puts "#{Career.find(id1).name} -> #{Career.find(id2).name}: #{distance}"
-        end
 
         expect(updated).not_to eq(initial)
         expect(updated[[software_engineer.id, devops_engineer.id].sort]).to eq(1) # Same level (1)
@@ -86,7 +77,7 @@ RSpec.describe CareerAdjacencyUpdateJob, type: :job do
     end
 
     context 'with both successor and adjacent relationships' do
-      let(:senior_devops_engineer) { create(:career, career_type: devops_type, name: 'DevOps Engineer', level: 3) }
+      let(:senior_devops_engineer) { create(:career, career_type: devops_type, name: 'DevOps Engineer', level: 1) }
 
       before do
         create(:career_promotion, career: software_engineer, successor: senior_software_engineer)
@@ -100,10 +91,6 @@ RSpec.describe CareerAdjacencyUpdateJob, type: :job do
         # First calculate initial distances
         initial = hop_distances_for_careers([software_engineer, senior_software_engineer, lead_software_engineer,
                                              senior_devops_engineer])
-        puts "\nInitial hop distances:"
-        initial.each do |(id1, id2), distance|
-          puts "#{Career.find(id1).name} -> #{Career.find(id2).name}: #{distance}"
-        end
 
         # Add a new adjacency to trigger updates
         create(:career_adjacency, career_type: data_science_type, adjacent: security_type)
@@ -111,10 +98,6 @@ RSpec.describe CareerAdjacencyUpdateJob, type: :job do
 
         updated = hop_distances_for_careers([software_engineer, senior_software_engineer, lead_software_engineer,
                                              senior_devops_engineer])
-        puts "\nUpdated hop distances:"
-        updated.each do |(id1, id2), distance|
-          puts "#{Career.find(id1).name} -> #{Career.find(id2).name}: #{distance}"
-        end
 
         expect(updated).not_to eq(initial)
         expect(updated[[software_engineer.id, senior_software_engineer.id].sort]).to eq(1) # Successor

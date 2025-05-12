@@ -43,7 +43,7 @@ class CareerHopDistanceUpdateJob < ApplicationJob
                 .exists?
   end
 
-  def perform(career_or_id = nil)
+  def perform(career_or_id = nil) # rubocop:disable Metrics/MethodLength,Metrics/AbcSize
     # Use job.arguments.first if no argument provided
     career_or_id ||= arguments.first
     # Handle both Career objects and IDs
