@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# Job to update hop distances for a career and its affected careers
+# Job to update hop distances for a career
 class CareerHopDistanceUpdateJob < ApplicationJob
   queue_as :low_priority
 
@@ -12,27 +12,49 @@ class CareerHopDistanceUpdateJob < ApplicationJob
 
   # Add callbacks for monitoring
   before_enqueue do |job|
-    Rails.logger.info "Enqueuing hop distance update job for career #{job.arguments.first}"
+    career_or_id = job.arguments.first
+    career_id = career_or_id.is_a?(Career) ? career_or_id.id : career_or_id
+    Rails.logger.info "Enqueuing hop distance update job for career #{career_id}"
   end
 
   after_enqueue do |job|
-    Rails.logger.info "Hop distance update job enqueued for career #{job.arguments.first}"
+    career_or_id = job.arguments.first
+    career_id = career_or_id.is_a?(Career) ? career_or_id.id : career_or_id
+    Rails.logger.info "Hop distance update job enqueued for career #{career_id}"
   end
 
   before_perform do |job|
-    Rails.logger.info "Starting hop distance update for career #{job.arguments.first}"
+    career_or_id = job.arguments.first
+    career_id = career_or_id.is_a?(Career) ? career_or_id.id : career_or_id
+    Rails.logger.info "Starting hop distance update for career #{career_id}"
   end
 
   after_perform do |job|
-    Rails.logger.info "Completed hop distance update for career #{job.arguments.first}"
+    career_or_id = job.arguments.first
+    career_id = career_or_id.is_a?(Career) ? career_or_id.id : career_or_id
+    Rails.logger.info "Completed hop distance update for career #{career_id}"
   end
 
-  def perform(career) # rubocop:disable Metrics/AbcSize,Metrics/MethodLength
-    service = CareerHopDistanceService.new
+  def self.already_running?
+    # Check if there are any running jobs in the queue
+    Delayed::Job.where(queue: 'low_priority')
+                .where('handler LIKE ?', "%#{name}%")
+                .where('locked_at IS NOT NULL')
+                .exists?
+  end
 
-    # Get all careers that need their hop distances updated
-    affected_careers = (career.successors + career.predecessors + career.adjacent_careers).uniq
-    total_careers = affected_careers.size + 1 # +1 for the current career
+  def perform(career_or_id = nil)
+    # Use job.arguments.first if no argument provided
+    career_or_id ||= arguments.first
+    # Handle both Career objects and IDs
+    begin
+      career = career_or_id.is_a?(Career) ? career_or_id : Career.find(career_or_id)
+    rescue ActiveRecord::RecordNotFound => e
+      Rails.logger.warn "Career not found for hop distance update: #{e.message}"
+      return
+    end
+
+    service = CareerHopDistanceService.new
 
     # Set initial status
     update_status(
@@ -41,18 +63,12 @@ class CareerHopDistanceUpdateJob < ApplicationJob
       completed_at: nil,
       error: nil,
       progress: 0,
-      total: total_careers
+      total: 1
     )
 
     # Update hop distances for this career
     service.recalculate_for_career(career)
     update_progress(1)
-
-    # Update hop distances for affected careers
-    affected_careers.each_with_index do |other_career, index|
-      service.recalculate_for_career(other_career)
-      update_progress(index + 2) # +2 because we've already processed the current career
-    end
 
     # Update status to completed
     update_status(
@@ -60,25 +76,12 @@ class CareerHopDistanceUpdateJob < ApplicationJob
       started_at: current_status[:started_at],
       completed_at: Time.current,
       error: nil,
-      progress: total_careers,
-      total: total_careers
+      progress: 1,
+      total: 1
     )
 
     # Log success
-    Rails.logger.info "Successfully updated hop distances for career #{career_id} " \
-                      "and #{affected_careers.size} affected careers"
-  rescue ActiveRecord::RecordNotFound => e
-    # Update status to failed
-    update_status(
-      status: 'failed',
-      started_at: current_status[:started_at],
-      completed_at: Time.current,
-      error: "Career #{career_id} not found",
-      progress: 0,
-      total: 0
-    )
-    Rails.logger.error "Career #{career_id} not found for hop distance update"
-    raise e
+    Rails.logger.info "Successfully updated hop distances for career #{career.id}"
   rescue StandardError => e
     # Update status to failed
     update_status(
@@ -89,7 +92,7 @@ class CareerHopDistanceUpdateJob < ApplicationJob
       progress: 0,
       total: 0
     )
-    Rails.logger.error "Error updating hop distances for career #{career_id}: #{e.message}"
+    Rails.logger.error "Error updating hop distances: #{e.message}"
     raise e
   end
 
