@@ -1,11 +1,20 @@
-- back_button = link_to jobs_path, class: 'btn btn-outline-secondary btn-sm' do
-  %i.bi-arrow-left.me-1
-  Back
+- footer_buttons = capture do
+  .d-flex.justify-content-between.flex-wrap.gap-2
+    - if can?(:edit, @job)
+      = link_to edit_job_path(@job), class: 'btn btn-outline-warning btn-sm' do
+        %i.bi-pencil.me-1
+        Edit
+
+    = link_to jobs_path, class: 'btn btn-outline-secondary btn-sm' do
+      %i.bi-arrow-left.me-1
+      Back
+
+    
 
 = render 'shared/card_page',
          title: @job.title,
          icon: 'briefcase',
-         footer: back_button do
+         footer: footer_buttons do
 
   .mb-3
     %p.mb-1.text-muted.fw-semibold Industry

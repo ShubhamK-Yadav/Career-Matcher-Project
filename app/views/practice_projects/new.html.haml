@@ -1,5 +1,18 @@
+-# frozen_string_literal: true
 .row.justify-content-center
-  .col-sm-8.col-lg-6
-    .card
-      .card-header New Project
-      = render 'form'
+  .col-sm-10.col-lg-8
+    = simple_form_for @project do |f|
+      - footer_buttons = capture do
+        .d-flex.justify-content-end.gap-2
+          = button_tag type: 'submit', class: 'btn btn-success btn-sm' do
+            %i.bi-check-circle.me-1
+            Create Project
+          = link_to practice_projects_path, class: 'btn btn-outline-secondary btn-sm' do
+            %i.bi-arrow-left.me-1
+            Back
+
+      = render 'shared/card_page',
+        title: 'New Project',
+        icon: 'tools',
+        footer: footer_buttons do
+        = render 'form', f: f

@@ -1,22 +1,27 @@
-.row.justify-content-center
-  .col-sm-8.col-lg-6
-    .card
-      .card-header
-        %h4= @project.name
-      .card-body
-        %dl.row.mb-0
-          %dt.col-md-3 Description:
-          %dd.col-md-9= @project.description
-          %dt.col-md-3 Related Skills
-          %dd.col-md-9
-            - if @project.sfia_skills.any?
-              = @project.sfia_skills.map{ |skill| "#{skill.title} (#{skill.acronym})"}.join(', ')
-            - else
-              No skills
+- footer_buttons = capture do
+  .d-flex.justify-content-between.flex-wrap.gap-2
+    - if can?(:manage, PracticeProject)
+      = link_to edit_practice_project_path(@project), class: 'btn btn-outline-warning btn-sm' do
+        %i.bi-pencil.me-1
+        Edit
 
-      .card-footer.d-flex
-        - if can?(:manage, PracticeProject)
-          = link_to 'Edit', edit_practice_project_path(@project), class: 'btn btn-link' 
-          = link_to 'Destroy', practice_project_path(@project), class: 'btn btn-link', method: :delete
+    = link_to practice_projects_path, class: 'btn btn-outline-secondary btn-sm' do
+      %i.bi-arrow-left.me-1
+      Back
+      
+= render 'shared/card_page',
+         title: @project.name,
+         icon: 'hammer',
+         footer: footer_buttons do
 
-          = link_to 'Back', practice_projects_path, class: 'btn btn-link ms-auto'
+  %dl.row.mb-0
+    %dt.col-md-3.fw-semibold Description:
+    %dd.col-md-9= @project.description
+
+    %dt.col-md-3.fw-semibold Related Skills:
+    %dd.col-md-9
+      - if @project.sfia_skills.any?
+        - @project.sfia_skills.each do |skill|
+          %span.badge.bg-info.text-white.me-1.fw-semibold.fs-8= "#{skill.title} (#{skill.acronym})"
+      - else
+        %span.text-muted No skills listed

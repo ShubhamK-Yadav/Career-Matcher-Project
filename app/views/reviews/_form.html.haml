@@ -1,8 +1,8 @@
 - footer_buttons = capture do
   .d-flex.justify-content-end.gap-2
-    = button_tag type:'submit', class: 'btn btn-success btn-sm', aria: { label: submit_label || 'Save Review' } do
+    = button_tag type:'submit', class: 'btn btn-success btn-sm', aria: { label: submit_label || 'Update Review' } do
       %i.bi-check-circle.me-1
-      = submit_label || 'Save Review'
+      = submit_label || 'Update Review'
 
     = link_to reviews_path, class: 'btn btn-outline-secondary btn-sm', aria: { label: 'Back' } do
       %i.bi-arrow-left.me-1
