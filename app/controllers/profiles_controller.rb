@@ -60,7 +60,7 @@ class ProfilesController < ApplicationController
   end
 
   def profile_params
-    params.require(:user).permit(:name, :bio, :location, :current_career_id, :career_goal_id)
+    params.require(:user).permit(:name, :email, :bio, :location, :current_career_id, :career_goal_id)
   end
 
   def password_params
