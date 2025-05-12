@@ -472,6 +472,10 @@ RSpec.context 'Interacting with the career page' do
     end
     let!(:sfia_skill) { FactoryBot.create(:sfia_skill, title: 'Programming') }
 
+    let!(:mast_qualifications) { create(:masters_degree) }
+    let!(:bach_qualifications) { create(:bachelors_honours_degree) }
+    let!(:a_level_qualifications) { create(:a_level) }
+
     before do
       login_as product_owner
     end

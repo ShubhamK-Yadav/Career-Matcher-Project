@@ -74,6 +74,8 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
   # PATCH/PUT /careers/1
   def update
     deduplicate_skills
+    deduplicate_qualifications
+
     @career.assign_attributes(career_params)
     if @career.save
       redirect_to @career, notice: 'Career was successfully updated.', status: :see_other
@@ -113,7 +115,7 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
     @career = Career.with_industries.regroup_industries.find(params[:id])
   end
 
-  def load_associations
+  def load_associations # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
     @career_promotion = CareerPromotion.new
     @career_adjacent = CareerAdjacency.new
     @successor_careers = Career.where.not(id: @career.id)
@@ -121,12 +123,22 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
     @sfia_skills = SfiaSkill.order(:title)
     @sfia_levels = (1..7).map { |level| ["Level #{level}", level] }
     @career.career_sfia_skills.build if @career.career_sfia_skills.empty?
+
+    @qualifications = Qualification.order(:prefix, :title)
+    @qualification_grades_map = {}
+    @qualifications.each do |qual|
+      @qualification_grades_map[qual.id] = qual.grade_format
+    end
+    @grade_formats = Qualification::GRADE_FORMATS
+    @education_levels = (1..8).map { |grade| ["Grade #{grade}", grade] }
+    @career.career_qualifications.build if @career.career_qualifications.empty?
   end
 
   # Only allow a list of trusted parameters through.
   def career_params
     params.require(:career).permit(:name, :description, :career_type_id, :level, :salary_upper, :salary_lower,
-                                   career_sfia_skills_attributes: %i[id sfia_skill_id sfia_level _destroy])
+                                   career_sfia_skills_attributes: %i[id sfia_skill_id sfia_level _destroy],
+                                   career_qualifications_attributes: %i[id qualification_id min_grade _destroy])
   end
 
   # fail safe when the dynamic removal of selected skills from the dropdown does not work
@@ -136,6 +148,18 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
     seen = Set.new
     params[:career][:career_sfia_skills_attributes].reject! do |_, skill_attrs|
       key = skill_attrs[:sfia_skill_id]
+      dup = seen.include?(key)
+      seen << key
+      dup
+    end
+  end
+
+  def deduplicate_qualifications
+    return unless params[:career] && params[:career][:career_qualifications_attributes]
+
+    seen = Set.new
+    params[:career][:career_qualifications_attributes].reject! do |_, skill_attrs|
+      key = skill_attrs[:qualification_id]
       dup = seen.include?(key)
       seen << key
       dup

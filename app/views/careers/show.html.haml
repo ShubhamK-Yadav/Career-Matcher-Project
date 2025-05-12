@@ -24,6 +24,16 @@
           - else
             %dt.col-md-3 Skills:
             %dd.col-md-9.text-muted No skills assigned.
+          - if @career.qualifications.any?
+            %dt.col-md-3 Qualifications:
+            %dd.col-md-9
+              %ul.mb-0
+                - @career.career_qualifications.includes(:qualification).each do |cq|
+                  %li
+                    = "#{cq.qualification.title} (Min Grade #{cq.qualification.grade_text(cq.min_grade) || 'N/A'})"
+          - else
+            %dt.col-md-3 Qualifications:
+            %dd.col-md-9.text-muted No qualifications assigned.
       .card-footer.d-flex
         - if can?(:manage, Career)
           = link_to 'Edit', edit_career_path(@career), class: 'btn btn-link'
