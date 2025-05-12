@@ -8,6 +8,17 @@ RSpec.context 'Interacting with the job page' do
   let!(:industry)     { FactoryBot.create(:industry, name: 'Tech') }
   let!(:sfia_skill)   { FactoryBot.create(:sfia_skill, title: 'Programming') }
 
+  let!(:mast_qualifications) { create(:masters_degree) }
+  let!(:bach_qualifications) { create(:bachelors_honours_degree) }
+  let!(:a_level_qualifications) { create(:a_level) }
+
+  context 'As a non-logged-in user' do
+    specify 'I cannot access the job page' do
+      visit '/jobs'
+      expect(page).to have_content 'You need to sign in or sign up before continuing.'
+    end
+  end
+
   context 'As a normal user' do
     let!(:user) { create(:normal_user) }
 
@@ -202,6 +213,42 @@ RSpec.context 'Interacting with the job page' do
 
         expect(page).to have_content 'Job was successfully updated.'
         expect(page).to_not have_content sfia_skill.title.to_s
+      end
+
+      specify 'I can edit a Job Qualifications', js: true do
+        visit '/'
+
+        click_on 'Jobs'
+
+        within "#job_#{mid_level_job.id}" do
+          click_on 'Edit'
+        end
+
+        within all('.nested-qualification').first do
+          find('select[name*="qualification_id"]').select 'Master\'s Degree in Computer Science'
+          find('select[name*="grade"]').select '2:1'
+        end
+
+        click_on 'Update Job'
+
+        expect(page).to have_content 'Master\'s Degree in Computer Science (Min Grade 2:1)'
+
+        visit '/'
+
+        click_on 'Jobs'
+
+        within "#job_#{mid_level_job.id}" do
+          click_on 'Edit'
+        end
+
+        within '.nested-qualification' do
+          click_on 'Remove'
+        end
+
+        click_on 'Update Job'
+
+        expect(page).to have_content 'Job was successfully updated.'
+        expect(page).to_not have_content 'Master\'s Degree in Computer Science (Min Grade 2:1)'
       end
 
       specify 'I can destroy a job' do
