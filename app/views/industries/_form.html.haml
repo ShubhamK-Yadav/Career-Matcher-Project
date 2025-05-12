@@ -1,9 +1,2 @@
 -# frozen_string_literal: true
-= simple_form_for(@industry) do |f|
-  .card-body
-    = f.input :name, wrapper_html: { class: 'mb-3' }
-
-  .card-footer.d-flex
-    %button.btn.btn-primary{ type: 'submit' }
-      Save
-    = link_to 'Back', industries_path, class: 'btn btn-link ms-auto'
+= f.input :name, wrapper_html: { class: 'mb-3' }

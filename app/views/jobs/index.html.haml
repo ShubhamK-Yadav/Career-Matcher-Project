@@ -1,75 +1,83 @@
-.section.bg-light.p-4.rounded.shadow-sm
-  -# %h1.text-center.mb-4.text-primary.fw-bold Job Listings
+.row.justify-content-center
+  .col-sm-10.col-lg-8
+    / === Job Listing Card ===
+    .card.shadow.border-0
+      .card-header.bg-primary.text-white.d-flex.align-items-center.justify-content-between
+        %h5.mb-0.fw-bold
+          %i.bi-diagram-3.me-2
+          Job Listings
 
-  = form_with url: jobs_path, method: :get, local: true, class: 'row g-4 mb-5 p-4 border rounded shadow-sm bg-white' do
-    %h1.text-center.mb-4.text-primary.fw-bold Job Listings
-    .col-md-3
-      = label_tag :search_title, 'Search by Title', class: 'fw-bold text-secondary'
-      = text_field_tag 'search[title]', params.dig(:search, :title), placeholder: 'e.g. Software Engineer', class: 'form-control border-info shadow-sm'
+        - if can?(:manage, Job)
+          = link_to new_job_path, class: 'btn btn-outline-light btn-sm' do
+            %i.bi-plus-circle.me-1
+            New Job
 
-    .col-md-3
-      = label_tag 'search_industry_id', 'Filter by Industry', class: 'fw-bold text-secondary'
-      = select_tag 'search[industry_id]',
-          options_from_collection_for_select(Industry.order(:name), :id, :name, params.dig(:search, :industry_id)),
-          include_blank: true,
-          class: 'form-control border-info shadow-sm',
-          id: 'search_industry_id'
+      .card-body
+        = form_with url: jobs_path, method: :get, local: true, html: { class: 'mb-4' } do
+          .row.g-3
+            .col-md-4
+              = label_tag :search_title, 'Search by Title', class: 'fw-bold text-secondary'
+              = text_field_tag 'search[title]', params.dig(:search, :title), placeholder: 'e.g. Software Engineer', class: 'form-control shadow-sm'
 
-    .col-md-3
-      = label_tag 'search_career_type_id', 'Filter by Career Type', class: 'fw-bold text-secondary'
-      = select_tag 'search[career_type_id]',
-          options_from_collection_for_select(CareerType.order(:title), :id, :title, params.dig(:search, :career_type_id)),
-          include_blank: true,
-          id: 'search_career_type_id',
-          class: 'form-control border-info shadow-sm'
+            .col-md-4
+              = label_tag 'search_industry_id', 'Filter by Industry', class: 'fw-bold text-secondary'
+              = select_tag 'search[industry_id]',
+                  options_from_collection_for_select(Industry.order(:name), :id, :name, params.dig(:search, :industry_id)),
+                  include_blank: true,
+                  id: 'search_industry_id',
+                  class: 'form-control shadow-sm'
 
-    .col-md-3.align-self-end.text-end
-      = button_tag type: 'submit', class: 'btn btn-primary shadow-sm' do
-        %i.bi-search.me-1
-        Search
+            .col-md-4
+              = label_tag 'search_career_type_id', 'Filter by Career Type', class: 'fw-bold text-secondary'
+              = select_tag 'search[career_type_id]',
+                  options_from_collection_for_select(CareerType.order(:title), :id, :title, params.dig(:search, :career_type_id)),
+                  include_blank: true,
+                  id: 'search_career_type_id',
+                  class: 'form-control shadow-sm'
 
-      = link_to jobs_path, class: 'btn btn-outline-secondary mx-1 shadow-sm' do
-        %i.bi-arrow-counterclockwise.me-1
-        Reset
+            .col-md-12.text-end
+              .btn-group.mt-2
+                = button_tag type: 'submit', class: 'btn btn-primary shadow-sm' do
+                  %i.bi-search.me-1
+                  Search
 
-      - if can?(:manage, Job)
-        = link_to new_job_path, class: 'btn btn-success shadow-sm' do
-          %i.bi-plus-circle.me-1
-          New Job
+                = link_to jobs_path, class: 'btn btn-outline-secondary shadow-sm' do
+                  %i.bi-arrow-counterclockwise.me-1
+                  Reset
 
-    - if @jobs.any?
-      %table.table.table-hover.table-striped.border.shadow-sm
-        %thead.text-white.bg-primary.align-middle
-          %tr
-            %th= sort_link(@q, :title, 'Title')
-            %th.text Industry
-            %th.text Career Type
-            - if can?(:manage, Job)
-              %th.text-white= sort_link(@q, :views_count, 'Views')
-            %th.text-white.text-center Actions
+        - if @jobs.any?
+          %table.table.table-hover.table-striped.border.shadow-sm
+            %thead.text-white.bg-secondary
+              %tr
+                %th= sort_link(@q, :title, 'Title')
+                %th Industry
+                %th Career Type
+                - if can?(:manage, Job)
+                  %th= sort_link(@q, :views_count, 'Views')
+                %th.text-center Actions
 
-        %tbody
-          - @jobs.each do |job|
-            %tr{ id: "job_#{job.id}" }
-              %td.align-middle
-                = link_to job.title, job_path(job), class: 'text-primary fw-semibold'
-              %td.align-middle= job.industry.name
-              %td.align-middle= job.career_type&.title || "N/A"
-              - if can?(:manage, Job)
-                %td.align-middle.text-muted= job.views_count || 0
-              %td.align-middle.text-center
-                .btn-toolbar.justify-content-center
-                  = link_to job_path(job), class: 'btn btn-outline-info btn-sm me-1', aria: { label: "Show job #{job.title}" } do
-                    %i.bi-eye.me-1
-                    Show
+            %tbody
+              - @jobs.each do |job|
+                %tr
+                  %td.align-middle= link_to job.title, job_path(job), class: 'text-primary fw-semibold'
+                  %td.align-middle= job.industry.name
+                  %td.align-middle= job.career_type&.title || "N/A"
                   - if can?(:manage, Job)
-                    = link_to edit_job_path(job), class: 'btn btn-outline-warning btn-sm me-1' do
-                      %i.bi-pencil.me-1
-                      Edit
-                    = link_to job_path(job), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger btn-sm' do
-                      %i.bi-trash.me-1
-                      Delete
-    - else
-      %p.text-muted.text-center.mt-5.fs-5.fw-light No jobs found.
+                    %td.align-middle.text-muted= job.views_count || 0
+                  %td.align-middle.text-center
+                    .btn-toolbar.justify-content-center
+                      = link_to job_path(job), class: 'btn btn-outline-info btn-sm me-1' do
+                        %i.bi-eye.me-1
+                        Show
+                      - if can?(:manage, Job)
+                        = link_to edit_job_path(job), class: 'btn btn-outline-warning btn-sm me-1' do
+                          %i.bi-pencil.me-1
+                          Edit
+                        = link_to job_path(job), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger btn-sm' do
+                          %i.bi-trash.me-1
+                          Delete
+        - else
+          .alert.alert-info.mt-4.text-center
+            No jobs found.
 
-  = will_paginate @jobs, renderer: BootstrapPagination::Rails
+    = will_paginate @jobs, renderer: BootstrapPagination::Rails

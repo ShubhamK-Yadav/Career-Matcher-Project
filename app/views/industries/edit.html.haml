@@ -1,5 +1,17 @@
 .row.justify-content-center
   .col-sm-8.col-lg-6
-    .card
-      .card-header Editing Industry
-      = render 'form'
+    = simple_form_for @industry do |f|
+      - footer_buttons = capture do
+        .d-flex.justify-content-end.gap-2
+          = button_tag type: 'submit', class: 'btn btn-success btn-sm' do
+            %i.bi-check-circle.me-1
+            Update Industry
+          = link_to industries_path, class: 'btn btn-outline-secondary btn-sm' do
+            %i.bi-arrow-left.me-1
+            Back
+
+      = render 'shared/card_page',
+               title: 'Edit Industry',
+               icon: 'pencil-square',
+               footer: footer_buttons do
+        = render 'form', f: f
