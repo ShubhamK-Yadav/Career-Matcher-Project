@@ -113,10 +113,10 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
     @career = Career.with_industries.regroup_industries.find(params[:id])
   end
 
-  def load_associations
+  def load_associations # rubocop:disable Metrics/AbcSize
     @career_promotion = CareerPromotion.new
     @career_adjacent = CareerAdjacency.new
-    @successor_careers = Career.where.not(id: @career.id)
+    @successor_careers = Career.where.not(id: [@career.id] + @career.successors.pluck(:id))
     @adjacent_careers = Career.where.not(id: @career.id)
     @sfia_skills = SfiaSkill.order(:title)
     @sfia_levels = (1..7).map { |level| ["Level #{level}", level] }

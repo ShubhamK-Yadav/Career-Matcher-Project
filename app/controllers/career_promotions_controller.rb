@@ -14,7 +14,7 @@ class CareerPromotionsController < ApplicationController
     if career_promotion.save
       redirect_to @career, notice: 'Career successor was successfully added.'
     else
-      redirect_to edit_career_path(@career), notice: 'Career successor failed to be added.'
+      redirect_to edit_career_path(@career), alert: 'Career successor failed to be added.'
     end
   end
 
