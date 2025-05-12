@@ -73,7 +73,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_05_12_121428) do
     t.index ["successor_id"], name: "index_career_promotions_on_successor_id"
   end
 
-  create_table "career_qualifications", id: false, force: :cascade do |t|
+  create_table "career_qualifications", force: :cascade do |t|
     t.bigint "career_id", null: false
     t.bigint "qualification_id", null: false
     t.integer "grade_format"

@@ -71,6 +71,7 @@ export function setupAddQualificationButton(containerId = "qualifications-contai
         } else {
           qualificationBlock.remove();
         }
+        updateQualificationDropdowns();
       });
     }
 

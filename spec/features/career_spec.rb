@@ -45,6 +45,10 @@ RSpec.context 'Interacting with the career page' do
                               career_type: software_developer_type)
     end
 
+    let!(:mast_qualifications) { create(:masters_degree) }
+    let!(:bach_qualifications) { create(:bachelors_honours_degree) }
+    let!(:a_level_qualifications) { create(:a_level) }
+
     before do
       login_as normal_user
     end
@@ -605,6 +609,38 @@ RSpec.context 'Interacting with the career page' do
 
       expect(page).to have_content 'Career was successfully updated.'
       expect(page).to_not have_content sfia_skill.title.to_s
+    end
+
+    specify 'I can edit a Career Qualifications', js: true do
+      visit '/'
+
+      find('button.dropdown-toggle', text: 'Career').click
+
+      click_on 'Search Careers'
+
+      within "#career_#{career.id}" do
+        click_on 'Edit'
+      end
+
+      within all('.nested-qualification').first do
+        find('select[name*="qualification_id"]').select 'Master\'s Degree in Computer Science'
+        find('select[name*="grade"]').select '2:1'
+      end
+
+      click_on 'Save'
+
+      expect(page).to have_content 'Master\'s Degree in Computer Science (Min Grade 2:1)'
+
+      click_on 'Edit'
+
+      within '.nested-qualification' do
+        click_on 'Remove'
+      end
+
+      click_on 'Save'
+
+      expect(page).to have_content 'Career was successfully updated.'
+      expect(page).to_not have_content 'Master\'s Degree in Computer Science (Min Grade 2:1)'
     end
 
     specify 'I can destroy a Career ' do
