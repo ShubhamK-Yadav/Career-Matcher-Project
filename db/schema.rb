@@ -87,6 +87,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_25_203027) do
     t.datetime "updated_at", null: false
     t.integer "level"
     t.bigint "career_type_id", null: false
+    t.integer "job_count"
     t.index ["career_type_id"], name: "index_careers_on_career_type_id"
     t.index ["level"], name: "index_careers_on_level"
   end
@@ -244,7 +245,9 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_25_203027) do
     t.string "prefix"
     t.text "description"
     t.integer "education_level"
+    t.integer "grade_format", null: false
     t.index ["education_level"], name: "index_qualifications_on_education_level"
+    t.index ["grade_format"], name: "index_qualifications_on_grade_format"
     t.index ["prefix"], name: "index_qualifications_on_prefix"
     t.index ["title"], name: "index_qualifications_on_title"
   end
@@ -288,6 +291,16 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_25_203027) do
     t.string "link"
     t.index ["acronym"], name: "index_sfia_skills_on_acronym"
     t.index ["title"], name: "index_sfia_skills_on_title"
+  end
+
+  create_table "user_qualifications", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "qualification_id", null: false
+    t.integer "grade"
+    t.index ["grade"], name: "index_user_qualifications_on_grade"
+    t.index ["qualification_id"], name: "index_user_qualifications_on_qualification_id"
+    t.index ["user_id", "qualification_id"], name: "index_user_qualifications_on_user_id_and_qualification_id", unique: true
+    t.index ["user_id"], name: "index_user_qualifications_on_user_id"
   end
 
   create_table "user_sfia_skills", force: :cascade do |t|

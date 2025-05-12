@@ -65,9 +65,11 @@ career_types_objs = CareerType.create!([
 ])
 
 career_type_maps = career_types_objs.map { |career_type| [career_type.title, career_type] }.to_h
-adjacent_careers = { 'Cybersecurity Engineer' => ['Software Engineer', 'Business Consultant', 'DevOps Engineer', 'Network Engineer'],
+
+adjacent_careers = { 
+  'Cybersecurity Engineer' => ['Software Engineer', 'Business Consultant', 'DevOps Engineer', 'Network Engineer'],
   'Business Consultant' => ['Project Manager', 'Business Analyst', 'Systems Architect', 'Data Analyst'],
-  'Software Engineer' => ['Cybersecurity Engineer', 'Business Consultant', 'DevOps Engineer', 'Network Engineer'],
+  'Software Engineer' => ['Cybersecurity Engineer', 'DevOps Engineer', 'Network Engineer'],
   'Data Scientist' => ['Data Engineer', 'Data Analyst', 'Research Scientist', 'Business Analyst'],
   'Project Manager' => ['Business Consultant', 'Business Analyst', 'Systems Architect', 'Data Analyst'],
   'Electrical and Electronics Engineer' => ['Mechanical Engineer', 'Civil Engineer', 'Systems Architect', 'Network Engineer', 'Software Engineer'],
@@ -75,8 +77,8 @@ adjacent_careers = { 'Cybersecurity Engineer' => ['Software Engineer', 'Business
   'University Professor' => ['Research Scientist', 'Secondary School Teacher'],
   'Civil Engineer' => ['Software Engineer', 'Mechanical Engineer'],
   'Systems Architect' => ['Software Engineer', 'Business Consultant', 'DevOps Engineer', 'Network Engineer', 'Site Reliability Engineer'],
-  'Site Reliability Engineer' => ['Software Engineer', 'Business Consultant', 'DevOps Engineer', 'Network Engineer', 'Systems Architect'],
-  }
+  'Site Reliability Engineer' => ['Software Engineer', 'DevOps Engineer', 'Network Engineer', 'Systems Architect']
+}
 
 adjacent_career_maps = []
 adjacent_careers.each do |career_title, adjacent_titles|
@@ -87,6 +89,7 @@ adjacent_careers.each do |career_title, adjacent_titles|
     adjacent_career_maps << adjacent_maps
   end
 end
+
 
 industry_career_maps = {
   'Recruiter' => ['Healthcare', 'Finance & Banking', 'Government', 'Education', 'Technology', 'Research', 'Manufacturing', 'Retail', 'Hospitality', 'Media & Entertainment', 'Transportation', 'Energy & Utilities', 'Telecommunications', 'Real Estate', 'Nonprofit', 'Other'],
@@ -247,14 +250,14 @@ sfia_skills = SfiaSkill.create!([
   { title: 'Performance management', acronym: 'PEMT', description: 'Improving organisational performance by developing the performance of individuals and workgroups to meet agreed objectives with measurable results.', link: 'https://sfia-online.org/en/sfia-9/skills/performance-management' },
   { title: 'Portfolio management', acronym: 'POMG', description: 'Developing and applying a management framework to define and deliver a portfolio of programmes, projects and/or ongoing services.', link: 'https://sfia-online.org/en/sfia-9/skills/portfolio-management' },
   { title: 'Portfolio, programme and project support', acronym: 'PROF', description: 'Providing support and guidance on portfolio, programme and project management processes, procedures, tools and techniques.', link: 'https://sfia-online.org/en/sfia-9/skills/portfolio-programme-and-project-support' },
-  { title: 'Problem management', acronym: 'PBMG', description: 'Managing the lifecycle of all problems that have occurred or could occur in delivering a service.', link: 'https://sfia-online.org/en/sfia-9/skills/problem-management' },
+  { title: 'Problem management', acronym: 'PBMG', description: 'Managing the lifecycle of all problems that have occurred or could occur in delivering a service.', link: 'https://sfia-online.org/en/sfia-9/skills/problem-management' },
   { title: 'Process testing', acronym: 'PRTS', description: 'Assessing documented and undocumented process flows within a product, system or service against business needs through investigation and testing.', link: 'https://sfia-online.org/en/sfia-9/skills/process-testing' },
   { title: 'Product management', acronym: 'PROD', description: 'Managing and developing products or services throughout their full lifecycle, from inception through growth, maturity, and decline, to retirement.', link: 'https://sfia-online.org/en/sfia-9/skills/product-management' },
   { title: 'Professional development', acronym: 'PDSV', description: 'Facilitating the professional development of individuals in line with their career goals and organisational requirements.', link: 'https://sfia-online.org/en/sfia-9/skills/professional-development' },
   { title: 'Programme management', acronym: 'PGMG', description: 'Identifying, planning and coordinating a set of related projects and activities in support of specific business strategies and objectives.', link: 'https://sfia-online.org/en/sfia-9/skills/programme-management' },
   { title: 'Programming/software development', acronym: 'PROG', description: 'Developing software components to deliver value to stakeholders.', link: 'https://sfia-online.org/en/sfia-9/skills/programming-software-development' },
   { title: 'Project management', acronym: 'PRMG', description: 'Delivering agreed project outcomes by aligning appropriate management techniques, collaboration, leadership and governance to specific project and organisational contexts.', link: 'https://sfia-online.org/en/sfia-9/skills/project-management' },
-  { title: 'Quality assurance', acronym: 'QUAS', description: 'Assuring, through ongoing and periodic assessments and reviews, that the organisation’s quality objectives are being met.', link: 'https://sfia-online.org/en/sfia-9/skills/quality-assurance' },
+  { title: 'Quality assurance', acronym: 'QUAS', description: 'Assuring, through ongoing and periodic assessments and reviews, that the organisation\'s quality objectives are being met.', link: 'https://sfia-online.org/en/sfia-9/skills/quality-assurance' },
   { title: 'Quality management', acronym: 'QUMG', description: 'Defining and operating a management framework of processes and working practices to deliver the organisation\'s quality objectives.', link: 'https://sfia-online.org/en/sfia-9/skills/quality-management' },
   { title: 'Radio frequency engineering', acronym: 'RFEN', description: 'Designing, installing and maintaining radio frequency based devices and software.', link: 'https://sfia-online.org/en/sfia-9/skills/radio-frequency-engineering' },
   { title: 'Real-time/embedded systems development', acronym: 'RESD', description: 'Designing and developing reliable real-time software typically within embedded systems.', link: 'https://sfia-online.org/en/sfia-9/skills/real-time-embedded-systems-development' },
@@ -281,7 +284,7 @@ sfia_skills = SfiaSkill.create!([
   { title: 'Storage management', acronym: 'STMG', description: 'Provisioning, configuring and optimising on-premises and cloud-based storage solutions, ensuring data availability, security and alignment with business objectives.', link: 'https://sfia-online.org/en/sfia-9/skills/storage-management' },
   { title: 'Strategic planning', acronym: 'ITSP', description: 'Creating and maintaining organisational-level strategies to align overall business plans, actions and resources with high-level business objectives.', link: 'https://sfia-online.org/en/sfia-9/skills/strategic-planning' },
   { title: 'Subject formation', acronym: 'SUBF', description: 'Specifying, designing and developing curricula within a structured and systematic education environment.', link: 'https://sfia-online.org/en/sfia-9/skills/subject-formation' },
-  { title: 'Supplier management', acronym: 'SUPP', description: 'Aligning the organisation’s supplier performance objectives and activities with sourcing strategies and plans, balancing costs, efficiencies and service quality.', link: 'https://sfia-online.org/en/sfia-9/skills/supplier-management' },
+  { title: 'Supplier management', acronym: 'SUPP', description: 'Aligning the organisation\'s supplier performance objectives and activities with sourcing strategies and plans, balancing costs, efficiencies and service quality.', link: 'https://sfia-online.org/en/sfia-9/skills/supplier-management' },
   { title: 'Sustainability', acronym: 'SUST', description: 'Advising and leading sustainability initiatives to reduce environmental impact and ensure compliance with relevant standards and regulations.', link: 'https://sfia-online.org/en/sfia-9/skills/sustainability' },
   { title: 'System software administration', acronym: 'SYSP', description: 'Installing, managing and maintaining operating systems, data management, office automation and utility software across various infrastructure environments.', link: 'https://sfia-online.org/en/sfia-9/skills/system-software-administration' },
   { title: 'Systems and software lifecycle engineering', acronym: 'SLEN', description: 'Establishing and deploying an environment for developing, continually improving and securely operating software and systems products and services.', link: 'https://sfia-online.org/en/sfia-9/skills/systems-software-lifecycle-engineering' },
@@ -322,9 +325,6 @@ skill_keywords = {
   'Civil Engineer' => %w[project-management safety-assessment asset-management],
   'Computer Forensic Analyst' => %w[cybercrime-investigation digital-forensics information-assurance]
 }
-
-
-
 
 # Assign skills to careers based on their career_type title
 careers.each do |career|
@@ -397,6 +397,404 @@ careers.each_with_index do |career, i|
     JobSfiaSkill.create!(job: job, sfia_skill: skill, sfia_level: level)
   end
 end
+
+# GCSE Subjects
+gcse_subjects = [
+  'English Language',
+  'English Literature',
+  'Mathematics',
+  'Biology',
+  'Chemistry',
+  'Physics',
+  'Computer Science',
+  'Design and Technology',
+  'Geography',
+  'History',
+  'French',
+  'German',
+  'Spanish',
+  'Business Studies',
+  'Economics',
+  'Psychology',
+  'Sociology',
+  'Religious Studies',
+  'Art and Design',
+  'Music',
+  'Physical Education'
+]
+
+# A-Level Subjects (includes all GCSE subjects plus additional A-Level specific subjects)
+a_level_subjects = gcse_subjects + [
+  'Further Mathematics',
+  'Politics',
+  'Law',
+  'Philosophy',
+  'Classical Civilisation',
+  'Drama and Theatre',
+  'Media Studies',
+  'Film Studies',
+  'Accounting',
+  'Environmental Science'
+]
+
+qualification_types = {
+  "BSc" => {title: "Bachelor of Science", level: 6, integrated: false},
+  "BA" => {title: "Bachelor of Arts", level: 6, integrated: false},
+  "BEng" => {title: "Bachelor of Engineering", level: 6, integrated: false},
+  "BBA" => {title: "Bachelor of Business Administration", level: 6, integrated: false},
+  "LLB" => {title: "Bachelor of Laws", level: 6, integrated: false},
+  "MSc" => {title: "Master of Science", level: 7, integrated: false},
+  "MA" => {title: "Master of Arts", level: 7, integrated: false},
+  "MEng" => {title: "Master of Engineering", level: 7, integrated: false},
+  "MComp" => {title: "Master of Computing", level: 7, integrated: true},
+  "MMath" => {title: "Master of Mathematics", level: 7, integrated: true},
+  "MBA" => {title: "Master of Business Administration", level: 7, integrated: false},
+  "LLM" => {title: "Master of Laws", level: 7, integrated: false},
+  "DPhil" => {title: "Doctor of Philosophy", level: 8, integrated: false},
+  "DEng" => {title: "Doctor of Engineering", level: 8, integrated: false},
+  "DBA" => {title: "Doctor of Business Administration", level: 8, integrated: false},
+  "MD" => {title: "Doctor of Medicine", level: 8, integrated: false},
+  "DDS" => {title: "Doctor of Dental Surgery", level: 8, integrated: false},
+  "DVM" => {title: "Doctor of Veterinary Medicine", level: 8, integrated: false},
+  "EdD" => {title: "Doctor of Education", level: 8, integrated: false},
+  "PsyD" => {title: "Doctor of Psychology", level: 8, integrated: false},
+  "DNP" => {title: "Doctor of Nursing Practice", level: 8, integrated: false},
+  "DPharm" => {title: "Doctor of Pharmacy", level: 8, integrated: false}
+}
+
+subject_qualification_matches = {
+  "Computer Science" => ["BSc", "MComp", "MSc", "DPhil"],
+  "Mathematics" => ["BSc", "MMath", "MSc", "DPhil"],
+  "Physics" => ["BSc", "MSc", "DPhil"],
+  "Chemistry" => ["BSc", "MSc", "DPhil"],
+  "Biology" => ["BSc", "MSc", "DPhil"],
+  "Mechanical Engineering" => ["BEng", "MEng", "DEng"],
+  "Electrical Engineering" => ["BEng", "MEng", "DEng"],
+  "Civil Engineering" => ["BEng", "MEng", "DEng"],
+  "Chemical Engineering" => ["BEng", "MEng", "DEng"],
+  "Aerospace Engineering" => ["BEng", "MEng", "DEng"],
+  "Biomedical Engineering" => ["BEng", "MEng", "DPhil"],
+  "Software Engineering" => ["BEng", "MEng", "MSc", "DPhil"],
+  "Business Studies" => ["BBA", "MBA", "DBA"],
+  "Business Administration" => ["BBA", "MBA", "DBA"],
+  "Business Management" => ["BBA", "MBA", "DBA"],
+  "International Business" => ["BBA", "MBA", "DBA"],
+  "Marketing" => ["BBA", "MBA", "DBA"],
+  "Finance" => ["BBA", "MBA", "DBA"],
+  "Accounting" => ["BBA", "MBA", "DBA"],
+  "Human Resources" => ["BBA", "MBA", "DBA"],
+  "Operations Management" => ["BBA", "MBA", "DBA"],
+  "Supply Chain Management" => ["BBA", "MBA", "DBA"],
+  "Economics" => ["BA", "MA", "DPhil"],
+  "Law" => ["LLB", "LLM", "DPhil"],
+  "Medicine" => ["BSc", "MD"],
+  "Dentistry" => ["BDS", "DDS"],
+  "Veterinary Medicine" => ["BVetMed", "DVM"],
+  "Psychology" => ["BSc", "MSc", "PsyD"],
+  "Education" => ["BA", "MA", "EdD"],
+  "Music" => ["BA", "MA", "DPhil"],
+  "Philosophy" => ["BA", "MA", "DPhil"],
+  "Politics" => ["BA", "MA", "DPhil"],
+  "PPE" => ["BA", "MA", "DPhil"],
+  "Architecture" => ["BArch", "MArch", "DPhil"],
+  "Nursing" => ["BN", "MN", "DNP"],
+  "Pharmacy" => ["MPharm", "DPharm"],
+  "Drama" => ["BA", "MA", "DPhil"],
+  "Fine Art" => ["BA", "MA", "DPhil"],
+  "History" => ["BA", "MA", "DPhil"],
+  "English Literature" => ["BA", "MA", "DPhil"],
+  "Modern Languages" => ["BA", "MA", "DPhil"],
+  "Geography" => ["BSc", "MSc", "DPhil"],
+  "Sociology" => ["BA", "MA", "DPhil"],
+  "Anthropology" => ["BA", "MA", "DPhil"],
+  "Archaeology" => ["BA", "MA", "DPhil"],
+  "Classics" => ["BA", "MA", "DPhil"],
+  "Theology" => ["BA", "MA", "DPhil"],
+  "Environmental Science" => ["BSc", "MSc", "DPhil"],
+  "Materials Science" => ["BSc", "MSc", "DPhil"],
+  "Robotics" => ["BEng", "MEng", "DPhil"],
+  "Artificial Intelligence" => ["BSc", "MSc", "DPhil"],
+  "Data Science" => ["BSc", "MSc", "DPhil"],
+  "Cybersecurity" => ["BSc", "MSc", "DPhil"],
+  "Network Engineering" => ["BEng", "MEng", "DPhil"],
+  "Systems Engineering" => ["BEng", "MEng", "DPhil"],
+  "Industrial Engineering" => ["BEng", "MEng", "DPhil"],
+  "Marine Engineering" => ["BEng", "MEng", "DEng"],
+  "Nuclear Engineering" => ["BEng", "MEng", "DEng"],
+  "Petroleum Engineering" => ["BEng", "MEng", "DEng"],
+  "Renewable Energy Engineering" => ["BEng", "MEng", "DEng"],
+  "Telecommunications Engineering" => ["BEng", "MEng", "DPhil"],
+  "Computer Engineering" => ["BEng", "MEng", "DPhil"],
+  "Electronic Engineering" => ["BEng", "MEng", "DPhil"],
+  "Mechatronics" => ["BEng", "MEng", "DPhil"],
+  "Automotive Engineering" => ["BEng", "MEng", "DEng"],
+  "Structural Engineering" => ["BEng", "MEng", "DEng"],
+  "Geotechnical Engineering" => ["BEng", "MEng", "DEng"],
+  "Transportation Engineering" => ["BEng", "MEng", "DEng"],
+  "Water Resources Engineering" => ["BEng", "MEng", "DEng"],
+  "Environmental Engineering" => ["BEng", "MEng", "DEng"],
+  "Biochemical Engineering" => ["BEng", "MEng", "DEng"],
+  "Process Engineering" => ["BEng", "MEng", "DEng"],
+  "Manufacturing Engineering" => ["BEng", "MEng", "DEng"],
+  "Quality Engineering" => ["BEng", "MEng", "DEng"],
+  "Reliability Engineering" => ["BEng", "MEng", "DEng"],
+  "Control Engineering" => ["BEng", "MEng", "DEng"],
+  "Power Engineering" => ["BEng", "MEng", "DEng"],
+  "Energy Engineering" => ["BEng", "MEng", "DEng"],
+  "Sustainable Engineering" => ["BEng", "MEng", "DEng"],
+  "Railway Engineering" => ["BEng", "MEng", "DEng"],
+  "Offshore Engineering" => ["BEng", "MEng", "DEng"],
+  "Mining Engineering" => ["BEng", "MEng", "DEng"],
+  "Metallurgical Engineering" => ["BEng", "MEng", "DEng"],
+  "Polymer Engineering" => ["BEng", "MEng", "DEng"],
+  "Food Engineering" => ["BEng", "MEng", "DEng"],
+  "Agricultural Engineering" => ["BEng", "MEng", "DEng"],
+  "Ocean Engineering" => ["BEng", "MEng", "DEng"],
+  "Earthquake Engineering" => ["BEng", "MEng", "DEng"],
+  "Fire Engineering" => ["BEng", "MEng", "DEng"],
+  "Acoustical Engineering" => ["BEng", "MEng", "DEng"],
+  "Optical Engineering" => ["BEng", "MEng", "DEng"],
+  "Thermal Engineering" => ["BEng", "MEng", "DEng"],
+  "Fluid Engineering" => ["BEng", "MEng", "DEng"],
+  "HVAC Engineering" => ["BEng", "MEng", "DEng"],
+  "Medical Engineering" => ["BEng", "MEng", "DEng"],
+  "Sports Engineering" => ["BEng", "MEng", "DEng"],
+  "Human Factors Engineering" => ["BEng", "MEng", "DEng"],
+  "Safety Engineering" => ["BEng", "MEng", "DEng"]
+}
+
+
+
+
+# Professional Certifications
+professional_certs = [
+  {
+    title: 'AWS Certified Solutions Architect',
+    prefix: 'AWS-CSA',
+    description: 'Professional certification for designing distributed systems on AWS',
+    education_level: 0,
+    grade_format: 4 # pass_fail
+  },
+  {
+    title: 'Cisco Certified Network Associate',
+    prefix: 'CCNA',
+    description: 'Professional networking certification',
+    education_level: 0,
+    grade_format: 4 # pass_fail
+  },
+  {
+    title: 'Microsoft Certified: Azure Administrator Associate',
+    prefix: 'AZ-104',
+    description: 'Professional certification for managing Azure resources',
+    education_level: 0,
+    grade_format: 4 # pass_fail
+  },
+  {
+    title: 'Google Cloud Professional Cloud Architect',
+    prefix: 'GCP-PCA',
+    description: 'Professional certification for designing Google Cloud solutions',
+    education_level: 0,
+    grade_format: 4 # pass_fail
+  },
+  {
+    title: 'Chartered Institute of Management Accountants',
+    prefix: 'CIMA',
+    description: 'Professional qualification in management accounting',
+    education_level: 7,
+    grade_format: 4 # pass_fail
+  },
+  {
+    title: 'Chartered Engineer',
+    prefix: 'CEng',
+    description: 'Professional engineering qualification',
+    education_level: 7,
+    grade_format: 4 # pass_fail
+  },
+  {
+    title: 'Chartered IT Professional',
+    prefix: 'CITP',
+    description: 'Professional qualification in information technology',
+    education_level: 7,
+    grade_format: 4 # pass_fail
+  },
+  {
+    title: 'Certified Information Systems Security Professional',
+    prefix: 'CISSP',
+    description: 'Professional certification in information security',
+    education_level: 7,
+    grade_format: 4 # pass_fail
+  },
+  {
+    title: 'Certified Ethical Hacker',
+    prefix: 'CEH',
+    description: 'Professional certification in ethical hacking and penetration testing',
+    education_level: 7,
+    grade_format: 4 # pass_fail
+  },
+  {
+    title: 'CompTIA Security+',
+    prefix: 'SEC+',
+    description: 'Entry-level cybersecurity certification covering core security concepts',
+    education_level: 0,
+    grade_format: 4 # pass_fail
+  },
+  {
+    title: 'Certified Cloud Security Professional',
+    prefix: 'CCSP',
+    description: 'Professional certification in cloud security architecture and design',
+    education_level: 7,
+    grade_format: 4 # pass_fail
+  },
+  {
+    title: 'Offensive Security Certified Professional',
+    prefix: 'OSCP',
+    description: 'Hands-on penetration testing certification',
+    education_level: 7,
+    grade_format: 4 # pass_fail
+  },
+  {
+    title: 'Chartered Institute of Personnel and Development',
+    prefix: 'CIPD',
+    description: 'Professional qualification in human resources',
+    education_level: 7,
+    grade_format: 4 # pass_fail
+  },
+  {
+    title: 'Chartered Institute of Marketing',
+    prefix: 'CIM',
+    description: 'Professional qualification in marketing',
+    education_level: 7,
+    grade_format: 4 # pass_fail
+  },
+  {
+    title: 'Chartered Institute of Building',
+    prefix: 'CIOB',
+    description: 'Professional qualification in construction management',
+    education_level: 7,
+    grade_format: 4 # pass_fail
+  }
+]
+
+# Create qualification maps for later reference
+qualification_maps = {
+  gcse: {},
+  a_level: {},
+  professional: {},
+  degree: {}
+}
+
+# Create GCSE Qualifications with both grade formats
+gcse_subjects.each do |subject|
+  # Create 9-1 format GCSE
+  gcse_9_1 = Qualification.create!(
+    title: "#{subject} (9-1)",
+    prefix: 'GCSE',
+    description: "General Certificate of Secondary Education in #{subject} (9-1 grading system)",
+    education_level: 2,
+    grade_format: 1 # GCSE 9-1 format
+  )
+  
+  # Create A*-G format GCSE
+  gcse_ag = Qualification.create!(
+    title: "#{subject} (A*-G)",
+    prefix: 'GCSE',
+    description: "General Certificate of Secondary Education in #{subject} (A*-G grading system)",
+    education_level: 2,
+    grade_format: 2 # GCSE A*-G format
+  )
+  
+  qualification_maps[:gcse][subject] = {
+    '9-1': gcse_9_1,
+    'A*-G': gcse_ag
+  }
+end
+
+# BTEC Subjects
+btec_subjects = [
+  "Applied Science",
+  "Business",
+  "Computing",
+  "Engineering",
+  "Health and Social Care",
+  "Information Technology",
+  "Media",
+  "Performing Arts",
+  "Sport",
+  "Travel and Tourism",
+  "Construction",
+  "Creative Media Production",
+  "Digital Media",
+  "Electrical and Electronic Engineering",
+  "Mechanical Engineering",
+  "Public Services",
+  "Science",
+  "Art and Design",
+  "Music Technology",
+  "Hospitality"
+]
+
+# Create BTEC Qualifications
+btec_subjects.each do |subject|
+  btec = Qualification.create!(
+    title: "#{subject}",
+    prefix: 'BTEC',
+    description: "BTEC qualification in #{subject}",
+    education_level: 3,
+    grade_format: 3 # BTEC Distinction Grades
+  )
+  qualification_maps[:btec] ||= {}
+  qualification_maps[:btec][subject] = btec
+end
+
+
+# Create A-Level Qualifications
+a_level_subjects.each do |subject|
+  a_level = Qualification.create!(
+    title: subject,
+    prefix: 'A-Level',
+    description: "Advanced Level qualification in #{subject}",
+    education_level: 3,
+    grade_format: 2 # A-Level letter grades
+  )
+  qualification_maps[:a_level][subject] = a_level
+end
+
+# Create Professional Certifications
+professional_certs.each do |cert|
+  qualification = Qualification.create!(
+    title: cert[:title],
+    prefix: cert[:prefix],
+    description: cert[:description],
+    education_level: cert[:education_level],
+    grade_format: cert[:grade_format]
+  )
+  qualification_maps[:professional][cert[:prefix]] = qualification
+end
+
+percent_qualification = Qualification.create!(
+  title: "Percentage Based Test",
+  prefix: "TEST",
+  description: "A test qualification that uses percentage scoring",
+  education_level: 1,
+  grade_format: 0 # Percentage format
+)
+
+# Create Degree Qualifications
+qualification_types.each do |prefix, details|
+  subject_qualification_matches.each do |subject, valid_prefixes|
+    next unless valid_prefixes.include?(prefix)
+    
+    qualification = Qualification.create!(
+      title: "#{details[:title]} in #{subject}",
+      prefix: prefix,
+      description: "#{details[:integrated] ? 'Integrated ' : ''}#{details[:title]} degree in #{subject}",
+      education_level: details[:level],
+      grade_format: 5 # degree classification
+    )
+    qualification_maps[:degree]["#{prefix}-#{subject}"] = qualification
+  end
+end
+
 
 Interest.create!(name: 'AH', email: "ah@sheffield.ac.uk", country: "GB", plan: plans[2], created_at: current_datetime, journey: journey)
 Interest.create!(name: 'AA', email: "aa@sheffield.ac.uk", country: "GB", plan: plans[0], created_at: last_week, journey: journey.drop(2))
