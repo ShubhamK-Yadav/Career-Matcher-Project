@@ -44,7 +44,7 @@ export function setupAddQualificationButton(containerId = "qualifications-contai
 
   // Adds a New Qualification Block by cloning the template
   addQualificationButton.addEventListener("click", () => {
-    const template = document.getElementById("qualification-template");
+    const template = container.querySelector(".nested-qualification");
     if (!template) {
       console.error("No qualification template found to clone");
       return;

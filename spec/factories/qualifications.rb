@@ -40,7 +40,7 @@ FactoryBot.define do
     prefix { 'A-Level' }
     description { 'Advanced level qualification in mathematics' }
     education_level { 3 }
-    grade_format { 3 } # a_level
+    grade_format { 2 } # a_level
   end
 
   factory :foundation_degree, class: 'Qualification' do
