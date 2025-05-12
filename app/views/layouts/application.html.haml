@@ -123,6 +123,11 @@
                 = link_to career_types_path, class: 'active nav-link' do
                   %i.bi-briefcase-fill
                   Career Types
+            - if can?(:manage, Qualification)
+              .nav-item
+                = link_to qualifications_path, class: 'active nav-link' do
+                  %i.bi-briefcase-fill
+                  Qualifications
             - if can?(:read, User)
               .nav-item
                 = link_to users_path, class: 'active nav-link' do

@@ -45,6 +45,7 @@ class Ability
     can [:manage], InterviewQuestion
     can [:manage], CareerType
     can [:manage], SfiaSkill
+    can [:manage], Qualification
     can [:manage], Job
     can %i[read update], :profile
     can [:manage], MockInterview

@@ -116,5 +116,7 @@ Rails.application.routes.draw do
     post :search, on: :collection
   end
 
+  resources :qualifications
+
   get 'career_skills', to: 'users#career_skills'
 end
