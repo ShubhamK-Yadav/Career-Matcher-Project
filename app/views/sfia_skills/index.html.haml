@@ -21,8 +21,14 @@
             = text_field_tag 'search[acronym]', params.dig(:search, :acronym), class: 'form-control shadow-sm'
 
           .col-md-5.d-flex.align-items-end.justify-content-end.gap-2
-            = submit_tag 'Search', class: 'btn btn-primary shadow-sm'
-            = link_to 'Reset', sfia_skills_path, class: 'btn btn-outline-secondary shadow-sm'
+            .btn-group.mt-2
+              = button_tag type:'submit', class: 'btn btn-primary shadow-sm' do
+                %i.bi-search.me-1
+                Search
+
+              = link_to users_path, class: 'btn btn-outline-secondary shadow-sm' do
+                %i.bi-arrow-counterclockwise.me-1
+                Reset
 
         - if @sfia_skills.any?
           %table.table.table-hover.table-striped.border.shadow-sm

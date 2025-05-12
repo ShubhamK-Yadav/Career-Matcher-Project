@@ -31,13 +31,11 @@
           %table.table.table-hover.table-striped.border.shadow-sm
             %thead.text-white.bg-secondary
               %tr
-                %th ID
                 %th Name
                 %th.text-center Actions
             %tbody
               - @industries.each do |industry|
                 %tr
-                  %td.align-middle= industry.id
                   %td.align-middle= industry.name
                   %td.align-middle.text-center
                     .btn-toolbar.justify-content-center
@@ -50,7 +48,7 @@
                           %i.bi-pencil.me-1
                           Edit
 
-                        = link_to industry, data: { turbo: true, turbo_confirm: 'Are you sure you want to delete this industry?', turbo_method: :delete }, class: 'btn btn-outline-danger btn-sm' do
+                        = link_to industry_path(industry), method: :delete, data: { confirm: 'Are you sure you want to delete this industry?' }, class: 'btn btn-outline-danger btn-sm' do
                           %i.bi-trash.me-1
                           Delete
         - else

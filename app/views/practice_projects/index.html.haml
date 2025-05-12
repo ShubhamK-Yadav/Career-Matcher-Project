@@ -18,9 +18,14 @@
               = f.input :search_field, label: 'Search by Name', input_html: { class: 'form-control shadow-sm' }
 
             .col-md-6.align-self-end.text-end
-              .d-flex.justify-content-end.gap-2
-                = f.submit 'Search', class: 'btn btn-primary shadow-sm'
-                = link_to 'Reset', practice_projects_path, class: 'btn btn-outline-secondary shadow-sm'
+              .btn-group.mt-2
+                = button_tag type:'submit', class: 'btn btn-primary shadow-sm' do
+                  %i.bi-search.me-1
+                  Search
+
+                = link_to users_path, class: 'btn btn-outline-secondary shadow-sm' do
+                  %i.bi-arrow-counterclockwise.me-1
+                  Reset
 
         - if @projects.any?
           %table.table.table-hover.table-striped.border.shadow-sm
