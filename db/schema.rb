@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_04_25_203027) do
+ActiveRecord::Schema[7.0].define(version: 2025_05_07_124332) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -39,6 +39,16 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_25_203027) do
     t.index ["adjacent_id"], name: "index_career_adjacencies_on_adjacent_id"
     t.index ["career_type_id", "adjacent_id"], name: "index_career_adjacencies_on_career_type_id_and_adjacent_id", unique: true
     t.index ["career_type_id"], name: "index_career_adjacencies_on_career_type_id"
+  end
+
+  create_table "career_histories", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "career_id", null: false
+    t.datetime "changed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["career_id"], name: "index_career_histories_on_career_id"
+    t.index ["user_id"], name: "index_career_histories_on_user_id"
   end
 
   create_table "career_promotions", force: :cascade do |t|
@@ -287,6 +297,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_25_203027) do
     t.string "acronym"
     t.text "description"
     t.string "link"
+    t.integer "time_estimation_in_weeks"
     t.index ["acronym"], name: "index_sfia_skills_on_acronym"
     t.index ["title"], name: "index_sfia_skills_on_title"
   end
@@ -335,6 +346,8 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_25_203027) do
   add_foreign_key "bookmarks", "users"
   add_foreign_key "career_adjacencies", "career_types"
   add_foreign_key "career_adjacencies", "career_types", column: "adjacent_id"
+  add_foreign_key "career_histories", "careers"
+  add_foreign_key "career_histories", "users"
   add_foreign_key "career_promotions", "careers"
   add_foreign_key "career_promotions", "careers", column: "successor_id"
   add_foreign_key "careers", "career_types"

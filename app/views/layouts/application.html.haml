@@ -48,7 +48,7 @@
                 %i.bi-share
                 Share
             .nav-item.dropdown
-              %button.btn.dropdown-toggle{"aria-expanded" => "false", "data-bs-toggle" => "dropdown"}
+              %button.nav-link.active.dropdown-toggle{"aria-expanded" => "false", "data-bs-toggle" => "dropdown"}
                 %i.bi-briefcase-fill
                 Career
               %ul.dropdown-menu
@@ -63,13 +63,13 @@
                     Bookmarks
                 = link_to career_skills_path, class: 'active nav-link' do
                   %i.bi-bar-chart-steps
-                    Career Skills
+                    Career Skill Breakdown
             .nav-item
               = link_to jobs_path, class: 'active nav-link' do
                 %i.bi-briefcase.me-1
                 Jobs
             .nav-item.dropdown
-              %button.btn.py-8.px-0.dropdown-toggle{"aria-expanded" => "false", "data-bs-toggle" => "dropdown"}
+              %button.nav-link.active.dropdown-toggle{"aria-expanded" => "false", "data-bs-toggle" => "dropdown"}
                 %i.bi-journal
                 Training
               %ul.dropdown-menu
@@ -89,7 +89,7 @@
                   %i.bi-journal-text
                   Practice Projects
             .nav-item.dropdown
-              %button.btn.py-8.px-0.dropdown-toggle{"aria-expanded" => "false", "data-bs-toggle" => "dropdown"}
+              %button.nav-link.active.dropdown-toggle{"aria-expanded" => "false", "data-bs-toggle" => "dropdown"}
                 %i.bi-journal
                 Portfolio
               %ul.dropdown-menu
@@ -136,6 +136,10 @@
                     = link_to profile_path, class: 'dropdown-item' do
                       %i.bi-person-circle
                       Profile
+                  %li
+                    = link_to career_histories_path, class: 'dropdown-item' do
+                      %i.bi-clock-history
+                      Career History
                   %li
                     = link_to 'Log out', destroy_user_session_path, class: 'dropdown-item', method: :delete, data: { turbo: false }
               - else

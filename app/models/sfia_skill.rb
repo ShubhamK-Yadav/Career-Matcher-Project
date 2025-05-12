@@ -4,11 +4,12 @@
 #
 # Table name: sfia_skills
 #
-#  id          :bigint           not null, primary key
-#  acronym     :string
-#  description :text
-#  link        :string
-#  title       :string
+#  id                       :bigint           not null, primary key
+#  acronym                  :string
+#  description              :text
+#  link                     :string
+#  time_estimation_in_weeks :integer
+#  title                    :string
 #
 # Indexes
 #
@@ -25,5 +26,12 @@ class SfiaSkill < ApplicationRecord
   has_many :practice_project_sfia_skills, dependent: :destroy
   has_many :practice_projects, through: :practice_project_sfia_skills
 
-  validates :title, :acronym, presence: true
+  validates :title, :acronym, :time_estimation_in_weeks, presence: true
+
+  def self.total_time_estimation_in_weeks(skills)
+    puts "Calculating total time estimation in weeks for skills: #{skills.inspect}"
+    total_time_estimation = skills.sum(&:time_estimation_in_weeks)
+
+    "#{total_time_estimation} weeks"
+  end
 end
