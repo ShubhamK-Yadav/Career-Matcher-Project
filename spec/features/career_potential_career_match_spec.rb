@@ -39,7 +39,7 @@ RSpec.context 'Interacting with the career what if match page' do
     specify 'I can access the career what if page' do
       visit '/careers'
 
-      click_on 'What if career matches'
+      click_on 'Potential Career Matches'
 
       expect(page).to have_content 'Skills matched careers if your skills where improved by 2 levels'
       expect(page).to have_content 'No partial matches found with the current skills.'
@@ -58,7 +58,7 @@ RSpec.context 'Interacting with the career what if match page' do
 
       click_on 'Update Skills'
 
-      visit '/careers/what_if_match'
+      visit '/careers/potential_career_match'
 
       expect(page).to have_content career.name
       expect(page).to have_content mid_level_career.name
