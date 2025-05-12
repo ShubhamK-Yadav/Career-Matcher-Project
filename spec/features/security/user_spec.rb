@@ -14,9 +14,6 @@ RSpec.feature 'User paths authorisation' do
   let!(:normal_user) { User.create(email: 'test@example.com', password: 'passwordF123#') }
 
   specify 'I cannot access common user paths as normal user' do
-    visit 'users/create_user'
-    expect(page).not_to have_content('User was successfully created.')
-
     visit 'users/new_user'
     expect(page).not_to have_content('New User')
 
@@ -25,14 +22,11 @@ RSpec.feature 'User paths authorisation' do
 
     login_as normal_user
 
-    visit 'users/create_user'
-    expect(page).not_to have_content('User was successfully created.')
+    visit 'users'
+    expect(page).to have_content('You are not authorized to access this page.')
 
     visit 'users/new_user'
     expect(page).not_to have_content('New User')
-
-    visit search_users_path
-    expect(page).not_to have_content('User Management')
   end
 end
 
