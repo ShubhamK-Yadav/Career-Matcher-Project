@@ -1,36 +1,50 @@
-.card
-  .card-header.d-flex.align-items-center
-    %h4.mb-0.flex-grow-1= "Skills matched careers if your skills where improved by #{@level_increase} levels"
+.card.shadow-sm.border-0
+  .card-header.bg-primary.text-white.d-flex.align-items-center
+    %h5.mb-0.fw-bold
+      %i.bi-lightbulb.me-2
+      Skills Matched Careers if Your Skills Were Improved by #{@level_increase} Level#{@level_increase > 1 ? 's' : ''}
 
   .card-body
     - if @matches.present?
-      %ul.list-group
+      %ul.list-group.list-group-flush
         - @matches.each do |match|
-          %li.list-group-item.mb-3
-            .d-flex.justify-content-between.align-items-center
-              %h5.mb-0= link_to match.career.name, career_path(match.career)
-              %span.badge.bg-primary= "#{match.match_percent}% match"
+          %li.list-group-item.mb-3.border.rounded.shadow-sm.p-3
+            .d-flex.justify-content-between.align-items-center.mb-2
+              %h5.mb-0.text-primary.fw-semibold
+                = link_to match.career.name, career_path(match.career), class: 'text-decoration-none'
+              %span.badge.bg-success.fs-6= "#{match.match_percent}% Match"
 
             - industries = match.career.industry_names
-            %p.mb-1.text-muted
-              %strong Industries:
-              = industries.any? ? industries.to_sentence : "N/A"
+            .mb-2
+              %span.fw-semibold.text-muted.me-2 Industries:
+              - if industries.any?
+                %div.d-flex.flex-wrap.gap-2.mt-1
+                  - industries.each do |industry|
+                    %span.badge.bg-info.text-white.py-1.px-2.fw-semibold= industry
+              - else
+                %span.text-muted N/A
 
-            %p.mb-1.text-muted
-              %strong Salary Range:
+            .mb-2
+              %span.fw-semibold.text-muted.me-2 Salary Range:
               = match.career.salary_combined
 
             - if match.matched_skills.any?
-              %p.mb-1.text-success
-                %strong Matched Skills:
-                = match.matched_skills.map { |ms| "#{ms.sfia_skill.title} (Level #{ms.sfia_level})" }.to_sentence
+              .mb-2
+                %span.fw-semibold.text-success.me-2 Matched Skills:
+                %div.d-flex.flex-wrap.gap-2.mt-1
+                  - match.matched_skills.each do |ms|
+                    %span.badge.bg-success.text-white.py-1.px-2.fw-semibold= "#{ms.sfia_skill.title} (L#{ms.sfia_level})"
 
             - if match.missing_skills.any?
-              %p.mb-1.text-danger
-                %strong Missing Skills:
-                = match.missing_skills.map { |ms| "#{ms.sfia_skill.title} (Level #{ms.sfia_level})" }.to_sentence
+              .mb-2
+                %span.fw-semibold.text-danger.me-2 Missing Skills:
+                %div.d-flex.flex-wrap.gap-2.mt-1
+                  - match.missing_skills.each do |ms|
+                    %span.badge.bg-danger.text-white.py-1.px-2.fw-semibold= "#{ms.sfia_skill.title} (L#{ms.sfia_level})"
 
             - if match.career.description.present?
-              %p.mt-2= truncate(match.career.description, length: 160)
+              %p.mt-3.mb-0.text-muted= truncate(match.career.description, length: 160)
     - else
-      %p.text-muted No partial matches found with the current skills.
+      .alert.alert-info.text-center.mt-4
+        %i.bi-info-circle.me-2
+        No partial matches found with your current skills.
