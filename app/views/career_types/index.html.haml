@@ -22,7 +22,7 @@
                 %th.text-center Actions
             %tbody
               - @career_types.each do |career_type|
-                %tr
+                %tr{id: dom_id(career_type)}
                   %td.align-middle= career_type.title
                   %td.align-middle= truncate(career_type.description, length: 100)
                   %td.align-middle
