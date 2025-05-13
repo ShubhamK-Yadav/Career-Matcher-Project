@@ -1,7 +1,6 @@
 !!! 5
 %html{ lang: 'en-GB' }
   %head
-    %title Project
     %meta{ :'http-equiv' => "content-type", content: "text/html; charset=utf-8" }
     %meta{ :'http-equiv' => 'X-UA-Compatible', content: 'IE=edge' }
     %meta{ name: "viewport", content: "width=device-width, initial-scale=1.0, shrink-to-fit=no" }
@@ -10,7 +9,9 @@
       %meta{ content: content_for(:description), name: 'description' }
 
     %title= ["Project", content_for(:title)].compact.join(' - ')
-    %link{ href: "https://fonts.googleapis.com/css2?family=Lexend&display=swap", rel: "stylesheet", , integrity: 'sha384-PA6loVj4yEU78wzuD1D4f61O2cXNl6SmIB558vS5RMjQHhiQquOb/7MNgOtRStSn', crossorigin: 'anonymous', referrerpolicy: 'no-referrer' }
+
+    %link{ href: "https://fonts.googleapis.com/css2?family=Lexend&display=swap", rel: "stylesheet", integrity: 'sha384-PA6loVj4yEU78wzuD1D4f61O2cXNl6SmIB558vS5RMjQHhiQquOb/7MNgOtRStSn', crossorigin: 'anonymous', referrerpolicy: 'no-referrer' }
+
     = csrf_meta_tags
     = csp_meta_tag
     = stylesheet_pack_tag 'styles', media: 'all'
@@ -75,7 +76,7 @@
                   %li
                     = link_to graph_careers_path, class: 'dropdown-item' do
                       %i.bi-diagram-2-fill
-                        Career Graph
+                      Career Graph
 
               %li.nav-item
                 = link_to jobs_path, class: 'active nav-link text-white' do
@@ -125,7 +126,7 @@
                     = link_to industry_specific_path, class: 'dropdown-item' do
                       %i.bi-journal-text
                       Industry Specific 
-          
+
           %ul.navbar-nav.ms-auto
             - if current_user&.reporter? || current_user&.product_owner?
               %li.nav-item.dropdown
@@ -168,13 +169,13 @@
                       %i.bi-person-circle
                       Profile
                   %li
-                  = link_to bookmarks_path, class: 'dropdown-item' do
-                    %i.bi-bookmark-fill
-                    My Bookmarks
+                    = link_to bookmarks_path, class: 'dropdown-item' do
+                      %i.bi-bookmark-fill
+                      My Bookmarks
                   %li
-                  = link_to career_histories_path, class: 'dropdown-item' do
-                    %i.bi-clock-history
-                    Career History
+                    = link_to career_histories_path, class: 'dropdown-item' do
+                      %i.bi-clock-history
+                      Career History
                   %li
                     = link_to 'Log out', destroy_user_session_path, class: 'dropdown-item', method: :delete, data: { turbo: false }
               - else
