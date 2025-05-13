@@ -1,3 +1,7 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
 html {
   min-height: 100%
 }
@@ -6,6 +10,9 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  max-width: 100%;
+  overflow-x: hidden;
+  font-family: 'Lexend', 'Arial', sans-serif;
 
   footer {
     margin-top: auto;

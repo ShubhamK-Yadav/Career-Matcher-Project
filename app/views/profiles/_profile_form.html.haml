@@ -8,6 +8,10 @@
                 label: 'Name', 
                 input_html: { class: 'form-control' }, 
                 wrapper_html: { class: 'mb-3' }
+      = f.input :email, 
+                label: 'Email', 
+                input_html: { class: 'form-control' }, 
+                wrapper_html: { class: 'mb-3' }
 
       = f.input :bio, 
                 label: 'Bio', 
@@ -20,7 +24,7 @@
                 input_html: { class: 'form-control' }, 
                 wrapper_html: { class: 'mb-3' }
       
-      = f.association :current_career,
+      = f.association :career,
                 collection: Career.all,
                 label: 'Current Career', 
                 input_html: { class: 'form-control' }, 

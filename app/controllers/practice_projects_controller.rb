@@ -2,6 +2,8 @@
 
 class PracticeProjectsController < ApplicationController # rubocop:disable Style/Documentation
   before_action :authenticate_user!, only: %i[new create edit]
+  authorize_resource
+
   def index
     @projects = PracticeProject.includes(:sfia_skills).all
   end
@@ -9,18 +11,17 @@ class PracticeProjectsController < ApplicationController # rubocop:disable Style
   def search # rubocop:disable Metrics/AbcSize,Metrics/MethodLength
     @projects = PracticeProject.includes(:sfia_skills).all
     @skills = SfiaSkill.all
+    @practice_project_skills = PracticeProject.joins(:sfia_skills)
     if params[:search][:search_field].present?
-      @by_name = @projects.where('name ILIKE ?',
-                                 "%#{PracticeProject.sanitize_sql_like(params[:search][:search_field])}%")
-      @skills_by_name = @skills.where('name ILIKE ?',
-                                      "%#{PracticeProjectSfiaSkill.sanitize_sql_like(params[:search][:search_field])}%")
-      @skills_by_acronym = @skills.where('acronym ILIKE ?',
-                                         "%#{PracticeProjectSfiaSkill.sanitize_sql_like
-                                             params[:search][:search_field]}%")
-      @skills = @skills_by_name.or(@skills_by_acronym)
-      @by_skill = PracticeProject.joins(:sfia_skills).where(sfia_skills: { id: @skills.pluck(:id) }).distinct
+      joined = PracticeProject.joins(:sfia_skills)
+
+      @by_name = joined.where('practice_projects.name ILIKE ?',
+                              "%#{PracticeProject.sanitize_sql_like(params[:search][:search_field])}%")
+      term = PracticeProjectSfiaSkill.sanitize_sql_like(params[:search][:search_field])
+      skill_ids = @skills.where('title ILIKE ? OR acronym ILIKE ?', "%#{term}%", "%#{term}%")
+      @by_skill = joined.where(sfia_skills: { id: skill_ids })
+      @projects = @by_name.or(@by_skill).distinct
     end
-    @projects = @by_name.or(@by_skill)
 
     render :index
   end

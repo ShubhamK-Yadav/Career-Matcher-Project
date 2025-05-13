@@ -7,7 +7,7 @@
       "check_name": "PermitAttributes",
       "message": "Potentially dangerous key allowed for mass assignment",
       "file": "app/controllers/users_controller.rb",
-      "line": 71,
+      "line": 80,
       "link": "https://brakemanscanner.org/docs/warning_types/mass_assignment/",
       "code": "params.require(:user).permit(:email, :password, :password_confirmation, :role)",
       "render_path": null,
@@ -22,6 +22,63 @@
         915
       ],
       "note": "Allowed for product owner to change roles. Only they can manage a user."
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "6785b54ed61dbe7202219017bf757bdaf22ddb5431266fd0e495ff12926d6703",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/models/career.rb",
+      "line": 153,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "joins(\"LEFT JOIN career_hop_distances ON (careers.id = career_hop_distances.career_a_id AND career_hop_distances.career_b_id = #{current_career_id}) OR (careers.id = career_hop_distances.career_b_id AND career_hop_distances.career_a_id = #{current_career_id})\")",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Career",
+        "method": null
+      },
+      "user_input": "current_career_id",
+      "confidence": "Medium",
+      "cwe_id": [
+        89
+      ],
+      "note": "We don't use user intput so no worry of sql injection"
+    },
+    {
+      "warning_type": "Dynamic Render Path",
+      "warning_code": 15,
+      "fingerprint": "851b3b4aed8843cbf474eb153a06a9396963a430a8dd9cd572f9c4061343f3ff",
+      "check_name": "Render",
+      "message": "Render path contains parameter value",
+      "file": "app/views/careers/index.html.haml",
+      "line": 39,
+      "link": "https://brakemanscanner.org/docs/warning_types/dynamic_render_path/",
+      "code": "render(action => build_career_query(params[:q]).result.page(params[:page]).per_page(10).decorate, {})",
+      "render_path": [
+        {
+          "type": "controller",
+          "class": "CareersController",
+          "method": "index",
+          "line": 14,
+          "file": "app/controllers/careers_controller.rb",
+          "rendered": {
+            "name": "careers/index",
+            "file": "app/views/careers/index.html.haml"
+          }
+        }
+      ],
+      "location": {
+        "type": "template",
+        "template": "careers/index"
+      },
+      "user_input": "params[:page]",
+      "confidence": "Weak",
+      "cwe_id": [
+        22
+      ],
+      "note": "the path only contains page related params"
     },
     {
       "warning_type": "Cross-Site Scripting",

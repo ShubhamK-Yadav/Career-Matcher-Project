@@ -57,6 +57,8 @@ Rails.application.routes.draw do
     get :search, on: :collection
     get :match, on: :collection
     get :what_if_match, on: :collection
+    get :graph, on: :collection
+    get :potential_career_match, on: :collection
     resources :career_promotions, only: [:create, :destroy]
     resources :career_adjacencies, only: [:create, :destroy]
     resource :bookmark, only: [:create, :destroy]
@@ -115,4 +117,5 @@ Rails.application.routes.draw do
   end
 
   get 'career_skills', to: 'users#career_skills'
+  get 'career_histories', to: 'users#career_histories'
 end

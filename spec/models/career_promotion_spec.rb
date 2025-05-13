@@ -23,5 +23,13 @@
 require 'rails_helper'
 
 RSpec.describe CareerPromotion, type: :model do
-  # pending "add some examples to (or delete) #{__FILE__}"
+  it 'validates uniqueness of career_id scoped to successor_id' do
+    software_developer_type = FactoryBot.create(:software_developer_type)
+    career = FactoryBot.create(:career, career_type: software_developer_type)
+    successor = FactoryBot.create(:mid_level_career, career_type: software_developer_type)
+    FactoryBot.create(:career_promotion, career: career, successor: successor)
+    duplicate = FactoryBot.build(:career_promotion, career: career, successor: successor)
+    expect(duplicate).not_to be_valid
+    expect(duplicate.errors[:career_id]).to include('already has this successor')
+  end
 end

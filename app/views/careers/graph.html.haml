@@ -1,0 +1,97 @@
+= append_javascript_pack_tag 'career_graph'
+= append_stylesheet_pack_tag 'career_graph'
+
+.instructions.mb-3{ role: "region", "aria-label": "Graph Navigation and Career Information" }
+  .row
+    .col-12
+      .card
+        .card-body.p-2
+          %h6.card-title.mb-2{ id: "graph-controls-title" } Graph Navigation
+          .row
+            .col-md-4
+              %h6.small{ id: "mouse-controls" } Mouse Controls
+              %ul.list-unstyled.mb-0{ "aria-labelledby": "mouse-controls" }
+                %li.small
+                  %i.fas.fa-hand-pointer{ "aria-hidden": "true" }
+                  %span.sr-only Move nodes:
+                  Click and drag nodes to move them
+                %li.small
+                  %i.fas.fa-search-plus{ "aria-hidden": "true" }
+                  %span.sr-only Zoom:
+                  Scroll to zoom in/out
+                %li.small
+                  %i.fas.fa-hand-paper{ "aria-hidden": "true" }
+                  %span.sr-only Pan:
+                  Click and drag empty space to pan
+                %li.small
+                  %i.fas.fa-mouse-pointer{ "aria-hidden": "true" }
+                  %span.sr-only Select:
+                  Double-click on nodes to view career details
+            .col-md-4
+              %h6.small{ id: "keyboard-controls" } Keyboard Controls
+              %ul.list-unstyled.mb-0{ "aria-labelledby": "keyboard-controls" }
+                %li.small
+                  %i.fas.fa-keyboard{ "aria-hidden": "true" }
+                  %span.sr-only Navigate:
+                  Tab to navigate between nodes
+                %li.small
+                  %i.fas.fa-search-plus{ "aria-hidden": "true" }
+                  %i.fas.fa-search-minus{ "aria-hidden": "true" }
+                  %span.sr-only Zoom:
+                  +/- to zoom in/out
+                %li.small
+                  %i.fas.fa-level-down-alt{ "aria-hidden": "true" }
+                  %span.sr-only Focus:
+                  Enter to focus first node
+            .col-md-4 
+              %h6.small Graph Legend
+              %ul.list-unstyled
+                %li
+                  %span.badge{ style: "background-color: #2ecc71" } Current Career
+                  %span.small The green node represents your current career position
+                %li
+                  %span.badge{ style: "background-color: #f1c40f" } Desired Goal
+                  %span.small The golden node shows your target career position
+                %li
+                  %span.badge{ style: "background-color: #2ecc71" } Adjacent Paths
+                  %span.small Green lines show direct connections to adjacent careers
+                %li
+                  %span.badge{ style: "background-color: #3498db" } Successor Paths
+                  %span.small Blue lines show paths to successor careers
+                %li
+                  %span.badge{ style: "background-color: #f1c40f" } Goal Path
+                  %span.small The golden line shows the path to your desired career goal
+- if current_user.career.nil?
+  .alert.alert-warning.mb-4{ role: "alert" }
+    %h4.alert-heading
+      %i.fas.fa-exclamation-triangle.me-2
+      No Current Career Set
+    %p.mb-0 You are currently viewing all careers on the system, this is not personalised as much to you and may present more information than you need.
+    %p.mb-0 If you would like to view a personalised graph, please select a current career in your profile. And the graph will show only careers within #{CareerHopDistanceService::MAX_HOPS} hops of your current career.
+    %hr.mt-3.mb-3
+    = link_to "Go to Profile", edit_profile_path, class: "btn btn-warning"
+
+#graph-container.d-flex.flex-column.flex-md-row{ style: "height: 750px; width: 100%; position: relative; overflow: hidden;" }
+  #career-graph{ style: "height: 100%; width: 100%; border: 1px solid #ddd; background-color: #fff;", 
+    data: { chart_data: @graph_data.to_json, 
+            user_career_id: current_user.career&.id.to_s,
+            user_skills: @user_skills.to_json,
+            user_qualifications: @user_qualifications.to_json,
+            career_goal_id: current_user.career_goal&.id.to_s,
+            max_hops: CareerHopDistanceService::MAX_HOPS
+          }, 
+    role: "application", "aria-label": "Interactive Career Graph" }
+  #career-info-panel
+    .card-body
+      .default-message
+        %p.mb-2
+          %i.fas.fa-info-circle.me-1
+          No Career Selected
+        %p.small.text-muted.mb-0 Double-click on a node to view career details.
+      .career-content.d-none
+        %h5.career-name.mb-3
+        %button.btn-close.position-absolute.top-0.end-0.m-3{ type: "button", "aria-label": "Close", tabindex: "0" }
+        .career-status.mb-3
+        .career-requirements.mb-3
+        .career-link.mb-0
+          = link_to "View Full Career Details", "#", class: "btn btn-primary career-page-link"
