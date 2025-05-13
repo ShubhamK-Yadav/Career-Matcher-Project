@@ -65,7 +65,7 @@
                   - if can?(:manage, Job)
                     %td.align-middle.text-muted= job.views_count || 0
                   %td.align-middle.text-center
-                    .btn-toolbar.justify-content-center
+                    .btn-toolbar.justify-content-end
                       = link_to job_path(job), class: 'btn btn-outline-info btn-sm me-1' do
                         %i.bi-eye.me-1
                         Show

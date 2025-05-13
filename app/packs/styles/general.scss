@@ -72,6 +72,9 @@ $info:       #1f6f90;
   background-color: #f8f9fa;
   color: #000;
 }
+.navbar .dropdown:hover .dropdown-menu {
+  display: block;
+}
 
 .navbar i {
   margin-right: 0.5rem;
