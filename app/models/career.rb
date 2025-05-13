@@ -197,6 +197,8 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
           .else(Arel::Nodes::SqlLiteral.new('hop_distance'))
           .send(direction == 'desc' ? :desc : :asc)
       )
+  }
+
   scope :with_job_counts, lambda {
     select('careers.*, COUNT(jobs.id) as jobs_count')
       .left_joins(:jobs)

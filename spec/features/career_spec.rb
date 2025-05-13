@@ -630,8 +630,7 @@ RSpec.context 'Interacting with the career page' do
       click_on 'Save'
 
       expect(page).to have_content "Master's Degree in Computer Science"
-      expect(page).to have_content "Min Grade 2:1"
-      
+      expect(page).to have_content 'Min Grade 2:1'
 
       click_on 'Edit'
 
