@@ -169,8 +169,9 @@
                   %li
                     = link_to 'Log out', destroy_user_session_path, class: 'dropdown-item', method: :delete, data: { turbo: false }
               - else
-                %li.nav-item
+                .d-flex.flex-column.flex-lg-row
                   = link_to 'Log in', new_user_session_path, class: 'nav-link text-white'
+                  = link_to 'Sign up', new_user_registration_path, class: 'nav-link text-white'
 
     - if flash.present?
       = render 'shared/flash_messages'
