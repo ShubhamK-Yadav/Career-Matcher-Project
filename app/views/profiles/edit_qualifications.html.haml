@@ -1,0 +1,54 @@
+= simple_form_for @user, url: update_qualifications_profile_path, method: :patch do |f|
+  .card.shadow-lg
+    .card-header
+      %h3.mb-0 Manage Qualifications
+
+    .card-body
+      #qualifications-container
+        = f.simple_fields_for :user_qualifications, @user.user_qualifications do |qualifications_form|
+          .nested-qualification.card.mb-3
+            .card-body
+              .row
+                .col-md-6
+                  = qualifications_form.input :qualification_id,
+                    as: :grouped_select,
+                    collection: @qualifications.group_by(&:prefix),
+                    group_method: :last,
+                    group_label_method: :first,
+                    label_method: :title,
+                    value_method: :id,
+                    include_blank: false,
+                    label: 'Qualification',
+                    input_html: { class: 'form-control qualification-selector', data: { grade_formats: @qualification_grades_map.to_json } }
+
+                .col-md-4
+                  - # All grade inputs use the same :grade field but are shown/hidden based on qualification type
+                  - # Percentage input (text field)
+                  %div.grade-input.grade-format-0{ style: "display: none;" }
+                    = qualifications_form.input :grade,
+                      as: :numeric,
+                      label: 'Grade (%)',
+                      input_html: { class: 'form-control numeric-grade', min: 0, max: 100, placeholder: 'Enter percentage' }
+                  
+                  - # Grade formats 1-5 (dropdowns for select grades))
+                  - Qualification::GRADE_FORMATS.except(0).each do |format_id, format_grades|
+                    %div{class: "grade-input grade-format-#{format_id}", style: "display: none;"}
+                      = qualifications_form.input :grade,
+                        as: :select,
+                        collection: format_grades.map { |value, label| [label, value] }.sort_by(&:last).reverse,
+                        include_blank: false,
+                        label: "Grade (#{['GCSE 9-1', 'GCSE/A-Level', 'BTEC', 'Pass/Fail', 'Degree'][format_id-1]})",
+                        input_html: { class: 'form-control dropdown-grade' }
+
+                .col-md-2.d-flex.align-items-end
+                  = qualifications_form.input :_destroy, as: :hidden
+                  = button_tag 'Remove',
+                    type: 'button',
+                    class: 'btn btn-danger btn-sm remove-qualification w-100'
+
+      .d-flex.justify-content-end.mt-3
+        = button_tag 'Add Another Qualification', type: 'button', class: 'btn btn-secondary', id: 'add-qualification'
+
+      .actions.mt-6.text-center
+        = f.button :submit, 'Update Qualifications', class: 'btn btn-success'
+        = link_to 'Cancel', profile_path, class: 'btn btn-outline-secondary ms-2'

@@ -20,19 +20,17 @@
               = text_field_tag 'search[title]', params.dig(:search, :title), placeholder: 'e.g. Software Engineer', class: 'form-control shadow-sm'
 
             .col-md-4
-              = label_tag 'search_industry_id', 'Filter by Industry', class: 'fw-bold text-secondary'
+              = label_tag :search_industry_id, 'Filter by Industry', class: 'fw-bold text-secondary'
               = select_tag 'search[industry_id]',
                   options_from_collection_for_select(Industry.order(:name), :id, :name, params.dig(:search, :industry_id)),
                   include_blank: true,
-                  id: 'search_industry_id',
                   class: 'form-control shadow-sm'
 
             .col-md-4
-              = label_tag 'search_career_type_id', 'Filter by Career Type', class: 'fw-bold text-secondary'
+              = label_tag :search_career_type_id, 'Filter by Career Type', class: 'fw-bold text-secondary'
               = select_tag 'search[career_type_id]',
                   options_from_collection_for_select(CareerType.order(:title), :id, :title, params.dig(:search, :career_type_id)),
                   include_blank: true,
-                  id: 'search_career_type_id',
                   class: 'form-control shadow-sm'
 
             .col-md-12.text-end
@@ -40,7 +38,6 @@
                 = button_tag type: 'submit', class: 'btn btn-primary shadow-sm' do
                   %i.bi-search.me-1
                   Search
-
                 = link_to jobs_path, class: 'btn btn-outline-secondary shadow-sm' do
                   %i.bi-arrow-counterclockwise.me-1
                   Reset

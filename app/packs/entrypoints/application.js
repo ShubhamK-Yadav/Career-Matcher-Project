@@ -2,6 +2,8 @@ import Rails from "@rails/ujs";
 import "bootstrap";
 // import "@hotwired/turbo-rails";
 import { setupAddSkillButton } from "../scripts/add_skill_fields";
+import { setupAddQualificationButton } from "../scripts/add_qualification_fields";
+import { setupQualificationGradeFormats } from "../scripts/qualification_grade_formats";
 
 // Turbo.session.drive = false
 Rails.start();
@@ -9,4 +11,9 @@ Rails.start();
 document.addEventListener("DOMContentLoaded", () => {
   setupAddSkillButton();
   console.log("setupAddSkillButton() loaded and ready!");
+  setupAddQualificationButton();
+  console.log("setupAddQualificationButton() loaded and ready!");
+  setupQualificationGradeFormats();
+  console.log("setupQualificationGradeFormats() loaded and ready!");
+
 });

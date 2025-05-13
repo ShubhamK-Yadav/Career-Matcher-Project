@@ -3,14 +3,14 @@
   = f.input :description, as: :text, input_html: { rows: 4, class: 'form-control' }
 
   = f.association :industry,
-      collection: @industries,
-      label_method: :name,
-      input_html: { class: 'form-control' }
+    collection: @industries,
+    label_method: :name,
+    input_html: { class: 'form-control' }
 
   = f.association :career,
-      collection: @careers,
-      label_method: :name,
-      input_html: { class: 'form-control' }
+    collection: @careers,
+    label_method: :name,
+    input_html: { class: 'form-control' }
 
 %hr
 %h5.mb-3.text-secondary.fw-semibold SFIA Skills
@@ -22,23 +22,23 @@
         .row
           .col-md-6
             = skill_form.input :sfia_skill_id,
-                as: :select,
-                collection: @sfia_skills,
-                label_method: :title,
-                value_method: :id,
-                include_blank: false,
-                label: 'Skill',
-                input_html: { class: 'form-control' }
+              as: :select,
+              collection: @sfia_skills,
+              label_method: :title,
+              value_method: :id,
+              include_blank: false,
+              label: 'Skill',
+              input_html: { class: 'form-control' }
 
           .col-md-4
             = skill_form.input :sfia_level,
-                as: :select,
-                collection: @sfia_levels,
-                label_method: :first,
-                value_method: :last,
-                include_blank: false,
-                label: 'Level',
-                input_html: { class: 'form-control' }
+              as: :select,
+              collection: @sfia_levels,
+              label_method: :first,
+              value_method: :last,
+              include_blank: false,
+              label: 'Level',
+              input_html: { class: 'form-control' }
 
           .col-md-2.d-flex.align-items-end
             = skill_form.input :_destroy, as: :hidden
@@ -50,3 +50,53 @@
   = button_tag type: 'button', class: 'btn btn-outline-secondary btn-sm', id: 'add-skill' do
     %i.bi-plus-circle.me-1
     Add Another Skill
+
+%hr
+%h5.mb-3.text-secondary.fw-semibold Recommended Qualifications
+
+#qualifications-container
+  = f.simple_fields_for :job_qualifications do |qualifications_form|
+    .nested-qualification.card.mb-3.shadow-sm
+      .card-body
+        .row
+          .col-md-6
+            = qualifications_form.input :qualification_id,
+              as: :grouped_select,
+              collection: @qualifications.group_by(&:prefix),
+              group_method: :last,
+              group_label_method: :first,
+              label_method: :title,
+              value_method: :id,
+              include_blank: false,
+              label: 'Qualification',
+              input_html: { class: 'form-control qualification-selector', data: { grade_formats: @qualification_grades_map.to_json } }
+
+          .col-md-4
+            / Percentage input (format 0)
+            %div.grade-input.grade-format-0{ style: 'display: none;' }
+              = qualifications_form.input :min_grade,
+                as: :numeric,
+                label: 'Grade (%)',
+                input_html: { class: 'form-control numeric-grade', min: 0, max: 100, placeholder: 'Enter percentage' }
+
+
+            / Other grade formats (1–5)
+            - Qualification::GRADE_FORMATS.except(0).each do |format_id, format_grades|
+              %div{ class: "grade-input grade-format-#{format_id}", style: 'display: none;' }
+                = qualifications_form.input :min_grade,
+                  as: :select,
+                  collection: format_grades.map { |value, label| [label, value] }.sort_by(&:last).reverse,
+                  include_blank: false,
+                  label: "Grade (#{['GCSE 9-1', 'GCSE/A-Level', 'BTEC', 'Pass/Fail', 'Degree'][format_id - 1]})",
+                  input_html: { class: 'form-control dropdown-grade' }
+
+          .col-md-2.d-flex.align-items-end
+            = qualifications_form.input :_destroy, as: :hidden
+            = button_tag type: 'button', class: 'btn btn-danger btn-sm remove-qualification w-100' do
+              %i.bi-x-circle.me-1
+              Remove
+
+.text-end.mt-3
+  = button_tag type: 'button', class: 'btn btn-outline-secondary btn-sm', id: 'add-qualification' do
+    %i.bi-plus-circle.me-1
+    Add Another Qualification

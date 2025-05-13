@@ -102,6 +102,8 @@ Rails.application.routes.draw do
   resource :profile, only: [:show, :edit, :update] do
     get :edit_skills
     patch :update_skills
+    get :edit_qualifications
+    patch :update_qualifications
     get :edit_password
     patch :update_password
   end
@@ -115,6 +117,8 @@ Rails.application.routes.draw do
   resources :practice_projects do
     post :search, on: :collection
   end
+
+  resources :qualifications
 
   get 'career_skills', to: 'users#career_skills'
   get 'career_histories', to: 'users#career_histories'
