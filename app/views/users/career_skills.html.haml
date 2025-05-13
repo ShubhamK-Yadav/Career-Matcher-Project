@@ -12,8 +12,8 @@
           Current Career Skill Breakdown
 
       .card-body
-        - if current_user.current_career.present?
-          %p.fw-semibold.text-dark.mb-2= current_user.current_career.name
+        - if current_user.career.present?
+          %p.fw-semibold.text-dark.mb-2= current_user.career.name
 
           %p.text-success.fw-semibold.mb-1
             %i.bi-check-circle.me-1
@@ -40,6 +40,10 @@
             %p.text-muted You're fully qualified — no gaps!
         - else
           %p.text-muted No current career selected.
+          %p.mb-0 To see your skill breakdown for your desired role, please select a current career in your profile.
+          %p.mb-0 This will help you understand which skills you need to develop to help your current career.
+          %hr.mt-3.mb-3
+          = link_to "Go to Profile", edit_profile_path, class: "btn btn-warning"
 
     / === Career Goal Skills Card ===
     .card.shadow.border-0
@@ -78,6 +82,6 @@
         - else
           %p.text-muted No career goal selected.
           %p.mb-0 To see your skill breakdown for your desired role, please select a career goal in your profile.
-            %p.mb-0 This will help you understand which skills you need to develop to achieve your career goals.
-            %hr.mt-3.mb-3
-            = link_to "Go to Profile", edit_profile_path, class: "btn btn-warning"
+          %p.mb-0 This will help you understand which skills you need to develop to achieve your career goals.
+          %hr.mt-3.mb-3
+          = link_to "Go to Profile", edit_profile_path, class: "btn btn-warning"
