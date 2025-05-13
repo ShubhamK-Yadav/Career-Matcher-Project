@@ -24,7 +24,7 @@
         .row.row-cols-1.row-cols-md-2.row-cols-lg-3.g-4
           - @reviews.each do |review|
             .col
-              .card.h-100.shadow-sm
+              .card.h-100.shadow-sm.review[review]
                 .card-body
                   %h5.card-title.fw-semibold A review by #{sanitize review.name}
                   %p.card-text.text-muted= sanitize review.content
