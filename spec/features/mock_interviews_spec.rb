@@ -5,10 +5,7 @@ require 'rails_helper'
 RSpec.context 'Interacting with the career page' do
   context 'As a non logged in user' do
     specify 'I cannot access the Mock Interviews page' do
-      visit '/'
-      within '.navbar', text: 'Mock Interviews' do
-        click_on 'Mock Interviews'
-      end
+      visit mock_interviews_path
 
       expect(page).to have_content 'You need to sign in or sign up before continuing.'
     end
@@ -25,7 +22,7 @@ RSpec.context 'Interacting with the career page' do
 
     specify 'I can access the mock interview page' do
       visit '/'
-      within '.navbar', text: 'Mock Interviews' do
+      within '.navbar', text: 'Training' do
         click_on 'Mock Interviews'
       end
 
@@ -34,11 +31,11 @@ RSpec.context 'Interacting with the career page' do
 
     specify 'I can create a new mock interview' do
       visit '/'
-      within '.navbar', text: 'Mock Interviews' do
+      within '.navbar', text: 'Training' do
         click_on 'Mock Interviews'
       end
 
-      click_on 'Create New Mock Interview'
+      click_on 'Create New'
 
       expect(page).to have_content 'Mock interview created.'
       expect(page).to have_content interview_question.content
@@ -46,11 +43,11 @@ RSpec.context 'Interacting with the career page' do
 
     specify 'I can create a new mock interview and reply to it' do
       visit '/'
-      within '.navbar', text: 'Mock Interviews' do
+      within '.navbar', text: 'Training' do
         click_on 'Mock Interviews'
       end
 
-      click_on 'Create New Mock Interview'
+      click_on 'Create New'
 
       fill_in 'mock_reply[content]', with: 'A reply to the question.'
 
@@ -62,11 +59,11 @@ RSpec.context 'Interacting with the career page' do
 
     specify 'I can create a new mock interview and reply to it and see the reply counter has increased' do
       visit '/'
-      within '.navbar', text: 'Mock Interviews' do
+      within '.navbar', text: 'Training' do
         click_on 'Mock Interviews'
       end
 
-      click_on 'Create New Mock Interview'
+      click_on 'Create New'
 
       fill_in 'mock_reply[content]', with: 'A reply to the question.'
 
@@ -79,11 +76,11 @@ RSpec.context 'Interacting with the career page' do
 
     specify 'I can create a new mock interview and no one else can see it' do
       visit '/'
-      within '.navbar', text: 'Mock Interviews' do
+      within '.navbar', text: 'Training' do
         click_on 'Mock Interviews'
       end
 
-      click_on 'Create New Mock Interview'
+      click_on 'Create New'
 
       click_on 'Back to My Interviews'
 
@@ -91,7 +88,7 @@ RSpec.context 'Interacting with the career page' do
 
       login_as other_normal_user
 
-      within '.navbar', text: 'Mock Interviews' do
+      within '.navbar', text: 'Training' do
         click_on 'Mock Interviews'
       end
 
@@ -100,11 +97,11 @@ RSpec.context 'Interacting with the career page' do
 
     specify 'I can create a new mock interview and no one else can directly visit it' do
       visit '/'
-      within '.navbar', text: 'Mock Interviews' do
+      within '.navbar', text: 'Training' do
         click_on 'Mock Interviews'
       end
 
-      click_on 'Create New Mock Interview'
+      click_on 'Create New'
 
       click_on 'Back to My Interviews'
 
@@ -112,7 +109,7 @@ RSpec.context 'Interacting with the career page' do
 
       login_as other_normal_user
 
-      within '.navbar', text: 'Mock Interviews' do
+      within '.navbar', text: 'Training' do
         click_on 'Mock Interviews'
       end
 
@@ -138,7 +135,7 @@ RSpec.context 'Interacting with the career page' do
 
     specify 'I can access the mock interview page' do
       visit '/'
-      within '.navbar', text: 'Mock Interviews' do
+      within '.navbar', text: 'Training' do
         click_on 'Mock Interviews'
       end
 
@@ -147,7 +144,7 @@ RSpec.context 'Interacting with the career page' do
 
     specify 'I can see both of the mock interview page' do
       visit '/'
-      within '.navbar', text: 'Mock Interviews' do
+      within '.navbar', text: 'Training' do
         click_on 'Mock Interviews'
       end
 
@@ -157,7 +154,7 @@ RSpec.context 'Interacting with the career page' do
 
     specify 'I can reply to a mock interview' do
       visit '/'
-      within '.navbar', text: 'Mock Interviews' do
+      within '.navbar', text: 'Training' do
         click_on 'Mock Interviews'
       end
 
@@ -173,7 +170,7 @@ RSpec.context 'Interacting with the career page' do
 
     specify 'I can reply to a mock interview and normal user can see it' do
       visit '/'
-      within '.navbar', text: 'Mock Interviews' do
+      within '.navbar', text: 'Training' do
         click_on 'Mock Interviews'
       end
 
@@ -192,7 +189,7 @@ RSpec.context 'Interacting with the career page' do
 
     specify 'A normal user can reply and I can see it' do
       visit '/'
-      within '.navbar', text: 'Mock Interviews' do
+      within '.navbar', text: 'Training' do
         click_on 'Mock Interviews'
       end
 
