@@ -14,7 +14,7 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
   end
 
   def search # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
-    @careers = Career.all
+    @careers = Career.with_industries.with_hop_distances_for_sort(current_user&.career_id).regroup_industries
     if params[:search][:name].present?
       @careers = @careers.where('careers.name ILIKE ?',
                                 "%#{Career.sanitize_sql_like(params[:search][:name])}%")
@@ -26,10 +26,10 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
 
     filter_by_salary(params[:search][:min_salary], params[:search][:max_salary])
 
-    @q = build_career_query(params[:q])
+    @q = @careers.ransack(params[:q], auth_object: current_user&.id)
     @careers = @q.result
-    @careers = @careers.with_hop_distances(current_user&.career_id)
-                       .page(params[:page]).per_page(10).decorate
+    @careers = @careers.page(params[:page]).per_page(10).decorate
+    @industries = Industry.all
     render :index
   end
 
