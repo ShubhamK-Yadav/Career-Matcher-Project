@@ -57,7 +57,7 @@ RSpec.feature 'User Logout' do
 
     find('a', text: 'test@example.com').click
 
-    click_link 'Log Out'
+    click_link 'Log out'
 
     expect(page).to have_content('Signed out successfully.')
   end

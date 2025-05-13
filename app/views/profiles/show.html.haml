@@ -28,7 +28,7 @@
 
           %dl.row
             %dt.col-sm-4.text-muted Current Career
-            %dd.col-sm-8= @user.current_career&.name || "No current career set"
+            %dd.col-sm-8= @user.career&.name || "No current career set"
 
             %dt.col-sm-4.text-muted Career Goal
             %dd.col-sm-8= @user.career_goal&.name || "No career goal set"
