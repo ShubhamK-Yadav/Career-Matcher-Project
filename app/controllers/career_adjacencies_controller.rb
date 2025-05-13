@@ -12,6 +12,7 @@ class CareerAdjacenciesController < ApplicationController
                                            adjacent_id: params[:career_adjacency][:adjacent_id])
 
     if career_adjacency.save
+      CareerAdjacencyUpdateJob.perform_later(params[:career_type_id])
       redirect_to @career_type, notice: 'Career adjacent was successfully added.'
     else
       redirect_to edit_career_type_path(@career_type), notice: 'Career adjacent failed to be added.'
@@ -22,6 +23,7 @@ class CareerAdjacenciesController < ApplicationController
   def destroy
     adjacent = @career_type.career_adjacencies.find(params[:id])
     if adjacent.destroy
+      CareerAdjacencyUpdateJob.perform_later(params[:career_type_id])
       redirect_to edit_career_type_path(@career_type), notice: 'Career adjacent was successfully removed.',
                                                        status: :see_other
     else

@@ -10,8 +10,8 @@ class ProfilesController < ApplicationController
   def edit; end
 
   def update
-    if profile_params[:current_career_id].present? && @user.current_career_id != profile_params[:current_career_id]
-      CareerHistory.create!(user: @user, career_id: profile_params[:current_career_id], changed_at: Time.current)
+    if profile_params[:career_id].present? && @user.career_id != profile_params[:career_id]
+      CareerHistory.create!(user: @user, career_id: profile_params[:career_id], changed_at: Time.current)
     end
 
     if @user.update(profile_params)
@@ -60,7 +60,7 @@ class ProfilesController < ApplicationController
   end
 
   def profile_params
-    params.require(:user).permit(:name, :email, :bio, :location, :current_career_id, :career_goal_id)
+    params.require(:user).permit(:name, :email, :bio, :location, :career_id, :career_goal_id)
   end
 
   def password_params

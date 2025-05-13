@@ -41,6 +41,18 @@ ActiveRecord::Schema[7.0].define(version: 2025_05_07_124332) do
     t.index ["career_type_id"], name: "index_career_adjacencies_on_career_type_id"
   end
 
+  create_table "career_hop_distances", force: :cascade do |t|
+    t.bigint "career_a_id", null: false
+    t.bigint "career_b_id", null: false
+    t.integer "hop_distance", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["career_a_id", "career_b_id"], name: "index_career_hop_distances_on_career_a_id_and_career_b_id", unique: true
+    t.index ["career_a_id"], name: "index_career_hop_distances_on_career_a_id"
+    t.index ["career_b_id", "career_a_id"], name: "index_career_hop_distances_on_career_b_id_and_career_a_id", unique: true
+    t.index ["career_b_id"], name: "index_career_hop_distances_on_career_b_id"
+  end
+  
   create_table "career_histories", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.bigint "career_id", null: false
@@ -333,10 +345,10 @@ ActiveRecord::Schema[7.0].define(version: 2025_05_07_124332) do
     t.string "name"
     t.text "bio"
     t.string "location"
-    t.bigint "current_career_id"
     t.bigint "career_goal_id"
+    t.bigint "career_id"
     t.index ["career_goal_id"], name: "index_users_on_career_goal_id"
-    t.index ["current_career_id"], name: "index_users_on_current_career_id"
+    t.index ["career_id"], name: "index_users_on_career_id"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
@@ -346,6 +358,8 @@ ActiveRecord::Schema[7.0].define(version: 2025_05_07_124332) do
   add_foreign_key "bookmarks", "users"
   add_foreign_key "career_adjacencies", "career_types"
   add_foreign_key "career_adjacencies", "career_types", column: "adjacent_id"
+  add_foreign_key "career_hop_distances", "careers", column: "career_a_id"
+  add_foreign_key "career_hop_distances", "careers", column: "career_b_id"
   add_foreign_key "career_histories", "careers"
   add_foreign_key "career_histories", "users"
   add_foreign_key "career_promotions", "careers"
@@ -364,6 +378,6 @@ ActiveRecord::Schema[7.0].define(version: 2025_05_07_124332) do
   add_foreign_key "practice_project_sfia_skills", "sfia_skills"
   add_foreign_key "user_sfia_skills", "sfia_skills"
   add_foreign_key "user_sfia_skills", "users"
+  add_foreign_key "users", "careers"
   add_foreign_key "users", "careers", column: "career_goal_id"
-  add_foreign_key "users", "careers", column: "current_career_id"
 end

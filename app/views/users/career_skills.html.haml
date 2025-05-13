@@ -1,64 +1,77 @@
-%h2.mb-4 Career Skills
+.row.justify-content-center
+  .col-sm-8.col-lg-6
+    %h1.mb-4.text-center Career Skills
 
-%h4.mb-4 Your skill breakdown for your current career and career goal.
+    .card.mb-4
+      .card-header.bg-primary.text-white
+        %h5.mb-0 Current Career Skill Breakdown
+      .card-body
+        - if current_user.career.present?
+          %p= current_user.career.name
+          %p.text-success
+            %strong Adequate Skills:
+          %p
+            - if @career_match.matched_skills.any?
+              - @career_match.matched_skills.each do |ms|
+                %span.badge.bg-success.me-1= "#{ms.sfia_skill.title} (L#{ms.sfia_level})"
+              - total_time = SfiaSkill.total_time_estimation_in_weeks(@current_career_match.missing_skills.map(&:sfia_skill))
+              %p.text-info.mt-3
+                %strong Total Time Estimation to Improve Skills:
+                %span.badge.bg-info.me-1= total_time
+            - else
+              %span.text-muted None yet.
 
-.card.mb-4
-  .card-header.bg-light
-    %h5.mb-0 Current Career Skill Breakdown
-  .card-body
-    - if current_user.current_career.present?
-      %p= current_user.current_career.name
-      %p.text-success
-        %strong Adequate Skills:
-      %p
-        - if @current_career_match.matched_skills.any?
-          - @current_career_match.matched_skills.each do |ms|
-            %span.badge.bg-success.me-1= "#{ms.sfia_skill.title} (L#{ms.sfia_level})"
+          %p.text-danger.mt-3
+            %strong Skills To Improve On:
+          %p
+            - if @career_match.missing_skills.any?
+              - @career_match.missing_skills.each do |ms|
+                %span.badge.bg-danger.me-1= "#{ms.sfia_skill.title} (L#{ms.sfia_level})"
+            - else
+              %span.text-muted None — you're fully qualified!
         - else
-          %span.text-muted None yet.
+          .alert.alert-warning.mb-4{ role: "alert" }
+            %h4.alert-heading
+              %i.fas.fa-exclamation-triangle.me-2
+              No Current Career Set
+            %p.mb-0 To see your skill breakdown for your current role, please select a current career in your profile.
+            %p.mb-0 This will help you understand which skills you have and which ones you need to develop for your current position.
+            %hr.mt-3.mb-3
+            = link_to "Go to Profile", edit_profile_path, class: "btn btn-warning"
 
-      %p.text-danger.mt-3
-        %strong Skills To Improve On:
-      %p
-        - if @current_career_match.missing_skills.any?
-          - @current_career_match.missing_skills.each do |ms|
-            %span.badge.bg-danger.me-1= "#{ms.sfia_skill.title} (L#{ms.sfia_level})"
-          
-          - total_time = SfiaSkill.total_time_estimation_in_weeks(@current_career_match.missing_skills.map(&:sfia_skill))
-          %p.text-info.mt-3
-            %strong Total Time Estimation to Improve Skills:
-            %span.badge.bg-info.me-1= total_time
-        - else
-          %span.text-muted None — you're fully qualified!
-    - else
-      %p.text-muted No current career chosen.
+    .card
+      .card-header.bg-primary.text-white
+        %h5.mb-0 Career Goal Skill Breakdown
+      .card-body
+        - if current_user.career_goal.present?
+          %p= current_user.career_goal.name
+          %p.text-success
+            %strong Adequate Skills:
+          %p
+            - if @career_goal_match.matched_skills.any?
+              - @career_goal_match.matched_skills.each do |ms|
+                %span.badge.bg-success.me-1= "#{ms.sfia_skill.title} (L#{ms.sfia_level})"
+            - else
+              %span.text-muted None yet.
 
-.card
-  .card-header.bg-light
-    %h5.mb-0 Career Goal Skill Breakdown
-  .card-body
-    - if current_user.career_goal.present?
-      %p= current_user.current_career.name
-      %p.text-success
-        %strong Adequate Skills:
-      %p
-        - if @career_goal_match.matched_skills.any?
-          - @career_goal_match.matched_skills.each do |ms|
-            %span.badge.bg-success.me-1= "#{ms.sfia_skill.title} (L#{ms.sfia_level})"
+          %p.text-danger.mt-3
+            %strong Skills To Improve On:
+          %p
+            - if @career_goal_match.missing_skills.any?
+              - @career_goal_match.missing_skills.each do |ms|
+                %span.badge.bg-danger.me-1= "#{ms.sfia_skill.title} (L#{ms.sfia_level})"
+              - total_time = SfiaSkill.total_time_estimation_in_weeks(@career_match.missing_skills.map(&:sfia_skill))
+              %p.text-info.mt-3
+                %strong Total Time Estimation to Improve Skills:
+                %span.badge.bg-info.me-1= total_time
+            - else
+              %span.text-muted None — you're fully qualified!
         - else
-          %span.text-muted None yet.
-
-      %p.text-danger.mt-3
-        %strong Skills To Improve On:
-      %p
-        - if @career_goal_match.missing_skills.any?
-          - @career_goal_match.missing_skills.each do |ms|
-            %span.badge.bg-danger.me-1= "#{ms.sfia_skill.title} (L#{ms.sfia_level})"
-          - total_time = SfiaSkill.total_time_estimation_in_weeks(@current_career_match.missing_skills.map(&:sfia_skill))
-          %p.text-info.mt-3
-            %strong Total Time Estimation to Improve Skills:
-            %span.badge.bg-info.me-1= total_time
-        - else
-          %span.text-muted None — you're fully qualified!
-    - else
-      %p.text-muted No career goal chosen.
+          .alert.alert-warning.mb-4{ role: "alert" }
+            %h4.alert-heading
+              %i.fas.fa-exclamation-triangle.me-2
+              No Career Goal Set
+            %p.mb-0 To see your skill breakdown for your desired role, please select a career goal in your profile.
+            %p.mb-0 This will help you understand which skills you need to develop to achieve your career goals.
+            %hr.mt-3.mb-3
+            = link_to "Go to Profile", edit_profile_path, class: "btn btn-warning"

@@ -29,7 +29,6 @@ class SfiaSkill < ApplicationRecord
   validates :title, :acronym, :time_estimation_in_weeks, presence: true
 
   def self.total_time_estimation_in_weeks(skills)
-    puts "Calculating total time estimation in weeks for skills: #{skills.inspect}"
     total_time_estimation = skills.sum(&:time_estimation_in_weeks)
 
     "#{total_time_estimation} weeks"

@@ -1,18 +1,20 @@
-.card
-  .card-header.d-flex.align-items-center
-    %span Listing Industries
-    
-    - if can?(:manage, Industry)
-      = link_to 'New Industry', new_industry_path, class: 'btn btn-outline-secondary ms-auto'
-    
-  = simple_form_for :search, url: search_industries_path, method: :post do |f|
-    .row.p-3
-      .col-md-4
-        = f.input :name
-      .col-md-4.d-flex.align-items-end
-        .btn-group
-          = f.submit 'Search', class: 'btn btn-outline-secondary'
-          = link_to 'Reset', industries_path, class: 'btn btn-outline-secondary'
+.row.justify-content-center
+  .col-sm-8.col-lg-6
+    .card
+      .card-header.d-flex.align-items-center
+        %span Listing Industries
+        
+        - if can?(:manage, Industry)
+          = link_to 'New Industry', new_industry_path, class: 'btn btn-outline-secondary ms-auto'
+        
+      = simple_form_for :search, url: search_industries_path, method: :post do |f|
+        .row.p-3.justify-content-center
+          .col-md-4
+            = f.input :name
+          .col-md-4.d-flex.align-items-end.justify-content-around
+            .btn-group
+              = f.submit 'Search', class: 'btn btn-outline-primary'
+              = link_to 'Reset', industries_path, class: 'btn btn-outline-secondary'
 
   %table.table
     %thead
@@ -27,7 +29,7 @@
           %td= industry.name
           %td
             .btn-toolbar.float-end
-              = link_to 'Show', industry, class: 'btn btn-outline-secondary btn-sm'
+              = link_to 'Show', industry, class: 'btn btn-outline-secondary btn-sm', aria: {label: 'Show description'}
               - if can?(:manage, Career)
                 = link_to 'Edit', edit_industry_path(industry), class: 'btn btn-outline-secondary ms-1 btn-sm'
                 = link_to 'Destroy', industry, data: { turbo: true, turbo_confirm: 'Are you sure you want to delete this industry?', turbo_method: :delete }, class: 'btn btn-outline-danger ms-1 btn-sm'

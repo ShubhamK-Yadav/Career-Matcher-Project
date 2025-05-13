@@ -19,7 +19,7 @@
           %dd.col-md-8= @user.bio.presence || "No bio yet"
 
           %dt.col-md-4.text-muted Current Career:
-          %dd.col-md-8= @user.current_career&.name || "No current career set"
+          %dd.col-md-8= @user.career&.name || "No current career set"
 
           %dt.col-md-4.text-muted Career Goal:
           %dd.col-md-8= @user.career_goal&.name || "No career goal set"

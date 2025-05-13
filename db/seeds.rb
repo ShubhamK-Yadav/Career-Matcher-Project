@@ -129,16 +129,22 @@ career_type_maps.each do |career_type_title, career_type|
       level: data[:level],
       career_type: career_type
     )
-    if (data[:level] > 1 and careers.last) then
-      promotion = CareerPromotion.create!(
-        successor: career,
-        career: careers.last,
-      )
-      career_promotions << promotion
-    end
     careers << career
     career_type_map[career_type_title] ||= []
     career_type_map[career_type_title] << career
+  end
+end
+
+# Create promotions after all careers are created
+career_type_map.each do |career_type_title, career_list|
+  career_list.each_with_index do |career, index|
+    next if index == 0  # Skip the first career (no predecessor)
+    
+    promotion = CareerPromotion.create!(
+      successor: career,
+      career: career_list[index - 1]
+    )
+    career_promotions << promotion
   end
 end
 
@@ -621,5 +627,7 @@ PracticeProjectSfiaSkill.create!([
   {practice_project_id: pp3.id, sfia_skill: SfiaSkill.where(acronym: "PBMG").first},
   {practice_project_id: pp3.id, sfia_skill: SfiaSkill.where(acronym: "RLMT").first},
 ])
+
+CareerHopDistanceService.new.recalculate_all
 
 puts "DB Seeded!"
