@@ -8,7 +8,7 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
 
   # GET /careers
   def index
-    @q = Career.with_industries.regroup_industries.ransack(params[:q])
+    @q = Career.with_industries.regroup_industries.with_job_counts.ransack(params[:q])
     @careers = @q.result
     @careers = @careers.page(params[:page]).per_page(10).decorate
   end
@@ -37,6 +37,7 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
 
     @careers = @careers.with_industries
     @careers = @careers.regroup_industries
+    @careers = @careers.with_job_counts
     @q = @careers.ransack(params[:q])
     @careers = @q.result
     @careers = @careers.page(params[:page]).per_page(10).decorate

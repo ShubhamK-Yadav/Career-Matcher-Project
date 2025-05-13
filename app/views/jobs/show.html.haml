@@ -22,7 +22,7 @@
   - else
     %em No skills listed.
 
-  %strong Required Qualifications:
+  %strong Recommended Qualifications:
   - if @job.qualifications.any?
     %ul
       - @job.job_qualifications.includes(:qualification).each do |jq|
