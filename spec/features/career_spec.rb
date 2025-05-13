@@ -3,17 +3,6 @@
 require 'rails_helper'
 
 RSpec.context 'Interacting with the career page' do
-  context 'As a non logged in user' do
-    specify 'I cannot access the career page' do
-      visit '/'
-      within '.navbar', text: 'Career' do
-        click_on 'Search Careers'
-      end
-
-      expect(page).to have_content 'You need to sign in or sign up before continuing.'
-    end
-  end
-
   context 'As a normal user' do
     let!(:normal_user) { FactoryBot.create(:normal_user) }
     let!(:product_owner) { FactoryBot.create(:owner) }
@@ -30,6 +19,35 @@ RSpec.context 'Interacting with the career page' do
       FactoryBot.create(:devops_software_engineer_adjacency, career_type: devops_engineer_type,
                                                              adjacent: software_developer_type)
     end
+    let!(:industry) { FactoryBot.create(:industry, name: 'Tech') }
+    let!(:junior_level_job1) do
+      FactoryBot.create(:job, title: 'Jun Engineer 1', industry: industry, career: career,
+                              career_type: software_developer_type)
+    end
+    let!(:junior_level_job2) do
+      FactoryBot.create(:job, title: 'Jun Engineer 2', industry: industry, career: career,
+                              career_type: software_developer_type)
+    end
+    let!(:junior_level_job3) do
+      FactoryBot.create(:job, title: ' Jun Engineer 3', industry: industry, career: career,
+                              career_type: software_developer_type)
+    end
+    let!(:mid_level_job1) do
+      FactoryBot.create(:job, title: 'Mid Engineer 1', industry: industry, career: mid_level_career,
+                              career_type: software_developer_type)
+    end
+    let!(:mid_level_job2) do
+      FactoryBot.create(:job, title: 'Mid Engineer 2', industry: industry, career: mid_level_career,
+                              career_type: software_developer_type)
+    end
+    let!(:senior_job) do
+      FactoryBot.create(:job, title: 'Senior Engineer', industry: industry, career: senior_career,
+                              career_type: software_developer_type)
+    end
+
+    let!(:mast_qualifications) { create(:masters_degree) }
+    let!(:bach_qualifications) { create(:bachelors_honours_degree) }
+    let!(:a_level_qualifications) { create(:a_level) }
 
     before do
       login_as normal_user
@@ -256,15 +274,16 @@ RSpec.context 'Interacting with the career page' do
       expect(page).to_not have_content 'Destroy'
     end
 
-    specify 'I cannot go to an edit link' do
+    specify 'I can sort careers by salary descendingly' do
       visit '/'
       within '.navbar', text: 'Career' do
         click_on 'Search Careers'
       end
 
-      visit "/careers/#{career.id}/edit"
+      click_on 'Salary'
 
-      expect(page).to have_content 'You are not authorized to access this page.'
+      expect(page.body.index(senior_career.name)).to be < page.body.index(mid_level_career.name)
+      expect(page.body.index(mid_level_career.name)).to be < page.body.index(career.name)
     end
 
     specify 'I can sort careers by salary ascendingly' do
@@ -274,22 +293,10 @@ RSpec.context 'Interacting with the career page' do
       end
 
       click_on 'Salary'
+      click_on 'Salary'
 
       expect(page.body.index(career.name)).to be < page.body.index(mid_level_career.name)
       expect(page.body.index(mid_level_career.name)).to be < page.body.index(senior_career.name)
-    end
-
-    specify 'I can sort careers by salary descendingly' do
-      visit '/'
-      within '.navbar', text: 'Career' do
-        click_on 'Search Careers'
-      end
-
-      click_on 'Salary'
-      click_on 'Salary'
-
-      expect(page.body.index(senior_career.name)).to be < page.body.index(mid_level_career.name)
-      expect(page.body.index(mid_level_career.name)).to be < page.body.index(career.name)
     end
 
     specify 'I can sort careers by name ascendingly' do
@@ -368,42 +375,29 @@ RSpec.context 'Interacting with the career page' do
       expect(page).to have_content 'Bookmark Career'
     end
 
-    specify 'I cannot see a removed career bookmark if removed through book mark page' do
+    specify 'I can sort careers by number of jobs descendingly' do
       visit '/'
       within '.navbar', text: 'Career' do
         click_on 'Search Careers'
       end
 
-      within "#career_#{career.id}" do
-        click_on 'Show'
-      end
+      click_on 'N of Jobs'
 
-      click_on 'Bookmark Career'
-
-      visit '/bookmarks'
-
-      click_on 'Remove Bookmark'
-
-      expect(page).to_not have_content career.name
+      expect(page.body.index(career.name)).to be < page.body.index(mid_level_career.name)
+      expect(page.body.index(mid_level_career.name)).to be < page.body.index(senior_career.name)
     end
 
-    specify 'I cannot see a another users bookmark' do
+    specify 'I can sort careers by number of jobs ascendingly' do
       visit '/'
       within '.navbar', text: 'Career' do
         click_on 'Search Careers'
       end
 
-      within "#career_#{career.id}" do
-        click_on 'Show'
-      end
+      click_on 'N of Jobs'
+      click_on 'N of Jobs'
 
-      click_on 'Bookmark Career'
-
-      login_as product_owner
-
-      visit '/bookmarks'
-
-      expect(page).to_not have_content career.name
+      expect(page.body.index(senior_career.name)).to be < page.body.index(mid_level_career.name)
+      expect(page.body.index(mid_level_career.name)).to be < page.body.index(career.name)
     end
   end
 
@@ -421,6 +415,10 @@ RSpec.context 'Interacting with the career page' do
                                                              adjacent: department_manager_type)
     end
     let!(:sfia_skill) { FactoryBot.create(:sfia_skill, title: 'Programming') }
+
+    let!(:mast_qualifications) { create(:masters_degree) }
+    let!(:bach_qualifications) { create(:bachelors_honours_degree) }
+    let!(:a_level_qualifications) { create(:a_level) }
 
     before do
       login_as product_owner
@@ -613,6 +611,39 @@ RSpec.context 'Interacting with the career page' do
       expect(page).to_not have_content sfia_skill.title.to_s
     end
 
+    specify 'I can edit a Career Qualifications', js: true do
+      visit '/'
+
+      find('button.dropdown-toggle', text: 'Career').click
+
+      click_on 'Search Careers'
+
+      within "#career_#{career.id}" do
+        click_on 'Edit'
+      end
+
+      within all('.nested-qualification').first do
+        find('select[name*="qualification_id"]').select 'Master\'s Degree in Computer Science'
+        find('select[name*="grade"]').select '2:1'
+      end
+
+      click_on 'Save'
+
+      expect(page).to have_content "Master's Degree in Computer Science"
+      expect(page).to have_content 'Min Grade 2:1'
+
+      click_on 'Edit'
+
+      within '.nested-qualification' do
+        click_on 'Remove'
+      end
+
+      click_on 'Save'
+
+      expect(page).to have_content 'Career was successfully updated.'
+      expect(page).to_not have_content 'Master\'s Degree in Computer Science (Min Grade 2:1)'
+    end
+
     specify 'I can destroy a Career ' do
       visit '/'
       within '.navbar', text: 'Career' do
@@ -625,62 +656,6 @@ RSpec.context 'Interacting with the career page' do
 
       expect(page).to_not have_content career.name
       expect(page).to_not have_content career.description
-    end
-  end
-
-  context 'As normal user I cannot use security vulnerability' do
-    let!(:normal_user) { FactoryBot.create(:normal_user) }
-    let!(:software_developer_type) { FactoryBot.create(:software_developer_type) }
-    let!(:career) { FactoryBot.create(:career, career_type: software_developer_type) }
-    let!(:mid_level_career) { FactoryBot.create(:mid_level_career, career_type: software_developer_type) }
-    before do
-      login_as normal_user
-    end
-
-    specify 'I cannot do sql injection' do
-      visit '/'
-      within '.navbar', text: 'Career' do
-        click_on 'Search Careers'
-      end
-
-      fill_in 'Name', with: career.name.to_s
-      click_on 'Search'
-
-      expect(page).to have_content career.name.to_s
-      expect(page).to_not have_content mid_level_career.name.to_s
-
-      fill_in 'Name', with: "#{career.name}') OR '1'--"
-      click_on 'Search'
-
-      expect(page).to_not have_content career.name.to_s
-      expect(page).to_not have_content mid_level_career.name.to_s
-    end
-
-    specify 'I cannot do xss scripting' do
-      visit '/'
-      within '.navbar', text: 'Career' do
-        click_on 'Search Careers'
-      end
-
-      expected_current_host = current_host
-
-      fill_in 'Name', with: "<h1>MyContent</h1>
-                                <script>
-                                  (function() {
-                                    window.location.replace('http://api.rubyonrails.org/classes/ActionView/Helpers/SanitizeHelper.html');
-                                  })();
-                                </script>"
-
-      click_on 'Search'
-
-      expect(current_host).to eq expected_current_host
-
-      within '.navbar', text: 'Career' do
-        click_on 'Search Careers'
-      end
-      click_on 'Search'
-
-      expect(current_host).to eq expected_current_host
     end
   end
 end

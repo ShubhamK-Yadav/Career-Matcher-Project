@@ -1,0 +1,14 @@
+.container-fluid
+  - flash.each do |type, message|
+    - if type == 'error'
+      .alert.alert-danger.alert-dismissible.fade.show{role: "alert"}
+        = message
+        %button.btn-close{"aria-label" => "Close", "data-bs-dismiss" => "alert", type: "button"}
+    - elsif type == 'success'
+      .alert.alert-success.alert-dismissible.fade.show{role: "alert"}
+        = message
+        %button.btn-close{"aria-label" => "Close", "data-bs-dismiss" => "alert", type: "button"}
+    - else
+      .alert.alert-info.alert-dismissible.fade.show{role: "alert"}
+        = message
+        %button.btn-close{"aria-label" => "Close", "data-bs-dismiss" => "alert", type: "button"} 

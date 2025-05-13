@@ -23,4 +23,6 @@
 class CareerPromotion < ApplicationRecord
   belongs_to :career
   belongs_to :successor, class_name: 'Career'
+
+  validates :career_id, uniqueness: { scope: :successor_id, message: 'already has this successor' }
 end

@@ -14,7 +14,7 @@ Rails.application.routes.draw do
   get 'interests/new'
   get 'interests/create'
   resources :plans
-  devise_for :users
+  devise_for :users, controllers: { registrations: 'registrations' }
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   root 'landing_page#home'
@@ -57,11 +57,17 @@ Rails.application.routes.draw do
     get :search, on: :collection
     get :match, on: :collection
     get :what_if_match, on: :collection
+    get :graph, on: :collection
+    get :potential_career_match, on: :collection
     resources :career_promotions, only: [:create, :destroy]
     resources :career_adjacencies, only: [:create, :destroy]
     resource :bookmark, only: [:create, :destroy]
   end
 
+  resources :industries do
+    post :search, on: :collection
+  end
+  
   get 'interview_questions', to: 'interview_questions#index'
   
   get 'interview_questions/show', to: 'interview_questions#show', as: 'interview_question_show'
@@ -72,15 +78,10 @@ Rails.application.routes.draw do
 
   get 'guides_pre_interview', to: 'guides#guides_pre_interview'
   get 'guides_in_interview', to: 'guides#guides_in_interview'
-  
-  resources :industries do
-    post :search, on: :collection
-  end
 
+  resource :profile, only: [:show, :edit, :update]
   resources :bookmarks, only: [:index]
 
-  resources :interview_questions, only: [:index, :new]
-  get "next_interview_question" => "interview_questions#next"
   
   resources :career_types, only: [:index, :new, :create, :edit, :update, :destroy] do
     resources :career_adjacencies, only: [:create, :destroy]
@@ -101,6 +102,8 @@ Rails.application.routes.draw do
   resource :profile, only: [:show, :edit, :update] do
     get :edit_skills
     patch :update_skills
+    get :edit_qualifications
+    patch :update_qualifications
     get :edit_password
     patch :update_password
     patch :become_paid
@@ -109,5 +112,16 @@ Rails.application.routes.draw do
 
   resources :jobs
 
+  resources :certificates do
+    post :search, on: :collection
+  end
+
+  resources :practice_projects do
+    post :search, on: :collection
+  end
+
+  resources :qualifications
+
   get 'career_skills', to: 'users#career_skills'
+  get 'career_histories', to: 'users#career_histories'
 end

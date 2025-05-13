@@ -34,7 +34,11 @@ class Job < ApplicationRecord
   has_many :job_sfia_skills, dependent: :destroy
   has_many :sfia_skills, through: :job_sfia_skills
 
+  has_many :job_qualifications, dependent: :delete_all
+  has_many :qualifications, through: :job_qualifications
+
   accepts_nested_attributes_for :job_sfia_skills, allow_destroy: true
+  accepts_nested_attributes_for :job_qualifications, allow_destroy: true
   validates :title, :description, presence: true
 
   ransacker :lower_title do

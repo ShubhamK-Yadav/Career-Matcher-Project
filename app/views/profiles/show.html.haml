@@ -22,10 +22,12 @@
           %dd.col-md-8= @user.bio.presence || "No bio yet"
 
           %dt.col-md-4.text-muted Current Career:
-          %dd.col-md-8= @user.current_career&.name || "No current career set"
+          %dd.col-md-8= @user.career&.name || "No current career set"
 
           %dt.col-md-4.text-muted Career Goal:
           %dd.col-md-8= @user.career_goal&.name || "No career goal set"
+
+        %hr
 
         - if @user.user_sfia_skills.any?
           %h5.mt-4.text-primary SFIA Skills
@@ -37,16 +39,34 @@
         - else
           %p.text-muted.mt-3 No SFIA skills added yet.
 
-      .card-footer.bg-light.d-flex.justify-content-between.align-items-center
+        %hr
+
+        - if @user.user_qualifications.any?
+          %h5.mt-4.text-primary Qualifications
+          %ul.list-group.mb-4
+            - @user.user_qualifications.each do |qualification|
+              %li.list-group-item.d-flex.justify-content-between.align-items-center
+                %strong.me-2= "#{qualification.qualification.prefix}:"
+                %span= qualification.qualification.title
+                %span.badge.bg-secondary.ms-auto #{qualification.grade_text}
+        - else
+          %p.text-muted.mt-3 No qualifications added yet.
+
+      .card-footer.bg-light.text-end
         .d-flex.align-items-center
           - if current_user.free?
             = link_to ("Become paid member"), become_paid_profile_path, method: "patch", class: 'btn btn-primary btn-sm me-2'
           - else
             = link_to ("Become free member"), become_free_profile_path, method: "patch", class: 'btn btn-secondary btn-sm me-2'
 
-        .d-flex.align-items-center
-          = link_to (current_user.user_sfia_skills.any? ? "Edit Skills" : "Add Skills"),
-                    edit_skills_profile_path,
-                    class: 'btn btn-outline-secondary btn-sm me-2'
-          = link_to "Change Password", edit_password_profile_path, class: 'btn btn-outline-secondary btn-sm me-2'
-          = link_to "Edit Profile", edit_profile_path, class: 'btn btn-primary btn-sm'
+
+        = link_to (current_user.user_sfia_skills.any? ? "Edit Skills" : "Add Skills"),
+                  edit_skills_profile_path,
+                  class: 'btn btn-outline-secondary btn-sm me-2'
+
+        = link_to (current_user.user_qualifications.any? ? "Edit Qualifications" : "Add Qualifications"),
+                  edit_qualifications_profile_path,
+                  class: 'btn btn-outline-secondary btn-sm me-2'
+
+        = link_to "Change Password", edit_password_profile_path, class: 'btn btn-outline-secondary btn-sm me-2'
+        = link_to "Edit Profile", edit_profile_path, class: 'btn btn-primary btn-sm'

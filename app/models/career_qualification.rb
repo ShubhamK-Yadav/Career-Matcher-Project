@@ -4,6 +4,7 @@
 #
 # Table name: career_qualifications
 #
+#  id               :bigint           not null, primary key
 #  grade_format     :integer
 #  min_grade        :integer
 #  optional         :boolean
@@ -18,8 +19,9 @@
 #  index_career_qualifications_on_optional                        (optional)
 #
 class CareerQualification < ApplicationRecord
-  belongs_to :career, dependent: :destroy
-  belongs_to :qualification, dependent: :destroy
+  belongs_to :career
+  belongs_to :qualification
 
   validates :career_id, uniqueness: { scope: :qualification_id, message: 'already has this qualification' }
+  validates :min_grade, presence: true
 end

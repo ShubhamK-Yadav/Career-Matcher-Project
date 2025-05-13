@@ -3,10 +3,12 @@
     %span Listing Careers
     
     - if can?(:manage, Career)
-      = link_to 'New Career', new_career_path, class: 'btn btn-outline-secondary ms-auto'
+      .ms-auto
+        .btn-group
+          = link_to 'New Career', new_career_path, class: 'btn btn-outline-secondary'
 
   = simple_form_for :search, url: search_careers_path, method: :get do |f|
-    .row.p-3
+    .row
       .col-md-4
         = f.input :name
       .col-md-3
@@ -17,24 +19,23 @@
         = f.input :max_salary, as: :integer, input_html: { min: 0 }
       .col-md-4.d-flex.align-items-end
         .btn-group
-          = f.submit 'Search', class: 'btn btn-outline-secondary'
-          = link_to 'Reset', careers_path, class: 'btn btn-outline-secondary'
-          = link_to 'Career matches to profile', match_careers_path, class: 'btn btn-outline-secondary'
-          = link_to 'What if career matches', what_if_match_careers_path, class: 'btn btn-outline-secondary'
+          = f.submit 'Search', class: 'btn btn-outline-secondary', aria: {label: 'Search'}
+          = link_to 'Reset', careers_path, class: 'btn btn-outline-secondary', aria: {label: 'Reset'}
+          = link_to 'Career matches to profile', match_careers_path, class: 'btn btn-outline-secondary', aria: {label: 'Career matches to profile'}
+          = link_to 'Potential Career Matches', potential_career_match_careers_path, class: 'btn btn-outline-secondary', aria: {label: 'Potential Career Matches'}
 
 
-  %table.table
+  %table.table.table-striped.table-hover
     %thead
       %tr
         %th= sort_link(@q, 'lower_name', "Name", default_order: :asc)
         %th Description
         %th Industries
-        %th= sort_link(@q, :salary_upper, "Salary", default_order: :asc)
+        %th= sort_link(@q, :salary_upper, "Salary", default_order: :desc)
+        %th= sort_link(@q, :job_count, "N of Jobs", default_order: :desc)
+        - if current_user&.career
+          %th= sort_link(@q, :hop_distance, "Hops", default_order: :asc)
         %th
     %tbody
-      - if @careers.blank?
-        = no_record_tr(5, 'No careers found')
-      - else
-        = render partial: 'career', collection: @careers        
-  = will_paginate @careers, renderer: BootstrapPagination::Rails
+      = render @careers
 

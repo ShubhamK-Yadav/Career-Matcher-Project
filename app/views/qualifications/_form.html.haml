@@ -1,0 +1,14 @@
+-# frozen_string_literal: true
+= simple_form_for(qualification) do |f|
+  .card.shadow-lg
+    .card-body
+      = f.input :title, wrapper_html: { class: 'mb-3' }
+      = f.input :prefix, wrapper_html: { class: 'mb-3' }
+      = f.input :description, as: :text, wrapper_html: { class: 'mb-3' }
+      = f.input :education_level, collection: (1..8).map { |level| ["Level #{level}", level] }, wrapper_html: { class: 'mb-3' }
+      = f.input :grade_format, collection: [['Percentage', 0], ['GCSE 9-1', 1], ['GCSE/A-Level', 2], ['BTEC', 3], ['Pass/Fail', 4], ['Degree', 5]], wrapper_html: { class: 'mb-3' }
+
+    .card-footer.d-flex
+      %button.btn.btn-primary{ type: 'submit' }
+        = qualification.new_record? ? 'Create Qualification' : 'Update Qualification'
+      = link_to 'Cancel', qualifications_path, class: 'btn btn-link ms-auto' 
