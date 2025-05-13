@@ -25,8 +25,8 @@
                 %li= "#{skill.sfia_skill.title} (Level #{skill.sfia_level})"
           - else
             %em No skills listed.
-        %p
-          %strong Recommended Qualifications:
+        
+          %strong Required Qualifications:
           - if @job.qualifications.any?
             %ul
               - @job.job_qualifications.includes(:qualification).each do |jq|

@@ -4,11 +4,12 @@
 #
 # Table name: sfia_skills
 #
-#  id          :bigint           not null, primary key
-#  acronym     :string
-#  description :text
-#  link        :string
-#  title       :string
+#  id                       :bigint           not null, primary key
+#  acronym                  :string
+#  description              :text
+#  link                     :string
+#  time_estimation_in_weeks :integer
+#  title                    :string
 #
 # Indexes
 #
@@ -64,6 +65,20 @@ RSpec.describe SfiaSkill, type: :model do
       initial_count = CareerSfiaSkill.count
       sfia_skill.destroy
       expect(CareerSfiaSkill.count).to eq(initial_count - 1)
+    end
+  end
+
+  describe '.total_time_estimation_in_weeks' do
+    it 'calculates the total time estimation for a given set of SFIA skills' do
+      skill1 = create(:sfia_skill, time_estimation_in_weeks: 8)
+      skill2 = create(:sfia_skill, time_estimation_in_weeks: 12)
+      skill3 = create(:sfia_skill, time_estimation_in_weeks: 20)
+
+      expect(SfiaSkill.total_time_estimation_in_weeks([skill1, skill2, skill3])).to eq('40 weeks')
+    end
+
+    it 'returns 0 weeks if the given set of SFIA skills is empty' do
+      expect(SfiaSkill.total_time_estimation_in_weeks([])).to eq('0 weeks')
     end
   end
 end

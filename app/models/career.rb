@@ -204,6 +204,12 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
       .group('careers.id')
   }
 
+  scope :with_job_counts, lambda {
+    select('careers.*, COUNT(jobs.id) as jobs_count')
+      .left_joins(:jobs)
+      .group('careers.id')
+  }
+
   def industry_objs
     attributes['industries'] || []
   end

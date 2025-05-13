@@ -63,8 +63,8 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
 
   # PATCH/PUT /careers/1
   def update
-    DeduplicatorService.deduplicate!(params[:career][:career_sfia_skills_attributes], key: :sfia_skill_id)
-    DeduplicatorService.deduplicate!(params[:career][:career_qualifications_attributes], key: :qualification_id)
+    deduplicate_skills
+    deduplicate_qualifications
 
     @career.assign_attributes(career_params)
     if @career.save
@@ -86,7 +86,7 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
     @matches = matcher.ranked_matches(min_percent: 40)
   end
 
-  def what_if_match
+  def potential_career_match
     @level_increase = 2
     current_skills = current_user.user_sfia_skills
     better_skills = current_skills.dup
@@ -126,7 +126,7 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
   def load_associations # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
     @career_promotion = CareerPromotion.new
     @career_adjacent = CareerAdjacency.new
-    @successor_careers = Career.where.not(id: @career.id)
+    @successor_careers = Career.where.not(id: [@career.id] + @career.successors.pluck(:id))
     @adjacent_careers = Career.where.not(id: @career.id)
     @sfia_skills = SfiaSkill.order(:title)
     @sfia_levels = (1..7).map { |level| ["Level #{level}", level] }
@@ -147,6 +147,19 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
     params.require(:career).permit(:name, :description, :career_type_id, :level, :salary_upper, :salary_lower,
                                    career_sfia_skills_attributes: %i[id sfia_skill_id sfia_level _destroy],
                                    career_qualifications_attributes: %i[id qualification_id min_grade _destroy])
+  end
+
+  # fail safe when the dynamic removal of selected skills from the dropdown does not work
+  def deduplicate_skills
+    return unless params[:career] && params[:career][:career_sfia_skills_attributes]
+
+    seen = Set.new
+    params[:career][:career_sfia_skills_attributes].reject! do |_, skill_attrs|
+      key = skill_attrs[:sfia_skill_id]
+      dup = seen.include?(key)
+      seen << key
+      dup
+    end
   end
 
   # Check if hop recalculation is running
@@ -184,6 +197,18 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
       @careers = @careers.where('salary_upper >= ? AND salary_lower <= ?', min_salary.to_i, min_salary.to_i)
     elsif max_salary.present?
       @careers = @careers.where('salary_lower <= ?', max_salary.to_i)
+    end
+  end
+
+  def deduplicate_qualifications
+    return unless params[:career] && params[:career][:career_qualifications_attributes]
+
+    seen = Set.new
+    params[:career][:career_qualifications_attributes].reject! do |_, skill_attrs|
+      key = skill_attrs[:qualification_id]
+      dup = seen.include?(key)
+      seen << key
+      dup
     end
   end
 end

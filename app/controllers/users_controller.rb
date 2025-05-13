@@ -68,6 +68,12 @@ class UsersController < ApplicationController
     render :career_skills
   end
 
+  def career_histories
+    @q = CareerHistory.accessible_by(current_ability).order(changed_at: :desc).ransack(params[:q])
+    @career_histories = @q.result
+    @career_histories = @career_histories.page(params[:page]).per_page(10).includes(:career).decorate
+  end
+
   private
 
   # Use callbacks to share common setup or constraints between actions.

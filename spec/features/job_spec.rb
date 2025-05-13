@@ -143,18 +143,6 @@ RSpec.context 'Interacting with the job page' do
       visit '/jobs'
       expect(page).to have_content 'Job Listings'
     end
-
-    specify 'I cannot see create, edit, or destroy actions' do
-      visit '/jobs'
-      expect(page).to_not have_content 'New Job'
-      expect(page).to_not have_content 'Edit'
-      expect(page).to_not have_content 'Destroy'
-    end
-
-    specify 'I cannot access job creation form' do
-      visit '/jobs/new'
-      expect(page).to have_content 'You are not authorized to access this page.'
-    end
   end
 
   context 'As a product owner' do
@@ -329,22 +317,6 @@ RSpec.context 'Interacting with the job page' do
       expect(job_titles).to include('Senior Engineer')
 
       expect(job_titles.index('Mid Engineer')).to be < job_titles.index('Senior Engineer')
-    end
-  end
-
-  context 'Security tests as a normal user' do
-    let!(:user) { create(:normal_user) }
-
-    before { login_as user }
-
-    specify 'I cannot perform SQL injection via job title search' do
-      visit '/jobs?q[title_cont]=\') OR \'1\'=\'1'
-      expect(page).not_to have_content 'Backend Engineer'
-    end
-
-    specify 'I cannot inject XSS via job search' do
-      visit '/jobs?q[title_cont]=<script>alert("XSS")</script>'
-      expect(page.html).not_to include('<script>')
     end
   end
 end

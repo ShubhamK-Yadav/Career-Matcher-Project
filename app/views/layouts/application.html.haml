@@ -17,7 +17,7 @@
     = javascript_pack_tag 'application', 'data-turbo-track': 'reload'
 
   %body
-    %header.navbar.navbar-expand-xl.gradient-bg.mb-0.text-white
+    %header.navbar.navbar-expand-xl.gradient-bg.mb-0.text-white.shadow-lg
       .container-fluid
         = link_to root_path, class: 'navbar-brand' do
           = image_pack_tag 'images/careerTreeLogo.png', height: 40, alt: 'Career Tree Logo'
@@ -168,10 +168,15 @@
                     %i.bi-bookmark-fill
                     My Bookmarks
                   %li
+                  = link_to career_histories_path, class: 'dropdown-item' do
+                    %i.bi-clock-history
+                    Career History
+                  %li
                     = link_to 'Log out', destroy_user_session_path, class: 'dropdown-item', method: :delete, data: { turbo: false }
               - else
-                %li.nav-item
+                .d-flex.flex-column.flex-lg-row
                   = link_to 'Log in', new_user_session_path, class: 'nav-link text-white'
+                  = link_to 'Sign up', new_user_registration_path, class: 'nav-link text-white'
 
     - if flash.present?
       = render 'shared/flash_messages'

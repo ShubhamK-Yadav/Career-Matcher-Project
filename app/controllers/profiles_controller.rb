@@ -10,6 +10,10 @@ class ProfilesController < ApplicationController
   def edit; end
 
   def update
+    if profile_params[:career_id].present? && @user.career_id != profile_params[:career_id]
+      CareerHistory.create!(user: @user, career_id: profile_params[:career_id], changed_at: Time.current)
+    end
+
     if @user.update(profile_params)
       redirect_to profile_path, notice: 'Profile updated successfully!'
     else
@@ -89,7 +93,7 @@ class ProfilesController < ApplicationController
   end
 
   def profile_params
-    params.require(:user).permit(:name, :bio, :location, :career_id, :career_goal_id)
+    params.require(:user).permit(:name, :email, :bio, :location, :career_id, :career_goal_id)
   end
 
   def password_params

@@ -1,5 +1,5 @@
 %tr{ id: "job_#{job.id}" }
-  %td= link_to job.title, job_path(job), class: 'text-primary fw-semibold'
+  %td= link_to job.title, job_path(job)
   %td= job.industry.name
   %td= job.career_type&.title || "N/A"
   - if can?(:manage, Job)
@@ -9,4 +9,4 @@
       = link_to 'Show', job_path(job), class: 'btn btn-outline-info btn-sm', aria: {label: 'Show Description'}
       - if can?(:manage, Job)
         = link_to 'Edit', edit_job_path(job), class: 'btn btn-outline-warning ms-1 btn-sm'
-        = link_to 'Delete', job_path(job), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm' 
+        = link_to 'Delete', job_path(job), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'

@@ -4,11 +4,12 @@
 #
 # Table name: sfia_skills
 #
-#  id          :bigint           not null, primary key
-#  acronym     :string
-#  description :text
-#  link        :string
-#  title       :string
+#  id                       :bigint           not null, primary key
+#  acronym                  :string
+#  description              :text
+#  link                     :string
+#  time_estimation_in_weeks :integer
+#  title                    :string
 #
 # Indexes
 #
@@ -21,6 +22,7 @@ FactoryBot.define do
     sequence(:acronym) { |n| "SK#{n}" }
     description { 'Description for SFIA skill' }
     link { 'https://sfia-online.org/skills/example' }
+    time_estimation_in_weeks { 4 }
   end
 
   # Programming/Development Skills
@@ -29,6 +31,7 @@ FactoryBot.define do
     acronym { 'PROG' }
     description { 'Developing software components to deliver value to stakeholders.' }
     link { 'https://sfia-online.org/en/sfia-9/skills/programming-software-development' }
+    time_estimation_in_weeks { 4 }
   end
 
   factory :testing_skill, class: 'SfiaSkill' do
@@ -39,6 +42,7 @@ FactoryBot.define do
         'systems and services through investigation and testing.'
     end
     link { 'https://sfia-online.org/en/sfia-9/skills/functional-testing' }
+    time_estimation_in_weeks { 4 }
   end
 
   # Data Skills
@@ -49,6 +53,7 @@ FactoryBot.define do
       'Enabling data-driven decision making by extracting, analysing from various data sources.'
     end
     link { 'https://sfia-online.org/en/sfia-9/skills/data-analytics' }
+    time_estimation_in_weeks { 4 }
   end
 
   factory :data_science_skill, class: 'SfiaSkill' do
@@ -63,6 +68,7 @@ FactoryBot.define do
     acronym { 'DENG' }
     description { 'Building and maintaining data systems for reliable data processing and storage.' }
     link { 'https://sfia-online.org/en/sfia-9/skills/data-engineering' }
+    time_estimation_in_weeks { 4 }
   end
 
   factory :data_visualization_skill, class: 'SfiaSkill' do
@@ -70,6 +76,7 @@ FactoryBot.define do
     acronym { 'VISL' }
     description { 'Creating clear visual representations of data to help people understand it better.' }
     link { 'https://sfia-online.org/en/sfia-9/skills/data-visualisation' }
+    time_estimation_in_weeks { 4 }
   end
 
   # Security Skills
@@ -78,6 +85,7 @@ FactoryBot.define do
     acronym { 'SCTY' }
     description { 'Defining and operating a framework of security controls and security management strategies.' }
     link { 'https://sfia-online.org/en/sfia-9/skills/information-security' }
+    time_estimation_in_weeks { 4 }
   end
 
   factory :cybercrime_investigation_skill, class: 'SfiaSkill' do
@@ -85,6 +93,7 @@ FactoryBot.define do
     acronym { 'CRIM' }
     description { 'Investigating cybercrimes, gathering evidence, and working with legal teams.' }
     link { 'https://sfia-online.org/en/sfia-9/skills/cybercrime-investigation' }
+    time_estimation_in_weeks { 4 }
   end
 
   factory :digital_forensics_skill, class: 'SfiaSkill' do
@@ -92,6 +101,7 @@ FactoryBot.define do
     acronym { 'DGFS' }
     description { 'Recovering and investigating material found in digital devices.' }
     link { 'https://sfia-online.org/en/sfia-9/skills/digital-forensics' }
+    time_estimation_in_weeks { 4 }
   end
 
   # Project Management Skills
@@ -100,6 +110,7 @@ FactoryBot.define do
     acronym { 'PRMG' }
     description { 'Leading projects to successful completion using appropriate management methods.' }
     link { 'https://sfia-online.org/en/sfia-9/skills/project-management' }
+    time_estimation_in_weeks { 4 }
   end
 
   # Architecture Skills
@@ -108,6 +119,7 @@ FactoryBot.define do
     acronym { 'ARCH' }
     description { 'Designing and communicating technical solutions to meet business needs.' }
     link { 'https://sfia-online.org/en/sfia-9/skills/solution-architecture' }
+    time_estimation_in_weeks { 4 }
   end
 
   # Research Skills
@@ -119,5 +131,6 @@ FactoryBot.define do
         'experiments, and sharing findings.'
     end
     link { 'https://sfia-online.org/en/sfia-9/skills/formal-research' }
+    time_estimation_in_weeks { 4 }
   end
 end

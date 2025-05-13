@@ -8,8 +8,6 @@ class CreateCareerHopDistances < ActiveRecord::Migration[7.0]
       t.timestamps
     end
     add_index :career_hop_distances, :hop_distance
-    add_index :career_hop_distances, :career_a_id
-    add_index :career_hop_distances, :career_b_id
     add_index :career_hop_distances, [:career_a_id, :career_b_id], unique: true
     add_index :career_hop_distances, [:career_b_id, :career_a_id], unique: true
   end

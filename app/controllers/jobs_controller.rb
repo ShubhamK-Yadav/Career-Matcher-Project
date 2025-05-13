@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # Jobs Controller
-class JobsController < ApplicationController
+class JobsController < ApplicationController # rubocop:disable Metrics/ClassLength
   include JobFilters
   include JobsHelper
 
@@ -43,9 +43,9 @@ class JobsController < ApplicationController
     @job.job_sfia_skills.build if @job.job_sfia_skills.empty?
   end
 
-  def update # rubocop:disable Metrics/AbcSize
-    DeduplicatorService.deduplicate!(params[:job][:job_sfia_skills_attributes], key: :sfia_skill_id)
-    DeduplicatorService.deduplicate!(params[:job][:job_qualifications_attributes], key: :qualification_id)
+  def update
+    deduplicate_skills
+    deduplicate_qualifications
     @job.assign_attributes(job_params)
     @job.career_type = @job.career&.career_type
 
@@ -98,6 +98,30 @@ class JobsController < ApplicationController
       job_sfia_skills_attributes: %i[id sfia_skill_id sfia_level _destroy],
       job_qualifications_attributes: %i[id qualification_id min_grade _destroy]
     )
+  end
+
+  def deduplicate_skills
+    return unless params[:job] && params[:job][:job_sfia_skills_attributes]
+
+    seen = Set.new
+    params[:job][:job_sfia_skills_attributes].reject! do |_, skill_attrs|
+      key = skill_attrs[:sfia_skill_id]
+      dup = seen.include?(key)
+      seen << key
+      dup
+    end
+  end
+
+  def deduplicate_qualifications
+    return unless params[:career] && params[:career][:career_qualifications_attributes]
+
+    seen = Set.new
+    params[:career][:career_qualifications_attributes].reject! do |_, skill_attrs|
+      key = skill_attrs[:qualification_id]
+      dup = seen.include?(key)
+      seen << key
+      dup
+    end
   end
 
   def job_skills_params

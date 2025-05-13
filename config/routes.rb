@@ -14,7 +14,7 @@ Rails.application.routes.draw do
   get 'interests/new'
   get 'interests/create'
   resources :plans
-  devise_for :users
+  devise_for :users, controllers: { registrations: 'registrations' }
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   root 'landing_page#home'
@@ -58,6 +58,7 @@ Rails.application.routes.draw do
     get :match, on: :collection
     get :what_if_match, on: :collection
     get :graph, on: :collection
+    get :potential_career_match, on: :collection
     resources :career_promotions, only: [:create, :destroy]
     resources :career_adjacencies, only: [:create, :destroy]
     resource :bookmark, only: [:create, :destroy]
@@ -120,4 +121,5 @@ Rails.application.routes.draw do
   resources :qualifications
 
   get 'career_skills', to: 'users#career_skills'
+  get 'career_histories', to: 'users#career_histories'
 end
