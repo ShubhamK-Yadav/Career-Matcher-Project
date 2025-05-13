@@ -10,7 +10,11 @@ class ProfilesController < ApplicationController
   def edit; end
 
   def update
-    if @user.update(user_params)
+    if profile_params[:career_id].present? && @user.career_id != profile_params[:career_id]
+      CareerHistory.create!(user: @user, career_id: profile_params[:career_id], changed_at: Time.current)
+    end
+
+    if @user.update(profile_params)
       redirect_to profile_path, notice: 'Profile updated successfully!'
     else
       render :edit, status: :unprocessable_entity
@@ -55,8 +59,8 @@ class ProfilesController < ApplicationController
     @sfia_levels = (1..7).map { |level| ["Level #{level}", level] }
   end
 
-  def user_params
-    params.require(:user).permit(:name, :bio, :location, :career_id, :career_goal_id)
+  def profile_params
+    params.require(:user).permit(:name, :email, :bio, :location, :career_id, :career_goal_id)
   end
 
   def password_params

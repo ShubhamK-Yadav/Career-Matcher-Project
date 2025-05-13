@@ -85,7 +85,7 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
     @matches = matcher.ranked_matches(min_percent: 40)
   end
 
-  def what_if_match
+  def potential_career_match
     @level_increase = 2
     current_skills = current_user.user_sfia_skills
     better_skills = current_skills.dup
@@ -122,10 +122,10 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
     @career = Career.with_industries.where(id: @career.id).regroup_industries.first
   end
 
-  def load_associations
+  def load_associations # rubocop:disable Metrics/AbcSize
     @career_promotion = CareerPromotion.new
     @career_adjacent = CareerAdjacency.new
-    @successor_careers = Career.where.not(id: @career.id)
+    @successor_careers = Career.where.not(id: [@career.id] + @career.successors.pluck(:id))
     @adjacent_careers = Career.where.not(id: @career.id)
     @sfia_skills = SfiaSkill.order(:title)
     @sfia_levels = (1..7).map { |level| ["Level #{level}", level] }

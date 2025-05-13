@@ -104,12 +104,11 @@ RSpec.context 'Interacting with the career graph page' do
 
     specify 'I can view the career graph and some links between nodes' do
       navigate_to_career_graph
-
       expect(page).to have_content 'Graph Navigation'
       expect(page).to have_css('#career-graph-svg')
-      expect(page).to have_css('#career-node-12')
-      expect(page).to have_css('#career-node-13')
-      expect(page).to have_css('#career-link-12-13')
+      expect(page).to have_css('#career-node-10')
+      expect(page).to have_css('#career-node-11')
+      expect(page).to have_css('#career-link-10-11')
     end
 
     specify 'I can view node data' do

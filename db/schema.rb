@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_05_01_113004) do
+ActiveRecord::Schema[7.0].define(version: 2025_05_07_124332) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -51,6 +51,16 @@ ActiveRecord::Schema[7.0].define(version: 2025_05_01_113004) do
     t.index ["career_a_id"], name: "index_career_hop_distances_on_career_a_id"
     t.index ["career_b_id", "career_a_id"], name: "index_career_hop_distances_on_career_b_id_and_career_a_id", unique: true
     t.index ["career_b_id"], name: "index_career_hop_distances_on_career_b_id"
+  end
+  
+  create_table "career_histories", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "career_id", null: false
+    t.datetime "changed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["career_id"], name: "index_career_histories_on_career_id"
+    t.index ["user_id"], name: "index_career_histories_on_user_id"
   end
 
   create_table "career_promotions", force: :cascade do |t|
@@ -299,6 +309,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_05_01_113004) do
     t.string "acronym"
     t.text "description"
     t.string "link"
+    t.integer "time_estimation_in_weeks"
     t.index ["acronym"], name: "index_sfia_skills_on_acronym"
     t.index ["title"], name: "index_sfia_skills_on_title"
   end
@@ -349,6 +360,8 @@ ActiveRecord::Schema[7.0].define(version: 2025_05_01_113004) do
   add_foreign_key "career_adjacencies", "career_types", column: "adjacent_id"
   add_foreign_key "career_hop_distances", "careers", column: "career_a_id"
   add_foreign_key "career_hop_distances", "careers", column: "career_b_id"
+  add_foreign_key "career_histories", "careers"
+  add_foreign_key "career_histories", "users"
   add_foreign_key "career_promotions", "careers"
   add_foreign_key "career_promotions", "careers", column: "successor_id"
   add_foreign_key "careers", "career_types"
