@@ -51,7 +51,7 @@ RSpec.feature 'User paths authorisation' do
     visit '/career_types'
     expect(page).to have_content('You are not authorized to access this page.')
   end
-  
+
   specify 'I cannot edit a career type as a normal user' do
     login_as normal_user
     visit "/career_types/#{software_developer_type.id}/edit"
