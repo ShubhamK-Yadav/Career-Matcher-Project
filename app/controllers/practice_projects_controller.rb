@@ -19,8 +19,8 @@ class PracticeProjectsController < ApplicationController # rubocop:disable Style
                                              params[:search][:search_field]}%")
       @skills = @skills_by_name.or(@skills_by_acronym)
       @by_skill = PracticeProject.joins(:sfia_skills).where(sfia_skills: { id: @skills.pluck(:id) }).distinct
+      @projects = @by_name.or(@by_skill)
     end
-    @projects = @by_name.or(@by_skill)
 
     render :index
   end
