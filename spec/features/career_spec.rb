@@ -87,7 +87,7 @@ RSpec.context 'Interacting with the career page' do
         click_on 'Search Careers'
       end
 
-      fill_in 'Name', with: career.name
+      fill_in 'Search by Title', with: career.name
       click_on 'Search'
 
       expect(page).to have_content career.name.to_s
@@ -103,7 +103,7 @@ RSpec.context 'Interacting with the career page' do
         click_on 'Search Careers'
       end
 
-      fill_in 'Name', with: career.name[0..2]
+      fill_in 'Search by Title', with: career.name[0..2]
       click_on 'Search'
 
       expect(page).to have_content career.name.to_s
@@ -298,7 +298,8 @@ RSpec.context 'Interacting with the career page' do
         click_on 'Search Careers'
       end
 
-      click_on 'Salary'
+      click_on 'Sort by'
+      click_on 'Highest First'
 
       expect(page.body.index(senior_career.name)).to be < page.body.index(mid_level_career.name)
       expect(page.body.index(mid_level_career.name)).to be < page.body.index(career.name)
@@ -310,8 +311,8 @@ RSpec.context 'Interacting with the career page' do
         click_on 'Search Careers'
       end
 
-      click_on 'Salary'
-      click_on 'Salary'
+      click_on 'Sort by'
+      click_on 'Lowest First'
 
       expect(page.body.index(career.name)).to be < page.body.index(mid_level_career.name)
       expect(page.body.index(mid_level_career.name)).to be < page.body.index(senior_career.name)
@@ -323,7 +324,8 @@ RSpec.context 'Interacting with the career page' do
         click_on 'Search Careers'
       end
 
-      click_on 'Name'
+      click_on 'Sort by'
+      click_on 'A to Z'
 
       expect(page.body.index(career.name)).to be < page.body.index(mid_level_career.name)
       expect(page.body.index(mid_level_career.name)).to be < page.body.index(senior_career.name)
@@ -335,8 +337,8 @@ RSpec.context 'Interacting with the career page' do
         click_on 'Search Careers'
       end
 
-      click_on 'Name'
-      click_on 'Name'
+      click_on 'Sort by'
+      click_on 'Z to A'
 
       expect(page.body.index(senior_career.name)).to be < page.body.index(mid_level_career.name)
       expect(page.body.index(mid_level_career.name)).to be < page.body.index(career.name)
@@ -352,7 +354,7 @@ RSpec.context 'Interacting with the career page' do
         click_on 'Show'
       end
 
-      click_on 'Bookmark Career'
+      click_on 'Bookmark'
 
       expect(page).to have_content 'Career bookmarked.'
       expect(page).to have_content 'Remove Bookmark'
@@ -368,7 +370,7 @@ RSpec.context 'Interacting with the career page' do
         click_on 'Show'
       end
 
-      click_on 'Bookmark Career'
+      click_on 'Bookmark'
 
       visit '/bookmarks'
 
@@ -385,12 +387,12 @@ RSpec.context 'Interacting with the career page' do
         click_on 'Show'
       end
 
-      click_on 'Bookmark Career'
+      click_on 'Bookmark'
 
       click_on 'Remove Bookmark'
 
       expect(page).to have_content 'Career bookmarked destroyed.'
-      expect(page).to have_content 'Bookmark Career'
+      expect(page).to have_content 'Bookmark'
     end
 
     specify 'I cannot see a removed career bookmark if removed through book mark page' do
@@ -403,7 +405,7 @@ RSpec.context 'Interacting with the career page' do
         click_on 'Show'
       end
 
-      click_on 'Bookmark Career'
+      click_on 'Bookmark'
 
       visit '/bookmarks'
 
@@ -422,7 +424,7 @@ RSpec.context 'Interacting with the career page' do
         click_on 'Show'
       end
 
-      click_on 'Bookmark Career'
+      click_on 'Bookmark'
 
       login_as product_owner
 
@@ -437,7 +439,8 @@ RSpec.context 'Interacting with the career page' do
         click_on 'Search Careers'
       end
 
-      click_on 'N of Jobs'
+      click_on 'Sort by'
+      click_on 'Most First'
 
       expect(page.body.index(career.name)).to be < page.body.index(mid_level_career.name)
       expect(page.body.index(mid_level_career.name)).to be < page.body.index(senior_career.name)
@@ -449,8 +452,8 @@ RSpec.context 'Interacting with the career page' do
         click_on 'Search Careers'
       end
 
-      click_on 'N of Jobs'
-      click_on 'N of Jobs'
+      click_on 'Sort by'
+      click_on 'Least First'
 
       expect(page.body.index(senior_career.name)).to be < page.body.index(mid_level_career.name)
       expect(page.body.index(mid_level_career.name)).to be < page.body.index(career.name)
@@ -511,7 +514,7 @@ RSpec.context 'Interacting with the career page' do
       fill_in 'Salary upper', with: '1337'
       fill_in 'Salary lower', with: '8'
 
-      click_on 'Save'
+      click_on 'Create Career'
 
       expect(page).to have_content 'A test career'
       expect(page).to have_content 'A test career you can\'t get'
@@ -534,7 +537,7 @@ RSpec.context 'Interacting with the career page' do
       fill_in 'Salary upper', with: '1337'
       fill_in 'Salary lower', with: '8'
 
-      click_on 'Save'
+      click_on 'Create Career'
 
       expect(page).to have_content 'Career was successfully created.'
       expect(page).to have_content 'A test career'
@@ -550,7 +553,7 @@ RSpec.context 'Interacting with the career page' do
 
       click_on 'New Career'
 
-      click_on 'Save'
+      click_on 'Create Career'
 
       expect(page).to have_content "Name can't be blank"
       expect(page).to have_content "Description can't be blank"
@@ -563,14 +566,14 @@ RSpec.context 'Interacting with the career page' do
       fill_in 'Salary upper', with: '5'
       fill_in 'Salary lower', with: '10'
 
-      click_on 'Save'
+      click_on 'Create Career'
 
       expect(page).to have_content 'Salary upper must be greater than or equal to the lower salary bound'
 
       fill_in 'Salary upper', with: '1337'
       fill_in 'Salary lower', with: '8'
 
-      click_on 'Save'
+      click_on 'Create Career'
 
       expect(page).to have_content 'Career was successfully created.'
       expect(page).to have_content 'A test career'
@@ -594,7 +597,7 @@ RSpec.context 'Interacting with the career page' do
       fill_in 'Salary upper', with: '13370'
       fill_in 'Salary lower', with: '80'
 
-      click_on 'Save'
+      click_on 'Update Career'
 
       expect(page).to have_content 'Career was successfully updated.'
       expect(page).to have_content 'An edited test career'
@@ -638,7 +641,7 @@ RSpec.context 'Interacting with the career page' do
 
       click_on 'Edit'
 
-      click_on 'Remove Successor'
+      click_on 'Remove'
 
       expect(page).to have_content 'Career successor was successfully destroyed.'
       expect(page).to_not have_link mid_level_career.name.to_s
@@ -657,7 +660,7 @@ RSpec.context 'Interacting with the career page' do
 
       click_on 'Remove'
 
-      click_on 'Save'
+      click_on 'Update Career'
 
       expect(page).to have_content 'Career was successfully updated.'
       expect(page).to_not have_content sfia_skill.title.to_s
@@ -693,13 +696,13 @@ RSpec.context 'Interacting with the career page' do
         click_on 'Search Careers'
       end
 
-      fill_in 'Name', with: career.name.to_s
+      fill_in 'Search by Title', with: career.name.to_s
       click_on 'Search'
 
       expect(page).to have_content career.name.to_s
       expect(page).to_not have_content mid_level_career.name.to_s
 
-      fill_in 'Name', with: "#{career.name}') OR '1'--"
+      fill_in 'Search by Title', with: "#{career.name}') OR '1'--"
       click_on 'Search'
 
       expect(page).to_not have_content career.name.to_s
@@ -714,7 +717,7 @@ RSpec.context 'Interacting with the career page' do
 
       expected_current_host = current_host
 
-      fill_in 'Name', with: "<h1>MyContent</h1>
+      fill_in 'Search by Title', with: "<h1>MyContent</h1>
                                 <script>
                                   (function() {
                                     window.location.replace('http://api.rubyonrails.org/classes/ActionView/Helpers/SanitizeHelper.html');
