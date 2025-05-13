@@ -51,8 +51,8 @@ RSpec.describe 'Career Matching Feature', type: :feature do
 
     visit match_careers_path
 
-    expect(page).to have_content 'Matched Skills: Programming/Software Development (Level 3)'
-    expect(page).to have_content 'Missing Skills: Functional Testing (Level 3)'
+    expect(page).to have_content 'Matched Skills: Programming/Software Development (L3)'
+    expect(page).to have_content 'Missing Skills: Functional Testing (L3)'
     expect(page).to_not have_content 'Skills Below Required Level'
     expect(page).to_not have_content 'Formal Research'
   end
@@ -65,9 +65,9 @@ RSpec.describe 'Career Matching Feature', type: :feature do
     visit match_careers_path
 
     expect(page).to have_content 'Computer Science Research Associate'
-    expect(page).to have_content 'Matched Skills: Programming/Software Development (Level 3)'
+    expect(page).to have_content 'Matched Skills: Programming/Software Development (L3)'
     expect(page).to have_content 'and Data Analytics (Level 4)'
-    expect(page).to have_content 'Skills Below Required Level: Formal Research (Level 4)'
+    expect(page).to have_content 'Skills Below Required Level: Formal Research (L4)'
   end
 
   scenario 'shows full match for a user with all required skills' do
@@ -76,7 +76,7 @@ RSpec.describe 'Career Matching Feature', type: :feature do
     visit match_careers_path
 
     expect(page).to have_content 'Mid Level Software Engineer'
-    expect(page).to have_content '100% match'
+    expect(page).to have_content '100% Match'
     expect(page).to have_content 'Matched Skills: Programming/Software Development (Level 3) '
     expect(page).to have_content 'and Functional Testing (Level 3)'
     expect(page).to_not have_content 'Skills Below Required Level'
@@ -86,6 +86,6 @@ RSpec.describe 'Career Matching Feature', type: :feature do
   scenario 'displays message when no careers match' do
     visit match_careers_path
 
-    expect(page).to have_content 'No partial matches found with the current skills.'
+    expect(page).to have_content 'No partial matches found with your current skills.'
   end
 end

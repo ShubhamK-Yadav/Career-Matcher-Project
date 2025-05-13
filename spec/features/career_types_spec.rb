@@ -157,7 +157,7 @@ RSpec.describe 'Interacting with the Career Types page' do
     end
 
     within "#career_type_#{research_scientist_type.id}" do
-      click_on 'S'
+      click_on 'Delete'
     end
 
     expect(page).to_not have_content research_scientist_type.title

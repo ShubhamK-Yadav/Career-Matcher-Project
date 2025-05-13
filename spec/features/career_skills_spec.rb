@@ -34,8 +34,8 @@ RSpec.context 'Interacting with the career skills page' do
       visit '/career_skills'
 
       expect(page).to have_content 'Career Skills'
-      expect(page).to have_content 'No Current Career Set'
-      expect(page).to have_content 'No Career Goal Set'
+      expect(page).to have_content 'No current career selected.'
+      expect(page).to have_content 'No career goal selected.'
     end
 
     specify 'I can set a current career and career goal' do
@@ -46,7 +46,7 @@ RSpec.context 'Interacting with the career skills page' do
       select career.name, from: 'Current Career'
       select mid_level_career.name, from: 'Career Goal'
 
-      click_button 'Save Profile'
+      click_button 'Update Profile'
 
       visit '/career_skills'
 

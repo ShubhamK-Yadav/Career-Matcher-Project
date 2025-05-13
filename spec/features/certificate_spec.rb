@@ -35,10 +35,8 @@ RSpec.context 'Using the Certificates page' do
 
     specify 'I can delete Certificates' do
       visit certificates_path
-      click_on 'test name'
-
-      expect(page).to have_content 'Destroy'
-      click_on 'Destroy'
+      expect(page).to have_content 'Delete'
+      click_on 'Delete'
 
       visit certificates_path
       expect(page).to_not have_content 'test name'
@@ -51,14 +49,14 @@ RSpec.context 'Using the Certificates page' do
       expect(page).to have_content 'Edit'
       click_on 'Edit'
 
-      expect(page).to have_content 'Save'
+      expect(page).to have_content 'Update Certificate'
       expect(page).to have_content 'Name'
       expect(page).to have_content 'Description'
       expect(page).to have_content 'External link'
       expect(page).to have_content 'Guide'
 
       fill_in 'Name', with: 'test name 2'
-      click_on 'Save'
+      click_on 'Update Certificate'
 
       visit certificates_path
       expect(page).to have_content 'test name 2'

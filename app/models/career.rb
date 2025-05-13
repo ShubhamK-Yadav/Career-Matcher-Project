@@ -69,6 +69,7 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
   validates :salary_upper,
             comparison: { greater_than_or_equal_to: :salary_lower,
                           message: 'must be greater than or equal to the lower salary bound' }
+  validates :career_type_id, presence: true
 
   # Custom Ransack sorters
   ransacker :average_salary do
