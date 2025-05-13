@@ -1,26 +1,67 @@
-%h3 Find a certificate that relates to your field:
-.card
-  = simple_form_for :search, url: search_certificates_path, method: :post do |f|
-    .row.p-3
-      .col-md-4
-        = f.input :search_field
-      .col-md-4.d-flex.align-items-end
-        .btn-group
-          = f.submit 'Search', class: 'btn btn-outline-secondary'
-          = link_to 'Reset', certificates_path, class: 'btn btn-outline-secondary'
-          - if can?(:manage, Certificate)
-            = link_to 'Create New', new_certificate_path, class: 'btn btn-link ms-auto'
+.row.justify-content-center
+  .col-sm-10.col-lg-10
+    .card.shadow.border-0
+      .card-header.bg-primary.text-white.d-flex.align-items-center.justify-content-between
+        %h5.mb-0.fw-bold
+          %i.bi-award.me-2
+          Certificate Finder
 
-  %table.table
-    %thead
-      %tr
-        %th Name
-        %th Related Areas
-        %th Category
-    %tbody
-      - @certificates.each do |c|
-        %tr 
-          %td= link_to c.name, certificate_path(c.id), class: 'btn btn-outline-secondary btn-sm'
-          %td= c.related_areas 
-          %td= c.category 
+        - if can?(:manage, Certificate)
+          = link_to new_certificate_path, class: 'btn btn-outline-light btn-sm' do
+            %i.bi-plus-circle.me-1
+            New Certificate
 
+      .card-body
+        %p.text-muted.mb-3
+          %i.bi-search.me-1
+          Find a certificate that relates to your field:
+
+        = simple_form_for :search, url: search_certificates_path, method: :post, html: { class: 'mb-4' } do |f|
+          .row.g-3
+            .col-md-6
+              = f.input :search_field, label: 'Search by Name or Area', input_html: { class: 'form-control shadow-sm' }
+
+            .col-md-6.align-self-end.text-end
+              .btn-group.mt-2
+                = button_tag type:'submit', class: 'btn btn-primary shadow-sm' do
+                  %i.bi-search.me-1
+                  Search
+                = link_to certificates_path, class: 'btn btn-outline-secondary shadow-sm' do
+                  %i.bi-arrow-counterclockwise.me-1
+                  Reset
+
+        - if @certificates.any?
+          %table.table.table-hover.table-striped.border.shadow-sm
+            %thead.text-white.bg-secondary
+              %tr
+                %th Name
+                %th Related Areas
+                %th Category
+                %th.text-center Actions
+
+            %tbody
+              - @certificates.each do |c|
+                %tr
+                  %td.align-middle
+                    = link_to c.name, certificate_path(c), class: 'fw-semibold text-decoration-none text-primary'
+
+                  %td.align-middle= c.related_areas
+                  %td.align-middle= c.category
+                  %td.align-middle.text-center
+                    .btn-toolbar.justify-content-center.gap-2
+                      = link_to certificate_path(c), class: 'btn btn-outline-info btn-sm', aria: { label: "Show #{c.name}" } do
+                        %i.bi-eye.me-1
+                        Show
+
+                      - if can?(:manage, Certificate)
+                        = link_to edit_certificate_path(c), class: 'btn btn-outline-warning btn-sm' do
+                          %i.bi-pencil.me-1
+                          Edit
+
+                        = link_to certificate_path(c), method: :delete, data: { confirm: 'Are you sure you want to delete this certificate?' }, class: 'btn btn-outline-danger btn-sm' do
+                          %i.bi-trash.me-1
+                          Delete
+        - else
+          .alert.alert-info.text-center
+            %i.bi-info-circle.me-2
+            No certificates found.

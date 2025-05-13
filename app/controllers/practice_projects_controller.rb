@@ -1,7 +1,9 @@
 # frozen_string_literal: true
 
 class PracticeProjectsController < ApplicationController # rubocop:disable Style/Documentation
-  before_action :authenticate_user!, only: %i[new create edit]
+  before_action :authenticate_user!
+  load_and_authorize_resource
+
   def index
     @projects = PracticeProject.includes(:sfia_skills).all
   end
@@ -9,28 +11,21 @@ class PracticeProjectsController < ApplicationController # rubocop:disable Style
   def search # rubocop:disable Metrics/AbcSize,Metrics/MethodLength
     @projects = PracticeProject.includes(:sfia_skills).all
     @skills = SfiaSkill.all
-    @by_name = PracticeProject.none
-    @by_skill = PracticeProject.none
-
-    if params.dig(:search, :search_field).present?
-      search_term = "%#{PracticeProject.sanitize_sql_like(params[:search][:search_field])}%"
-
-      @by_name = @projects.where('practice_projects.name ILIKE ?', search_term)
-
-      skill_search_term = "%#{PracticeProjectSfiaSkill.sanitize_sql_like(params[:search][:search_field])}%"
-
-      @skills_by_name = @skills.where('sfia_skills.title ILIKE ?', skill_search_term)
-      @skills_by_acronym = @skills.where('sfia_skills.acronym ILIKE ?', skill_search_term)
-
-      matched_skills = @skills_by_name.or(@skills_by_acronym)
-      @by_skill = PracticeProject.joins(:sfia_skills).where(sfia_skills: { id: matched_skills.pluck(:id) }).distinct
+    if params[:search][:search_field].present?
+      @by_name = @projects.where('name ILIKE ?',
+                                 "%#{PracticeProject.sanitize_sql_like(params[:search][:search_field])}%")
+      @skills_by_name = @skills.where('name ILIKE ?',
+                                      "%#{PracticeProjectSfiaSkill.sanitize_sql_like(params[:search][:search_field])}%")
+      @skills_by_acronym = @skills.where('acronym ILIKE ?',
+                                         "%#{PracticeProjectSfiaSkill.sanitize_sql_like
+                                             params[:search][:search_field]}%")
+      @skills = @skills_by_name.or(@skills_by_acronym)
+      @by_skill = PracticeProject.joins(:sfia_skills).where(sfia_skills: { id: @skills.pluck(:id) }).distinct
     end
-
     @projects = @by_name.or(@by_skill)
 
     render :index
   end
-
 
   def show
     @project = PracticeProject.find(params[:id])

@@ -1,14 +1,8 @@
 -# frozen_string_literal: true
-= simple_form_for(@certificate) do |f|
-  .card-body
-    = f.input :name, wrapper_html: { class: 'mb-3' }
-    = f.input :category, wrapper_html: { class: 'mb-3' }
-    = f.input :description, wrapper_html: { class: 'mb-3' }, input_html: { max: 9, min: 1 }
-    = f.input :external_link, wrapper_html: { class: 'mb-3' }
-    = f.input :guide, wrapper_html: { class: 'mb-3' }
-    = f.input :related_areas, wrapper_html: { class: 'mb-3' }
 
-  .card-footer.d-flex
-    %button.btn.btn-primary{ type: 'submit' }
-      Update Certificate
-    = link_to 'Back', certificates_path, class: 'btn btn-link ms-auto'
+= f.input :name, wrapper_html: { class: 'mb-3' }
+= f.input :category, wrapper_html: { class: 'mb-3' }
+= f.input :description, wrapper_html: { class: 'mb-3' }, input_html: { max: 9, min: 1 }
+= f.input :external_link, wrapper_html: { class: 'mb-3' }
+= f.input :guide, wrapper_html: { class: 'mb-3' }
+= f.input :related_areas, wrapper_html: { class: 'mb-3' }

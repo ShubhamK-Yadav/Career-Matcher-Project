@@ -20,6 +20,7 @@ class Ability
       can %i[read create], MockInterview, user: user
       can %i[create], MockReply
       can %i[read update], :profile
+      can [:read], PracticeProject
       can [:read], Job
       can [:career_skills], User
     end
