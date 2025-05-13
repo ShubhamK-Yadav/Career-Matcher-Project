@@ -155,9 +155,14 @@
         %li.list-group-item Monitoring engagement (if it's online) to see what gets the most interest.
  
       %h2.text-secondary.mt-4 Want to Tailor Your Portfolio for Your Industry?
- 
-      .alert.alert-info
-        %p.mb-0
-          Now that you've structured your portfolio, the next step is to customise it for your industry.  
-          Learn how to meet specific employer expectations in your field with our  
-          = link_to "Industry-Specific Portfolio Guide", industry_specific_path, class: "fw-bold text-decoration-none text-primary"
+
+      .alert.alert-info.text-center
+        %p.mb-2.fw-normal.text-dark
+          Learn how to meet specific employer expectations in your field.  
+        %p.mb-2.fw-bold.text-dark  
+          Ready for the next step?
+
+          
+        = link_to industry_specific_path, class: "btn btn-primary btn-sm" do
+          %i.bi-lightbulb.me-1
+          View Guide: Industry-Specific Portfolio

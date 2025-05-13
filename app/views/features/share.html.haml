@@ -1,33 +1,52 @@
 = append_javascript_pack_tag "share_features"
-%div.container
-  %h1 Sharing our solution !
-  .card.shadow-lg
-    .card-header.bg-primary.text-white.text-center
-      %h2 Thank you
-    .card-body.bg-white.text-black
-      -if @features
-        %h3 Use the below to generate links to share our features
-        %div
-          = simple_form_for(:share, url: share_new_path ) do |f|
-            .card-body
-              = f.input :features, collection: @features, as: :check_boxes, include_blank: false, checked: @features, selected: @features
-          
-            .card-footer.d-flex
-              %button.btn.btn-primary{ type: 'submit' } Share
-              = link_to 'Back', :root, class: 'btn btn-link ms-auto'
 
-      -if @chosen_features
-        %h3 Use the below links to share our features
-        %button
-          = link_to @mailto_url do
-            %i.bi.bi-envelope-at
-            Email
-          -# %a{href: @mailto_url} Email these features
-          = link_to @twitter_url do
-            %i.bi.bi-twitter
-            Twitter
-          // I'm gonna use some javascript to use navigator.share if it's available, this isn't a hyperlink and won't work without javascript
-          // For other platforms:
-          = link_to "javascript:void(0)", id: 'platformShare', class: 'btn btn-link d-none' do
-            %i.bi.bi-share-fill
-            = @navigator_share.to_json
+.container.mt-5
+  .row.justify-content-center
+    .col-sm-10.col-lg-12
+      .card.shadow.border-0
+        .card-header.bg-primary.text-white.text-center.py-3
+          %h4.mb-0.fw-bold
+            %i.bi-share-fill.me-2
+            Share Our Features
+
+        .card-body.bg-white
+          %h5.fw-semibold.text-success.text-center.mb-4 Thank you for choosing to share CareerTree!
+
+          - if @features
+            %p.text-muted.mb-3 Choose the features you’d like to share:
+            = simple_form_for(:share, url: share_new_path) do |f|
+              .mb-3
+                = f.input :features,
+                  collection: @features,
+                  as: :check_boxes,
+                  include_blank: false,
+                  item_wrapper_class: 'form-check',
+                  label_item_class: 'form-check-label',
+                  input_html: { class: 'form-check-input' }
+
+              .d-flex.justify-content-end.gap-2
+                %button.btn.btn-primary.btn-sm{ type: 'submit' }
+                  %i.bi-share-fill.me-2
+                  Share
+
+                = link_to root_path, class: 'btn btn-outline-secondary btn-sm' do
+                  %i.bi-arrow-left.me-1
+                  Back
+
+          - if @chosen_features
+            %hr.my-4
+            %p.text-muted.mb-3 Share your selected features via the options below:
+
+            .d-flex.flex-wrap.gap-2.justify-content-center
+              %a.btn.btn-outline-primary.btn-sm{ href: @mailto_url }
+                %i.bi-envelope-at.me-1
+                Share via Email
+
+              %a.btn.btn-outline-info.btn-sm{ href: @twitter_url, target: "_blank", rel: "noopener noreferrer" }
+                %i.bi-twitter.me-1
+                Share on Twitter
+
+              %a.btn.btn-outline-secondary.btn-sm{ href: "#", id: "platformShare" }
+                %i.bi-share-fill.me-1
+                Share via Device
+

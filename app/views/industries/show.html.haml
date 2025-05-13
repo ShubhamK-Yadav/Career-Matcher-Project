@@ -1,7 +1,7 @@
 - footer_buttons = capture do
   .d-flex.flex-wrap.justify-content-end.gap-2
     - if can?(:manage, Industry)
-      = link_to edit_industry_path(@industry), class: 'btn btn-outline-primary btn-sm' do
+      = link_to edit_industry_path(@industry), class: 'btn btn-outline-warning btn-sm' do
         %i.bi-pencil.me-1
         Edit
     = link_to industries_path, class: 'btn btn-outline-secondary btn-sm' do

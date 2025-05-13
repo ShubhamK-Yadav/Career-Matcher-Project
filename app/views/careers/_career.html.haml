@@ -25,6 +25,8 @@
           = link_to edit_career_path(career), class: 'btn btn-sm btn-outline-secondary' do
             Edit
           = link_to career_path(career), 
-          data: { turbo: true, turbo_confirm: 'Are you sure you want to delete this career?', turbo_method: :delete}, 
-          class: 'btn btn-sm btn-outline-danger' do
+            method: :delete,
+            data: { confirm: 'Are you sure you want to delete this career?' }, 
+            class: 'btn btn-sm btn-outline-danger' do
+            %i.bi-trash.me-1
             Destroy

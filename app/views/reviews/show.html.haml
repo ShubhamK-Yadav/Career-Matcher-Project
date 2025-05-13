@@ -15,7 +15,7 @@
           %dd.col-md-8= sanitize @review.name
 
           %dt.col-md-4.text-muted.fw-semibold Stars:
-          %dd.col-md-8.text-warning.fw-semibold.fs-5
+          %dd.col-md-8.text-warning-light.fw-semibold.fs-5
             - @review.stars.times do
               %i.bi-star-fill.me-1
 
@@ -39,6 +39,6 @@
           %i.bi-trash.me-1
           Delete
 
-        = link_to reviews_path, class: 'btn btn-outline-secondary btn-sm ms-auto' do
+        = link_to reviews_path, class: 'btn btn-outline-secondary btn-sm' do
           %i.bi-arrow-left.me-1
           Back

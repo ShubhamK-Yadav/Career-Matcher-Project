@@ -47,9 +47,10 @@
  
       %h2.text-secondary.mt-4 Next Steps
  
-      .alert.alert-info
-        %p.mb-0
-          Now that you understand what a portfolio is and why it's important, the next step is to create a professional portfolio tailored to your industry.  
-          Check out our 
-          = link_to "guide on creating a professional portfolio", professional_path, class: "fw-bold text-decoration-none text-primary"
-          to get started!
+      .alert.alert-info.text-center
+        %p.mb-2.fw-semibold.text-dark
+          Ready to take the next step?
+          
+        = link_to professional_path, class: "btn btn-primary btn-sm" do
+          %i.bi-lightbulb.me-1
+          View Guide: Creating a Professional Portfolio

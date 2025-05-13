@@ -170,9 +170,13 @@
           %strong Reframe past experience to align with new industry expectations.
  
       %h2.text-secondary.mt-4 Want More Help on Structuring Your Portfolio?
- 
-      .alert.alert-info
-        %p.mb-0
-          If you're ready to build your portfolio but need help with layout and content structure, check out our  
-          = link_to "Professional Portfolio Guide", professional_path, class: "fw-bold text-decoration-none text-primary"
-      
+      .alert.alert-info.text-center
+        %p.mb-2.fw-normal.text-dark
+          If you're ready to build your portfolio but need help with layout and content structure.
+        %p.mb-2.fw-bold.text-dark  
+          Check out:
+
+          
+        = link_to industry_specific_path, class: "btn btn-primary btn-sm" do
+          %i.bi-lightbulb.me-1
+          View Guide: Industry-Specific Portfolio
