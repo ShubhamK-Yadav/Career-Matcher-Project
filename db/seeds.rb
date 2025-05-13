@@ -374,7 +374,7 @@ careers.each_with_index do |career, i|
 
   description = <<~TEXT
     We're seeking a #{career_type_title.downcase} in the #{industry.name.downcase} sector.
-    You’ll contribute to our team’s success through:
+    You'll contribute to our team's success through:
     - #{selected_skills.map(&:title).join(', ')}
   TEXT
 
@@ -569,6 +569,426 @@ subject_qualification_matches = {
   "Safety Engineering" => ["BEng", "MEng", "DEng"]
 }
 
+# Map subjects to career types with optional flag
+subject_career_mapping = {
+  # GCSE Subjects
+  "English Language" => [
+    ["Business Analyst", true],
+    ["Business Consultant", true],
+    ["Project Manager", true]
+  ],
+  "English Literature" => [
+    ["Business Analyst", true],
+    ["Business Consultant", true],
+    ["Project Manager", true]
+  ],
+  "Mathematics" => [
+    ["Software Engineer", false],
+    ["Data Scientist", false],
+    ["Data Analyst", false],
+    ["Data Engineer", false],
+    ["Business Analyst", true],
+    ["Project Manager", true]
+  ],
+  "Biology" => [
+    ["Research Scientist", false],
+    ["Data Scientist", true],
+    ["Data Analyst", true]
+  ],
+  "Chemistry" => [
+    ["Research Scientist", false],
+    ["Data Scientist", true],
+    ["Data Analyst", true]
+  ],
+  "Physics" => [
+    ["Research Scientist", false],
+    ["Data Scientist", false],
+    ["Data Analyst", false],
+    ["Software Engineer", false]
+  ],
+  "Computer Science" => [
+    ["Software Engineer", true],
+    ["Data Scientist", true],
+    ["Data Engineer", false],
+    ["Data Analyst", true],
+    ["Cybersecurity Engineer", false],
+    ["DevOps Engineer", false],
+    ["Network Engineer", false],
+    ["Systems Architect", false],
+    ["Computer Forensic Analyst", true],
+    ["Site Reliability Engineer", false]
+  ],
+  "Design and Technology" => [
+    ["Mechanical Engineer", false],
+    ["Electrical and Electronics Engineer", false],
+    ["Civil Engineer", false],
+    ["Systems Architect", false]
+  ],
+  "Geography" => [
+    ["Data Analyst", true],
+    ["Business Analyst", true],
+    ["Business Consultant", true],
+  ],
+  "History" => [
+    ["Data Analyst", true],
+    ["Business Analyst", true],
+    ["Business Consultant", true],
+    ["Project Manager", true]
+  ],
+  "French" => [
+    ["Business Analyst", true],
+    ["Business Consultant", true],
+    ["Project Manager", true]
+  ],
+  "German" => [
+    ["Business Analyst", true],
+    ["Business Consultant", true],
+    ["Project Manager", true]
+  ],
+  "Spanish" => [
+    ["Business Analyst", true],
+    ["Business Consultant", true],
+    ["Project Manager", true]
+  ],
+  "Business Studies" => [
+    ["Business Analyst", false],
+    ["Business Consultant", false],
+    ["Project Manager", false]
+  ],
+  "Economics" => [
+    ["Business Analyst", false],
+    ["Business Consultant", false],
+    ["Data Analyst", false],
+    ["Project Manager", true]
+  ],
+  "Psychology" => [
+    ["Business Analyst", true],
+    ["Business Consultant", true],
+    ["Data Analyst", true],
+    ["Research Scientist", true]
+  ],
+  "Sociology" => [
+    ["Business Analyst", true],
+    ["Business Consultant", true],
+    ["Data Analyst", true],
+    ["Research Scientist", true]
+  ],
+  "Religious Studies" => [
+    ["Business Analyst", true],
+    ["Business Consultant", true],
+    ["Project Manager", true]
+  ],
+
+  # A-Level Subjects (additional to GCSE)
+  "Further Mathematics" => [
+    ["Software Engineer", false],
+    ["Data Scientist", false],
+    ["Data Analyst", false],
+    ["Data Engineer", false],
+    ["Business Analyst", true],
+    ["Project Manager", true]
+  ],
+  "Politics" => [
+    ["Business Analyst", true],
+    ["Business Consultant", true],
+    ["Project Manager", true]
+  ],
+  "Law" => [
+    ["Business Analyst", true],
+    ["Business Consultant", true],
+    ["Project Manager", true]
+  ],
+  "Philosophy" => [
+    ["Business Analyst", true],
+    ["Business Consultant", true],
+    ["Project Manager", true]
+  ],
+  "Classical Civilisation" => [
+    ["Business Analyst", true],
+    ["Business Consultant", true],
+    ["Project Manager", true]
+  ],
+  "Drama and Theatre" => [
+    ["Business Analyst", true],
+    ["Business Consultant", true],
+    ["Project Manager", true]
+  ],
+  "Media Studies" => [
+    ["Business Analyst", true],
+    ["Business Consultant", true],
+    ["Project Manager", true]
+  ],
+  "Film Studies" => [
+    ["Business Analyst", true],
+    ["Business Consultant", true],
+    ["Project Manager", true]
+  ],
+  "Accounting" => [
+    ["Business Analyst", false],
+    ["Business Consultant", false],
+    ["Project Manager", true]
+  ],
+  "Environmental Science" => [
+    ["Data Analyst", true],
+    ["Business Analyst", true],
+    ["Research Scientist", true]
+  ],
+
+  # BTEC Subjects
+  "Applied Science" => [
+    ["Research Scientist", false],
+    ["Data Scientist", true],
+    ["Data Analyst", true]
+  ],
+  "Business" => [
+    ["Business Analyst", false],
+    ["Business Consultant", false],
+    ["Project Manager", false]
+  ],
+  "Computing" => [
+    ["Software Engineer", false],
+    ["Data Scientist", false],
+    ["Data Engineer", false],
+    ["Data Analyst", false],
+    ["Cybersecurity Engineer", false],
+    ["DevOps Engineer", false],
+    ["Network Engineer", false],
+    ["Systems Architect", false],
+    ["Computer Forensic Analyst", false],
+    ["Site Reliability Engineer", false]
+  ],
+  "Engineering" => [
+    ["Mechanical Engineer", false],
+    ["Electrical and Electronics Engineer", false],
+    ["Civil Engineer", false],
+    ["Systems Architect", false],
+    ["Network Engineer", true],
+    ["DevOps Engineer", true]
+  ],
+  "Health and Social Care" => [
+    ["Business Analyst", true],
+    ["Business Consultant", true],
+    ["Project Manager", true]
+  ],
+  "Information Technology" => [
+    ["Software Engineer", false],
+    ["Data Engineer", false],
+    ["Data Analyst", false],
+    ["Cybersecurity Engineer", false],
+    ["DevOps Engineer", false],
+    ["Network Engineer", false],
+    ["Systems Architect", false],
+    ["Computer Forensic Analyst", false],
+    ["Site Reliability Engineer", false]
+  ],
+  "Media" => [
+    ["Business Analyst", true],
+    ["Business Consultant", true],
+    ["Project Manager", true]
+  ],
+  "Performing Arts" => [
+    ["Business Analyst", true],
+    ["Business Consultant", true],
+    ["Project Manager", true]
+  ],
+  "Construction" => [
+    ["Civil Engineer", false],
+    ["Mechanical Engineer", true],
+    ["Electrical and Electronics Engineer", true],
+    ["Systems Architect", true]
+  ],
+  "Creative Media Production" => [
+    ["Business Analyst", true],
+    ["Business Consultant", true],
+    ["Project Manager", true]
+  ],
+  "Digital Media" => [
+    ["Business Analyst", true],
+    ["Business Consultant", true],
+    ["Project Manager", true]
+  ],
+  "Electrical and Electronic Engineering" => [
+    ["Electrical and Electronics Engineer", true],
+    ["Network Engineer", false],
+    ["Systems Architect", false],
+    ["DevOps Engineer", false]
+  ],
+  "Mechanical Engineering" => [
+    ["Mechanical Engineer", false],
+    ["Systems Architect", true],
+    ["DevOps Engineer", true]
+  ],
+  "Public Services" => [
+    ["Business Analyst", true],
+    ["Business Consultant", true],
+    ["Project Manager", true]
+  ],
+  "Science" => [
+    ["Research Scientist", true],
+    ["Data Scientist", true],
+    ["Data Analyst", true]
+  ],
+  "Music Technology" => [
+    ["Business Analyst", true],
+    ["Business Consultant", true],
+    ["Project Manager", true]
+  ],
+  "Hospitality" => [
+    ["Business Analyst", true],
+    ["Business Consultant", true],
+    ["Project Manager", true]
+  ],
+
+  # Degree Qualification Types
+  "BSc" => [
+    ["Software Engineer", true],
+    ["Data Scientist", false],
+    ["Data Engineer", false],
+    ["Data Analyst", false],
+    ["Research Scientist", false],
+    ["Cybersecurity Engineer", false],
+    ["DevOps Engineer", false],
+    ["Network Engineer", false],
+    ["Systems Architect", false],
+    ["Computer Forensic Analyst", false],
+    ["Site Reliability Engineer", false]
+  ],
+  "BA" => [
+    ["Business Analyst", false],
+    ["Business Consultant", false],
+    ["Project Manager", false]
+  ],
+  "BEng" => [
+    ["Software Engineer", false],
+    ["Mechanical Engineer", false],
+    ["Electrical and Electronics Engineer", false],
+    ["Civil Engineer", false],
+    ["Systems Architect", false],
+    ["Network Engineer", false],
+    ["DevOps Engineer", true],
+    ["Site Reliability Engineer", true]
+  ],
+  "BBA" => [
+    ["Business Analyst", false],
+    ["Business Consultant", false],
+    ["Project Manager", false]
+  ],
+  "LLB" => [
+    ["Business Analyst", true],
+    ["Business Consultant", true],
+    ["Project Manager", true]
+  ],
+  "MSc" => [
+    ["Software Engineer", false],
+    ["Data Scientist", false],
+    ["Data Engineer", false],
+    ["Data Analyst", false],
+    ["Research Scientist", false],
+    ["Cybersecurity Engineer", false],
+    ["DevOps Engineer", false],
+    ["Network Engineer", false],
+    ["Systems Architect", false],
+    ["Computer Forensic Analyst", false],
+    ["Site Reliability Engineer", false]
+  ],
+  "MA" => [
+    ["Business Analyst", false],
+    ["Business Consultant", false],
+    ["Project Manager", false]
+  ],
+  "MEng" => [
+    ["Software Engineer", false],
+    ["Mechanical Engineer", false],
+    ["Electrical and Electronics Engineer", false],
+    ["Civil Engineer", false],
+    ["Systems Architect", false],
+    ["Network Engineer", false],
+    ["DevOps Engineer", false],
+    ["Site Reliability Engineer", false]
+  ],
+  "MComp" => [
+    ["Software Engineer", false],
+    ["Data Scientist", false],
+    ["Data Engineer", false],
+    ["Data Analyst", false],
+    ["Cybersecurity Engineer", false],
+    ["DevOps Engineer", false],
+    ["Network Engineer", false],
+    ["Systems Architect", false],
+    ["Computer Forensic Analyst", false],
+    ["Site Reliability Engineer", false]
+  ],
+  "MMath" => [
+    ["Software Engineer", false],
+    ["Data Scientist", false],
+    ["Data Engineer", false],
+    ["Data Analyst", false],
+    ["Research Scientist", false]
+  ],
+  "MBA" => [
+    ["Business Analyst", false],
+    ["Business Consultant", false],
+    ["Project Manager", false]
+  ],
+  "LLM" => [
+    ["Business Analyst", true],
+    ["Business Consultant", true],
+    ["Project Manager", true]
+  ],
+  "DPhil" => [
+    ["Software Engineer", true],
+    ["Data Scientist", false],
+    ["Data Engineer", true],
+    ["Data Analyst", true],
+    ["Research Scientist", false],
+    ["Cybersecurity Engineer", true],
+    ["DevOps Engineer", true],
+    ["Network Engineer", true],
+    ["Systems Architect", true],
+    ["Computer Forensic Analyst", true],
+    ["Site Reliability Engineer", true]
+  ],
+  "DEng" => [
+    ["Software Engineer", true],
+    ["Mechanical Engineer", false],
+    ["Electrical and Electronics Engineer", false],
+    ["Civil Engineer", false],
+    ["Systems Architect", false],
+    ["Network Engineer", true],
+    ["DevOps Engineer", true],
+    ["Site Reliability Engineer", true]
+  ],
+  "DBA" => [
+    ["Business Analyst", false],
+    ["Business Consultant", false],
+    ["Project Manager", false]
+  ],
+  "MD" => [
+    ["Research Scientist", false]
+  ],
+  "DDS" => [
+    ["Research Scientist", false]
+  ],
+  "DVM" => [
+    ["Research Scientist", false]
+  ],
+  "EdD" => [
+    ["Business Analyst", true],
+    ["Business Consultant", true],
+    ["Project Manager", true]
+  ],
+  "PsyD" => [
+    ["Research Scientist", false],
+    ["Data Scientist", true],
+    ["Data Analyst", true]
+  ],
+  "DNP" => [
+    ["Research Scientist", false]
+  ],
+  "DPharm" => [
+    ["Research Scientist", false]
+  ]
+}
 
 
 
@@ -802,231 +1222,353 @@ qualification_types.each do |prefix, details|
 end
 
 
+
+
+
 Interest.create!(name: 'AH', email: "ah@sheffield.ac.uk", country: "GB", plan: plans[2], created_at: current_datetime, journey: journey)
 Interest.create!(name: 'AA', email: "aa@sheffield.ac.uk", country: "GB", plan: plans[0], created_at: last_week, journey: journey.drop(2))
 Interest.create!(name: 'CC', email: "cc@sheffield.ac.uk", country: "US", plan: plans[1], created_at: last_six_months, journey: journey.drop(3))
 Interest.create!(name: 'ZZ', email: "zz@sheffield.ac.uk", country: "BD", plan: plans[2], created_at: last_twelve_months, journey: journey.drop(4))
 
 # Programming
-InterviewQuestion.create!(
-  content: "How do you approach debugging a complex issue in a program?",
-  field: "Programming",
-  answer: "I start by reproducing the issue and checking logs or error messages. I then isolate the code involved and use techniques like breakpoints, logging, or step-through debugging to trace the flow. I also check recent changes, dependencies, and consult documentation or teammates if needed."
-)
+interview_questions = {
+  "Programming" => [
+    {
+      content: "How do you approach debugging a complex issue in a program?",
+      answer: "I start by reproducing the issue and checking logs or error messages. I then isolate the code involved and use techniques like breakpoints, logging, or step-through debugging to trace the flow. I also check recent changes, dependencies, and consult documentation or teammates if needed."
+    },
+    {
+      content: "What is the difference between synchronous and asynchronous programming?",
+      answer: "Synchronous programming runs tasks sequentially, blocking execution until each task completes. Asynchronous programming allows multiple operations to happen without waiting for each to finish, using callbacks, promises, or async/await. It's essential for handling I/O or network operations efficiently."
+    },
+    {
+      content: "How do you handle performance bottlenecks in an application?",
+      answer: "I use profiling tools to identify slow functions or database queries, then optimize those areas by simplifying code, reducing complexity, caching, or refactoring. In some cases, I also parallelize operations or move heavy tasks to background jobs."
+    }
+  ],
+  "Data Structures" => [
+    {
+      content: "Describe the differences between a stack and a queue. Provide examples of real-world scenarios where each data structure would be used.",
+      answer: "A stack uses LIFO (last-in, first-out), like an undo feature in a text editor. A queue uses FIFO (first-in, first-out), like tasks in a print queue. Stacks are great for recursive calls, queues for managing tasks in order."
+    },
+    {
+      content: "What are the advantages of using a hash table?",
+      answer: "Hash tables offer constant-time complexity for most insertions, deletions, and lookups, making them ideal for use cases like caches, dictionaries, or mapping user IDs to data."
+    },
+    {
+      content: "When would you use a linked list over an array?",
+      answer: "Linked lists are useful when you need frequent insertions or deletions in the middle of a collection without shifting elements. Arrays are better when you need fast indexed access and memory locality."
+    }
+  ],
+  "Website Front End" => [
+    {
+      content: "What's your process for debugging front-end issues?",
+      answer: "I inspect the element using browser dev tools, check the console for errors, and isolate the problem in HTML/CSS or JS. I also test cross-browser behavior and use responsive design tools to verify mobile compatibility."
+    },
+    {
+      content: "What's the difference between relative and absolute positioning in CSS?",
+      answer: "Relative positioning offsets an element from its normal position, while absolute positioning removes it from the document flow and positions it relative to its nearest positioned ancestor."
+    },
+    {
+      content: "How do you improve web page load performance?",
+      answer: "I reduce asset sizes, use lazy loading, minify CSS/JS, compress images, defer non-critical scripts, and leverage browser caching and CDNs. Tools like Lighthouse help identify bottlenecks."
+    }
+  ]
+}
 
-InterviewQuestion.create!(
-  content: "What is the difference between synchronous and asynchronous programming?",
-  field: "Programming",
-  answer: "Synchronous programming runs tasks sequentially, blocking execution until each task completes. Asynchronous programming allows multiple operations to happen without waiting for each to finish, using callbacks, promises, or async/await. It’s essential for handling I/O or network operations efficiently."
-)
-
-InterviewQuestion.create!(
-  content: "How do you handle performance bottlenecks in an application?",
-  field: "Programming",
-  answer: "I use profiling tools to identify slow functions or database queries, then optimize those areas by simplifying code, reducing complexity, caching, or refactoring. In some cases, I also parallelize operations or move heavy tasks to background jobs."
-)
-
-# Data Structures
-InterviewQuestion.create!(
-  content: "Describe the differences between a stack and a queue. Provide examples of real-world scenarios where each data structure would be used.",
-  field: "Data Structures",
-  answer: "A stack uses LIFO (last-in, first-out), like an undo feature in a text editor. A queue uses FIFO (first-in, first-out), like tasks in a print queue. Stacks are great for recursive calls, queues for managing tasks in order."
-)
-
-InterviewQuestion.create!(
-  content: "What are the advantages of using a hash table?",
-  field: "Data Structures",
-  answer: "Hash tables offer constant-time complexity for most insertions, deletions, and lookups, making them ideal for use cases like caches, dictionaries, or mapping user IDs to data."
-)
-
-InterviewQuestion.create!(
-  content: "When would you use a linked list over an array?",
-  field: "Data Structures",
-  answer: "Linked lists are useful when you need frequent insertions or deletions in the middle of a collection without shifting elements. Arrays are better when you need fast indexed access and memory locality."
-)
-
-# Website Front End
-InterviewQuestion.create!(
-  content: "What's your process for debugging front-end issues?",
-  field: "Website Front End",
-  answer: "I inspect the element using browser dev tools, check the console for errors, and isolate the problem in HTML/CSS or JS. I also test cross-browser behavior and use responsive design tools to verify mobile compatibility."
-)
-
-InterviewQuestion.create!(
-  content: "What’s the difference between relative and absolute positioning in CSS?",
-  field: "Website Front End",
-  answer: "Relative positioning offsets an element from its normal position, while absolute positioning removes it from the document flow and positions it relative to its nearest positioned ancestor."
-)
-
-InterviewQuestion.create!(
-  content: "How do you improve web page load performance?",
-  field: "Website Front End",
-  answer: "I reduce asset sizes, use lazy loading, minify CSS/JS, compress images, defer non-critical scripts, and leverage browser caching and CDNs. Tools like Lighthouse help identify bottlenecks."
-)
-
-certificate_names = [
-  'CISM (Certified Information Security Manager)',
-  'OSCP (Offensive Security Certified Professional)',
-  'GIAC GSEC',
-  'SSCP (Systems Security Certified Practitioner)',
-  'AWS Certified Developer – Associate',
-  'Azure Administrator Associate',
-  'Google Associate Cloud Engineer',
-  'HashiCorp Certified: Terraform Associate',
-  'Docker Certified Associate',
-  'IBM Data Science Professional Certificate',
-  'TensorFlow Developer Certificate',
-  'Databricks Certified Data Engineer Associate',
-  'Azure AI Engineer Associate',
-  'PRINCE2 Practitioner',
-  'PMI-ACP (Agile Certified Practitioner)',
-  'Certified Product Manager (AIPMM)',
-  'VMware Certified Professional (VCP)',
-  'Citrix Certified Associate (CCA-V)',
-  'Juniper Networks Certified Associate (JNCIA)',
-  'Google IT Support Professional Certificate',
-  'CompTIA ITF+'
-]
-
-certificate_areas = [
-  'Cybersecurity, Governance, IT Management',
-  'Cybersecurity, Ethical Hacking, Consulting',
-  'Cybersecurity, Defense, Corporate IT',
-  'Cybersecurity, IT Support, Operations',
-  'Cloud Computing, Software Engineering, DevOps',
-  'Cloud Infrastructure, IT Operations',
-  'Cloud Engineering, DevOps, Software Development',
-  'DevOps, Cloud Infrastructure, SRE',
-  'DevOps, Software Engineering, Cloud',
-  'Data Science, AI, Research',
-  'AI, Machine Learning, Research',
-  'Data Engineering, Analytics, Cloud',
-  'AI, Cloud, Business Intelligence',
-  'IT Projects, Government, Consulting',
-  'Software Development, Product Teams, Agile Projects',
-  'Product Management, Software, Marketing',
-  'IT Infrastructure, Cloud, Data Centers',
-  'Enterprise IT, Remote Work Infrastructure',
-  'Networking, Telecommunications, Infrastructure',
-  'IT Support, Help Desk, Technical Support',
-  'Entry-Level IT, Education, Career Starters'
-]
-
-certificate_categories = [
-  'Cybersecurity',
-  'Cybersecurity',
-  'Cybersecurity',
-  'Cybersecurity',
-  'Cloud & DevOps',
-  'Cloud & DevOps',
-  'Cloud & DevOps',
-  'Cloud & DevOps',
-  'Cloud & DevOps',
-  'Data & AI',
-  'Data & AI',
-  'Data & AI',
-  'Data & AI',
-  'Project & Product Management',
-  'Project & Product Management',
-  'Project & Product Management',
-  'Networking & Systems',
-  'Networking & Systems',
-  'Networking & Systems',
-  'Fundamental',
-  'Fundamental'
-]
-
-certificate_links = [
-  'https://www.isaca.org/credentialing/cism',
-  'https://www.offsec.com/courses/pen-200/',
-  'https://www.giac.org/certifications/security-essentials-gsec/',
-  'https://www.isc2.org/Certifications/SSCP',
-  'https://aws.amazon.com/certification/certified-developer-associate/',
-  'https://learn.microsoft.com/en-us/certifications/azure-administrator/',
-  'https://cloud.google.com/certification/cloud-engineer',
-  'https://developer.hashicorp.com/certifications/terraform-associate',
-  'https://www.docker.com/certification/',
-  'https://www.coursera.org/professional-certificates/ibm-data-science',
-  'https://www.tensorflow.org/certificate',
-  'https://www.databricks.com/learn/certification/data-engineer-associate',
-  'https://learn.microsoft.com/en-us/certifications/azure-ai-engineer/',
-  'https://www.axelos.com/certifications/prince2/prince2-practitioner',
-  'https://www.pmi.org/certifications/agile-acp',
-  'https://aipmm.com/certified-product-manager-cpm/',
-  'https://www.vmware.com/education-services/certification/vcp.html',
-  'https://www.citrix.com/products/citrix-certification/citrix-certified-associate-virtualization/',
-  'https://www.juniper.net/us/en/training/certification/jncia-junos.html',
-  'https://www.coursera.org/professional-certificates/google-it-support',
-  'https://www.comptia.org/certifications/itf',
-]
-
-certificate_description = [
-  'Offered by (ISC)², SSCP is a foundational security certification focused on operational IT roles. It validates a practitioner’s ability to implement, monitor, and administer IT infrastructure using security best practices, including access controls and cryptography.',
-  'Validates a developer\'s ability to design and build secure and scalable applications using AWS services. It includes core AWS services, development with AWS SDKs, cloud-native architecture, and CI/CD best practices.',
-  'Focused on implementing, monitoring, and maintaining Microsoft Azure solutions, including major services related to computing, storage, network, and security. Suitable for administrators managing cloud services in an enterprise.',
-  'Tests the foundational skills needed to deploy applications, monitor operations, and manage enterprise solutions on Google Cloud Platform (GCP). Covers cloud infrastructure, security, and tools for operational efficiency.',
-  'Assesses knowledge of infrastructure as code concepts and Terraform-specific capabilities including modules, state management, and multi-cloud configurations. Ideal for DevOps engineers and cloud administrators.',
-  'Validates skills in using Docker for containerization and deploying applications in isolated environments. Covers Docker architecture, image creation, orchestration with Docker Swarm, and networking.',
-  'A beginner-friendly program covering data science tools, techniques, and practices using Python. Includes modules on data visualization, machine learning, databases, and the application of data science in real-world scenarios.',
-  'Recognizes developers proficient in building and training deep learning models using TensorFlow. Includes model design, data pipelines, image classification, and natural language processing using neural networks.',
-  'Covers data engineering tasks using Apache Spark and Databricks platform. Topics include data ingestion, ETL processes, data transformation, and implementing data pipelines for machine learning and analytics.',
-  'Designed for AI professionals who use Azure Cognitive Services, Azure Machine Learning, and knowledge mining to build, manage, and deploy AI solutions. It includes natural language processing, speech recognition, and vision capabilities.',
-  'Focuses on applying the PRINCE2 project management methodology in real-world scenarios. Covers principles, themes, and processes of PRINCE2 and how to tailor them to different project environments.',
-  'Recognizes expertise in agile practices, tools, and techniques across agile methodologies like Scrum, Kanban, XP, and Lean. Ideal for agile team members or managers leading agile projects.',
-  'Covers the complete product lifecycle from ideation to end-of-life. Topics include market research, product planning, roadmapping, and go-to-market strategies. Suitable for professionals managing technology products.',
-  'Certifies the ability to install, configure, and manage VMware vSphere environments. Skills include virtual machine deployment, storage management, and network configuration for enterprise IT systems.',
-  'Demonstrates the ability to manage, maintain, monitor, and troubleshoot Citrix Virtual Apps and Desktops. Focuses on Citrix architecture, delivery controllers, and user experience optimization.',
-  'Covers networking fundamentals and configuration of Juniper devices using Junos OS. Suitable for entry-level network engineers working with Juniper routing and switching platforms.',
-  'A foundational certification that covers the essentials of IT support including troubleshooting, customer service, networking, operating systems, and system administration.',
-  'An entry-level certification for individuals considering a career in IT. Covers basic IT concepts including hardware, software, security, networking, and troubleshooting.',
-]
-
-certificate_guide = [
-  'You must pass the SSCP exam, which includes 125 questions in 3 hours. ISC² recommends at least one year of relevant experience. Prepare using official study guides, courses, or practice tests. Apply through the ISC² website.',
-  'Create an AWS Certification account and register for the exam. Study topics like core AWS services, development tools, and best practices. Use AWS\'s free training resources or third-party platforms like A Cloud Guru or Udemy.',
-  'Schedule the AZ-104 exam via Microsoft\'s certification portal. Study Azure services, management tools, and security practices. Use Microsoft Learn, exam-specific books, or instructor-led training for preparation.',
-  'Register through the Google Cloud Certification site. Prepare using Coursera’s official prep course or Google’s free training resources. Study GCP fundamentals, deployment, monitoring, and IAM practices.',
-  'Sign up for the exam on HashiCorp\'s website. Study Terraform fundamentals, modules, workflows, and cloud provider integrations. Official guides and community-driven labs are good prep resources.',
-  'Register for the DCA exam via Docker\'s training site. Study Docker architecture, container management, networking, and orchestration. Use the official study guide or practice with labs and mock exams.',
-  'Available via Coursera, this certificate includes multiple courses covering Python, data analysis, and machine learning. No prerequisites. Complete all course modules and pass quizzes and projects to earn the certification.',
-  'Study TensorFlow fundamentals and machine learning principles using TensorFlow’s official tutorials or courses. Register for the certification exam and complete a hands-on coding test in Python using TensorFlow.',
-  'Enroll via Databricks Academy and review their study guide. Practice with Apache Spark and the Databricks platform. The exam is online and proctored, with questions on data pipelines and transformations.',
-  'Register for the AI-102 exam. Study Azure AI services, machine learning models, and AI integrations. Microsoft Learn and third-party courses provide structured learning paths and labs.',
-  'You must first pass the PRINCE2 Foundation exam. Then register for the Practitioner exam through AXELOS or affiliated partners. Study the PRINCE2 framework, using official manuals, courses, or workshops.',
-  'Apply through PMI\'s site, ensuring you meet the requirements (2,000 hours of general project experience and 1,500 hours of agile experience). Complete 21 contact hours of training and pass a 120-question exam.',
-  'Register via AIPMM or partner training providers. Attend the Certified Product Manager course and pass the exam covering the product lifecycle, market analysis, and strategy planning.',
-  'Choose a VCP track and complete the required training course. Create a VMware account and register for the certification exam. Experience with VMware environments is recommended.',
-  'Register for the 1Y0-204 exam via Citrix\'s site. Study Citrix Virtual Apps and Desktops, installation, configuration, and management. Use Citrix official materials and training partners.',
-  'Register for the JNCIA-Junos exam via Pearson VUE. Prepare by studying networking basics and Junos OS configuration using Juniper’s study guide and free learning portal.',
-  'Enroll on Coursera. Complete five courses that include videos, readings, and quizzes. No prior experience required. Earn the certificate after completing all modules.',
-  'Register for the exam on CompTIA\'s website. Study basic IT topics including hardware, software, security, and troubleshooting. Use the CompTIA study guide or e-learning platforms.',
-]
-
-certificate_names.each_with_index do |c, i|
-  Certificate.create!(name: certificate_names[i], related_areas: certificate_areas[i], category: certificate_categories[i], external_link: certificate_links[i], description: certificate_description[i], guide: certificate_guide[i])
+interview_questions.each do |field, questions|
+  questions.each do |question|
+    InterviewQuestion.create!(
+      content: question[:content],
+      field: field,
+      answer: question[:answer]
+    )
+  end
 end
 
+certificates = [
+  {
+    name: 'CISM (Certified Information Security Manager)',
+    related_areas: 'Cybersecurity, Governance, IT Management',
+    category: 'Cybersecurity',
+    external_link: 'https://www.isaca.org/credentialing/cism',
+    description: 'Offered by (ISC)², SSCP is a foundational security certification focused on operational IT roles. It validates a practitioner\'s ability to implement, monitor, and administer IT infrastructure using security best practices, including access controls and cryptography.',
+    guide: 'You must pass the SSCP exam, which includes 125 questions in 3 hours. ISC² recommends at least one year of relevant experience. Prepare using official study guides, courses, or practice tests. Apply through the ISC² website.'
+  },
+  {
+    name: 'OSCP (Offensive Security Certified Professional)',
+    related_areas: 'Cybersecurity, Ethical Hacking, Consulting',
+    category: 'Cybersecurity',
+    external_link: 'https://www.offsec.com/courses/pen-200/',
+    description: 'Validates a developer\'s ability to design and build secure and scalable applications using AWS services. It includes core AWS services, development with AWS SDKs, cloud-native architecture, and CI/CD best practices.',
+    guide: 'Create an AWS Certification account and register for the exam. Study topics like core AWS services, development tools, and best practices. Use AWS\'s free training resources or third-party platforms like A Cloud Guru or Udemy.'
+  },
+  {
+    name: 'GIAC GSEC',
+    related_areas: 'Cybersecurity, Defense, Corporate IT',
+    category: 'Cybersecurity',
+    external_link: 'https://www.giac.org/certifications/security-essentials-gsec/',
+    description: 'Focused on implementing, monitoring, and maintaining Microsoft Azure solutions, including major services related to computing, storage, network, and security. Suitable for administrators managing cloud services in an enterprise.',
+    guide: 'Schedule the AZ-104 exam via Microsoft\'s certification portal. Study Azure services, management tools, and security practices. Use Microsoft Learn, exam-specific books, or instructor-led training for preparation.'
+  },
+  {
+    name: 'SSCP (Systems Security Certified Practitioner)',
+    related_areas: 'Cybersecurity, IT Support, Operations',
+    category: 'Cybersecurity',
+    external_link: 'https://www.isc2.org/Certifications/SSCP',
+    description: 'Tests the foundational skills needed to deploy applications, monitor operations, and manage enterprise solutions on Google Cloud Platform (GCP). Covers cloud infrastructure, security, and tools for operational efficiency.',
+    guide: 'Register through the Google Cloud Certification site. Prepare using Coursera\'s official prep course or Google\'s free training resources. Study GCP fundamentals, deployment, monitoring, and IAM practices.'
+  },
+  {
+    name: 'AWS Certified Developer – Associate',
+    related_areas: 'Cloud Computing, Software Engineering, DevOps',
+    category: 'Cloud & DevOps',
+    external_link: 'https://aws.amazon.com/certification/certified-developer-associate/',
+    description: 'Assesses knowledge of infrastructure as code concepts and Terraform-specific capabilities including modules, state management, and multi-cloud configurations. Ideal for DevOps engineers and cloud administrators.',
+    guide: 'Sign up for the exam on HashiCorp\'s website. Study Terraform fundamentals, modules, workflows, and cloud provider integrations. Official guides and community-driven labs are good prep resources.'
+  },
+  {
+    name: 'Azure Administrator Associate',
+    related_areas: 'Cloud Infrastructure, IT Operations',
+    category: 'Cloud & DevOps',
+    external_link: 'https://learn.microsoft.com/en-us/certifications/azure-administrator/',
+    description: 'Validates skills in using Docker for containerization and deploying applications in isolated environments. Covers Docker architecture, image creation, orchestration with Docker Swarm, and networking.',
+    guide: 'Register for the DCA exam via Docker\'s training site. Study Docker architecture, container management, networking, and orchestration. Use the official study guide or practice with labs and mock exams.'
+  },
+  {
+    name: 'Google Associate Cloud Engineer',
+    related_areas: 'Cloud Engineering, DevOps, Software Development',
+    category: 'Cloud & DevOps',
+    external_link: 'https://cloud.google.com/certification/cloud-engineer',
+    description: 'A beginner-friendly program covering data science tools, techniques, and practices using Python. Includes modules on data visualization, machine learning, databases, and the application of data science in real-world scenarios.',
+    guide: 'Available via Coursera, this certificate includes multiple courses covering Python, data analysis, and machine learning. No prerequisites. Complete all course modules and pass quizzes and projects to earn the certification.'
+  },
+  {
+    name: 'HashiCorp Certified: Terraform Associate',
+    related_areas: 'DevOps, Cloud Infrastructure, SRE',
+    category: 'Cloud & DevOps',
+    external_link: 'https://developer.hashicorp.com/certifications/terraform-associate',
+    description: 'Recognizes developers proficient in building and training deep learning models using TensorFlow. Includes model design, data pipelines, image classification, and natural language processing using neural networks.',
+    guide: 'Study TensorFlow fundamentals and machine learning principles using TensorFlow\'s official tutorials or courses. Register for the certification exam and complete a hands-on coding test in Python using TensorFlow.'
+  },
+  {
+    name: 'Docker Certified Associate',
+    related_areas: 'DevOps, Software Engineering, Cloud',
+    category: 'Cloud & DevOps',
+    external_link: 'https://www.docker.com/certification/',
+    description: 'Covers data engineering tasks using Apache Spark and Databricks platform. Topics include data ingestion, ETL processes, data transformation, and implementing data pipelines for machine learning and analytics.',
+    guide: 'Enroll via Databricks Academy and review their study guide. Practice with Apache Spark and the Databricks platform. The exam is online and proctored, with questions on data pipelines and transformations.'
+  },
+  {
+    name: 'IBM Data Science Professional Certificate',
+    related_areas: 'Data Science, AI, Research',
+    category: 'Data & AI',
+    external_link: 'https://www.coursera.org/professional-certificates/ibm-data-science',
+    description: 'Designed for AI professionals who use Azure Cognitive Services, Azure Machine Learning, and knowledge mining to build, manage, and deploy AI solutions. It includes natural language processing, speech recognition, and vision capabilities.',
+    guide: 'Register for the AI-102 exam. Study Azure AI services, machine learning models, and AI integrations. Microsoft Learn and third-party courses provide structured learning paths and labs.'
+  },
+  {
+    name: 'TensorFlow Developer Certificate',
+    related_areas: 'AI, Machine Learning, Research',
+    category: 'Data & AI',
+    external_link: 'https://www.tensorflow.org/certificate',
+    description: 'Focuses on applying the PRINCE2 project management methodology in real-world scenarios. Covers principles, themes, and processes of PRINCE2 and how to tailor them to different project environments.',
+    guide: 'You must first pass the PRINCE2 Foundation exam. Then register for the Practitioner exam through AXELOS or affiliated partners. Study the PRINCE2 framework, using official manuals, courses, or workshops.'
+  },
+  {
+    name: 'Databricks Certified Data Engineer Associate',
+    related_areas: 'Data Engineering, Analytics, Cloud',
+    category: 'Data & AI',
+    external_link: 'https://www.databricks.com/learn/certification/data-engineer-associate',
+    description: 'Recognizes expertise in agile practices, tools, and techniques across agile methodologies like Scrum, Kanban, XP, and Lean. Ideal for agile team members or managers leading agile projects.',
+    guide: 'Apply through PMI\'s site, ensuring you meet the requirements (2,000 hours of general project experience and 1,500 hours of agile experience). Complete 21 contact hours of training and pass a 120-question exam.'
+  },
+  {
+    name: 'Azure AI Engineer Associate',
+    related_areas: 'AI, Cloud, Business Intelligence',
+    category: 'Data & AI',
+    external_link: 'https://learn.microsoft.com/en-us/certifications/azure-ai-engineer/',
+    description: 'Covers the complete product lifecycle from ideation to end-of-life. Topics include market research, product planning, roadmapping, and go-to-market strategies. Suitable for professionals managing technology products.',
+    guide: 'Register via AIPMM or partner training providers. Attend the Certified Product Manager course and pass the exam covering the product lifecycle, market analysis, and strategy planning.'
+  },
+  {
+    name: 'PRINCE2 Practitioner',
+    related_areas: 'IT Projects, Government, Consulting',
+    category: 'Project & Product Management',
+    external_link: 'https://www.axelos.com/certifications/prince2/prince2-practitioner',
+    description: 'Certifies the ability to install, configure, and manage VMware vSphere environments. Skills include virtual machine deployment, storage management, and network configuration for enterprise IT systems.',
+    guide: 'Choose a VCP track and complete the required training course. Create a VMware account and register for the certification exam. Experience with VMware environments is recommended.'
+  },
+  {
+    name: 'PMI-ACP (Agile Certified Practitioner)',
+    related_areas: 'Software Development, Product Teams, Agile Projects',
+    category: 'Project & Product Management',
+    external_link: 'https://www.pmi.org/certifications/agile-acp',
+    description: 'Demonstrates the ability to manage, maintain, monitor, and troubleshoot Citrix Virtual Apps and Desktops. Focuses on Citrix architecture, delivery controllers, and user experience optimization.',
+    guide: 'Register for the 1Y0-204 exam via Citrix\'s site. Study Citrix Virtual Apps and Desktops, installation, configuration, and management. Use Citrix official materials and training partners.'
+  },
+  {
+    name: 'Certified Product Manager (AIPMM)',
+    related_areas: 'Product Management, Software, Marketing',
+    category: 'Project & Product Management',
+    external_link: 'https://aipmm.com/certified-product-manager-cpm/',
+    description: 'Covers networking fundamentals and configuration of Juniper devices using Junos OS. Suitable for entry-level network engineers working with Juniper routing and switching platforms.',
+    guide: 'Register for the JNCIA-Junos exam via Pearson VUE. Prepare by studying networking basics and Junos OS configuration using Juniper\'s study guide and free learning portal.'
+  },
+  {
+    name: 'VMware Certified Professional (VCP)',
+    related_areas: 'IT Infrastructure, Cloud, Data Centers',
+    category: 'Networking & Systems',
+    external_link: 'https://www.vmware.com/education-services/certification/vcp.html',
+    description: 'A foundational certification that covers the essentials of IT support including troubleshooting, customer service, networking, operating systems, and system administration.',
+    guide: 'Enroll on Coursera. Complete five courses that include videos, readings, and quizzes. No prior experience required. Earn the certificate after completing all modules.'
+  },
+  {
+    name: 'Citrix Certified Associate (CCA-V)',
+    related_areas: 'Enterprise IT, Remote Work Infrastructure',
+    category: 'Networking & Systems',
+    external_link: 'https://www.citrix.com/products/citrix-certification/citrix-certified-associate-virtualization/',
+    description: 'An entry-level certification for individuals considering a career in IT. Covers basic IT concepts including hardware, software, security, networking, and troubleshooting.',
+    guide: 'Register for the exam on CompTIA\'s website. Study basic IT topics including hardware, software, security, and troubleshooting. Use the CompTIA study guide or e-learning platforms.'
+  },
+  {
+    name: 'Juniper Networks Certified Associate (JNCIA)',
+    related_areas: 'Networking, Telecommunications, Infrastructure',
+    category: 'Networking & Systems',
+    external_link: 'https://www.juniper.net/us/en/training/certification/jncia-junos.html',
+    description: 'A foundational certification that covers the essentials of IT support including troubleshooting, customer service, networking, operating systems, and system administration.',
+    guide: 'Enroll on Coursera. Complete five courses that include videos, readings, and quizzes. No prior experience required. Earn the certificate after completing all modules.'
+  },
+  {
+    name: 'Google IT Support Professional Certificate',
+    related_areas: 'IT Support, Help Desk, Technical Support',
+    category: 'Fundamental',
+    external_link: 'https://www.coursera.org/professional-certificates/google-it-support',
+    description: 'An entry-level certification for individuals considering a career in IT. Covers basic IT concepts including hardware, software, security, networking, and troubleshooting.',
+    guide: 'Register for the exam on CompTIA\'s website. Study basic IT topics including hardware, software, security, and troubleshooting. Use the CompTIA study guide or e-learning platforms.'
+  },
+  {
+    name: 'CompTIA ITF+',
+    related_areas: 'Entry-Level IT, Education, Career Starters',
+    category: 'Fundamental',
+    external_link: 'https://www.comptia.org/certifications/itf',
+    description: 'An entry-level certification for individuals considering a career in IT. Covers basic IT concepts including hardware, software, security, networking, and troubleshooting.',
+    guide: 'Register for the exam on CompTIA\'s website. Study basic IT topics including hardware, software, security, and troubleshooting. Use the CompTIA study guide or e-learning platforms.'
+  }
+]
 
-pp1 = PracticeProject.create!(name: "Smart Helpdesk Chatbot", description: "Design and build a chatbot that can handle basic IT helpdesk queries using natural language processing. Include functionality for common issues like password resets, network troubleshooting, and ticket escalation. Integrate it into a web interface or Slack.")
+certificates.each do |cert|
+  Certificate.create!(cert)
+end
 
-pp2 = PracticeProject.create!(name: "Cybersecurity Threat Assessment Dashboard", description: "Develop a dashboard that collects and visualizes cybersecurity threats from simulated or real-time data sources. Include metrics such as threat type, severity, and response time. Add alerting mechanisms for high-priority threats.")
+practice_projects = {
+  'SHC' => {
+    name: "Smart Helpdesk Chatbot",
+    description: "Design and build a chatbot that can handle basic IT helpdesk queries using natural language processing. Include functionality for common issues like password resets, network troubleshooting, and ticket escalation. Integrate it into a web interface or Slack."
+  },
+  'CTD' => {
+    name: "Cybersecurity Threat Assessment Dashboard",
+    description: "Develop a dashboard that collects and visualizes cybersecurity threats from simulated or real-time data sources. Include metrics such as threat type, severity, and response time. Add alerting mechanisms for high-priority threats."
+  },
+  'ISP' => {
+    name: "IT Service Improvement Proposal",
+    description: "Conduct an analysis of an existing IT support process (e.g., ticket management or hardware provisioning). Identify inefficiencies, gather stakeholder feedback, and present a proposal to enhance service delivery. Include a change management plan."
+  }
+}
 
-pp3 = PracticeProject.create!(name: "IT Service Improvement Proposal", description: "Conduct an analysis of an existing IT support process (e.g., ticket management or hardware provisioning). Identify inefficiencies, gather stakeholder feedback, and present a proposal to enhance service delivery. Include a change management plan.")
+# Create practice projects and store them in a hash for reference
+created_projects = {}
+practice_projects.each do |key, project|
+  created_projects[key] = PracticeProject.create!(
+    name: project[:name],
+    description: project[:description]
+  )
+end
 
 PracticeProjectSfiaSkill.create!([
-  {practice_project_id: pp1.id, sfia_skill: SfiaSkill.where(acronym: "SINT").first},
-  {practice_project_id: pp1.id, sfia_skill: SfiaSkill.where(acronym: "DBDS").first},
-  {practice_project_id: pp1.id, sfia_skill: SfiaSkill.where(acronym: "ARCH").first},
-  {practice_project_id: pp1.id, sfia_skill: SfiaSkill.where(acronym: "TECH").first},
-  {practice_project_id: pp2.id, sfia_skill: SfiaSkill.where(acronym: "SCTY").first},
-  {practice_project_id: pp2.id, sfia_skill: SfiaSkill.where(acronym: "METL").first},
-  {practice_project_id: pp2.id, sfia_skill: SfiaSkill.where(acronym: "RSCH").first},
-  {practice_project_id: pp2.id, sfia_skill: SfiaSkill.where(acronym: "VISL").first},
-  {practice_project_id: pp3.id, sfia_skill: SfiaSkill.where(acronym: "CIPM").first},
-  {practice_project_id: pp3.id, sfia_skill: SfiaSkill.where(acronym: "ASUP").first},
-  {practice_project_id: pp3.id, sfia_skill: SfiaSkill.where(acronym: "PBMG").first},
-  {practice_project_id: pp3.id, sfia_skill: SfiaSkill.where(acronym: "RLMT").first},
+  {practice_project_id: created_projects['SHC'].id, sfia_skill: SfiaSkill.where(acronym: "SINT").first},
+  {practice_project_id: created_projects['SHC'].id, sfia_skill: SfiaSkill.where(acronym: "DBDS").first},
+  {practice_project_id: created_projects['SHC'].id, sfia_skill: SfiaSkill.where(acronym: "ARCH").first},
+  {practice_project_id: created_projects['SHC'].id, sfia_skill: SfiaSkill.where(acronym: "TECH").first},
+  {practice_project_id: created_projects['CTD'].id, sfia_skill: SfiaSkill.where(acronym: "SCTY").first},
+  {practice_project_id: created_projects['CTD'].id, sfia_skill: SfiaSkill.where(acronym: "METL").first},
+  {practice_project_id: created_projects['CTD'].id, sfia_skill: SfiaSkill.where(acronym: "RSCH").first},
+  {practice_project_id: created_projects['CTD'].id, sfia_skill: SfiaSkill.where(acronym: "VISL").first},
+  {practice_project_id: created_projects['ISP'].id, sfia_skill: SfiaSkill.where(acronym: "CIPM").first},
+  {practice_project_id: created_projects['ISP'].id, sfia_skill: SfiaSkill.where(acronym: "ASUP").first},
+  {practice_project_id: created_projects['ISP'].id, sfia_skill: SfiaSkill.where(acronym: "PBMG").first},
+  {practice_project_id: created_projects['ISP'].id, sfia_skill: SfiaSkill.where(acronym: "RLMT").first}
 ])
+
+# Create CareerQualifications based on subject-career mappings
+subject_career_mapping.each do |subject, career_mappings|
+  # Get qualifications for this subject from our maps
+  subject_qualifications = []
+  
+  # Add GCSE qualifications if they exist
+  if qualification_maps[:gcse][subject]
+    subject_qualifications.concat(qualification_maps[:gcse][subject].values)
+  end
+  
+  # Add A-Level qualifications if they exist
+  if qualification_maps[:a_level][subject]
+    subject_qualifications << qualification_maps[:a_level][subject]
+  end
+  
+  # Add BTEC qualifications if they exist
+  if qualification_maps[:btec] && qualification_maps[:btec][subject]
+    subject_qualifications << qualification_maps[:btec][subject]
+  end
+  
+  # Add degree qualifications if they exist
+  subject_qualification_matches[subject]&.each do |prefix|
+    degree_key = "#{prefix}-#{subject}"
+    if qualification_maps[:degree][degree_key]
+      subject_qualifications << qualification_maps[:degree][degree_key]
+    end
+  end
+  
+  career_mappings.each do |career_title, is_required|
+    career_type = CareerType.find_by(title: career_title)
+    next unless career_type
+
+    # Get all careers for this career type
+    careers = Career.where(career_type: career_type)
+    
+    careers.each do |career|
+      # For each qualification of this subject
+      subject_qualifications.each do |qualification|
+        # Determine grade requirements based on qualification type and career level
+        min_grade = case qualification.grade_format
+        when 0 # Percentage
+          rand(60..80) # Require 60-80%
+        when 1 # GCSE 9-1
+          rand(4..7) * 10 # Require grade 4-7
+        when 2 # GCSE/A-Level letter grades
+          rand(50..70) # Require C-A
+        when 3 # BTEC
+          rand(30..70) # Require P-D
+        when 4 # Pass/Fail
+          50 # Require Pass
+        when 5 # Degree
+          case career.level
+          when 1..2 then 40 # Third for junior roles
+          when 3..4 then 50 # 2:2 for mid-level
+          when 5..6 then 60 # 2:1 for senior roles
+          end
+        end
+
+        # Create the CareerQualification
+        CareerQualification.create!(
+          career: career,
+          qualification: qualification,
+          optional: !is_required,
+          min_grade: min_grade
+        )
+      end
+    end
+  end
+end
 
 CareerHopDistanceService.new.recalculate_all
 

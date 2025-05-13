@@ -27,6 +27,9 @@
 class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
   belongs_to :career_type
 
+  # Jobs association
+  has_many :jobs, dependent: :delete_all
+
   # Industry association - using the join table
   # Has many industry_careers through career_type
   has_many :industry_careers, through: :career_type
@@ -194,6 +197,10 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
           .else(Arel::Nodes::SqlLiteral.new('hop_distance'))
           .send(direction == 'desc' ? :desc : :asc)
       )
+  scope :with_job_counts, lambda {
+    select('careers.*, COUNT(jobs.id) as jobs_count')
+      .left_joins(:jobs)
+      .group('careers.id')
   }
 
   def industry_objs
@@ -217,8 +224,11 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
   end
 
   def job_count
-    # Assuming you have a Job model that has a career_id column
-    Job.where(career_id: id).count
+    if attributes['jobs_count'].present?
+      attributes['jobs_count']
+    else
+      Job.where(career_id: id).count
+    end
   end
 
   ransacker :hop_distance do |parent|
