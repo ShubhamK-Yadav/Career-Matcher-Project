@@ -1,0 +1,11 @@
+%h1 Career Histories
+
+%table.table
+  %thead
+    %tr
+      %th Career Name
+      %th= sort_link(@q, :changed_at, "Changed At", default_order: :asc)
+  %tbody
+    = render partial: 'career_histories', collection: @career_histories
+
+= will_paginate @career_histories

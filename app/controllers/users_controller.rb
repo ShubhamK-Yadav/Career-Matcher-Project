@@ -62,10 +62,16 @@ class UsersController < ApplicationController
   def career_skills
     matcher = CareerMatcher.new(current_user)
 
-    @current_career_match = matcher.calculate_match(current_user.current_career)
+    @career_match = matcher.calculate_match(current_user.career)
     @career_goal_match = matcher.calculate_match(current_user.career_goal)
 
     render :career_skills
+  end
+
+  def career_histories
+    @q = CareerHistory.accessible_by(current_ability).order(changed_at: :desc).ransack(params[:q])
+    @career_histories = @q.result
+    @career_histories = @career_histories.page(params[:page]).per_page(10).includes(:career).decorate
   end
 
   private

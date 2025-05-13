@@ -8,9 +8,9 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
 
   # GET /careers
   def index
-    @q = Career.with_industries.regroup_industries.ransack(params[:q])
-    @careers = @q.result
-    @careers = @careers.page(params[:page]).per_page(10).decorate
+    @q = build_career_query(params[:q])
+    @careers = @q.result.page(params[:page]).per_page(10).decorate
+    @industries = Industry.all
   end
 
   def search # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
@@ -24,22 +24,13 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
       @careers = @careers.matching_industry(industry_id)
     end
 
-    min_salary = params[:search][:min_salary]
-    max_salary = params[:search][:max_salary]
+    filter_by_salary(params[:search][:min_salary], params[:search][:max_salary])
 
-    if min_salary.present? && max_salary.present?
-      @careers = @careers.where('salary_lower <= ? AND salary_upper >= ?', max_salary.to_i, min_salary.to_i)
-    elsif min_salary.present?
-      @careers = @careers.where('salary_upper >= ? AND salary_lower <= ?', min_salary.to_i, min_salary.to_i)
-    elsif max_salary.present?
-      @careers = @careers.where('salary_lower <= ?', max_salary.to_i)
-    end
-
-    @careers = @careers.with_industries
-    @careers = @careers.regroup_industries
+    @careers = @careers.with_industries.regroup_industries
     @q = @careers.ransack(params[:q])
     @careers = @q.result
-    @careers = @careers.page(params[:page]).per_page(10).decorate
+    @careers = @careers.with_hop_distances(current_user&.career_id)
+                       .page(params[:page]).per_page(10).decorate
     render :index
   end
 
@@ -94,7 +85,7 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
     @matches = matcher.ranked_matches(min_percent: 40)
   end
 
-  def what_if_match
+  def potential_career_match
     @level_increase = 2
     current_skills = current_user.user_sfia_skills
     better_skills = current_skills.dup
@@ -106,17 +97,35 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
     @matches = matcher.at_least_one_matches
   end
 
+  # GET /careers/graph
+  def graph
+    # Check if hop recalculation is in progress
+    return render :maintenance if hop_recalculation_in_progress?
+
+    @graph_data = CareerGraphService.new(Career.all).generate_graph(current_user&.career_id)
+    @user_skills = load_user_skills
+    @user_qualifications = []
+
+    # This renders the graph.html.haml view and the json through the @graph_data variable
+    respond_to do |format|
+      format.html
+      format.json { render json: @graph_data }
+    end
+  end
+
   private
 
   # Use callbacks to share common setup or constraints between actions.
   def set_career
-    @career = Career.with_industries.regroup_industries.find(params[:id])
+    @career = Career.find(params[:id])
+    # Add industry data separately to avoid issues with regroup_industries and hop_distance
+    @career = Career.with_industries.where(id: @career.id).regroup_industries.first
   end
 
-  def load_associations
+  def load_associations # rubocop:disable Metrics/AbcSize
     @career_promotion = CareerPromotion.new
     @career_adjacent = CareerAdjacency.new
-    @successor_careers = Career.where.not(id: @career.id)
+    @successor_careers = Career.where.not(id: [@career.id] + @career.successors.pluck(:id))
     @adjacent_careers = Career.where.not(id: @career.id)
     @sfia_skills = SfiaSkill.order(:title)
     @sfia_levels = (1..7).map { |level| ["Level #{level}", level] }
@@ -139,6 +148,43 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
       dup = seen.include?(key)
       seen << key
       dup
+    end
+  end
+
+  # Check if hop recalculation is running
+  def hop_recalculation_in_progress?
+    status = Rails.cache.read('career_hop_recalculation_status')
+    status && status[:status] == 'running'
+  end
+
+  # Load skills for the current user
+  def load_user_skills
+    return [] unless current_user
+
+    current_user.user_sfia_skills.includes(:sfia_skill).map do |skill|
+      {
+        id: skill.sfia_skill_id,
+        title: skill.sfia_skill.title,
+        level: skill.sfia_level
+      }
+    end
+  end
+
+  def build_career_query(query_params)
+    Career
+      .with_industries
+      .with_hop_distances_for_sort(current_user&.career_id)
+      .regroup_industries
+      .ransack(query_params, auth_object: current_user&.id)
+  end
+
+  def filter_by_salary(min_salary, max_salary)
+    if min_salary.present? && max_salary.present?
+      @careers = @careers.where('salary_lower <= ? AND salary_upper >= ?', max_salary.to_i, min_salary.to_i)
+    elsif min_salary.present?
+      @careers = @careers.where('salary_upper >= ? AND salary_lower <= ?', min_salary.to_i, min_salary.to_i)
+    elsif max_salary.present?
+      @careers = @careers.where('salary_lower <= ?', max_salary.to_i)
     end
   end
 end

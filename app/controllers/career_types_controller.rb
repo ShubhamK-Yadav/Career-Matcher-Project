@@ -63,13 +63,17 @@ class CareerTypesController < ApplicationController
     # Only create new adjacency if it doesn't already exist
     return unless new_adjacency_id && !@career_type.career_adjacencies.exists?(adjacent_id: new_adjacency_id)
 
-    @career_type.career_adjacencies.create(adjacent_id: new_adjacency_id)
+    return unless @career_type.career_adjacencies.create(adjacent_id: new_adjacency_id)
+
+    CareerAdjacencyUpdateJob.perform_later(@career_type.id)
   end
 
   def handle_adjacent_career_types
     return unless params[:career_type][:adjacent_career_type_ids].present?
 
     adjacent_id = params[:career_type][:adjacent_career_type_ids].reject(&:blank?).first
-    @career_type.career_adjacencies.create(adjacent_id: adjacent_id) if adjacent_id
+    return unless adjacent_id && @career_type.career_adjacencies.create(adjacent_id: adjacent_id)
+
+    CareerAdjacencyUpdateJob.perform_later(@career_type.id)
   end
 end

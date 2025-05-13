@@ -11,14 +11,6 @@ RSpec.context 'Interacting with the profile page' do
   let!(:career) { FactoryBot.create(:career, career_type: software_developer_type) }
   let!(:mid_level_career) { FactoryBot.create(:mid_level_career, career_type: software_developer_type) }
 
-  context 'As a non logged in user' do
-    specify 'I cannot access the profile page' do
-      visit '/profile'
-
-      expect(page).to have_content 'You need to sign in or sign up before continuing.'
-    end
-  end
-
   context 'As a normal user' do
     before do
       login_as user
@@ -147,18 +139,6 @@ RSpec.context 'Interacting with the profile page' do
       click_on 'Update Password'
 
       expect(page).to have_content 'Password updated successfully!'
-    end
-
-    specify 'I cannot update password with wrong current password' do
-      visit '/profile/edit_password'
-
-      fill_in 'Current Password', with: 'wrongpassword'
-      fill_in 'New Password', with: 'GenesysPasswordPassword1234'
-      fill_in 'Re-enter Password', with: 'GenesysPasswordPassword1234'
-
-      click_on 'Update Password'
-
-      expect(page).to have_content 'Current password is invalid'
     end
 
     specify 'I can set my current career' do

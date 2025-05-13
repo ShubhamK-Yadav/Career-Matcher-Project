@@ -1,17 +1,14 @@
-.container-fluid.flash-messages
+.container-fluid
   - flash.each do |type, message|
-    - if type.to_sym == :alert
-      .alert.alert-danger.alert-dismissible.fade.show.d-flex.align-items-center.gap-2{role: "alert"}
-        %i.bi.bi-exclamation-triangle-fill.fs-4
+    - if type == 'error'
+      .alert.alert-danger.alert-dismissible.fade.show{role: "alert"}
         = message
-        %button.btn-close.ms-auto{"aria-label" => "Close", "data-bs-dismiss" => "alert", type: "button"}
-    - elsif type.to_sym == :notice
-      .alert.alert-success.alert-dismissible.fade.show.d-flex.align-items-center.gap-2{role: "alert"}
-        %i.bi.bi-check-circle-fill.fs-4
+        %button.btn-close{"aria-label" => "Close", "data-bs-dismiss" => "alert", type: "button"}
+    - elsif type == 'success'
+      .alert.alert-success.alert-dismissible.fade.show{role: "alert"}
         = message
-        %button.btn-close.ms-auto{"aria-label" => "Close", "data-bs-dismiss" => "alert", type: "button"}
+        %button.btn-close{"aria-label" => "Close", "data-bs-dismiss" => "alert", type: "button"}
     - else
-      .alert.alert-info.alert-dismissible.fade.show.d-flex.align-items-center.gap-2{role: "alert"}
-        %i.bi.bi-info-circle-fill.fs-4
+      .alert.alert-info.alert-dismissible.fade.show{role: "alert"}
         = message
-        %button.btn-close.ms-auto{"aria-label" => "Close", "data-bs-dismiss" => "alert", type: "button"}
+        %button.btn-close{"aria-label" => "Close", "data-bs-dismiss" => "alert", type: "button"} 

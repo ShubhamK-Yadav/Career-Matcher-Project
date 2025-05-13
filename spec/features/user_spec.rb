@@ -10,7 +10,7 @@ RSpec.feature 'User Registration' do
     fill_in 'Password confirmation', with: 'passwordF123#'
     click_button 'Sign up'
 
-    expect(page).to have_content('Welcome! You have signed up successfully.')
+    expect(page).to have_content('Welcome! Please take a moment to complete your profile so we can tailor your experience.') # rubocop:disable Layout/LineLength
   end
 
   specify 'I can not sign up with invalid details' do
