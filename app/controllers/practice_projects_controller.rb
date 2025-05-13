@@ -2,6 +2,8 @@
 
 class PracticeProjectsController < ApplicationController # rubocop:disable Style/Documentation
   before_action :authenticate_user!, only: %i[new create edit]
+  authorize_resource
+
   def index
     @projects = PracticeProject.includes(:sfia_skills).all
   end
@@ -9,6 +11,7 @@ class PracticeProjectsController < ApplicationController # rubocop:disable Style
   def search # rubocop:disable Metrics/AbcSize,Metrics/MethodLength
     @projects = PracticeProject.includes(:sfia_skills).all
     @skills = SfiaSkill.all
+    @practice_project_skills = PracticeProject.joins(:sfia_skills)
     if params[:search][:search_field].present?
       joined = PracticeProject.joins(:sfia_skills)
 

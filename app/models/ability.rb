@@ -18,6 +18,8 @@ class Ability
       can %i[read search], Industry
       can %i[read create destroy], Bookmark, user: user
       can %i[read], InterviewQuestion
+      can %i[read search], Certificate
+      can %i[read search], PracticeProject
       can %i[read create], MockInterview, user: user
       can %i[create], MockReply
       can %i[read update], :profile

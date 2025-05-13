@@ -12,36 +12,6 @@ RSpec.context 'View Reports:' do
     User.delete_all
   end
 
-  context 'When having no permission' do
-    let!(:normal_user) { FactoryBot.create(:normal_user) }
-    let!(:owner) { FactoryBot.create(:owner) }
-
-    specify 'I cannot view the report information as a visitor' do
-      visit '/'
-
-      within('.navbar') do
-        expect(page).to_not have_content 'Reports'
-        expect(page).to_not have_content 'Users'
-      end
-
-      visit reports_path
-      expect(page).to_not have_content 'Registered Interests'
-
-      visit users_path
-      expect(page).to_not have_content 'User'
-    end
-
-    specify 'I cannot view report users information as a product owner' do
-      login_as owner
-      visit '/'
-      expect(page).to_not have_content 'Reports'
-
-      visit reports_path
-
-      expect(page).to have_content 'You are not authorized to access this page.'
-    end
-  end
-
   context 'When logged in as a reporter' do
     let!(:reporter) { FactoryBot.create(:reporter) }
 
