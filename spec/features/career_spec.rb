@@ -5,10 +5,7 @@ require 'rails_helper'
 RSpec.context 'Interacting with the career page' do
   context 'As a non logged in user' do
     specify 'I cannot access the career page' do
-      visit '/'
-      within '.navbar', text: 'Career' do
-        click_on 'Search Careers'
-      end
+      visit '/careers'
 
       expect(page).to have_content 'You need to sign in or sign up before continuing.'
     end

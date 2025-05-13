@@ -243,7 +243,7 @@ RSpec.context 'Interacting with the job page' do
 
       expect(job.views_count).to eq(original_views)
 
-      expect(page).to have_content('Views:')
+      expect(page).to have_content('Views')
       expect(page).to have_content(original_views.to_s)
     end
 

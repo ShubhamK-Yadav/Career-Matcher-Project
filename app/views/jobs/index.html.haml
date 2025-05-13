@@ -58,7 +58,7 @@
 
             %tbody
               - @jobs.each do |job|
-                %tr
+                %tr{id: dom_id(job)}
                   %td.align-middle= link_to job.title, job_path(job), class: 'text-primary fw-semibold'
                   %td.align-middle= job.industry.name
                   %td.align-middle= job.career_type&.title || "N/A"
