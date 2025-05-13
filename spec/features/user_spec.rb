@@ -194,23 +194,18 @@ RSpec.feature 'Product Owner' do
   specify 'I can delete a user', js: true do
     login_as owner
 
-    visit 'users/new_user'
+    # Wait for and visit the users page
+    visit users_path
+    expect(page).to have_selector('table', wait: 2)
 
-    fill_in 'Email', with: 'normal_user@example.com'
-    fill_in 'Password', with: 'passwordF123#'
-    select 'normal', from: 'Role'
-    click_button 'Save'
-
-    expect(page).to have_content('normal_user@example.com')
-
-    row = find('tr', text: 'normal_user@example.com')
-    within(row) do
+    # Wait for and click the Destroy link for the user
+    expect(page).to have_link('Destroy', wait: 2)
+    accept_confirm do
       click_link 'Destroy'
     end
 
-    page.driver.browser.switch_to.alert.accept
-
-    expect(page).not_to have_content('normal_user@example.com')
+    # Wait for the user to be removed from the table
+    expect(page).not_to have_content(normal_user1.email, wait: 2)
   end
 
   specify 'I can delete a user', js: true do

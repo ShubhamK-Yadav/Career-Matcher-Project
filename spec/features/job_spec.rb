@@ -207,12 +207,17 @@ RSpec.context 'Interacting with the job page' do
       specify 'I can edit an existing job skills', js: true do
         visit "/jobs/#{job.id}/edit"
 
+        # Wait for the Remove button to be visible and click it
+        expect(page).to have_button('Remove', wait: 2)
         click_on 'Remove'
 
+        # Wait for the Update Job button to be visible and click it
+        expect(page).to have_button('Update Job', wait: 2)
         click_on 'Update Job'
 
-        expect(page).to have_content 'Job was successfully updated.'
-        expect(page).to_not have_content sfia_skill.title.to_s
+        # Wait for the success message and verify the skill is removed
+        expect(page).to have_content('Job was successfully updated.', wait: 2)
+        expect(page).to_not have_content(sfia_skill.title.to_s)
       end
 
       specify 'I can edit a Job Qualifications', js: true do

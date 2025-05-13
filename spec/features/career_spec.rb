@@ -595,53 +595,89 @@ RSpec.context 'Interacting with the career page' do
     specify 'I can edit a Career Skills', js: true do
       visit '/'
 
+      # Wait for the dropdown to be visible and click it
+      expect(page).to have_selector('button.dropdown-toggle', text: 'Career', wait: 2)
       find('button.dropdown-toggle', text: 'Career').click
 
+      # Wait for and click the Search Careers link
+      expect(page).to have_link('Search Careers', wait: 2)
       click_on 'Search Careers'
 
+      # Wait for the career row to be visible
+      expect(page).to have_selector("#career_#{career.id}", wait: 2)
       within "#career_#{career.id}" do
         click_on 'Edit'
       end
 
+      # Wait for the Remove button to be visible and click it
+      expect(page).to have_button('Remove', wait: 2)
       click_on 'Remove'
 
+      # Wait for the Save button to be visible and click it
+      expect(page).to have_button('Save', wait: 2)
       click_on 'Save'
 
-      expect(page).to have_content 'Career was successfully updated.'
-      expect(page).to_not have_content sfia_skill.title.to_s
+      # Wait for the success message and verify the skill is removed
+      expect(page).to have_content('Career was successfully updated.', wait: 2)
+      expect(page).to_not have_content(sfia_skill.title.to_s)
     end
 
     specify 'I can edit a Career Qualifications', js: true do
       visit '/'
 
+      # Wait for the dropdown to be visible and click it
+      expect(page).to have_selector('button.dropdown-toggle', text: 'Career', wait: 2)
       find('button.dropdown-toggle', text: 'Career').click
 
+      # Wait for and click the Search Careers link
+      expect(page).to have_link('Search Careers', wait: 2)
       click_on 'Search Careers'
 
+      # Wait for the career row to be visible
+      expect(page).to have_selector("#career_#{career.id}", wait: 2)
       within "#career_#{career.id}" do
         click_on 'Edit'
       end
 
-      within all('.nested-qualification').first do
-        find('select[name*="qualification_id"]').select 'Master\'s Degree in Computer Science'
-        find('select[name*="grade"]').select '2:1'
+      # Wait for the qualification form to be present
+      expect(page).to have_selector('.nested-qualification', wait: 2)
+      within first('.nested-qualification') do
+        # Wait for and select the qualification
+        expect(page).to have_selector('select[name*="qualification_id"]', wait: 2)
+        select "Master's Degree in Computer Science", from: 'Qualification'
+        
+        # Wait for and select the grade
+        expect(page).to have_selector('select[name*="grade"]', wait: 2)
+        select '2:1', from: 'Grade'
       end
 
+      # Wait for and click the Save button
+      expect(page).to have_button('Save', wait: 2)
       click_on 'Save'
 
-      expect(page).to have_content "Master's Degree in Computer Science"
-      expect(page).to have_content 'Min Grade 2:1'
+      # Wait for the qualification to be displayed
+      expect(page).to have_content("Master's Degree in Computer Science", wait: 2)
+      expect(page).to have_content('Min Grade 2:1', wait: 2)
 
+      # Wait for and click the Edit button
+      expect(page).to have_link('Edit', wait: 2)
       click_on 'Edit'
 
-      within '.nested-qualification' do
+      # Wait for the qualification form to be present
+      expect(page).to have_selector('.nested-qualification', wait: 2)
+      within first('.nested-qualification') do
+        # Wait for and click the Remove button
+        expect(page).to have_button('Remove', wait: 2)
         click_on 'Remove'
       end
 
+      # Wait for and click the Save button
+      expect(page).to have_button('Save', wait: 2)
       click_on 'Save'
 
-      expect(page).to have_content 'Career was successfully updated.'
-      expect(page).to_not have_content 'Master\'s Degree in Computer Science (Min Grade 2:1)'
+      # Wait for the success message and verify the qualification is removed
+      expect(page).to have_content('Career was successfully updated.', wait: 2)
+      expect(page).to_not have_content("Master's Degree in Computer Science (Min Grade 2:1)")
     end
 
     specify 'I can destroy a Career ' do
