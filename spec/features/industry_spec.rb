@@ -5,7 +5,7 @@ require 'rails_helper'
 RSpec.context 'Interacting with the industry page' do
   context 'As a non-logged-in user' do
     specify 'I cannot access the industry page' do
-      visit_industry_page
+      visit '/industries'
       expect(page).to have_content 'You need to sign in or sign up before continuing.'
     end
   end
@@ -89,7 +89,7 @@ RSpec.context 'Interacting with the industry page' do
 
       specify 'I can create a new industry with sensible values' do
         visit '/industries/new'
-        click_on 'Save'
+        click_on 'Create Industry'
         expect(page).to have_content "Name can't be blank"
 
         create_new_industry('Software Engineering')
@@ -102,7 +102,7 @@ RSpec.context 'Interacting with the industry page' do
       specify 'I can edit an industry' do
         visit "/industries/#{industry.id}/edit"
         fill_in 'Name', with: 'Software Engineering - Updated'
-        click_on 'Save'
+        click_on 'Update Industry'
         expect(page).to have_content 'Industry was successfully updated.'
         expect(page).to have_content 'Software Engineering - Updated'
       end

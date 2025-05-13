@@ -20,7 +20,7 @@ module IndustryHelpers
     visit_industry_page
     click_on 'New Industry'
     fill_in 'Name', with: name
-    click_on 'Save'
+    click_on 'Create Industry'
   end
 
   def test_xss_in_search(script)

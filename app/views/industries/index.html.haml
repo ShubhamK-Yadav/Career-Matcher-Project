@@ -35,7 +35,7 @@
                 %th.text-center Actions
             %tbody
               - @industries.each do |industry|
-                %tr
+                %tr{id: dom_id(industry)}
                   %td.align-middle= industry.name
                   %td.align-middle.text-center
                     .btn-toolbar.justify-content-center
