@@ -14,19 +14,6 @@
           %dt.col-md-3 Salary:
           %dd.col-md-9= @career.salary_combined
 
-<<<<<<< Updated upstream
-          - if @career.sfia_skills.any?
-            %dt.col-md-3 Skills:
-            %dd.col-md-9
-              %ul.mb-0
-                - @career.career_sfia_skills.includes(:sfia_skill).each do |css|
-                  %li
-                    = "#{css.sfia_skill.title} (Level #{css.sfia_level || 'N/A'})"
-          - else
-            %dt.col-md-3 Skills:
-            %dd.col-md-9.text-muted No skills assigned.
-      .card-footer.d-flex
-=======
           %dt.col-md-4.text-muted Industries:
           %dd.col-md-8= @career.industry_names.join(", ")
 
@@ -77,7 +64,6 @@
           %p.text-muted.mt-3 No recommended qualifications specified.
 
       .card-footer.bg-light.d-flex
->>>>>>> Stashed changes
         - if can?(:manage, Career)
           = link_to 'Edit', edit_career_path(@career), class: 'btn btn-link'
         - if !current_user.bookmarked_careers.include?(@career)
@@ -105,16 +91,6 @@
     - else
       No predecessors
     
-<<<<<<< Updated upstream
-    %h3.py-1 Adjacents
-    - if !@career.similar_level_adjacent_careers.empty?
-      %p Check out adjacents below
-      - @career.similar_level_adjacent_careers.each do |adjacent|
-        %p
-        = link_to adjacent.name.to_s, career_path(adjacent), class: 'link-info link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover'
-    - else
-      No adjacents
-=======
     .card.mb-4
       .card-header.bg-light
         %h5.mb-0 Similar Level Adjacent Careers
@@ -126,4 +102,3 @@
                 = link_to adjacent.name, career_path(adjacent), class: 'link-info link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover'
         - else
           %p.text-muted No adjacent careers available.
->>>>>>> Stashed changes

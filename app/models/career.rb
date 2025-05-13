@@ -297,8 +297,6 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
     end
   end
 
-<<<<<<< Updated upstream
-=======
   ransacker :hop_distance do |parent|
     # Only apply hop distance sorting if there's a current user
     if parent.table[:current_user_id].present?
@@ -313,7 +311,6 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
     end
   end
 
->>>>>>> Stashed changes
   after_save :enqueue_hop_distance_update
   after_destroy :enqueue_hop_distance_update
 

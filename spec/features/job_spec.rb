@@ -223,8 +223,6 @@ RSpec.context 'Interacting with the job page' do
         expect(page).to_not have_content sfia_skill.title.to_s
       end
 
-<<<<<<< Updated upstream
-=======
       specify 'I can edit a Job Qualifications', js: true do
         visit '/'
 
@@ -264,7 +262,6 @@ RSpec.context 'Interacting with the job page' do
         expect(page).to_not have_content 'Master\'s Degree in Computer Science (Min Grade 2:1)'
       end
 
->>>>>>> Stashed changes
       specify 'I can destroy a job' do
         visit '/jobs'
         within "#job_#{job.id}" do
