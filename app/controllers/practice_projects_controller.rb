@@ -10,16 +10,14 @@ class PracticeProjectsController < ApplicationController # rubocop:disable Style
     @projects = PracticeProject.includes(:sfia_skills).all
     @skills = SfiaSkill.all
     if params[:search][:search_field].present?
-      @by_name = @projects.where('name ILIKE ?',
-                                 "%#{PracticeProject.sanitize_sql_like(params[:search][:search_field])}%")
-      @skills_by_name = @skills.where('name ILIKE ?',
-                                      "%#{PracticeProjectSfiaSkill.sanitize_sql_like(params[:search][:search_field])}%")
-      @skills_by_acronym = @skills.where('acronym ILIKE ?',
-                                         "%#{PracticeProjectSfiaSkill.sanitize_sql_like
-                                             params[:search][:search_field]}%")
-      @skills = @skills_by_name.or(@skills_by_acronym)
-      @by_skill = PracticeProject.joins(:sfia_skills).where(sfia_skills: { id: @skills.pluck(:id) }).distinct
-      @projects = @by_name.or(@by_skill)
+      joined = PracticeProject.joins(:sfia_skills)
+
+      @by_name = joined.where('practice_projects.name ILIKE ?',
+                              "%#{PracticeProject.sanitize_sql_like(params[:search][:search_field])}%")
+      term = PracticeProjectSfiaSkill.sanitize_sql_like(params[:search][:search_field])
+      skill_ids = @skills.where('title ILIKE ? OR acronym ILIKE ?', "%#{term}%", "%#{term}%")
+      @by_skill = joined.where(sfia_skills: { id: skill_ids })
+      @projects = @by_name.or(@by_skill).distinct
     end
 
     render :index
