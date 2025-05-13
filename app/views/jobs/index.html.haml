@@ -38,8 +38,8 @@
         %th.text-primary Actions
     %tbody
       - @jobs.each do |job|
-        %tr{ id: "job_#{job.id}" }
-          %td= link_to job.title, job_path(job), class: 'text-primary fw-semibold'
+        %tr[job]
+          %td= link_to job.title, job_path(job)
           %td= job.industry.name
           %td= job.career_type&.title || "N/A"
           - if can?(:manage, Job)
