@@ -10,7 +10,7 @@
       %meta{ content: content_for(:description), name: 'description' }
 
     %title= ["Project", content_for(:title)].compact.join(' - ')
-    %link{ href: "https://fonts.googleapis.com/css2?family=Lexend&display=swap", rel: "stylesheet" }
+    %link{ href: "https://fonts.googleapis.com/css2?family=Lexend&display=swap", rel: "stylesheet", , integrity: 'sha384-PA6loVj4yEU78wzuD1D4f61O2cXNl6SmIB558vS5RMjQHhiQquOb/7MNgOtRStSn', crossorigin: 'anonymous', referrerpolicy: 'no-referrer' }
     = csrf_meta_tags
     = csp_meta_tag
     = stylesheet_pack_tag 'styles', media: 'all'
