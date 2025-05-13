@@ -73,17 +73,17 @@
                   = sort_link(@q, :job_count, class: 'dropdown-item', default_order: :asc) do
                     %i.bi.bi-arrow-up-short.me-1
                     Least First
-                %li
-                  %hr.dropdown-divider
-                %li.dropdown-header Graph Hops
-                %li
-                  = sort_link(@q, :hop_distance, class: 'dropdown-item', default_order: :desc) do
-                    %i.bi.bi-arrow-down-short.me-1
-                    Most First
-                %li
-                  = sort_link(@q, :hop_distance, class: 'dropdown-item', default_order: :asc) do
-                    %i.bi.bi-arrow-up-short.me-1
-                    Least First
+                -# %li
+                -#   %hr.dropdown-divider
+                -# %li.dropdown-header Graph Hops
+                -# %li
+                -#   = sort_link(@q, :hop_distance, class: 'dropdown-item', default_order: :desc) do
+                -#     %i.bi.bi-arrow-down-short.me-1
+                -#     Most First
+                -# %li
+                -#   = sort_link(@q, :hop_distance, class: 'dropdown-item', default_order: :asc) do
+                -#     %i.bi.bi-arrow-up-short.me-1
+                -#     Least First
 
         .p-3
           - if @careers.blank?
