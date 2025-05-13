@@ -1,13 +1,8 @@
 # frozen_string_literal: true
 
 class PracticeProjectsController < ApplicationController # rubocop:disable Style/Documentation
-<<<<<<< HEAD
-  before_action :authenticate_user!
-  load_and_authorize_resource
-=======
   before_action :authenticate_user!, only: %i[new create edit]
   authorize_resource
->>>>>>> main
 
   def index
     @projects = PracticeProject.includes(:sfia_skills).all
