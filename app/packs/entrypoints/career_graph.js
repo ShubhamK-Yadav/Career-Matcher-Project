@@ -595,74 +595,152 @@
       }
 
           const requirementsDiv = careerContent.querySelector('.career-requirements');
-          if (career.sfia_skills && career.sfia_skills.length > 0) {
-        // Add a section comparing user skills with career skills
-        let matchingSkills = [];
-        let missingSkills = [];
-        
-        if (userSkills.length > 0) {
-          // Create a map of user skills for faster lookup
-          const userSkillsMap = {};
-          userSkills.forEach(skill => {
-            userSkillsMap[skill.id] = skill;
-          });
+          let requirementsHtml = '';
           
-          career.sfia_skills.forEach(careerSkill => {
-            const userSkill = userSkillsMap[careerSkill.id];
-            if (userSkill) {
-              const hasRequiredLevel = userSkill.level >= careerSkill.level;
-              matchingSkills.push({
-                title: careerSkill.title,
-                userLevel: userSkill.level,
-                requiredLevel: careerSkill.level,
-                hasRequiredLevel
+          // Handle Skills Section
+          if (career.sfia_skills && career.sfia_skills.length > 0) {
+            // Add a section comparing user skills with career skills
+            let matchingSkills = [];
+            let missingSkills = [];
+            
+            if (userSkills.length > 0) {
+              // Create a map of user skills for faster lookup
+              const userSkillsMap = {};
+              userSkills.forEach(skill => {
+                userSkillsMap[skill.id] = skill;
+              });
+              
+              career.sfia_skills.forEach(careerSkill => {
+                const userSkill = userSkillsMap[careerSkill.id];
+                if (userSkill) {
+                  const hasRequiredLevel = userSkill.level >= careerSkill.level;
+                  matchingSkills.push({
+                    title: careerSkill.title,
+                    userLevel: userSkill.level,
+                    requiredLevel: careerSkill.level,
+                    hasRequiredLevel
+                  });
+                } else {
+                  missingSkills.push(careerSkill);
+                }
               });
             } else {
-              missingSkills.push(careerSkill);
+              // No user skills, all career skills are missing
+              missingSkills = career.sfia_skills;
             }
-          });
-        } else {
-          // No user skills, all career skills are missing
-          missingSkills = career.sfia_skills;
-        }
-        
-        let skillsHtml = '';
-        
-        if (matchingSkills.length > 0) {
-          skillsHtml += '<h6 class="small text-muted">Skills You Have:</h6>';
-          skillsHtml += '<ul class="list-unstyled small mb-2">';
-          matchingSkills.forEach(skill => {
-            const icon = skill.hasRequiredLevel ? 
-              '<i class="fas fa-check-circle text-success me-1"></i>' : 
-              '<i class="fas fa-exclamation-circle text-warning me-1"></i>';
-            skillsHtml += `<li>${icon}${skill.title} (Your Level: ${skill.userLevel}, Required: ${skill.requiredLevel})</li>`;
-          });
-          skillsHtml += '</ul>';
-        }
-        
-        if (missingSkills.length > 0) {
-          skillsHtml += '<h6 class="small text-muted mt-2">Skills You Need:</h6>';
-          skillsHtml += '<ul class="list-unstyled small mb-2">';
-          missingSkills.forEach(skill => {
-            skillsHtml += `<li><i class="fas fa-times-circle text-danger me-1"></i>${skill.title} (Level ${skill.level})</li>`;
+            
+            if (matchingSkills.length > 0) {
+              requirementsHtml += '<h6 class="small text-muted">Skills You Have:</h6>';
+              requirementsHtml += '<ul class="list-unstyled small mb-2">';
+              matchingSkills.forEach(skill => {
+                const icon = skill.hasRequiredLevel ? 
+                  '<i class="fas fa-check-circle text-success me-1"></i>' : 
+                  '<i class="fas fa-exclamation-circle text-warning me-1"></i>';
+                requirementsHtml += `<li>${icon}${skill.title} (Your Level: ${skill.userLevel}, Required: ${skill.requiredLevel})</li>`;
               });
-              skillsHtml += '</ul>';
-        }
-        
-        // Add a summary of qualification status
-        if (isUserNode(career)) {
-          // Don't add qualification status if it's the current role
-        } else if (missingSkills.length === 0 && matchingSkills.every(s => s.hasRequiredLevel)) {
-          skillsHtml += generateAlert('alert-success', 'You have all the required skills for this role.');
-        } else if (missingSkills.length > 0 && matchingSkills.length === 0) {
-          skillsHtml += generateAlert('alert-danger', 'You need to acquire all the required skills for this role.');
-        } else {
-          skillsHtml += generateAlert('alert-warning', 'You need to improve or acquire some skills for this role.');
-        }
-              requirementsDiv.innerHTML = skillsHtml;
+              requirementsHtml += '</ul>';
+            }
+            
+            if (missingSkills.length > 0) {
+              requirementsHtml += '<h6 class="small text-muted mt-2">Skills You Need:</h6>';
+              requirementsHtml += '<ul class="list-unstyled small mb-2">';
+              missingSkills.forEach(skill => {
+                requirementsHtml += `<li><i class="fas fa-times-circle text-danger me-1"></i>${skill.title} (Level ${skill.level})</li>`;
+              });
+              requirementsHtml += '</ul>';
+            }
           } else {
-              requirementsDiv.innerHTML = '<p class="small mb-0">No specific skill requirements.</p>';
+            requirementsHtml += '<p class="small mb-0">No specific skill requirements.</p>';
           }
+
+          // Handle Qualifications Section
+          if (career.qualifications && career.qualifications.length > 0) {
+            let matchingQualifications = [];
+            let missingQualifications = [];
+            let lowerScoreQualifications = [];
+            
+            if (userQualifications.length > 0) {
+              // Create a map of user qualifications for faster lookup
+              const userQualificationsMap = {};
+              userQualifications.forEach(qual => {
+                userQualificationsMap[qual.id] = qual;
+              });
+              
+              career.qualifications.forEach(careerQual => {
+                const userQual = userQualificationsMap[careerQual.id];
+                if (userQual) {
+                  // Check if user's qualification score is lower than required
+                  if (userQual.score && careerQual.score && userQual.score < careerQual.score) {
+                    lowerScoreQualifications.push({
+                      title: careerQual.title,
+                      userScore: userQual.score,
+                      requiredScore: careerQual.score
+                    });
+                  } else {
+                    matchingQualifications.push({
+                      title: careerQual.title,
+                      score: userQual.score || careerQual.score
+                    });
+                  }
+                } else {
+                  missingQualifications.push(careerQual);
+                }
+              });
+            } else {
+              // No user qualifications, all career qualifications are missing
+              missingQualifications = career.qualifications;
+            }
+            
+            // Add a separator between skills and qualifications
+            requirementsHtml += '<hr class="my-3">';
+            
+            if (matchingQualifications.length > 0) {
+              requirementsHtml += '<h6 class="small text-muted">Qualifications You Have:</h6>';
+              requirementsHtml += '<ul class="list-unstyled small mb-2">';
+              matchingQualifications.forEach(qual => {
+                requirementsHtml += `<li><i class="fas fa-check-circle text-success me-1"></i>${qual.title}${qual.score ? ` (Score: ${qual.score})` : ''}</li>`;
+              });
+              requirementsHtml += '</ul>';
+            }
+            
+            if (lowerScoreQualifications.length > 0) {
+              requirementsHtml += '<h6 class="small text-muted mt-2">Qualifications Needing Improvement:</h6>';
+              requirementsHtml += '<ul class="list-unstyled small mb-2">';
+              lowerScoreQualifications.forEach(qual => {
+                requirementsHtml += `<li><i class="fas fa-exclamation-circle text-warning me-1"></i>${qual.title} (Your Score: ${qual.userScore}, Required: ${qual.requiredScore})</li>`;
+              });
+              requirementsHtml += '</ul>';
+            }
+            
+            if (missingQualifications.length > 0) {
+              requirementsHtml += '<h6 class="small text-muted mt-2">Recommended Qualifications:</h6>';
+              requirementsHtml += '<ul class="list-unstyled small mb-2">';
+              missingQualifications.forEach(qual => {
+                requirementsHtml += `<li><i class="fas fa-info-circle text-info me-1"></i>${qual.title}${qual.score ? ` (Recommended Score: ${qual.score})` : ''}</li>`;
+              });
+              requirementsHtml += '</ul>';
+            }
+          }
+
+          // Add a summary of overall qualification status
+          if (!isUserNode(career)) {
+            const hasAllSkills = career.sfia_skills ? 
+              (missingSkills.length === 0 && matchingSkills.every(s => s.hasRequiredLevel)) : true;
+            const hasAllQualifications = career.qualifications ? 
+              (missingQualifications.length === 0 && lowerScoreQualifications.length === 0) : true;
+            
+            if (hasAllSkills && hasAllQualifications) {
+              requirementsHtml += generateAlert('alert-success', 'You have all the required skills and qualifications for this role.');
+            } else if (!hasAllSkills && !hasAllQualifications) {
+              requirementsHtml += generateAlert('alert-danger', 'You need to acquire all the required skills and qualifications for this role.');
+            } else if (lowerScoreQualifications.length > 0) {
+              requirementsHtml += generateAlert('alert-warning', 'You have all qualifications but some need improvement to meet the recommended scores.');
+            } else {
+              requirementsHtml += generateAlert('alert-warning', 'You need to improve or acquire some skills and/or qualifications for this role.');
+            }
+          }
+          
+          requirementsDiv.innerHTML = requirementsHtml;
 
           const linkElement = careerContent.querySelector('.career-page-link');
       if (linkElement) {
