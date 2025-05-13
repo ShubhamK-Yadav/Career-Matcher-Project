@@ -106,17 +106,17 @@
               %ul.dropdown-menu
                 %li
                   = link_to introduction_path, class: 'dropdown-item' do
-                    %i.bi-journal-text
+                    %i.bi-journal-text.me-2
                     Introduction to Portfolio
                 %li
                   = link_to professional_path, class: 'dropdown-item' do
-                    %i.bi-journal-text
+                    %i.bi-journal-text.me-2
                     Professional Portfolio
                 %li
                   = link_to industry_specific_path, class: 'dropdown-item' do
-                    %i.bi-journal-text
-                    Industry Specific 
-          
+                    %i.bi-journal-text.me-2
+                    Industry Specific
+
           %ul.navbar-nav.ms-auto
             - if current_user&.reporter? || current_user&.product_owner?
               %li.nav-item.dropdown
@@ -144,6 +144,11 @@
                       = link_to career_types_path, class: 'dropdown-item' do
                         %i.bi-briefcase-fill.me-2
                         Career Types
+                  - if can?(:manage, Qualification)
+                    %li
+                      = link_to qualifications_path, class: 'dropdown-item' do
+                        %i.bi-award-fill.me-2
+                        Qualifications
                   - if can?(:read, User)
                     %li
                       = link_to users_path, class: 'dropdown-item' do

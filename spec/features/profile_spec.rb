@@ -7,6 +7,10 @@ RSpec.context 'Interacting with the profile page' do
   let!(:communication_skill) { create(:sfia_skill, title: 'Communication') }
   let!(:leadership_skill) { create(:sfia_skill, title: 'Leadership') }
 
+  let!(:mast_qualifications) { create(:masters_degree) }
+  let!(:bach_qualifications) { create(:bachelors_honours_degree) }
+  let!(:a_level_qualifications) { create(:a_level) }
+
   let!(:software_developer_type) { FactoryBot.create(:software_developer_type) }
   let!(:career) { FactoryBot.create(:career, career_type: software_developer_type) }
   let!(:mid_level_career) { FactoryBot.create(:mid_level_career, career_type: software_developer_type) }
@@ -181,6 +185,78 @@ RSpec.context 'Interacting with the profile page' do
 
       expect(page).to have_content 'Profile updated successfully!'
       expect(page).to have_content mid_level_career.name
+    end
+
+    specify 'I can add Qualifications to my profile', js: true do
+      visit '/profile/edit_qualifications'
+
+      sleep_for_js
+
+      select 'Bachelor of Honours Degree in Computer Science', from: 'Qualification'
+      select 'First', from: 'Grade'
+      click_on 'Update Qualifications'
+
+      expect(page).to have_content 'Bachelor of Honours Degree in Computer Science'
+      expect(page).to have_content 'First'
+    end
+
+    specify 'I can add multiple SFIA skills dynamically', js: true do
+      visit '/profile/edit_qualifications'
+
+      sleep_for_js
+
+      within all('.nested-qualification').first do
+        find('select[name*="qualification_id"]').select 'Master\'s Degree in Computer Science'
+        find('select[name*="grade"]').select '2:1'
+      end
+
+      click_on 'Add Another Qualification'
+
+      within all('.nested-qualification').last do
+        find('select[name*="qualification_id"]').select 'A-Level Mathematics'
+        find('select[name*="grade"]').select 'A*'
+      end
+
+      click_on 'Update Qualification'
+
+      within all('.list-group-item')[0] do
+        expect(page).to have_content('Master\'s Degree in Computer Science')
+        expect(page).to have_content('2:1')
+      end
+
+      within all('.list-group-item')[1] do
+        expect(page).to have_content('A-Level Mathematics')
+        expect(page).to have_content('A*')
+      end
+    end
+
+    specify 'I can edit an existing Qualification skill', js: true do
+      user.user_qualifications.create!(qualification: mast_qualifications, grade: 60)
+
+      visit '/profile/edit_qualifications'
+
+      within all('.nested-qualification').first do
+        find('select[name*="grade"]').select 'First'
+      end
+
+      click_on 'Update Qualifications'
+
+      within all('.list-group-item')[0] do
+        expect(page).to have_content('Master\'s Degree in Computer Science')
+        expect(page).to have_content('First')
+      end
+    end
+
+    specify 'I can remove a Qualification skill from my profile', js: true do
+      user.user_qualifications.create!(qualification: mast_qualifications, grade: 60)
+
+      visit '/profile/edit_qualifications'
+
+      click_on 'Remove'
+      click_on 'Update Qualifications'
+
+      expect(page).to have_content 'Qualifications updated successfully!'
+      expect(page).to have_content 'No qualifications added yet.'
     end
   end
 

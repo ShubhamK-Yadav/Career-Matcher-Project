@@ -25,10 +25,19 @@
                 %li= "#{skill.sfia_skill.title} (Level #{skill.sfia_level})"
           - else
             %em No skills listed.
+        %p
+          %strong Recommended Qualifications:
+          - if @job.qualifications.any?
+            %ul
+              - @job.job_qualifications.includes(:qualification).each do |jq|
+                %li
+                  = "#{jq.qualification.title} (Min Grade #{jq.qualification.grade_text(jq.min_grade) || 'N/A'})"
+          - else
+            %em No qualifications listed.
 
-        - if viewing_own_job?(current_user, @job)
-          %p
-            %strong Views:
-            = @job.views_count
+- if viewing_own_job?(current_user, @job)
+  %p
+    %strong Views:
+    = @job.views_count
 
-        = link_to 'Back to Jobs', jobs_path, class: 'btn btn-outline-secondary mt-3'
+= link_to 'Back to Jobs', jobs_path, class: 'btn btn-outline-secondary mt-3'

@@ -6,6 +6,7 @@
 #
 #  id             :bigint           not null, primary key
 #  description    :text
+#  job_count      :integer
 #  level          :integer
 #  name           :string
 #  salary_lower   :integer
@@ -25,6 +26,9 @@
 #
 class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
   belongs_to :career_type
+
+  # Jobs association
+  has_many :jobs, dependent: :delete_all
 
   # Industry association - using the join table
   # Has many industry_careers through career_type
@@ -60,6 +64,7 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
   has_many :hop_distances_as_b, class_name: 'CareerHopDistance', foreign_key: :career_b_id, dependent: :destroy
 
   accepts_nested_attributes_for :career_sfia_skills, allow_destroy: true
+  accepts_nested_attributes_for :career_qualifications, allow_destroy: true
 
   validates :name, presence: true, uniqueness: true
   validates :description, presence: true
@@ -193,6 +198,11 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
           .send(direction == 'desc' ? :desc : :asc)
       )
   }
+  scope :with_job_counts, lambda {
+    select('careers.*, COUNT(jobs.id) as jobs_count')
+      .left_joins(:jobs)
+      .group('careers.id')
+  }
 
   def industry_objs
     attributes['industries'] || []
@@ -215,8 +225,11 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
   end
 
   def job_count
-    # Assuming you have a Job model that has a career_id column
-    Job.where(career_id: id).count
+    if attributes['jobs_count'].present?
+      attributes['jobs_count']
+    else
+      Job.where(career_id: id).count
+    end
   end
 
   ransacker :hop_distance do |parent|

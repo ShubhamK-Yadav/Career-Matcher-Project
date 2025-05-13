@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_05_01_113004) do
+ActiveRecord::Schema[7.0].define(version: 2025_05_12_163639) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -62,7 +62,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_05_01_113004) do
     t.index ["successor_id"], name: "index_career_promotions_on_successor_id"
   end
 
-  create_table "career_qualifications", id: false, force: :cascade do |t|
+  create_table "career_qualifications", force: :cascade do |t|
     t.bigint "career_id", null: false
     t.bigint "qualification_id", null: false
     t.integer "grade_format"
@@ -184,6 +184,18 @@ ActiveRecord::Schema[7.0].define(version: 2025_05_01_113004) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "job_qualifications", force: :cascade do |t|
+    t.integer "grade_format"
+    t.integer "min_grade"
+    t.boolean "optional"
+    t.bigint "job_id", null: false
+    t.bigint "qualification_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["job_id"], name: "index_job_qualifications_on_job_id"
+    t.index ["qualification_id"], name: "index_job_qualifications_on_qualification_id"
+  end
+
   create_table "job_sfia_skills", force: :cascade do |t|
     t.bigint "job_id", null: false
     t.bigint "sfia_skill_id", null: false
@@ -257,7 +269,9 @@ ActiveRecord::Schema[7.0].define(version: 2025_05_01_113004) do
     t.string "prefix"
     t.text "description"
     t.integer "education_level"
+    t.integer "grade_format", null: false
     t.index ["education_level"], name: "index_qualifications_on_education_level"
+    t.index ["grade_format"], name: "index_qualifications_on_grade_format"
     t.index ["prefix"], name: "index_qualifications_on_prefix"
     t.index ["title"], name: "index_qualifications_on_title"
   end
@@ -301,6 +315,16 @@ ActiveRecord::Schema[7.0].define(version: 2025_05_01_113004) do
     t.string "link"
     t.index ["acronym"], name: "index_sfia_skills_on_acronym"
     t.index ["title"], name: "index_sfia_skills_on_title"
+  end
+
+  create_table "user_qualifications", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "qualification_id", null: false
+    t.integer "grade"
+    t.index ["grade"], name: "index_user_qualifications_on_grade"
+    t.index ["qualification_id"], name: "index_user_qualifications_on_qualification_id"
+    t.index ["user_id", "qualification_id"], name: "index_user_qualifications_on_user_id_and_qualification_id", unique: true
+    t.index ["user_id"], name: "index_user_qualifications_on_user_id"
   end
 
   create_table "user_sfia_skills", force: :cascade do |t|
@@ -353,6 +377,8 @@ ActiveRecord::Schema[7.0].define(version: 2025_05_01_113004) do
   add_foreign_key "career_promotions", "careers", column: "successor_id"
   add_foreign_key "careers", "career_types"
   add_foreign_key "interests", "plans"
+  add_foreign_key "job_qualifications", "jobs"
+  add_foreign_key "job_qualifications", "qualifications"
   add_foreign_key "job_sfia_skills", "jobs"
   add_foreign_key "job_sfia_skills", "sfia_skills"
   add_foreign_key "jobs", "career_types"

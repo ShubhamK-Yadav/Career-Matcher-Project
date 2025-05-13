@@ -38,18 +38,7 @@
         %th.text-primary Actions
     %tbody
       - @jobs.each do |job|
-        %tr{ id: "job_#{job.id}" }
-          %td= link_to job.title, job_path(job), class: 'text-primary fw-semibold'
-          %td= job.industry.name
-          %td= job.career_type&.title || "N/A"
-          - if can?(:manage, Job)
-            %td.text-muted= job.views_count || 0
-          %td
-            .btn-toolbar.mx-auto.justify-content-center
-              = link_to 'Show', job_path(job), class: 'btn btn-outline-info btn-sm', aria: {label: 'Show Description'}
-              - if can?(:manage, Job)
-                = link_to 'Edit', edit_job_path(job), class: 'btn btn-outline-warning ms-1 btn-sm'
-                = link_to 'Delete', job_path(job), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'
+        = render 'job', job: job
 - else
   %p.text-muted.text-center No jobs found.
 
