@@ -223,6 +223,48 @@ RSpec.context 'Interacting with the job page' do
         expect(page).to_not have_content sfia_skill.title.to_s
       end
 
+<<<<<<< Updated upstream
+=======
+      specify 'I can edit a Job Qualifications', js: true do
+        visit '/'
+
+        click_on 'Jobs'
+
+        within "#job_#{mid_level_job.id}" do
+          click_on 'Edit'
+        end
+
+        within all('.nested-qualification').first do
+          find('select[name*="qualification_id"]').select 'Master\'s Degree in Computer Science'
+          find('select[name*="grade"]').select '2:1'
+        end
+
+        click_on 'Update Job'
+
+        click_on 'Level 7 Qualifications'
+
+        expect(page).to have_content 'MSc: Master\'s Degree in Computer Science'
+        expect(page).to have_content 'Min Grade 2:1'
+
+        visit '/'
+
+        click_on 'Jobs'
+
+        within "#job_#{mid_level_job.id}" do
+          click_on 'Edit'
+        end
+
+        within '.nested-qualification' do
+          click_on 'Remove'
+        end
+
+        click_on 'Update Job'
+
+        expect(page).to have_content 'Job was successfully updated.'
+        expect(page).to_not have_content 'Master\'s Degree in Computer Science (Min Grade 2:1)'
+      end
+
+>>>>>>> Stashed changes
       specify 'I can destroy a job' do
         visit '/jobs'
         within "#job_#{job.id}" do

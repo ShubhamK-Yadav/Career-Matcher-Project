@@ -628,6 +628,78 @@ PracticeProjectSfiaSkill.create!([
   {practice_project_id: pp3.id, sfia_skill: SfiaSkill.where(acronym: "RLMT").first},
 ])
 
+<<<<<<< Updated upstream
+=======
+# Create CareerQualifications based on subject-career mappings
+subject_career_mapping.each do |subject, career_mappings|
+  # Get qualifications for this subject from our maps
+  subject_qualifications = []
+  
+  # Add GCSE qualifications if they exist
+  if qualification_maps[:gcse][subject]
+    subject_qualifications.concat(qualification_maps[:gcse][subject].values)
+  end
+  
+  # Add A-Level qualifications if they exist
+  if qualification_maps[:a_level][subject]
+    subject_qualifications << qualification_maps[:a_level][subject]
+  end
+  
+  # Add BTEC qualifications if they exist
+  if qualification_maps[:btec] && qualification_maps[:btec][subject]
+    subject_qualifications << qualification_maps[:btec][subject]
+  end
+  
+  # Add degree qualifications if they exist
+  subject_qualification_matches[subject]&.each do |prefix|
+    degree_key = "#{prefix}-#{subject}"
+    if qualification_maps[:degree][degree_key]
+      subject_qualifications << qualification_maps[:degree][degree_key]
+    end
+  end
+  
+  career_mappings.each do |career_title, is_required|
+    career_type = CareerType.find_by(title: career_title)
+    next unless career_type
+
+    # Get all careers for this career type
+    careers = Career.where(career_type: career_type)
+    
+    careers.each do |career|
+      # For each qualification of this subject
+      subject_qualifications.each do |qualification|
+        # Determine grade requirements based on qualification type and career level
+        min_grade = case qualification.grade_format
+        when 0 # Percentage
+          rand(60..80) # Require 60-80%
+        when 1 # GCSE 9-1
+          rand(4..7) * 10 # Require grade 4-7
+        when 2 # GCSE/A-Level letter grades
+          rand(50..70) # Require C-A
+        when 3 # BTEC
+          rand(30..70) # Require P-D
+        when 4 # Pass/Fail
+          50 # Require Pass
+        when 5 # Degree
+          case career.level
+          when 1..2 then 40 # Third for junior roles
+          when 3..4 then 50 # 2:2 for mid-level
+          when 5..6 then 60 # 2:1 for senior roles
+          end
+        end
+
+        # Create the CareerQualification
+        CareerQualification.create!(
+          career: career,
+          qualification: qualification,
+          optional: !is_required,
+          min_grade: min_grade
+        )
+      end
+    end
+  end
+end
+>>>>>>> Stashed changes
 CareerHopDistanceService.new.recalculate_all
 
 puts "DB Seeded!"

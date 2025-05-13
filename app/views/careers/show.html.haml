@@ -14,6 +14,7 @@
           %dt.col-md-3 Salary:
           %dd.col-md-9= @career.salary_combined
 
+<<<<<<< Updated upstream
           - if @career.sfia_skills.any?
             %dt.col-md-3 Skills:
             %dd.col-md-9
@@ -25,6 +26,58 @@
             %dt.col-md-3 Skills:
             %dd.col-md-9.text-muted No skills assigned.
       .card-footer.d-flex
+=======
+          %dt.col-md-4.text-muted Industries:
+          %dd.col-md-8= @career.industry_names.join(", ")
+
+          %dt.col-md-4.text-muted Salary Range:
+          %dd.col-md-8= @career.salary_range
+
+          %dt.col-md-4.text-muted Career Type:
+          %dd.col-md-8= @career.career_type.title
+
+          %dt.col-md-4.text-muted Level:
+          %dd.col-md-8= @career.level
+
+        %hr
+
+        - if @career.sfia_skills.any?
+          %h5.mt-4.text-primary Required Skills
+          %ul.list-group.mb-4
+            - @career.career_sfia_skills.includes(:sfia_skill).each do |css|
+              %li.list-group-item.d-flex.justify-content-between.align-items-center
+                = css.sfia_skill.title
+                %span.badge.bg-secondary.ms-auto Level #{css.sfia_level || 'N/A'}
+        - else
+          %p.text-muted.mt-3 No required skills specified.
+
+        %hr
+
+        - if @career.qualifications.any?
+          %h5.mt-4.text-primary Recommended Qualifications
+          .accordion#qualificationsAccordion
+            - @career.career_qualifications.includes(:qualification).group_by { |cq| cq.qualification.education_level }.sort.reverse.each do |level, qualifications|
+              .accordion-item
+                %h2.accordion-header
+                  %button.accordion-button.collapsed{"aria-controls" => "level#{level}", "aria-expanded" => "false", "data-bs-target" => "#level#{level}", "data-bs-toggle" => "collapse", :type => "button"}
+                    = "Level #{level} Qualifications"
+                .accordion-collapse.collapse{"id" => "level#{level}"}
+                  .accordion-body
+                    %ul.list-group
+                      - qualifications.each do |cq|
+                        %li.list-group-item.d-flex.justify-content-between.align-items-center
+                          %div
+                            %strong.me-2= "#{cq.qualification.prefix}:"
+                            = cq.qualification.title
+                            - if cq.optional
+                              %span.badge.bg-info.ms-2 Optional
+                          - if cq.min_grade.present? && !cq.optional
+                            %span.badge.bg-secondary.ms-auto Min Grade #{cq.qualification.grade_text(cq.min_grade)}
+        - else
+          %p.text-muted.mt-3 No recommended qualifications specified.
+
+      .card-footer.bg-light.d-flex
+>>>>>>> Stashed changes
         - if can?(:manage, Career)
           = link_to 'Edit', edit_career_path(@career), class: 'btn btn-link'
         - if !current_user.bookmarked_careers.include?(@career)
@@ -52,6 +105,7 @@
     - else
       No predecessors
     
+<<<<<<< Updated upstream
     %h3.py-1 Adjacents
     - if !@career.similar_level_adjacent_careers.empty?
       %p Check out adjacents below
@@ -60,3 +114,16 @@
         = link_to adjacent.name.to_s, career_path(adjacent), class: 'link-info link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover'
     - else
       No adjacents
+=======
+    .card.mb-4
+      .card-header.bg-light
+        %h5.mb-0 Similar Level Adjacent Careers
+      .card-body
+        - if !@career.similar_level_adjacent_careers.empty?
+          %ul.list-group
+            - @career.similar_level_adjacent_careers.each do |adjacent|
+              %li.list-group-item
+                = link_to adjacent.name, career_path(adjacent), class: 'link-info link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover'
+        - else
+          %p.text-muted No adjacent careers available.
+>>>>>>> Stashed changes

@@ -1,4 +1,5 @@
 .row.justify-content-center
+<<<<<<< Updated upstream
   .col-sm-8.col-lg-6
     .card
       .card-header
@@ -32,3 +33,64 @@
             = @job.views_count
 
         = link_to 'Back to Jobs', jobs_path, class: 'btn btn-outline-secondary mt-3'
+=======
+  .col-sm-10.col-lg-8
+    .card.shadow-lg
+      .card-header.bg-primary.text-white
+        %h4.mb-0= @job.title
+
+      .card-body
+        %dl.row.mb-4
+          %dt.col-md-4.text-muted Description:
+          %dd.col-md-8= @job.description
+
+          %dt.col-md-4.text-muted Industry:
+          %dd.col-md-8= @job.industry.name
+
+          %dt.col-md-4.text-muted Career Type:
+          %dd.col-md-8= @job.career_type.title
+
+          - if viewing_own_job?(current_user, @job)
+            %dt.col-md-4.text-muted Views:
+            %dd.col-md-8= @job.views_count
+
+        %hr
+
+        - if @job.job_sfia_skills.any?
+          %h5.mt-4.text-primary Required Skills
+          %ul.list-group.mb-4
+            - @job.job_sfia_skills.includes(:sfia_skill).each do |skill|
+              %li.list-group-item.d-flex.justify-content-between.align-items-center
+                = skill.sfia_skill.title
+                %span.badge.bg-secondary.ms-auto Level #{skill.sfia_level || 'N/A'}
+        - else
+          %p.text-muted.mt-3 No required skills specified.
+
+        %hr
+
+        - if @job.qualifications.any?
+          %h5.mt-4.text-primary Recommended Qualifications
+          .accordion#qualificationsAccordion
+            - @job.job_qualifications.includes(:qualification).group_by { |jq| jq.qualification.education_level }.sort.reverse.each do |level, qualifications|
+              .accordion-item
+                %h2.accordion-header
+                  %button.accordion-button.collapsed{"aria-controls" => "level#{level}", "aria-expanded" => "false", "data-bs-target" => "#level#{level}", "data-bs-toggle" => "collapse", :type => "button"}
+                    = "Level #{level} Qualifications"
+                .accordion-collapse.collapse{"id" => "level#{level}"}
+                  .accordion-body
+                    %ul.list-group
+                      - qualifications.each do |jq|
+                        %li.list-group-item.d-flex.justify-content-between.align-items-center
+                          %div
+                            %strong.me-2= "#{jq.qualification.prefix}:"
+                            = jq.qualification.title
+                          - if jq.min_grade.present?
+                            %span.badge.bg-secondary.ms-auto Min Grade #{jq.qualification.grade_text(jq.min_grade)}
+        - else
+          %p.text-muted.mt-3 No recommended qualifications specified.
+
+      .card-footer.bg-light.d-flex
+        - if can?(:manage, Job)
+          = link_to 'Edit', edit_job_path(@job), class: 'btn btn-link'
+        = link_to 'Back to Jobs', jobs_path, class: 'btn btn-link ms-auto'
+>>>>>>> Stashed changes

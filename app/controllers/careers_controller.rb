@@ -10,7 +10,11 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
   def index
     @q = build_career_query(params[:q])
     @careers = @q.result.page(params[:page]).per_page(10).decorate
+<<<<<<< Updated upstream
     @industries = Industry.all
+=======
+    @industries = Industry.all.order(:name)
+>>>>>>> Stashed changes
   end
 
   def search # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
@@ -26,7 +30,11 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
 
     filter_by_salary(params[:search][:min_salary], params[:search][:max_salary])
 
+<<<<<<< Updated upstream
     @careers = @careers.with_industries.regroup_industries
+=======
+    @careers = @careers.with_job_counts.with_industries.regroup_industries
+>>>>>>> Stashed changes
     @q = @careers.ransack(params[:q])
     @careers = @q.result
     @careers = @careers.with_hop_distances(current_user&.career_id)
@@ -174,6 +182,44 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
     Career
       .with_industries
       .with_hop_distances_for_sort(current_user&.career_id)
+      .regroup_industries
+      .ransack(query_params, auth_object: current_user&.id)
+  end
+
+  def filter_by_salary(min_salary, max_salary)
+    if min_salary.present? && max_salary.present?
+      @careers = @careers.where('salary_lower <= ? AND salary_upper >= ?', max_salary.to_i, min_salary.to_i)
+    elsif min_salary.present?
+      @careers = @careers.where('salary_upper >= ? AND salary_lower <= ?', min_salary.to_i, min_salary.to_i)
+    elsif max_salary.present?
+      @careers = @careers.where('salary_lower <= ?', max_salary.to_i)
+    end
+  end
+
+  # Check if hop recalculation is running
+  def hop_recalculation_in_progress?
+    status = Rails.cache.read('career_hop_recalculation_status')
+    status && status[:status] == 'running'
+  end
+
+  # Load skills for the current user
+  def load_user_skills
+    return [] unless current_user
+
+    current_user.user_sfia_skills.includes(:sfia_skill).map do |skill|
+      {
+        id: skill.sfia_skill_id,
+        title: skill.sfia_skill.title,
+        level: skill.sfia_level
+      }
+    end
+  end
+
+  def build_career_query(query_params)
+    Career
+      .with_industries
+      .with_hop_distances_for_sort(current_user&.career_id)
+      .with_job_counts
       .regroup_industries
       .ransack(query_params, auth_object: current_user&.id)
   end
