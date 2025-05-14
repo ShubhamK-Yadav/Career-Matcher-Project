@@ -8,6 +8,5 @@ class PortfoliosController < ApplicationController
 
   def industry_specific; end
 
-  def index
-  end
+  def index; end
 end

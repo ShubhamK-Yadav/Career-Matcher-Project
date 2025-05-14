@@ -12,15 +12,15 @@ class MockInterviewsController < ApplicationController
     sort_param = params[:sort].presence_in(%w[created_at replies]) || 'created_at'
 
     @mock_interviews = current_user.mock_interviews
-    .includes(:mock_replies)
-    .order(
-      case sort_param
-      when 'replies'
-        Arel.sql('(SELECT COUNT(*) FROM mock_replies WHERE mock_replies.mock_interview_id = mock_interviews.id) DESC')
-      else
-        'created_at DESC'
-      end
-    )
+                                   .includes(:mock_replies)
+                                   .order(
+                                     case sort_param
+                                     when 'replies'
+                                       Arel.sql('(SELECT COUNT(*) FROM mock_replies WHERE mock_replies.mock_interview_id = mock_interviews.id) DESC')
+                                     else
+                                       'created_at DESC'
+                                     end
+                                   )
   end
 
   def show; end

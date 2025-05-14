@@ -8,7 +8,7 @@ RSpec.feature 'User Registration' do
     fill_in 'Email', with: 'test@example.com'
     fill_in 'Password', with: 'passwordF123#'
     fill_in 'Password confirmation', with: 'passwordF123#'
-    click_button 'Sign up'
+    click_button 'Sign Up'
 
     expect(page).to have_content('Welcome! Please take a moment to complete your profile so we can tailor your experience.') # rubocop:disable Layout/LineLength
   end
@@ -18,7 +18,7 @@ RSpec.feature 'User Registration' do
     fill_in 'Email', with: 'invalid_email@mail.com'
     fill_in 'Password', with: 'pass'
     fill_in 'Password confirmation', with: 'pass'
-    click_button 'Sign up'
+    click_button 'Sign Up'
 
     expect(page).to have_content('Password is too short')
   end
@@ -31,7 +31,7 @@ RSpec.feature 'User Login' do
     visit 'users/sign_in'
     fill_in 'Email', with: 'test@example.com'
     fill_in 'Password', with: 'passwordF123#'
-    click_button 'Log in'
+    click_button 'Log In'
 
     expect(page).to have_content('Signed in successfully')
   end
@@ -40,7 +40,7 @@ RSpec.feature 'User Login' do
     visit 'users/sign_in'
     fill_in 'Email', with: 'test@example.com'
     fill_in 'Password', with: 'wrong_password'
-    click_button 'Log in'
+    click_button 'Log In'
 
     expect(page).to have_content('Invalid Email or password.')
   end
@@ -53,7 +53,7 @@ RSpec.feature 'User Logout' do
     visit 'users/sign_in'
     fill_in 'Email', with: 'test@example.com'
     fill_in 'Password', with: 'passwordF123#'
-    click_button 'Log in'
+    click_button 'Log In'
 
     find('a', text: 'test@example.com').click
 
