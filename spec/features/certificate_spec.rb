@@ -15,10 +15,9 @@ RSpec.context 'Using the Certificates page' do
     specify 'I can access individual certificates' do
       visit certificates_path
       click_on 'test name'
-
       expect(page).to have_content 'test name'
       expect(page).to have_content 'test description'
-      expect(page).to have_content 'test external_link'
+      expect(page).to have_content 'View more information'
       expect(page).to have_content 'test guide'
     end
   end
