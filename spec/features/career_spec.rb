@@ -589,8 +589,7 @@ RSpec.context 'Interacting with the career page' do
 
       click_on 'Edit'
 
-      click_on 'Remove'
-
+      click_on 'Remove Successor'
       expect(page).to have_content 'Career successor was successfully destroyed.'
       expect(page).to_not have_link mid_level_career.name.to_s
     end
@@ -630,7 +629,7 @@ RSpec.context 'Interacting with the career page' do
         find('select[name*="grade"]').select '2:1'
       end
 
-      click_on 'Save'
+      click_on 'Update Career'
 
       expect(page).to have_content "Master's Degree in Computer Science"
       expect(page).to have_content 'Min Grade 2:1'
@@ -641,7 +640,7 @@ RSpec.context 'Interacting with the career page' do
         click_on 'Remove'
       end
 
-      click_on 'Save'
+      click_on 'Update Career'
 
       expect(page).to have_content 'Career was successfully updated.'
       expect(page).to_not have_content 'Master\'s Degree in Computer Science (Min Grade 2:1)'
@@ -654,7 +653,7 @@ RSpec.context 'Interacting with the career page' do
       end
 
       within "#career_#{career.id}" do
-        click_on 'Destroy'
+        click_on 'Delete'
       end
 
       expect(page).to_not have_content career.name
