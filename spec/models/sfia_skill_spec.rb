@@ -14,6 +14,7 @@
 # Indexes
 #
 #  index_sfia_skills_on_acronym  (acronym)
+#  index_sfia_skills_on_link     (link) UNIQUE
 #  index_sfia_skills_on_title    (title)
 #
 require 'rails_helper'
@@ -45,7 +46,7 @@ RSpec.describe SfiaSkill, type: :model do
     it 'is not valid without an acronym' do
       sfia_skill.acronym = nil
       expect(sfia_skill).not_to be_valid
-      expect(sfia_skill.errors[:acronym]).to include("can't be blank")
+      expect(sfia_skill.errors[:acronym]).to include('is required')
     end
   end
 
@@ -70,11 +71,11 @@ RSpec.describe SfiaSkill, type: :model do
 
   describe '.total_time_estimation_in_weeks' do
     it 'calculates the total time estimation for a given set of SFIA skills' do
-      skill1 = create(:sfia_skill, time_estimation_in_weeks: 8)
-      skill2 = create(:sfia_skill, time_estimation_in_weeks: 12)
-      skill3 = create(:sfia_skill, time_estimation_in_weeks: 20)
+      skill1 = create(:sfia_skill, time_estimation_in_weeks: 8, acronym: 'SK01')
+      skill2 = create(:sfia_skill, time_estimation_in_weeks: 4, acronym: 'SK02')
+      skill3 = create(:sfia_skill, time_estimation_in_weeks: 20, acronym: 'SK03')
 
-      expect(SfiaSkill.total_time_estimation_in_weeks([skill1, skill2, skill3])).to eq('40 weeks')
+      expect(SfiaSkill.total_time_estimation_in_weeks([skill1, skill2, skill3])).to eq('32 weeks')
     end
 
     it 'returns 0 weeks if the given set of SFIA skills is empty' do

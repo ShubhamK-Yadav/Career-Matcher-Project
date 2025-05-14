@@ -3,9 +3,10 @@
   .card
     .card-body
       = f.input :title, wrapper_html: { class: 'mb-3' }
-      = f.input :acronym, wrapper_html: { class: 'mb-3' }
+      = f.input :acronym, wrapper_html: { class: 'mb-3' }, hint: 'Must be exactly 4 characters', input_html: { maxlength: 4, minlength: 4 }
       = f.input :description, as: :text, wrapper_html: { class: 'mb-3' }
-      = f.input :link, wrapper_html: { class: 'mb-3' }
+      = f.input :link, wrapper_html: { class: 'mb-3' }, hint: 'Must start with https://sfia-online.org/en/'
+      = f.input :time_estimation_in_weeks, wrapper_html: { class: 'mb-3' }, hint: 'Amount of time to acquire this skill', input_html: { min: 2, step: 1 }
 
     .card-footer.d-flex
       %button.btn.btn-primary{ type: 'submit' }

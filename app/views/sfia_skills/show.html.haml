@@ -1,15 +1,80 @@
 -# frozen_string_literal: true
-%h1= @sfia_skill.title
+.row.justify-content-center
+  .col-sm-10.col-lg-8
+    .card.shadow-lg
+      .card-header.bg-primary.text-white
+        .d-flex.justify-content-between.align-items-center
+          %h3.mb-0= @sfia_skill.title
+          %span.badge.bg-light.text-dark= @sfia_skill.acronym
 
-%dl
-  %dt Acronym
-  %dd= @sfia_skill.acronym
+      .card-body
+        .row.mb-4
+          .col-md-8
+            %h5.text-primary Description
+            %p= @sfia_skill.description
 
-  %dt Description
-  %dd= @sfia_skill.description
+            %h5.text-primary.mt-4 External Reference
+            %p
+              = link_to @sfia_skill.link, @sfia_skill.link, target: '_blank', class: 'text-decoration-none' do
+                %i.fas.fa-external-link-alt.me-1
+                View on SFIA Online
 
-  %dt Link
-  %dd= link_to @sfia_skill.link, @sfia_skill.link, target: '_blank'
+          .col-md-4
+            .card.bg-light
+              .card-body
+                %h5.text-primary Statistics
+                %dl.row.mb-0
+                  %dt.col-6 Users with this skill:
+                  %dd.col-6.text-end
+                    %span.badge.bg-info= @sfia_skill.user_sfia_skills.count
 
-= link_to 'Edit', edit_sfia_skill_path(@sfia_skill), class: 'btn btn-warning me-2'
-= link_to 'Back', sfia_skills_path, class: 'btn btn-secondary'
+                  %dt.col-6 Jobs requiring this skill:
+                  %dd.col-6.text-end
+                    %span.badge.bg-success= @sfia_skill.job_sfia_skills.count
+
+        - if @sfia_skill.user_sfia_skills.any?
+          %h5.text-primary.mt-4 Users with this Skill
+          .table-responsive
+            %table.table.table-sm.table-hover
+              %thead.table-light
+                %tr
+                  %th User
+                  %th Level
+                  %th Added
+              %tbody
+                - @sfia_skill.user_sfia_skills.includes(:user).each do |user_skill|
+                  %tr
+                    %td= link_to user_skill.user.name, profile_path(user_skill.user), class: 'text-decoration-none'
+                    %td
+                      %span.badge.bg-secondary Level #{user_skill.sfia_level}
+                    %td= user_skill.created_at.strftime('%b %d, %Y')
+
+        - if @sfia_skill.job_sfia_skills.any?
+          %h5.text-primary.mt-4 Jobs Requiring this Skill
+          .table-responsive
+            %table.table.table-sm.table-hover
+              %thead.table-light
+                %tr
+                  %th Job Title
+                  %th Required Level
+                  %th Industry
+              %tbody
+                - @sfia_skill.job_sfia_skills.includes(job: :industry).each do |job_skill|
+                  %tr
+                    %td= link_to job_skill.job.title, job_path(job_skill.job), class: 'text-decoration-none'
+                    %td
+                      %span.badge.bg-secondary Level #{job_skill.sfia_level}
+                    %td= job_skill.job.industry.name
+
+      .card-footer.bg-light
+        .d-flex.justify-content-between
+          = link_to 'Back to Skills', sfia_skills_path, class: 'btn btn-outline-secondary'
+          .btn-group
+            - if user_signed_in?
+              = link_to 'Add to Profile', edit_skills_profile_path(sfia_skill_id: @sfia_skill.id), class: 'btn btn-success'
+            - if can?(:edit, @sfia_skill)
+              = link_to 'Edit', edit_sfia_skill_path(@sfia_skill), class: 'btn btn-warning'
+              = link_to 'Delete', sfia_skill_path(@sfia_skill),
+                        method: :delete,
+                        data: { confirm: 'Are you sure?' },
+                        class: 'btn btn-danger'

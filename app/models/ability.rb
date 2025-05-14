@@ -13,7 +13,7 @@ class Ability
     can :share, :feature
 
     if user.normal?
-
+      can %i[read], SfiaSkill
       can %i[read search match potential_career_match graph], Career
       can %i[read search], Industry
       can %i[read create destroy], Bookmark, user: user
@@ -57,5 +57,6 @@ class Ability
     can [:manage], InterviewQuestion
     can [:manage], Certificate
     can [:manage], PracticeProject
+    can :view_counts, SfiaSkill
   end
 end

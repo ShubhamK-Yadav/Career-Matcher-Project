@@ -58,10 +58,12 @@ RSpec.feature 'User paths authorisation' do
     expect(page).to have_content('You are not authorized to access this page.')
   end
 
-  specify 'I cannot access the sfia skills page as a normal user' do
+  specify 'I can access the sfia skills page as a normal user' do
     login_as normal_user
     visit '/sfia_skills'
-    expect(page).to have_content('You are not authorized to access this page.')
+    expect(page).to have_content('SFIA Skills Directory')
+    expect(page).to_not have_content('Delete')
+    expect(page).to_not have_content('Edit')
   end
 
   specify 'I cannot edit a sfia skill as a normal user' do
