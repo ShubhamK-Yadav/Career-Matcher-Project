@@ -23,7 +23,7 @@
           %dt.col-md-4.fw-semibold.text-muted To Know More:
           %dd.col-md-8
             - if @certificate.external_link.present?
-              = link_to @certificate.external_link, @certificate.external_link, target: "_blank", class: "text-decoration-underline"
+              = link_to "View more information", @certificate.external_link, target: "_blank", class: "text-decoration-underline"
             - else
               %span.text-muted N/A
 
