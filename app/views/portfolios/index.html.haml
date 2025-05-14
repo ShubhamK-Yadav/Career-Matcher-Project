@@ -1,0 +1,37 @@
+.container.mt-5
+  .row.justify-content-center
+    .col-lg-10
+      .card.shadow.border-0
+        .card-header.bg-primary.text-white.text-center.py-3
+          %h4.mb-0.fw-bold
+            %i.bi-journal-richtext.me-2
+            Portfolio Guide: Table of Contents
+
+        .card-body
+          %p.text-muted.mb-4.text-center
+            Explore different sections of the portfolio guide.
+
+          %table.table.table-hover.table-bordered.shadow-sm
+            %thead.table-secondary
+              %tr
+                %th Section
+                %th.text-center Action
+            %tbody
+              %tr
+                %td Introduction to Portfolios
+                %td.text-center
+                  = link_to introduction_path, class: 'btn btn-outline-primary btn-sm' do
+                    %i.bi-arrow-right.me-1
+                    View
+              %tr
+                %td Tailoring Your Portfolio for Your Industry
+                %td.text-center
+                  = link_to industry_specific_path, class: 'btn btn-outline-primary btn-sm' do
+                    %i.bi-arrow-right.me-1
+                    View
+              %tr
+                %td Creating a Professional Portfolio
+                %td.text-center
+                  = link_to professional_path, class: 'btn btn-outline-primary btn-sm' do
+                    %i.bi-arrow-right.me-1
+                    View

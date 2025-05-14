@@ -12,7 +12,7 @@
 
           %dl.row
             %dt.col-sm-4.text-muted Name
-            %dd.col-sm-8= @user.name.presence || "No name yet"
+            %dd.col-sm-8= @user.name.presence || "Not set"
 
             %dt.col-sm-4.text-muted Email
             %dd.col-sm-8= @user.email
@@ -21,17 +21,17 @@
             %dd.col-sm-8= @user.location.presence || "Not set"
 
             %dt.col-sm-4.text-muted Bio
-            %dd.col-sm-8= @user.bio.presence || "No bio yet"
+            %dd.col-sm-8= @user.bio.presence || "Not set"
 
         %div.mb-4
           %h5.text-secondary.fw-semibold.mb-3 Career Summary
 
           %dl.row
             %dt.col-sm-4.text-muted Current Career
-            %dd.col-sm-8= @user.career&.name || "No current career set"
+            %dd.col-sm-8= @user.career&.name || "Not set"
 
             %dt.col-sm-4.text-muted Career Goal
-            %dd.col-sm-8= @user.career_goal&.name || "No career goal set"
+            %dd.col-sm-8= @user.career_goal&.name || "Not set"
 
         %div
           %h5.text-secondary.fw-semibold.mb-3 SFIA Skills

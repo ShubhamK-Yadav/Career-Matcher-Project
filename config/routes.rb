@@ -92,6 +92,7 @@ Rails.application.routes.draw do
   end
   
   scope :portfolios, controller: :portfolios  do
+    get '/', action: :index, as: :portfolios
     get :introduction
     get :professional
     get :industry_specific
