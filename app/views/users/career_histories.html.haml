@@ -1,11 +1,26 @@
-%h1 Career Histories
+.container.mt-5
+  .row.justify-content-center
+    .col-lg-10
+      .card.shadow.border-0
+        .card-header.bg-primary.text-white.text-center.py-3
+          %h4.mb-0.fw-bold
+            %i.bi-clock-history.me-2
+            Career History
 
-%table.table
-  %thead
-    %tr
-      %th Career Name
-      %th= sort_link(@q, :changed_at, "Changed At", default_order: :asc)
-  %tbody
-    = render partial: 'career_histories', collection: @career_histories
+        .card-body
+          - if @career_histories.any?
+            %table.table.table-hover.table-striped.border.shadow-sm
+              %thead.table-secondary
+                %tr
+                  %th Career Name
+                  %th= sort_link(@q, :changed_at, "Changed At", default_order: :asc)
 
-= will_paginate @career_histories
+              %tbody
+                = render partial: 'career_histories', collection: @career_histories
+          
+            .text-center.mt-4
+              = will_paginate @career_histories, renderer: BootstrapPagination::Rails
+          - else
+            .alert.alert-info.text-center
+              %i.bi-info-circle.me-2
+              No career history records found.

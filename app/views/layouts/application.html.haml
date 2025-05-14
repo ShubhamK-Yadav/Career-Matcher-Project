@@ -70,10 +70,6 @@
                       %i.bi-search
                       Search Industries
                   %li
-                    = link_to career_skills_path, class: 'dropdown-item' do
-                      %i.bi-bar-chart-steps
-                      Career Skills
-                  %li
                     = link_to graph_careers_path, class: 'dropdown-item' do
                       %i.bi-diagram-2-fill
                       Career Graph
@@ -180,6 +176,18 @@
                     = link_to career_histories_path, class: 'dropdown-item' do
                       %i.bi-clock-history
                       Career History
+                  %li
+                    = link_to career_skills_path, class: 'dropdown-item' do
+                      %i.bi-bar-chart-steps
+                      Career Skills Breakown
+                  %li
+                    = link_to match_careers_path, class: 'dropdown-item', aria: {label: 'Career matches to profile'} do
+                      %i.bi-stars.me-2
+                      Career Matches
+                  %li
+                    = link_to potential_career_match_careers_path, class: 'dropdown-item', aria: { label: 'Explore what-if career matches' } do
+                      %i.bi-lightbulb.me-2
+                      Potential Career Matches
                   %li
                     = link_to 'Log out', destroy_user_session_path, class: 'dropdown-item', method: :delete, data: { turbo: false }
               - else

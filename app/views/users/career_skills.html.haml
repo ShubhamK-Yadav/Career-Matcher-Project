@@ -18,11 +18,11 @@
           %p.text-success.fw-semibold.mb-1
             %i.bi-check-circle.me-1
             Adequate Skills:
-          - if @current_career_match.matched_skills.any?
+          - if @career_match.matched_skills.any?
             %div.d-flex.flex-wrap.gap-2.mb-3
-              - @current_career_match.matched_skills.each do |ms|
+              - @career_match.matched_skills.each do |ms|
                 %span.badge.bg-success.text-white.fs-6.fw-semibold= "#{ms.sfia_skill.title} (L#{ms.sfia_level})"
-              - total_time = SfiaSkill.total_time_estimation_in_weeks(@current_career_match.missing_skills.map(&:sfia_skill))
+              - total_time = SfiaSkill.total_time_estimation_in_weeks(@career_match.missing_skills.map(&:sfia_skill))
               %p.text-info.mt-3
                 %strong Total Time Estimation to Improve Skills:
                 %span.badge.bg-info.me-1= total_time
@@ -32,9 +32,9 @@
           %p.text-danger.fw-semibold.mb-1
             %i.bi-exclamation-triangle.me-1
             Skills To Improve On:
-          - if @current_career_match.missing_skills.any?
+          - if @career_match.missing_skills.any?
             %div.d-flex.flex-wrap.gap-2
-              - @current_career_match.missing_skills.each do |ms|
+              - @career_match.missing_skills.each do |ms|
                 %span.badge.bg-danger.text-white.fs-6.fw-semibold= "#{ms.sfia_skill.title} (L#{ms.sfia_level})"
           - else
             %p.text-muted You're fully qualified — no gaps!
