@@ -5,7 +5,7 @@
 = render 'shared/card_page', title: 'Frequently Asked Questions', icon: 'question-circle', footer: footer do
   - @questions.each do |question|
     .card.shadow-sm.mb-4
-      .card-body
+      .card-body{id: dom_id(question)}
         .d-flex.justify-content-between.align-items-start.mb-2
           .flex-grow-1
             %h5.fw-bold.mb-2= sanitize question.content
