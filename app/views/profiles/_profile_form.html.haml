@@ -6,35 +6,37 @@
     .card-body
       = f.input :name, 
                 label: 'Name', 
-                input_html: { class: 'form-control' }, 
+                input_html: { class: 'form-control', placeholder: 'John Doe' }, 
                 wrapper_html: { class: 'mb-3' }
       = f.input :email, 
                 label: 'Email', 
-                input_html: { class: 'form-control' }, 
+                input_html: { class: 'form-control', placeholder: 'your.email@example.com' }, 
                 wrapper_html: { class: 'mb-3' }
 
       = f.input :bio, 
                 label: 'Bio', 
                 as: :text, 
-                input_html: { rows: 4, class: 'form-control' }, 
+                input_html: { rows: 4, class: 'form-control', placeholder: 'Share your career journey, goals, and what drives you...' }, 
                 wrapper_html: { class: 'mb-3' }
 
       = f.input :location, 
                 label: 'Location', 
-                input_html: { class: 'form-control' }, 
+                input_html: { class: 'form-control', placeholder: 'City, Country or somewhere else' }, 
                 wrapper_html: { class: 'mb-3' }
       
       = f.association :career,
                 collection: Career.all,
                 label: 'Current Career', 
-                input_html: { class: 'form-control' }, 
-                wrapper_html: { class: 'mb-3' }
+                input_html: { class: 'form-control', placeholder: 'Select your current career' }, 
+                wrapper_html: { class: 'mb-3' },
+                hint: 'Optional but recommended for full Career Graph experience'
       
       = f.association :career_goal,
                 collection: Career.all,
                 label: 'Career Goal', 
-                input_html: { class: 'form-control' }, 
-                wrapper_html: { class: 'mb-3' }
+                input_html: { class: 'form-control', placeholder: 'Select your target career' }, 
+                wrapper_html: { class: 'mb-3' },
+                hint: 'Optional but recommended for full Career Graph experience'
 
     .card-footer.text-end
       = f.submit 'Save Profile', class: 'btn btn-primary'
