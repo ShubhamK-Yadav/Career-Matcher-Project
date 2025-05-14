@@ -14,33 +14,22 @@
                     autofocus: true,
                     input_html: { autocomplete: "email" }
 
-          .form-group
-            = f.label :password, required: true
-            .input-group
-              = f.input_field :password,
-                            required: true,
-                            class: 'form-control',
-                            id: 'password',
-                            autocomplete: "new-password"
-              .input-group-append
-                %span.input-group-text#togglePassword
-                  %i.bi.bi-eye-slash
-            - if @minimum_password_length
-              %small.form-text.text-muted= "#{@minimum_password_length} characters minimum"
-            = f.full_error :password, class: 'invalid-feedback d-block'
-  
-          .form-group
-            = f.label :password_confirmation, required: true
-            .input-group
-              = f.input_field :password_confirmation,
-                            required: true,
-                            class: 'form-control',
-                            id: 'confirmPassword',
-                            autocomplete: "new-password"
-              .input-group-append
-                %span.input-group-text#toggleConfirmPassword
-                  %i.bi.bi-eye-slash
-            = f.full_error :password_confirmation, class: 'invalid-feedback d-block'
+          = render 'devise/shared/password_input',
+                  f: f,
+                  field: :password,
+                  label: 'Password',
+                  id: 'password',
+                  required: true,
+                  autocomplete: 'new-password',
+                  hint: (@minimum_password_length ? "#{@minimum_password_length} characters minimum" : nil)
+
+          = render 'devise/shared/password_input',
+                  f: f,
+                  field: :password_confirmation,
+                  label: 'Password confirmation',
+                  id: 'password_confirmation',
+                  required: true,
+                  autocomplete: 'new-password'
 
         .card-footer
           %button.btn.btn-primary{ type: :submit }
