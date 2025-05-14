@@ -35,7 +35,7 @@ RSpec.feature 'Practice project paths securities' do
     fill_in 'search_search_field', with: '\'OR 1=1 --'
     click_button 'Search'
 
-    within(:css, 'table') do
+    within(:css, '.card-body') do
       expect(page).not_to have_content(certificate.name)
     end
   end

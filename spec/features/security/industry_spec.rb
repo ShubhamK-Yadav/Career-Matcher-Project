@@ -5,7 +5,7 @@ require 'rails_helper'
 RSpec.context 'Interacting with the industry page' do
   context 'As a non-logged-in user' do
     specify 'I cannot access the industry page' do
-      visit_industry_page
+      visit '/industries'
       expect(page).to have_content 'You need to sign in or sign up before continuing.'
     end
   end

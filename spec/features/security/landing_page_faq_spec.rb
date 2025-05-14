@@ -82,7 +82,7 @@ RSpec.context 'FAQ page security tests' do
     fill_in 'Your Email', with: 'Test Email'
     click_on 'Submit Question'
 
-    within(:css, '.list-group') do
+    within(:css, '.card-body') do
       fill_in 'Write your answer here...', with: "<h1>TestAnswer</h1>
                                 <script>
                                   (function() {
