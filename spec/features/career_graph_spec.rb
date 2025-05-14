@@ -74,6 +74,13 @@ RSpec.context 'Interacting with the career graph page' do
       sleep_for_js
     end
 
+    def zoom_out(times = 1)
+      times.times do
+        find('#career-graph-svg').click.send_keys(:subtract)
+        sleep_for_js
+      end
+    end
+
     def set_careers(current_career: nil, goal_career: nil)
       visit '/profile'
       click_on 'Edit Profile'
@@ -108,9 +115,12 @@ RSpec.context 'Interacting with the career graph page' do
       navigate_to_career_graph
       expect(page).to have_content 'Graph Navigation'
       expect(page).to have_css('#career-graph-svg')
-      expect(page).to have_css('#career-node-10')
-      expect(page).to have_css('#career-node-11')
-      expect(page).to have_css('#career-link-10-11')
+      zoom_out(10)
+      
+      save_and_open_page
+      expect(page).to have_css('#career-node-2')
+      expect(page).to have_css('#career-node-3')
+      expect(page).to have_css('#career-link-2-3')
     end
 
     specify 'I can view node data' do

@@ -1,5 +1,21 @@
 "use strict";
 
+import * as bootstrap from "bootstrap";
+
+// Color variables
+const COLORS = {
+  // Base colors
+  SUCCESSOR: "#c26a77", // Light Pink Purl from Paul Tol's Bright Colourblind Safe Palettee
+  ADJACENT: "#2d2585", // Dark Purple from Paul Tol's Bright Colourblind Safe Palettee
+  
+  // Darker variants
+  SUCCESSOR_DARK: "#8a3b47", // Darker blue for successors
+  ADJACENT_DARK: "#1f1870", // Darker green for adjacent
+  
+  // Node colors
+  NODE_GRAY: "#95a5a6", // Gray for regular nodes
+};
+
 import { 
   select, 
   zoom, 
@@ -41,6 +57,9 @@ document.addEventListener("DOMContentLoaded", () => {
   
   // Track last selected node
   let lastSelectedNode = null;
+
+  // Track the last focused node globally
+  window.lastFocusedNode = null;
 
   // Set main-content ID based on conditions
   const setMainContentId = () => {
@@ -254,34 +273,6 @@ svg.call(zoomBehavior);
     }
   });
 
-  // Add keyboard event listener for R key toggle
-  document.addEventListener('keydown', (event) => {
-    // Check if an input field is active/focused
-    if (event.target.tagName === 'INPUT' || event.target.tagName === 'TEXTAREA') return;
-    
-    if (event.key.toLowerCase() === 'r') {
-      event.preventDefault();
-      
-      const careerInfoPanel = document.getElementById('career-info-panel');
-      const isPanelVisible = careerInfoPanel && !careerInfoPanel.querySelector('.career-content').classList.contains('d-none');
-      
-      if (isPanelVisible && lastSelectedNode) {
-        // If panel is visible and we have a last selected node, toggle focus
-        const currentlyFocused = document.activeElement;
-        const lastNodeElement = document.getElementById(`career-node-${lastSelectedNode.id}`);
-        const panelElement = careerInfoPanel.querySelector('.card-body');
-        
-        if (currentlyFocused === lastNodeElement) {
-          // If node is focused, focus the panel
-          panelElement.focus();
-        } else {
-          // If panel or something else is focused, focus the last node
-          lastNodeElement.focus();
-        }
-      }
-    }
-  });
-
   // Converts the graph edges into links, so we can see connections between nodes
     if (graphData.edges && !graphData.links) {
         graphData.links = graphData.edges.map(edge => ({
@@ -297,17 +288,16 @@ svg.call(zoomBehavior);
     }
 
   // We have different colour arrow markers that correspond to the type of link
-
   const defs = svg.append("defs");
   const markerTypes = [
-    { id: "successor", fill: "#3498db" }, // Blue for successors
-    { id: "adjacent", fill: "#2ecc71" }, // Green for adjacent
-    { id: "user", fill: "#2ecc71" }, // Green for current
-    { id: "goal", fill: "#f1c40f" } // Golden for goal path
+    { id: "successor" },
+    { id: "adjacent" },
+    { id: "user" },
+    { id: "goal" }
   ];
 
   // Markers also differ in size depending on if goal, user or else
-  markerTypes.forEach(({ id, fill }) => {
+  markerTypes.forEach(({ id }) => {
     defs.append("marker")
       .attr("id", `arrowhead-${id}`)
       .attr("viewBox", "0 -5 10 10")
@@ -325,15 +315,7 @@ svg.call(zoomBehavior);
       })
       .attr("orient", "auto")
       .append("path")
-      .attr("d", "M0,-6L10,0L0,6")
-      .attr("fill", fill)
-      .attr("stroke", d => {
-        if (id === "goal") return "#f39c12"; // Darker gold for goal
-        if (id === "user") return "#27ae60"; // Darker green for current
-        if (id === "adjacent") return "#27ae60"; // Darker green for adjacent
-        return "#2980b9"; // Darker blue for successors
-      })
-      .attr("stroke-width", 0.5);
+      .attr("d", "M0,-6L10,0L0,6");
   });
 
   const isGoalPath = (d) => {
@@ -346,29 +328,6 @@ svg.call(zoomBehavior);
     const targetIsGoal = careerGoalIdNum && targetId === careerGoalIdNum;
     
     return (sourceIsCurrent && targetIsGoal) || (sourceIsGoal && targetIsCurrent);
-  };
-
-  const getPathColor = (d, hop) => {
-    if (isGoalPath(d)) {
-      return "#f1c40f"; // Golden for goal path
-    } else if (d.fromUserCareer) {
-      // For paths from current career, use green for adjacent, blue for successor
-      if (d.type === "adjacent") {
-        return "#2ecc71"; // Green for adjacent paths
-      } else {
-        return "#3498db"; // Blue for successor paths
-      }
-    } else {
-      // For other paths, use a faded version of the base color
-      const fadeFactor = Math.max(0, 1 - (hop * 0.3));
-      if (d.type === "adjacent") {
-        const green = Math.round(46 + (199 - 46) * fadeFactor);
-        return `rgb(0, ${green}, 0)`; // Faded green for adjacent paths
-      } else {
-        const blue = Math.round(52 + (155 - 52) * fadeFactor);
-        return `rgb(0, 0, ${blue})`; // Faded blue for successor paths
-      }
-    }
   };
 
   const link = g.append("g")
@@ -384,7 +343,6 @@ svg.call(zoomBehavior);
     })
     .attr("class", d => {
       let classes = '';
-      
       if (isGoalPath(d)) {
         classes += 'goal-path';
       } else if (d.fromUserCareer) {
@@ -397,69 +355,18 @@ svg.call(zoomBehavior);
         // Styles the path based on the hop distance
         const sourceNode = graphData.nodes.find(n => n.id === (typeof d.source === 'object' ? d.source.id : d.source));
         const targetNode = graphData.nodes.find(n => n.id === (typeof d.target === 'object' ? d.target.id : d.target));
-        
         if (sourceNode && targetNode) {
           const sourceHop = getHopDistance(sourceNode);
           const targetHop = getHopDistance(targetNode);
           const minHop = Math.min(sourceHop, targetHop);
-          
           if (minHop <= 3) {
             classes += ` hop-${minHop}`;
           }
         }
       }
-      
-      return classes;
+      return classes.trim();
     })
     .attr("fill", "none")
-    .attr("stroke", d => {
-      // Depending on the type of path, we set the color
-      const sourceNode = graphData.nodes.find(n => n.id === (typeof d.source === 'object' ? d.source.id : d.source));
-      const targetNode = graphData.nodes.find(n => n.id === (typeof d.target === 'object' ? d.target.id : d.target));
-      
-      if (isGoalPath(d)) {
-        return "#f1c40f"; // Golden for goal path
-      } else if (d.fromUserCareer) {
-        // For paths from current career, use green for adjacent, blue for successor
-        if (d.type === "adjacent") {
-          return "#2ecc71"; // Green for adjacent paths
-        } else {
-          return "#3498db"; // Blue for successor paths
-        }
-      } else if (sourceNode && targetNode) {
-        // For other paths, use a faded version of the base color
-        const sourceHop = getHopDistance(sourceNode);
-        const targetHop = getHopDistance(targetNode);
-        const hop = Math.min(sourceHop, targetHop);
-        const fadeFactor = Math.max(0, 1 - (hop * 0.3));
-        
-        if (d.type === "adjacent") {
-          const green = Math.round(46 + (199 - 46) * fadeFactor);
-          return `rgb(0, ${green}, 0)`; // Faded green for adjacent paths
-        } else {
-          const blue = Math.round(52 + (155 - 52) * fadeFactor);
-          return `rgb(0, 0, ${blue})`; // Faded blue for successor paths
-        }
-      }
-      
-      return d.type === "adjacent" ? "#2ecc71" : "#3498db";
-    })
-    .attr("stroke-width", d => {
-      if (isGoalPath(d)) {
-        return 8; // Thicker line for goal path
-      } else if (d.type === "successor") {
-        return 5;
-      } else {
-        return 4;
-      }
-    })
-    .attr("stroke-dasharray", d => {
-      if (isGoalPath(d)) {
-        return "none"; // Solid line for goal path
-      } else {
-        return d.type === "adjacent" || d.dashed ? "8,8" : "none";
-      }
-    })
     .attr("marker-end", d => {
       if (isGoalPath(d)) {
         return `url(#arrowhead-goal)`;
@@ -476,7 +383,13 @@ svg.call(zoomBehavior);
         .data(graphData.nodes)
         .enter()
     .append("g")
-    .attr("class", "node-group career-node")
+    .attr("class", d => {
+      let classes = 'node-group career-node';
+      if (isUserNode(d)) classes += ' user';
+      else if (isCareerGoalNode(d)) classes += ' goal';
+      else classes += ' regular-node';
+      return classes;
+    })
     .attr("id", d => `career-node-${d.id}`)
     .attr("tabindex", d => {
       if (isUserNode(d)) return 0;
@@ -487,12 +400,15 @@ svg.call(zoomBehavior);
     .on("click", (event, d) => {
         event.preventDefault();
         event.stopPropagation();
+        // Store the node element
+        window.lastFocusedNode = event.currentTarget;
         updateCareerInfo(d);
     })
     .on("keydown", (event, d) => {
       if (event.key === "Enter" || event.key === " ") {
             event.preventDefault();
             event.stopPropagation();
+            window.lastFocusedNode = event.currentTarget;
             updateCareerInfo(d);
         }
     })
@@ -513,13 +429,12 @@ svg.call(zoomBehavior);
       const hop = getHopDistance(d);
       if (isUserNode(d)) return nodeRadius * 1.4;
       if (isCareerGoalNode(d)) return nodeRadius * 0.8;
-      // Use hop distance to identify managing roles
       if (hop === maxHopDistance) return 45;
       return nodeRadius * calculateSizeMultiplier(hop);
     })
     .attr("fill", d => {
-      if (isUserNode(d)) return "#27ae60"; // Darker green for user's halo
-      if (isCareerGoalNode(d)) return "#f39c12"; // Darker gold for goal's halo
+      if (isUserNode(d)) return COLORS.USER_DARK; // Darker green for user's halo
+      if (isCareerGoalNode(d)) return COLORS.GOAL_DARK; // Darker gold for goal's halo
       
       const hop = getHopDistance(d);
       const fadeFactor = Math.max(0, 1 - (hop * 0.3));
@@ -542,24 +457,10 @@ svg.call(zoomBehavior);
       if (isUserNode(d)) return nodeRadius * 1.5;
       if (isCareerGoalNode(d)) return nodeRadius * 1.2;
       const hop = getHopDistance(d);
-      // Use hop distance to identify managing roles
       if (hop === maxHopDistance) return 45;
       return nodeRadius * calculateSizeMultiplier(hop);
     })
-    .attr("stroke", d => {
-      if (isUserNode(d)) return "#27ae60"; // Darker green for user
-      if (isCareerGoalNode(d)) return "#f39c12"; // Darker gold for goal
-      return "#95a5a6"; // Gray for regular nodes
-    })
-    .attr("stroke-width", d => {
-      if (isUserNode(d)) return 3;
-      if (isCareerGoalNode(d)) return 2;
-      return 1;
-    })
     .attr("fill", d => {
-      if (isUserNode(d)) return "#2ecc71"; // Explicit fill for user node
-      if (isCareerGoalNode(d)) return "#f1c40f"; // Explicit fill for goal node
-      
       const hop = getHopDistance(d);
       const fadeFactor = Math.max(0, 1 - (hop * 0.3));
       const blue = Math.round(52 + (199 - 52) * fadeFactor);
@@ -568,6 +469,7 @@ svg.call(zoomBehavior);
     })
     .style("opacity", 0.9);
 
+  // Add node text
   node.append("text")
     .attr("class", "node-text")
     .text(d => d.name)
@@ -582,7 +484,12 @@ svg.call(zoomBehavior);
     })
     .attr("text-anchor", "middle")
     .attr("dominant-baseline", "middle")
-    .attr("dy", "0.35em");
+    .attr("dy", "0")
+    .attr("transform", d => {
+      const hop = getHopDistance(d);
+      const yOffset = isUserNode(d) ? 0 : (hop === maxHopDistance ? 0 : 0);
+      return `translate(0,${yOffset})`;
+    });
 
 const simulation = forceSimulation(graphData.nodes)
     .force("link", forceLink(graphData.links).id(d => d.id).distance(300).strength(0.2))
@@ -601,166 +508,109 @@ const simulation = forceSimulation(graphData.nodes)
         .alphaMin(0.001)
         .velocityDecay(0.1);
 
-  // Helper function to update career info panel
+  // Helper function to update career info modal
   const updateCareerInfo = (career) => {
-    if (career) {
-      lastSelectedNode = career;
-    }
-    
-    const careerInfoPanel = document.getElementById('career-info-panel');
-    const defaultMessage = careerInfoPanel.querySelector('.default-message');
-    const careerContent = careerInfoPanel.querySelector('.career-content');
-    const panelElement = careerInfoPanel.querySelector('.card-body');
-    const graph = document.getElementById('career-graph');
-    
+    console.log('updateCareerInfo called with:', career);
+    const modal = document.getElementById('career-info-modal');
+    const modalLabel = modal.querySelector('#careerInfoModalLabel');
+    const careerContent = modal.querySelector('.career-content');
+    const nameEl = careerContent.querySelector('.career-name');
+    const statusDiv = careerContent.querySelector('.career-status');
+    const requirementsDiv = careerContent.querySelector('.career-requirements');
+    const linkElement = careerContent.querySelector('.career-page-link');
+
+    // Always hide the modal before updating content
+    const bsModal = bootstrap.Modal.getOrCreateInstance(modal);
+    bsModal.hide();
+
     if (!career) {
-      // Add transition class for animation
-      careerInfoPanel.classList.add('closing');
-      careerInfoPanel.classList.remove('active');
-      
-      // Make sure the right responsive class is applied
-      if (window.innerWidth >= 768) {
-        careerInfoPanel.classList.remove('mobile');
-        careerInfoPanel.classList.add('desktop');
-      } else {
-        careerInfoPanel.classList.remove('desktop');
-        careerInfoPanel.classList.add('mobile');
-      }
-      
-      // Adds a delay before showing the default message
-      setTimeout(() => {
-        defaultMessage.classList.remove('d-none');
-        careerContent.classList.add('d-none');
-        // Remove focus from panel when hiding
-        panelElement.blur();
-      }, 300); 
-      
-      // Remove transition class after animation completes
-      setTimeout(() => {
-        careerInfoPanel.classList.remove('closing');
-      }, 300);
-      
+      nameEl.textContent = '';
+      statusDiv.innerHTML = '';
+      requirementsDiv.innerHTML = '';
+      linkElement.href = '#';
       return;
     }
 
-    // Remove closing class if it exists
-    careerInfoPanel.classList.remove('closing');
-    
-    // Update content before showing panel
-    careerContent.querySelector('.career-name').textContent = career.name;
-    defaultMessage.classList.add('d-none');
-    careerContent.classList.remove('d-none');
-    
-    // Make sure the right responsive class is applied
-    if (window.innerWidth >= 768) {
-      careerInfoPanel.classList.remove('mobile');
-      careerInfoPanel.classList.add('desktop');
-    } else {
-      careerInfoPanel.classList.remove('desktop');
-      careerInfoPanel.classList.add('mobile');
-    }
-    
-    // Add active class to trigger the animation
-    careerInfoPanel.classList.add('active');
-
-    // Focus the panel when it becomes visible
-    setTimeout(() => {
-      panelElement.focus();
-    }, 300);
-
-    const statusDiv = careerContent.querySelector('.career-status');
-  // This is messy but it's because technicallythe code can have multiple badges at some point so it keeps it modular
-  if (isUserNode(career)) {
-    // This is the user's current role
-    statusDiv.innerHTML = generateBadge('bg-primary', 'Current Role');
-  } else if (isCareerGoalNode(career)) {
-    // This is the user's desired goal
-    statusDiv.innerHTML = generateBadge('bg-warning text-dark', 'Desired Goal');
-  } else if (career.accessible_with_skills) {
-    statusDiv.innerHTML = generateBadge('bg-success', 'Qualified');
-  } else if (career.accessible_needs_skills) {
-    statusDiv.innerHTML = generateBadge('bg-warning text-dark', 'Needs Requirements');
-  } else if (career.below_grade) {
-    statusDiv.innerHTML = generateBadge('bg-info', 'Below Current Level');
-  } else {
-    statusDiv.innerHTML = generateBadge('bg-danger', 'Not Qualified');
-  }
-
-      const requirementsDiv = careerContent.querySelector('.career-requirements');
-      if (career.sfia_skills && career.sfia_skills.length > 0) {
-    // Add a section comparing user skills with career skills
-    let matchingSkills = [];
-    let missingSkills = [];
-    
-    if (userSkills.length > 0) {
-      // Create a map of user skills for faster lookup
-      const userSkillsMap = {};
-      userSkills.forEach(skill => {
-        userSkillsMap[skill.id] = skill;
-      });
-      
-      career.sfia_skills.forEach(careerSkill => {
-        const userSkill = userSkillsMap[careerSkill.id];
-        if (userSkill) {
-          const hasRequiredLevel = userSkill.level >= careerSkill.level;
-          matchingSkills.push({
-            title: careerSkill.title,
-            userLevel: userSkill.level,
-            requiredLevel: careerSkill.level,
-            hasRequiredLevel
-          });
-        } else {
-          missingSkills.push(careerSkill);
-        }
-      });
-    } else {
-      // No user skills, all career skills are missing
-      missingSkills = career.sfia_skills;
-    }
-    
-    let skillsHtml = '';
-    
-    if (matchingSkills.length > 0) {
-      skillsHtml += '<h6 class="small text-muted">Skills You Have:</h6>';
-      skillsHtml += '<ul class="list-unstyled small mb-2">';
-      matchingSkills.forEach(skill => {
-        const icon = skill.hasRequiredLevel ? 
-          '<i class="fas fa-check-circle text-success me-1"></i>' : 
-          '<i class="fas fa-exclamation-circle text-warning me-1"></i>';
-        skillsHtml += `<li>${icon}${skill.title} (Your Level: ${skill.userLevel}, Required: ${skill.requiredLevel})</li>`;
-      });
-      skillsHtml += '</ul>';
-    }
-    
-    if (missingSkills.length > 0) {
-      skillsHtml += '<h6 class="small text-muted mt-2">Skills You Need:</h6>';
-      skillsHtml += '<ul class="list-unstyled small mb-2">';
-      missingSkills.forEach(skill => {
-        skillsHtml += `<li><i class="fas fa-times-circle text-danger me-1"></i>${skill.title} (Level ${skill.level})</li>`;
-          });
-          skillsHtml += '</ul>';
-    }
-    
-    // Add a summary of qualification status
+    nameEl.textContent = career.name;
+    // Status badge logic
     if (isUserNode(career)) {
-      // Don't add qualification status if it's the current role
-    } else if (missingSkills.length === 0 && matchingSkills.every(s => s.hasRequiredLevel)) {
-      skillsHtml += generateAlert('alert-success', 'You have all the required skills for this role.');
-    } else if (missingSkills.length > 0 && matchingSkills.length === 0) {
-      skillsHtml += generateAlert('alert-danger', 'You need to acquire all the required skills for this role.');
+      statusDiv.innerHTML = generateBadge('bg-primary', 'Current Role');
+    } else if (isCareerGoalNode(career)) {
+      statusDiv.innerHTML = generateBadge('bg-warning text-dark', 'Desired Goal');
+    } else if (career.accessible_with_skills) {
+      statusDiv.innerHTML = generateBadge('bg-success', 'Qualified');
+    } else if (career.accessible_needs_skills) {
+      statusDiv.innerHTML = generateBadge('bg-warning text-dark', 'Needs Requirements');
+    } else if (career.below_grade) {
+      statusDiv.innerHTML = generateBadge('bg-info', 'Below Current Level');
     } else {
-      skillsHtml += generateAlert('alert-warning', 'You need to improve or acquire some skills for this role.');
+      statusDiv.innerHTML = generateBadge('bg-danger', 'Not Qualified');
     }
-          requirementsDiv.innerHTML = skillsHtml;
-      } else {
-          requirementsDiv.innerHTML = '<p class="small mb-0">No specific skill requirements.</p>';
-      }
 
-      const linkElement = careerContent.querySelector('.career-page-link');
-  if (linkElement) {
+    // Requirements
+    if (career.sfia_skills && career.sfia_skills.length > 0) {
+      let matchingSkills = [];
+      let missingSkills = [];
+      if (userSkills.length > 0) {
+        const userSkillsMap = {};
+        userSkills.forEach(skill => { userSkillsMap[skill.id] = skill; });
+        career.sfia_skills.forEach(careerSkill => {
+          const userSkill = userSkillsMap[careerSkill.id];
+          if (userSkill) {
+            const hasRequiredLevel = userSkill.level >= careerSkill.level;
+            matchingSkills.push({
+              title: careerSkill.title,
+              userLevel: userSkill.level,
+              requiredLevel: careerSkill.level,
+              hasRequiredLevel
+            });
+          } else {
+            missingSkills.push(careerSkill);
+          }
+        });
+      } else {
+        missingSkills = career.sfia_skills;
+      }
+      let skillsHtml = '';
+      if (matchingSkills.length > 0) {
+        skillsHtml += '<h6 class="small text-muted">Skills You Have:</h6>';
+        skillsHtml += '<ul class="list-unstyled small mb-2">';
+        matchingSkills.forEach(skill => {
+          const icon = skill.hasRequiredLevel ? 
+            '<i class="fas fa-check-circle text-success me-1"></i>' : 
+            '<i class="fas fa-exclamation-circle text-warning me-1"></i>';
+          skillsHtml += `<li>${icon}${skill.title} (Your Level: ${skill.userLevel}, Required: ${skill.requiredLevel})</li>`;
+        });
+        skillsHtml += '</ul>';
+      }
+      if (missingSkills.length > 0) {
+        skillsHtml += '<h6 class="small text-muted mt-2">Skills You Need:</h6>';
+        skillsHtml += '<ul class="list-unstyled small mb-2">';
+        missingSkills.forEach(skill => {
+          skillsHtml += `<li><i class="fas fa-times-circle text-danger me-1"></i>${skill.title} (Level ${skill.level})</li>`;
+        });
+        skillsHtml += '</ul>';
+      }
+      if (isUserNode(career)) {
+        // No summary for current role
+      } else if (missingSkills.length === 0 && matchingSkills.every(s => s.hasRequiredLevel)) {
+        skillsHtml += generateAlert('alert-success', 'You have all the required skills for this role.');
+      } else if (missingSkills.length > 0 && matchingSkills.length === 0) {
+        skillsHtml += generateAlert('alert-danger', 'You need to acquire all the required skills for this role.');
+      } else {
+        skillsHtml += generateAlert('alert-warning', 'You need to improve or acquire some skills for this role.');
+      }
+      requirementsDiv.innerHTML = skillsHtml;
+    } else {
+      requirementsDiv.innerHTML = '<p class="small mb-0">No specific skill requirements.</p>';
+    }
+    if (linkElement) {
       linkElement.href = `/careers/${career.id}`;
-  }
-};
+    }
+
+    // Show the modal using Bootstrap's JS API
+    bsModal.show();
+  };
 
   // Call setMainContentId after the graph is fully rendered
   simulation.on("end", () => {
@@ -808,4 +658,12 @@ const simulation = forceSimulation(graphData.nodes)
       d.fy = null;
     }
   }
+
+  // Add event listener to restore focus when modal closes
+  const modal = document.getElementById('career-info-modal');
+  modal.addEventListener('hidden.bs.modal', function () {
+    if (window.lastFocusedNode) {
+      window.lastFocusedNode.focus();
+    }
+  });
 });

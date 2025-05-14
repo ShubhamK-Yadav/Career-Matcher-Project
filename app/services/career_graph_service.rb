@@ -2,7 +2,7 @@
 
 # Career Graph Service to generate the graph for the career graph
 class CareerGraphService # rubocop:disable Metrics/ClassLength
-  MAX_HOPS = 7
+  MAX_HOPS = 4
 
   def initialize(careers)
     @careers = careers.includes(

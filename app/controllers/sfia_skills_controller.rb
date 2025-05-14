@@ -6,27 +6,13 @@ class SfiaSkillsController < ApplicationController
   authorize_resource
 
   def index
-    @sfia_skills = filtered_skills
-                   .includes(:user_sfia_skills, :job_sfia_skills)
-                   .order(:title)
+    @sfia_skills = load_filtered_skills
     @q = @sfia_skills.ransack(params[:q])
     @sfia_skills = @q.result.page(params[:page]).per_page(20)
 
     skill_ids = @sfia_skills.map(&:id)
-
-    @user_sfia_skills_hash = if user_signed_in?
-                               UserSfiaSkill
-                                 .where(user_id: current_user.id, sfia_skill_id: skill_ids)
-                                 .index_by(&:sfia_skill_id)
-                             else
-                               {}
-                             end
-
-    # Batch load counts for user_sfia_skills and job_sfia_skills, it's apparently more efficent to use a group for this purpose rather than a join
-    @user_sfia_skills_count = UserSfiaSkill.where(sfia_skill_id: skill_ids)
-                                           .group(:sfia_skill_id).count
-    @job_sfia_skills_count = JobSfiaSkill.where(sfia_skill_id: skill_ids)
-                                         .group(:sfia_skill_id).count
+    @user_sfia_skills_hash = load_user_skills_hash(skill_ids)
+    load_skill_counts(skill_ids)
   end
 
   # GET /sfia_skills/1
@@ -103,5 +89,26 @@ class SfiaSkillsController < ApplicationController
 
   def sfia_skill_params
     params.require(:sfia_skill).permit(:title, :acronym, :description, :link, :time_estimation_in_weeks)
+  end
+
+  def load_filtered_skills
+    filtered_skills
+      .includes(:user_sfia_skills, :job_sfia_skills)
+      .order(:title)
+  end
+
+  def load_user_skills_hash(skill_ids)
+    return {} unless user_signed_in?
+
+    UserSfiaSkill
+      .where(user_id: current_user.id, sfia_skill_id: skill_ids)
+      .index_by(&:sfia_skill_id)
+  end
+
+  def load_skill_counts(skill_ids)
+    @user_sfia_skills_count = UserSfiaSkill.where(sfia_skill_id: skill_ids)
+                                           .group(:sfia_skill_id).count
+    @job_sfia_skills_count = JobSfiaSkill.where(sfia_skill_id: skill_ids)
+                                         .group(:sfia_skill_id).count
   end
 end
