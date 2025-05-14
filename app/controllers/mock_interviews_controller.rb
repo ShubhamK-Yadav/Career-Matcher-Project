@@ -11,7 +11,7 @@ class MockInterviewsController < ApplicationController
 
     sort_param = params[:sort].presence_in(%w[created_at replies]) || 'created_at'
 
-    @mock_interviews = current_user.mock_interviews
+    @mock_interviews = MockInterview.accessible_by(current_ability)
                                    .includes(:mock_replies)
                                    .order(
                                      case sort_param
