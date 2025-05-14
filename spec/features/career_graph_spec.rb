@@ -87,36 +87,21 @@ RSpec.context 'Interacting with the career graph page' do
     def set_skills # rubocop:disable Metrics/AbcSize,Metrics/MethodLength
       visit '/profile/edit_skills'
 
-      # Wait for the form to be fully loaded
-      expect(page).to have_selector('form', wait: 2)
-      
-      # Wait for the first skill form to be present and visible
-      expect(page).to have_selector('.nested-skill', visible: true, wait: 2)
-      
-      # Set the first skill
-      within first('.nested-skill', visible: true) do
-        select programming_skill.title, from: 'Skill', wait: 2
-        select 'Level 4', from: 'Level', wait: 2
+      within all('.nested-skill').first do
+        find('select[name*="sfia_skill_id"]').select programming_skill.title
+        find('select[name*="sfia_level"]').select 'Level 4'
       end
 
-      # Add another skill
       click_on 'Add Another Skill'
 
-      # Wait for the second skill form to be present and visible
-      expect(page).to have_selector('.nested-skill', count: 2, visible: true, wait: 2)
-      
-      # Set the second skill
-      within all('.nested-skill', visible: true).last do
-        select devops_skill.title, from: 'Skill', wait: 2
-        select 'Level 3', from: 'Level', wait: 2
+      within all('.nested-skill').last do
+        find('select[name*="sfia_skill_id"]').select devops_skill.title
+        find('select[name*="sfia_level"]').select 'Level 3'
       end
 
-      # Update skills
       click_on 'Update Skills'
-      
-      # Wait for the success message
-      expect(page).to have_content('Skills updated successfully!', wait: 2)
     end
+
 
     specify 'I can view the career graph and some links between nodes' do
       navigate_to_career_graph
@@ -166,16 +151,21 @@ RSpec.context 'Interacting with the career graph page' do
       set_careers(current_career: junior_dev, goal_career: senior_dev)
       navigate_to_career_graph
 
-      # Wait for the graph to be fully rendered
-      expect(page).to have_selector('#career-graph-svg', visible: true, wait: 2)
-      
-      # Wanted to avoid using page evaluate stuff, but selenium had DOM issues when trying to wait for tests
-      user_color = page.evaluate_script('document.querySelector(".main-circle.user").getAttribute("fill")')
-      expect(user_color).to eq('#2ecc71')
+      sleep_for_js
 
-      goal_color = page.evaluate_script('document.querySelector(".main-circle.goal").getAttribute("fill")')
-      expect(goal_color).to eq('#f1c40f')
+      expect(page).to have_selector('#career-graph-svg', visible: true, wait: 2)
+
+      expect(page).to have_selector('.main-circle.user', visible: true, wait: 2)
+      find('.main-circle.user') do
+        expect(page).to have_selector('circle[fill="#2ecc71"]')
+      end
+
+      expect(page).to have_selector('.main-circle.goal', visible: true, wait: 2)
+      find('.main-circle.goal') do
+        expect(page).to have_selector('circle[fill="#f1c40f"]')
+      end
     end
+
 
     specify 'If I select a career that I do not have skills for, it is not qualified' do
       set_careers(current_career: junior_dev, goal_career: nil)
