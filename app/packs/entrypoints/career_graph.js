@@ -39,7 +39,38 @@ document.addEventListener("DOMContentLoaded", () => {
   const careerGoalNodeId = careerGoalIdNum ? `career_${careerGoalIdNum}` : null;
   const maxHopDistance = parseInt(graphElement.dataset.maxHops) || 3;
   
-  
+  // Track last selected node
+  let lastSelectedNode = null;
+
+  // Set main-content ID based on conditions
+  const setMainContentId = () => {
+    const svg = document.getElementById('career-graph-svg');
+    if (!svg) return;
+
+    // Remove any existing main-content ID
+    const existingMainContent = document.getElementById('main-content');
+    if (existingMainContent) {
+      existingMainContent.removeAttribute('id');
+    }
+
+    if (userCareerIdNum) {
+      // If user career is set, put ID on the user career node
+      const userNode = document.getElementById(`career-node-${userCareerIdNum}`);
+      if (userNode) {
+        userNode.id = 'main-content';
+      }
+    } else if (careerGoalIdNum) {
+      // If no user career but goal is set, put ID on the goal node
+      const goalNode = document.getElementById(`career-node-${careerGoalIdNum}`);
+      if (goalNode) {
+        goalNode.id = 'main-content';
+      }
+    } else {
+      // If neither is set, put ID on the SVG
+      svg.id = 'main-content';
+    }
+  };
+
   // Parse user skills and qualifications data
   const userSkills = JSON.parse(graphElement.dataset.userSkills || "[]");
   const userQualifications = JSON.parse(graphElement.dataset.userQualifications || "[]");
@@ -108,8 +139,24 @@ document.addEventListener("DOMContentLoaded", () => {
   const nodeRadius = baseSize * 0.5;
   const fontSize = baseSize * 0.08;
 
-  const getHopDistance = d => d.hop_distance === -1 ? maxHopDistance + 1 : (d.hop_distance || 0);
-  const calculateSizeMultiplier = hop => Math.max(1.2 * Math.exp(-0.3 * Math.max(hop, 0)), 0.3);
+  const getHopDistance = d => {
+    const hop = d.hop_distance === -1 ? maxHopDistance + 1 : (d.hop_distance || 6);
+    console.log(`Node ${d.name}: hop_distance = ${hop}`);
+    return hop;
+  };
+
+  const calculateSizeMultiplier = hop => {
+    // If hop is maxHopDistance + 1 (no connection), return minimum size
+    if (hop === maxHopDistance + 1) return 0.3;
+    // For managing roles (furthest away), use minimum size
+    if (hop === maxHopDistance) return 0.3;
+    // For other roles, calculate size based on hop distance - closer nodes are larger
+    // Use a steeper decay curve to make size differences more pronounced
+    const size = Math.max(1.2 * Math.exp(-0.6 * hop), 0.3);
+    console.log(`Hop ${hop}: size multiplier = ${size}`);
+    return size;
+  };
+
   const isUserNode = d => {
     const nodeId = typeof d === 'object' ? d.id : d;
     return nodeId === userCareerIdNum;
@@ -204,6 +251,34 @@ svg.call(zoomBehavior);
             event.preventDefault();
       const currentTransform = zoomTransform(svg.node());
       svg.transition().duration(200).call(zoomBehavior.scaleTo, currentTransform.k / 1.2);
+    }
+  });
+
+  // Add keyboard event listener for R key toggle
+  document.addEventListener('keydown', (event) => {
+    // Check if an input field is active/focused
+    if (event.target.tagName === 'INPUT' || event.target.tagName === 'TEXTAREA') return;
+    
+    if (event.key.toLowerCase() === 'r') {
+      event.preventDefault();
+      
+      const careerInfoPanel = document.getElementById('career-info-panel');
+      const isPanelVisible = careerInfoPanel && !careerInfoPanel.querySelector('.career-content').classList.contains('d-none');
+      
+      if (isPanelVisible && lastSelectedNode) {
+        // If panel is visible and we have a last selected node, toggle focus
+        const currentlyFocused = document.activeElement;
+        const lastNodeElement = document.getElementById(`career-node-${lastSelectedNode.id}`);
+        const panelElement = careerInfoPanel.querySelector('.card-body');
+        
+        if (currentlyFocused === lastNodeElement) {
+          // If node is focused, focus the panel
+          panelElement.focus();
+        } else {
+          // If panel or something else is focused, focus the last node
+          lastNodeElement.focus();
+        }
+      }
     }
   });
 
@@ -438,8 +513,9 @@ svg.call(zoomBehavior);
       const hop = getHopDistance(d);
       if (isUserNode(d)) return nodeRadius * 1.4;
       if (isCareerGoalNode(d)) return nodeRadius * 0.8;
-      if (hop === maxHopDistance + 1) return nodeRadius * 0.5;
-      return nodeRadius *calculateSizeMultiplier(hop) * 0.3;
+      // Use hop distance to identify managing roles
+      if (hop === maxHopDistance) return 45;
+      return nodeRadius * calculateSizeMultiplier(hop);
     })
     .attr("fill", d => {
       if (isUserNode(d)) return "#27ae60"; // Darker green for user's halo
@@ -466,7 +542,8 @@ svg.call(zoomBehavior);
       if (isUserNode(d)) return nodeRadius * 1.5;
       if (isCareerGoalNode(d)) return nodeRadius * 1.2;
       const hop = getHopDistance(d);
-      if (hop === maxHopDistance + 1) return nodeRadius * 0.3;
+      // Use hop distance to identify managing roles
+      if (hop === maxHopDistance) return 45;
       return nodeRadius * calculateSizeMultiplier(hop);
     })
     .attr("stroke", d => {
@@ -498,7 +575,10 @@ svg.call(zoomBehavior);
       if (isUserNode(d)) {
         return fontSize * 1.5; // Make text larger for user node
       }
-      return fontSize * calculateSizeMultiplier(getHopDistance(d));
+      const hop = getHopDistance(d);
+      // Use hop distance to identify managing roles
+      if (hop === maxHopDistance) return 24;
+      return fontSize * calculateSizeMultiplier(hop);
     })
     .attr("text-anchor", "middle")
     .attr("dominant-baseline", "middle")
@@ -523,153 +603,171 @@ const simulation = forceSimulation(graphData.nodes)
 
   // Helper function to update career info panel
   const updateCareerInfo = (career) => {
-      const careerInfoPanel = document.getElementById('career-info-panel');
-      const defaultMessage = careerInfoPanel.querySelector('.default-message');
-      const careerContent = careerInfoPanel.querySelector('.career-content');
-      const graph = document.getElementById('career-graph');
-      
-      if (!career) {
-          // Add transition class for animation
-          careerInfoPanel.classList.add('closing');
-          careerInfoPanel.classList.remove('active');
-          
-          // Make sure the right responsive class is applied
-          if (window.innerWidth >= 768) {
-              careerInfoPanel.classList.remove('mobile');
-              careerInfoPanel.classList.add('desktop');
-          } else {
-              careerInfoPanel.classList.remove('desktop');
-              careerInfoPanel.classList.add('mobile');
-          }
-          
-          // Adds a delay before showing the default message
-          setTimeout(() => {
-              defaultMessage.classList.remove('d-none');
-              careerContent.classList.add('d-none');
-          }, 300); 
-          
-          // Remove transition class after animation completes
-          setTimeout(() => {
-              careerInfoPanel.classList.remove('closing');
-          }, 300);
-          
-          return;
-      }
-
-      // Remove closing class if it exists
-      careerInfoPanel.classList.remove('closing');
-      
-      // Update content before showing panel
-      careerContent.querySelector('.career-name').textContent = career.name;
-      defaultMessage.classList.add('d-none');
-      careerContent.classList.remove('d-none');
+    if (career) {
+      lastSelectedNode = career;
+    }
+    
+    const careerInfoPanel = document.getElementById('career-info-panel');
+    const defaultMessage = careerInfoPanel.querySelector('.default-message');
+    const careerContent = careerInfoPanel.querySelector('.career-content');
+    const panelElement = careerInfoPanel.querySelector('.card-body');
+    const graph = document.getElementById('career-graph');
+    
+    if (!career) {
+      // Add transition class for animation
+      careerInfoPanel.classList.add('closing');
+      careerInfoPanel.classList.remove('active');
       
       // Make sure the right responsive class is applied
       if (window.innerWidth >= 768) {
-          careerInfoPanel.classList.remove('mobile');
-          careerInfoPanel.classList.add('desktop');
+        careerInfoPanel.classList.remove('mobile');
+        careerInfoPanel.classList.add('desktop');
       } else {
-          careerInfoPanel.classList.remove('desktop');
-          careerInfoPanel.classList.add('mobile');
+        careerInfoPanel.classList.remove('desktop');
+        careerInfoPanel.classList.add('mobile');
       }
       
-      // Add active class to trigger the animation
-      careerInfoPanel.classList.add('active');
+      // Adds a delay before showing the default message
+      setTimeout(() => {
+        defaultMessage.classList.remove('d-none');
+        careerContent.classList.add('d-none');
+        // Remove focus from panel when hiding
+        panelElement.blur();
+      }, 300); 
+      
+      // Remove transition class after animation completes
+      setTimeout(() => {
+        careerInfoPanel.classList.remove('closing');
+      }, 300);
+      
+      return;
+    }
 
-      const statusDiv = careerContent.querySelector('.career-status');
-    // This is messy but it's because technicallythe code can have multiple badges at some point so it keeps it modular
-    if (isUserNode(career)) {
-      // This is the user's current role
-      statusDiv.innerHTML = generateBadge('bg-primary', 'Current Role');
-    } else if (isCareerGoalNode(career)) {
-      // This is the user's desired goal
-      statusDiv.innerHTML = generateBadge('bg-warning text-dark', 'Desired Goal');
-    } else if (career.accessible_with_skills) {
-      statusDiv.innerHTML = generateBadge('bg-success', 'Qualified');
-    } else if (career.accessible_needs_skills) {
-      statusDiv.innerHTML = generateBadge('bg-warning text-dark', 'Needs Requirements');
-    } else if (career.below_grade) {
-      statusDiv.innerHTML = generateBadge('bg-info', 'Below Current Level');
+    // Remove closing class if it exists
+    careerInfoPanel.classList.remove('closing');
+    
+    // Update content before showing panel
+    careerContent.querySelector('.career-name').textContent = career.name;
+    defaultMessage.classList.add('d-none');
+    careerContent.classList.remove('d-none');
+    
+    // Make sure the right responsive class is applied
+    if (window.innerWidth >= 768) {
+      careerInfoPanel.classList.remove('mobile');
+      careerInfoPanel.classList.add('desktop');
     } else {
-      statusDiv.innerHTML = generateBadge('bg-danger', 'Not Qualified');
+      careerInfoPanel.classList.remove('desktop');
+      careerInfoPanel.classList.add('mobile');
     }
+    
+    // Add active class to trigger the animation
+    careerInfoPanel.classList.add('active');
 
-        const requirementsDiv = careerContent.querySelector('.career-requirements');
-        if (career.sfia_skills && career.sfia_skills.length > 0) {
-      // Add a section comparing user skills with career skills
-      let matchingSkills = [];
-      let missingSkills = [];
+    // Focus the panel when it becomes visible
+    setTimeout(() => {
+      panelElement.focus();
+    }, 300);
+
+    const statusDiv = careerContent.querySelector('.career-status');
+  // This is messy but it's because technicallythe code can have multiple badges at some point so it keeps it modular
+  if (isUserNode(career)) {
+    // This is the user's current role
+    statusDiv.innerHTML = generateBadge('bg-primary', 'Current Role');
+  } else if (isCareerGoalNode(career)) {
+    // This is the user's desired goal
+    statusDiv.innerHTML = generateBadge('bg-warning text-dark', 'Desired Goal');
+  } else if (career.accessible_with_skills) {
+    statusDiv.innerHTML = generateBadge('bg-success', 'Qualified');
+  } else if (career.accessible_needs_skills) {
+    statusDiv.innerHTML = generateBadge('bg-warning text-dark', 'Needs Requirements');
+  } else if (career.below_grade) {
+    statusDiv.innerHTML = generateBadge('bg-info', 'Below Current Level');
+  } else {
+    statusDiv.innerHTML = generateBadge('bg-danger', 'Not Qualified');
+  }
+
+      const requirementsDiv = careerContent.querySelector('.career-requirements');
+      if (career.sfia_skills && career.sfia_skills.length > 0) {
+    // Add a section comparing user skills with career skills
+    let matchingSkills = [];
+    let missingSkills = [];
+    
+    if (userSkills.length > 0) {
+      // Create a map of user skills for faster lookup
+      const userSkillsMap = {};
+      userSkills.forEach(skill => {
+        userSkillsMap[skill.id] = skill;
+      });
       
-      if (userSkills.length > 0) {
-        // Create a map of user skills for faster lookup
-        const userSkillsMap = {};
-        userSkills.forEach(skill => {
-          userSkillsMap[skill.id] = skill;
-        });
-        
-        career.sfia_skills.forEach(careerSkill => {
-          const userSkill = userSkillsMap[careerSkill.id];
-          if (userSkill) {
-            const hasRequiredLevel = userSkill.level >= careerSkill.level;
-            matchingSkills.push({
-              title: careerSkill.title,
-              userLevel: userSkill.level,
-              requiredLevel: careerSkill.level,
-              hasRequiredLevel
-            });
-          } else {
-            missingSkills.push(careerSkill);
-          }
-        });
-      } else {
-        // No user skills, all career skills are missing
-        missingSkills = career.sfia_skills;
-      }
-      
-      let skillsHtml = '';
-      
-      if (matchingSkills.length > 0) {
-        skillsHtml += '<h6 class="small text-muted">Skills You Have:</h6>';
-        skillsHtml += '<ul class="list-unstyled small mb-2">';
-        matchingSkills.forEach(skill => {
-          const icon = skill.hasRequiredLevel ? 
-            '<i class="fas fa-check-circle text-success me-1"></i>' : 
-            '<i class="fas fa-exclamation-circle text-warning me-1"></i>';
-          skillsHtml += `<li>${icon}${skill.title} (Your Level: ${skill.userLevel}, Required: ${skill.requiredLevel})</li>`;
-        });
-        skillsHtml += '</ul>';
-      }
-      
-      if (missingSkills.length > 0) {
-        skillsHtml += '<h6 class="small text-muted mt-2">Skills You Need:</h6>';
-        skillsHtml += '<ul class="list-unstyled small mb-2">';
-        missingSkills.forEach(skill => {
-          skillsHtml += `<li><i class="fas fa-times-circle text-danger me-1"></i>${skill.title} (Level ${skill.level})</li>`;
-            });
-            skillsHtml += '</ul>';
-      }
-      
-      // Add a summary of qualification status
-      if (isUserNode(career)) {
-        // Don't add qualification status if it's the current role
-      } else if (missingSkills.length === 0 && matchingSkills.every(s => s.hasRequiredLevel)) {
-        skillsHtml += generateAlert('alert-success', 'You have all the required skills for this role.');
-      } else if (missingSkills.length > 0 && matchingSkills.length === 0) {
-        skillsHtml += generateAlert('alert-danger', 'You need to acquire all the required skills for this role.');
-      } else {
-        skillsHtml += generateAlert('alert-warning', 'You need to improve or acquire some skills for this role.');
-      }
-            requirementsDiv.innerHTML = skillsHtml;
+      career.sfia_skills.forEach(careerSkill => {
+        const userSkill = userSkillsMap[careerSkill.id];
+        if (userSkill) {
+          const hasRequiredLevel = userSkill.level >= careerSkill.level;
+          matchingSkills.push({
+            title: careerSkill.title,
+            userLevel: userSkill.level,
+            requiredLevel: careerSkill.level,
+            hasRequiredLevel
+          });
         } else {
-            requirementsDiv.innerHTML = '<p class="small mb-0">No specific skill requirements.</p>';
+          missingSkills.push(careerSkill);
         }
-
-        const linkElement = careerContent.querySelector('.career-page-link');
-    if (linkElement) {
-        linkElement.href = `/careers/${career.id}`;
+      });
+    } else {
+      // No user skills, all career skills are missing
+      missingSkills = career.sfia_skills;
     }
-  };
+    
+    let skillsHtml = '';
+    
+    if (matchingSkills.length > 0) {
+      skillsHtml += '<h6 class="small text-muted">Skills You Have:</h6>';
+      skillsHtml += '<ul class="list-unstyled small mb-2">';
+      matchingSkills.forEach(skill => {
+        const icon = skill.hasRequiredLevel ? 
+          '<i class="fas fa-check-circle text-success me-1"></i>' : 
+          '<i class="fas fa-exclamation-circle text-warning me-1"></i>';
+        skillsHtml += `<li>${icon}${skill.title} (Your Level: ${skill.userLevel}, Required: ${skill.requiredLevel})</li>`;
+      });
+      skillsHtml += '</ul>';
+    }
+    
+    if (missingSkills.length > 0) {
+      skillsHtml += '<h6 class="small text-muted mt-2">Skills You Need:</h6>';
+      skillsHtml += '<ul class="list-unstyled small mb-2">';
+      missingSkills.forEach(skill => {
+        skillsHtml += `<li><i class="fas fa-times-circle text-danger me-1"></i>${skill.title} (Level ${skill.level})</li>`;
+          });
+          skillsHtml += '</ul>';
+    }
+    
+    // Add a summary of qualification status
+    if (isUserNode(career)) {
+      // Don't add qualification status if it's the current role
+    } else if (missingSkills.length === 0 && matchingSkills.every(s => s.hasRequiredLevel)) {
+      skillsHtml += generateAlert('alert-success', 'You have all the required skills for this role.');
+    } else if (missingSkills.length > 0 && matchingSkills.length === 0) {
+      skillsHtml += generateAlert('alert-danger', 'You need to acquire all the required skills for this role.');
+    } else {
+      skillsHtml += generateAlert('alert-warning', 'You need to improve or acquire some skills for this role.');
+    }
+          requirementsDiv.innerHTML = skillsHtml;
+      } else {
+          requirementsDiv.innerHTML = '<p class="small mb-0">No specific skill requirements.</p>';
+      }
 
+      const linkElement = careerContent.querySelector('.career-page-link');
+  if (linkElement) {
+      linkElement.href = `/careers/${career.id}`;
+  }
+};
+
+  // Call setMainContentId after the graph is fully rendered
+  simulation.on("end", () => {
+    setMainContentId();
+  });
+
+  // Also call setMainContentId when nodes are updated
   simulation.on("tick", () => {
     node.attr("transform", d => `translate(${d.x},${d.y})`);
     link.attr("d", d => {

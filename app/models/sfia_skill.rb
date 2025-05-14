@@ -32,9 +32,9 @@ class SfiaSkill < ApplicationRecord
 
   validates :title, presence: true
   validates :acronym, presence: { message: 'is required' }, length: { is: 4, message: 'must be exactly 4 characters' }
-  validates :link, presence: true, 
-                  format: { with: /\Ahttps:\/\/sfia-online\.org\/en\//, message: 'must start with https://sfia-online.org/en/' },
-                  uniqueness: { case_sensitive: false, message: 'has already been taken' }
+  validates :link, presence: true,
+                   format: { with: %r{\Ahttps://sfia-online\.org/en/}, message: 'must start with https://sfia-online.org/en/' },
+                   uniqueness: { case_sensitive: false, message: 'has already been taken' }
   validates :time_estimation_in_weeks, presence: true, numericality: { greater_than: 1, only_integer: true }
 
   def self.total_time_estimation_in_weeks(skills)

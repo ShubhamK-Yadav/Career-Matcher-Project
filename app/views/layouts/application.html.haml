@@ -15,8 +15,24 @@
     = csp_meta_tag
     = stylesheet_pack_tag 'styles', media: 'all'
     = javascript_pack_tag 'application', 'data-turbo-track': 'reload'
+    :css
+      .skip-link {
+        position: absolute;
+        top: -40px;
+        left: 0;
+        background: #000;
+        color: white;
+        padding: 8px;
+        z-index: 100;
+        transition: top 0.3s;
+      }
+      .skip-link:focus {
+        top: 0;
+      }
 
   %body
+    = link_to '#main-content', class: 'skip-link', tabindex: '0' do
+      Skip to main content
     %header.navbar.navbar-expand-xl.gradient-bg.mb-0.text-white.shadow-lg
       .container-fluid
         = link_to root_path, class: 'navbar-brand' do
@@ -181,7 +197,7 @@
     - if flash.present?
       = render 'shared/flash_messages'
 
-    %main{ class: content_for?(:no_margin_top) ? nil : 'mt-3' }
+    %main#main-content{ class: content_for?(:no_margin_top) ? nil : 'mt-3' }
       - if content_for?(:full_width_layout)
         = yield
       - else

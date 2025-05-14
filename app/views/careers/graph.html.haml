@@ -43,6 +43,10 @@
                   %i.fas.fa-level-down-alt{ "aria-hidden": "true" }
                   %span.sr-only Focus:
                   Enter to focus first node
+                %li.small
+                  %i.fas.fa-exchange-alt{ "aria-hidden": "true" }
+                  %span.sr-only Toggle:
+                  R to toggle between node and info panel
             .col-md-4 
               %h6.small Graph Legend
               %ul.list-unstyled
@@ -82,7 +86,7 @@
           }, 
     role: "application", "aria-label": "Interactive Career Graph" }
   #career-info-panel
-    .card-body
+    .card-body{ tabindex: "0", role: "region", "aria-label": "Career Information" }
       .default-message
         %p.mb-2
           %i.fas.fa-info-circle.me-1
