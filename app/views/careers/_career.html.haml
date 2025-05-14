@@ -13,9 +13,10 @@
         .fw-medium= career.salary_combined
       .p.mb-1.text-muted.fw-semibold
         Industries
-        .d-flex.flex-wrap.gap-1
-          - career.industry_names.each do |industry|
-            %span.badge.bg-light.text-dark.border= industry
+        .d-flex.flex-wrap.gap-2
+          - career.industry_names.sort.each do |industry|
+            %span.badge.bg-info.text-white.fw-normal= industry
+
       -# .p.mb-1.text-muted.fw-semibold
       -#   Graph Hops: 
       -#   .fw-medium
@@ -32,12 +33,18 @@
     
     .card-footer
       .d-flex.justify-content-center
-        = link_to career_path(career), class: 'btn btn-sm btn-outline-primary' do
+        = link_to career_path(career), class: 'btn btn-outline-info btn-sm me-1' do
+          %i.bi-eye.me-1
           Show
+
         - if can?(:manage, Career)
-          = link_to edit_career_path(career), class: 'btn btn-sm btn-outline-secondary' do
+          = link_to edit_career_path(career), class: 'btn btn-outline-warning btn-sm me-1' do
+            %i.bi-pencil.me-1
             Edit
-          = link_to career_path(career), 
-          data: { turbo: true, turbo_confirm: 'Are you sure you want to delete this career?', turbo_method: :delete}, 
-          class: 'btn btn-sm btn-outline-danger' do
-            Destroy
+
+          = link_to career_path(career),
+              method: :delete,
+              data: { confirm: 'Are you sure you want to delete this career?' },
+              class: 'btn btn-outline-danger btn-sm' do
+            %i.bi-trash.me-1
+            Delete

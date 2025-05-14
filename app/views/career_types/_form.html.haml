@@ -9,8 +9,8 @@
       - Industry.all.each do |industry|
         .col-md-4
           .form-check
-            = f.check_box :industry_ids, { multiple: true, class: 'form-check-input' }, industry.id, nil
-            = f.label industry.name, class: 'form-check-label'
+            = f.check_box :industry_ids, { multiple: true, class: 'form-check-input', id: "industry_#{industry.id}" }, industry.id, nil
+            = label_tag "industry_#{industry.id}", industry.name, class: 'form-check-label'
 
 = f.label :adjacent_career_types, class: 'form-label fw-semibold'
 
