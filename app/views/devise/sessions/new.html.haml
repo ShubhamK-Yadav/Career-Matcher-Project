@@ -8,7 +8,13 @@
           Log In
         .card-body
           = f.input :email, autofocus: true, required: true
-          = f.input :password, required: true
+          = render 'devise/shared/password_input',
+                  f: f,
+                  field: :password,
+                  label: 'Password',
+                  id: 'password',
+                  required: true,
+                  autocomplete: 'current-password'
         .card-footer
           %button.btn.btn-primary{ type: :submit }
             Log in

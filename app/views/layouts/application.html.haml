@@ -11,6 +11,7 @@
 
     %title= ["Project", content_for(:title)].compact.join(' - ')
     %link{ href: "https://fonts.googleapis.com/css2?family=Lexend&display=swap", rel: "stylesheet" }
+    %link{ href: "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css", rel: "stylesheet" }
     = csrf_meta_tags
     = csp_meta_tag
     = stylesheet_pack_tag 'styles', media: 'all'
@@ -28,6 +29,9 @@
       }
       .skip-link:focus {
         top: 0;
+      }
+      .input-group-text {
+        cursor: pointer;
       }
 
   %body

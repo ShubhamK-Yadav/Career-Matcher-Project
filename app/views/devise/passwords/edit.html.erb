@@ -7,16 +7,21 @@
   <%= f.full_error :reset_password_token %>
 
   <div class="form-inputs">
-    <%= f.input :password,
-                label: "New password",
-                required: true,
-                autofocus: true,
-                hint: ("#{@minimum_password_length} characters minimum" if @minimum_password_length),
-                input_html: { autocomplete: "new-password" } %>
-    <%= f.input :password_confirmation,
-                label: "Confirm your new password",
-                required: true,
-                input_html: { autocomplete: "new-password" } %>
+    <%= render 'devise/shared/password_input',
+              f: f,
+              field: :password,
+              label: 'New password',
+              id: 'password',
+              required: true,
+              autocomplete: 'new-password',
+              hint: (@minimum_password_length ? "#{@minimum_password_length} characters minimum" : nil) %>
+    <%= render 'devise/shared/password_input',
+              f: f,
+              field: :password_confirmation,
+              label: 'Confirm your new password',
+              id: 'password_confirmation',
+              required: true,
+              autocomplete: 'new-password' %>
   </div>
 
   <div class="form-actions">

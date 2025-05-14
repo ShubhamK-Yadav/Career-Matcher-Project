@@ -21,5 +21,6 @@ document.addEventListener("DOMContentLoaded", () => {
   setupToggleVisibility('togglePassword', 'password');
   setupToggleVisibility('toggleNewPassword', 'newPassword');
   setupToggleVisibility('toggleConfirmPassword', 'confirmPassword');
+  setupToggleVisibility('toggleCurrentPassword', 'currentPassword');
   console.log("Password toggle functionality loaded and ready!");
 });
