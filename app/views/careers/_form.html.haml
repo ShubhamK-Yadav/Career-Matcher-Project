@@ -1,7 +1,7 @@
 .card-body
   = f.input :name, wrapper_html: { class: 'mb-3' }
   = f.input :description, wrapper_html: { class: 'mb-3' }
-  = f.input :level, wrapper_html: { class: 'mb-3' }, input_html: { max: 9, min: 1 }
+  = f.input :level, label: 'Career Level', wrapper_html: { class: 'mb-3' }, input_html: { max: 9, min: 1 }
   = f.input :career_type_id, collection: CareerType.all, label_method: :title, value_method: :id, prompt: "Select a Career Type", wrapper_html: { class: 'mb-3' }
   = f.input :salary_upper, wrapper_html: { class: 'mb-3' }
   = f.input :salary_lower, wrapper_html: { class: 'mb-3' }
