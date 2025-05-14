@@ -126,11 +126,17 @@ RSpec.context 'Interacting with the profile page' do
 
       visit '/profile/edit_skills'
 
+      # Wait for the Remove button to be visible and click it
+      expect(page).to have_button('Remove', wait: 2)
       click_on 'Remove'
+
+      # Wait for the Update Skills button to be visible and click it
+      expect(page).to have_button('Update Skills', wait: 2)
       click_on 'Update Skills'
 
-      expect(page).to have_content 'Skills updated successfully!'
-      expect(page).to have_content 'No SFIA skills added yet.'
+      # Wait for the success message and verify the skill is removed
+      expect(page).to have_content('Skills updated successfully!', wait: 2)
+      expect(page).to have_content('No SFIA skills added yet.', wait: 2)
     end
 
     specify 'I can update my password' do
