@@ -85,7 +85,9 @@ RSpec.context 'Interacting with the career graph page' do
     end
 
     def set_skills # rubocop:disable Metrics/AbcSize,Metrics/MethodLength
-      visit '/profile/edit_skills'
+      visit '/profile'
+
+      click_on 'Add Skills'
 
       within all('.nested-skill').first do
         find('select[name*="sfia_skill_id"]').select programming_skill.title
@@ -101,7 +103,6 @@ RSpec.context 'Interacting with the career graph page' do
 
       click_on 'Update Skills'
     end
-
 
     specify 'I can view the career graph and some links between nodes' do
       navigate_to_career_graph
@@ -166,7 +167,6 @@ RSpec.context 'Interacting with the career graph page' do
       end
     end
 
-
     specify 'If I select a career that I do not have skills for, it is not qualified' do
       set_careers(current_career: junior_dev, goal_career: nil)
       navigate_to_career_graph
@@ -202,7 +202,6 @@ RSpec.context 'Interacting with the career graph page' do
 
       # Wait for the graph to be fully rendered
       expect(page).to have_selector('#career-graph-svg', visible: true, wait: 2)
-
 
       # Wanted to avoid using page evaluate stuff, but selenium had DOM issues when trying to wait for tests
       user_color = page.evaluate_script('document.querySelector(".main-circle.user").getAttribute("fill")')

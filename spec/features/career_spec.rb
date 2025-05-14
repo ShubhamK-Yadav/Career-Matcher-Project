@@ -645,7 +645,7 @@ RSpec.context 'Interacting with the career page' do
         # Wait for and select the qualification
         expect(page).to have_selector('select[name*="qualification_id"]', wait: 2)
         select "Master's Degree in Computer Science", from: 'Qualification'
-        
+
         # Wait for and select the grade
         expect(page).to have_selector('select[name*="grade"]', wait: 2)
         select '2:1', from: 'Grade'
