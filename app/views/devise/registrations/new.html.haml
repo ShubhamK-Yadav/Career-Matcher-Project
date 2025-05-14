@@ -14,14 +14,33 @@
                     autofocus: true,
                     input_html: { autocomplete: "email" }
 
-          = f.input :password,
-                    required: true,
-                    hint: ("#{@minimum_password_length} characters minimum" if @minimum_password_length),
-                    input_html: { autocomplete: "new-password" }
+          .form-group
+            = f.label :password, required: true
+            .input-group
+              = f.input_field :password,
+                            required: true,
+                            class: 'form-control',
+                            id: 'password',
+                            autocomplete: "new-password"
+              .input-group-append
+                %span.input-group-text#togglePassword
+                  %i.bi.bi-eye-slash
+            - if @minimum_password_length
+              %small.form-text.text-muted= "#{@minimum_password_length} characters minimum"
+            = f.full_error :password, class: 'invalid-feedback d-block'
   
-          = f.input :password_confirmation,
-                    required: true,
-                    input_html: { autocomplete: "new-password" }
+          .form-group
+            = f.label :password_confirmation, required: true
+            .input-group
+              = f.input_field :password_confirmation,
+                            required: true,
+                            class: 'form-control',
+                            id: 'confirmPassword',
+                            autocomplete: "new-password"
+              .input-group-append
+                %span.input-group-text#toggleConfirmPassword
+                  %i.bi.bi-eye-slash
+            = f.full_error :password_confirmation, class: 'invalid-feedback d-block'
 
         .card-footer
           %button.btn.btn-primary{ type: :submit }
