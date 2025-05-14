@@ -141,31 +141,30 @@ RSpec.context 'Interacting with the career graph page' do
 
       # Click SVG first to ensure we start from there
       find('#career-graph-svg').click
-      
 
       send_keys(:tab)
       sleep_for_js(sleep_time: 0.5)
       expect(page.evaluate_script('document.activeElement.id')).to eq('career-node-1')
-      
+
       # Second tab
       send_keys(:tab)
       sleep_for_js(sleep_time: 0.5)
       expect(page.evaluate_script('document.activeElement.id')).to eq('career-node-2')
-      
+
       # Third tab
       send_keys(:tab)
       sleep_for_js(sleep_time: 0.5)
       expect(page.evaluate_script('document.activeElement.id')).to eq('career-node-3')
-      
+
       # Press enter
       send_keys(:enter)
       sleep_for_js(sleep_time: 2)
-      
+
       find('.modal-body .career-content') do
         expect(page).to have_content mid_devops.name
         expect(page).to have_content 'Not Qualified'
         # We tabbed 3 times and we have no current career or goal career set
-        expect(page).to have_link 'View Full Career Details', href: "/careers/3"
+        expect(page).to have_link 'View Full Career Details', href: '/careers/3'
       end
     end
 

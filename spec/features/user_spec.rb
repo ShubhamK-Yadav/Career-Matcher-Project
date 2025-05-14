@@ -20,7 +20,11 @@ RSpec.feature 'User Registration' do
     fill_in 'Password confirmation', with: 'pass'
     click_button 'Sign up'
 
-    expect(page).to have_content('Password has previously appeared in a data breach and should never be used. Please choose something harder to guess., is too short (minimum is 12 characters), Password must contain at least one number, and Password must contain at least one uppercase letter')
+    expect(page).to have_content(
+      'Password has previously appeared in a data breach and should never be used. ' \
+      'Please choose something harder to guess., is too short (minimum is 12 characters), ' \
+      'Password must contain at least one number, and Password must contain at least one uppercase letter'
+    )
   end
 end
 

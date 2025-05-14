@@ -86,7 +86,6 @@ RSpec.feature 'User paths securities' do
     visit new_user_session_path
 
     fill_in 'Email', with: '<script>alert("XSS")</script>'
-    save_and_open_page
     fill_in 'Password', with: '<script>alert("XSS")</script>'
     click_button 'Log in'
 
