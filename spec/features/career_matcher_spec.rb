@@ -83,7 +83,15 @@ RSpec.describe 'Career Matching Feature', type: :feature do
     expect(page).to_not have_content 'Missing Skills'
   end
 
+  scenario 'displays message when no skills have been added' do
+    visit match_careers_path
+
+    expect(page).to have_content 'You haven\'t added any SFIA skills yet. Add your skills in your profile to '
+    expect(page).to have_content 'see relevant career matches.'
+  end
+
   scenario 'displays message when no careers match' do
+    give_user_skill.call(programming, 1)
     visit match_careers_path
 
     expect(page).to have_content 'No partial matches found with your current skills.'

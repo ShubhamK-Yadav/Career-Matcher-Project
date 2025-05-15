@@ -33,7 +33,7 @@ RSpec.context 'Interacting with the career skills page' do
     specify 'I can access the career_skills page' do
       visit '/career_skills'
 
-      expect(page).to have_content 'Career Skills'
+      expect(page).to have_content 'Current Career Skill Breakdown'
       expect(page).to have_content 'No current career selected.'
       expect(page).to have_content 'No career goal selected.'
     end

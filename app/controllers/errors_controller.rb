@@ -1,3 +1,6 @@
+# frozen_string_literal: true
+
+# Errors Controller
 class ErrorsController < ApplicationController
   def not_found
     render status: :not_found

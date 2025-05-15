@@ -55,7 +55,7 @@ RSpec.feature 'User Logout' do
     fill_in 'Password', with: 'passwordF123#'
     click_button 'Log In'
 
-    find('a', text: 'test@example.com').click
+    find('li', text: 'test@example.com').click
 
     click_link 'Log out'
 
