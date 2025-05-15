@@ -16,7 +16,7 @@
         %p.text-success.fw-semibold.mb-1
           %i.bi-check-circle.me-1
           Adequate Skills:
-        - if @career_match.matched_skills.any?
+        - if @career_match && @career_match.matched_skills.any?
           %div.d-flex.flex-wrap.gap-2.mb-3
             - @career_match.matched_skills.each do |ms|
               %span.badge.bg-success.text-white.fs-6.fw-semibold= "#{ms.sfia_skill.title} (L#{ms.sfia_level})"
@@ -26,7 +26,7 @@
         %p.text-danger.fw-semibold.mb-1
           %i.bi-exclamation-triangle.me-1
           Skills To Improve On:
-        - if @career_match.missing_skills.any?
+        - if @career_match && @career_match.missing_skills.any?
           %div.d-flex.flex-wrap.gap-2
             - @career_match.missing_skills.each do |ms|
               %span.badge.bg-danger.text-white.fs-6.fw-semibold= "#{ms.sfia_skill.title} (L#{ms.sfia_level})"
@@ -63,7 +63,7 @@
         %p.text-success.fw-semibold.mb-1
           %i.bi-check-circle.me-1
           Adequate Skills:
-        - if @career_goal_match.matched_skills.any?
+        - if @career_goal_match && @career_goal_match.matched_skills.any?
           %div.d-flex.flex-wrap.gap-2.mb-3
             - @career_goal_match.matched_skills.each do |ms|
               %span.badge.bg-success.text-white.fs-6.fw-semibold= "#{ms.sfia_skill.title} (L#{ms.sfia_level})"
@@ -73,7 +73,7 @@
         %p.text-danger.fw-semibold.mb-1
           %i.bi-exclamation-triangle.me-1
           Skills To Improve On:
-        - if @career_goal_match.missing_skills.any?
+        - if @career_goal_match && @career_goal_match.missing_skills.any?
           %div.d-flex.flex-wrap.gap-2
             - @career_goal_match.missing_skills.each do |ms|
               %span.badge.bg-danger.text-white.fs-6.fw-semibold= "#{ms.sfia_skill.title} (L#{ms.sfia_level})"
