@@ -29,8 +29,9 @@ RSpec.context 'Interacting with the career history page' do
     specify 'I can access the career history page' do
       visit '/'
       within '.navbar', text: normal_user.email do
-        click_on 'Career History'
+        click_on 'Profile'
       end
+      click_on 'Career History'
 
       expect(page).to have_content 'Career History'
     end
