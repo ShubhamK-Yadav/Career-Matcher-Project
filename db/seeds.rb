@@ -8,6 +8,8 @@
 #   movies = Movie.create([{ name: "Star Wars" }, { name: "Lord of the Rings" }])
 #   Character.create(name: "Luke", movie: movies.first)
    
+require 'date'
+
 User.where(email:'owner@sheffield.ac.uk').first_or_create!(password:'GenesysPassword1234', password_confirmation:'GenesysPassword1234', role: 2)
 User.where(email:'reporter@sheffield.ac.uk').first_or_create!(password:'GenesysPassword1234', password_confirmation:'GenesysPassword1234', role: 1)
 User.where(email:'normal@sheffield.ac.uk').first_or_create!(password:'GenesysPassword1234', password_confirmation:'GenesysPassword1234', role: 0)
@@ -356,6 +358,16 @@ sfia_skills = SfiaSkill.all
 job_counter = 0
 job_counts = [1, 1, 2, 3, 5]
 
+domains = %w[gmail.com example.com jobs.org company.co.uk]
+job_perks = [
+  "Flexible working hours",
+  "Remote-first environment",
+  "Health & dental insurance",
+  "Company retreats",
+  "Annual training allowance",
+  "Stock options"
+]
+
 careers.each_with_index do |career, i|
   career_type_title = career.career_type.title
   valid_industries = industry_career_maps[career_type_title]
@@ -372,10 +384,20 @@ careers.each_with_index do |career, i|
   selected_skills = career_skills.sample(4)
   selected_skills = SfiaSkill.all.sample(4) if selected_skills.blank?
 
+  contact_email = "recruitment@#{industry.name.parameterize}.#{domains.sample}"
+  deadline = (Date.today + rand(14..60)).strftime('%B %d, %Y')
+  chosen_perks = job_perks.sample(2).join(', ')
+  posted_by_type = ['Company', 'Agency'].sample
+  poster_name = posted_by_type == 'Company' ? "#{industry.name} Solutions Ltd." : "#{industry.name} Recruitment Agency"
+
   description = <<~TEXT
-    We're seeking a #{career_type_title.downcase} in the #{industry.name.downcase} sector.
-    You'll contribute to our team's success through:
+    We're seeking a #{career_type_title.downcase} in the #{industry.name.downcase} sector. You'll contribute to our team's success through:
     - #{selected_skills.map(&:title).join(', ')}
+
+    📅 Deadline to apply: #{deadline}
+    📧 Contact: #{contact_email}
+    🎁 Perks: #{chosen_perks}
+    🏢 Posted by: #{poster_name} (#{posted_by_type})
   TEXT
 
   current_job_count = job_counts[job_counter % job_counts.size]
