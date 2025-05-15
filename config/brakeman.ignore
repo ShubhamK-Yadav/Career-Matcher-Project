@@ -115,6 +115,40 @@
       "note": "Link is only editable by owners no css"
     },
     {
+      "warning_type": "Cross-Site Scripting",
+      "warning_code": 4,
+      "fingerprint": "cf5d8c3ee9338bcc85e2fad8e9af4f5e289946c1f589cb55d3707e5087989d8c",
+      "check_name": "LinkToHref",
+      "message": "Potentially unsafe model attribute in `link_to` href",
+      "file": "app/views/tool_and_techniques/index.html.haml",
+      "line": 41,
+      "link": "https://brakemanscanner.org/docs/warning_types/link_to_href",
+      "code": "link_to(\"View\", (Unresolved Model).new.url, :target => \"_blank\", :class => \"link-info text-decoration-underline\")",
+      "render_path": [
+        {
+          "type": "controller",
+          "class": "ToolAndTechniquesController",
+          "method": "search",
+          "line": 22,
+          "file": "app/controllers/tool_and_techniques_controller.rb",
+          "rendered": {
+            "name": "tool_and_techniques/index",
+            "file": "app/views/tool_and_techniques/index.html.haml"
+          }
+        }
+      ],
+      "location": {
+        "type": "template",
+        "template": "tool_and_techniques/index"
+      },
+      "user_input": "(Unresolved Model).new.url",
+      "confidence": "Weak",
+      "cwe_id": [
+        79
+      ],
+      "note": "Just link only editable by owners"
+    },
+    {
       "warning_type": "Unmaintained Dependency",
       "warning_code": 120,
       "fingerprint": "d84924377155b41e094acae7404ec2e521629d86f97b0ff628e3d1b263f8101c",
