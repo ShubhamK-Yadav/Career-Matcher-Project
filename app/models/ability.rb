@@ -22,11 +22,7 @@ class Ability
       can %i[read update], :profile
       can [:read], Job
       can [:career_skills], User
-      if user.current_career&.career_type
-        can %i[read user_tools], ToolAndTechnique, career_types: user.current_career&.career_type
-      else 
-        can %i[read user_tools], ToolAndTechnique
-      end
+      can %i[read user_tools], ToolAndTechnique
 
     end
 
