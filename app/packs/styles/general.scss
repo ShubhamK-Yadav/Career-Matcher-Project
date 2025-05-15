@@ -1,11 +1,12 @@
+$primary:    #002B45;
+$secondary:  #006D77;
 $text:       #1A1A1A;
 $background: #ffffff;
-$primary:    #002B45;
-$secondary:  #2DA5A0;
 $success:    #157347;
-$warning:    #F4B400;
-$danger:     #911f1f; 
-$info:       #2E86AB;
+$warning:    #7a5200;
+$warning-light: #F4B400;
+$danger:     #911f1f;
+$info:       #1f6f90;
 
 /* General navbar styling */
 .navbar {
@@ -41,6 +42,16 @@ $info:       #2E86AB;
   text-decoration: none;
 }
 
+.navbar .nav-link:focus,
+.navbar .dropdown-toggle:focus {
+  color: #001D29;
+  border-radius: 0.375rem;
+  outline: 2px solid #33322f; // bright focus ring
+  outline-offset: 2px;
+  box-shadow: 0 0 0 0.2rem rgba(0, 0, 0, 0.4); // optional soft glow
+  text-decoration: none;
+}
+
 .navbar .nav-link.active {
   color: #001D29;
 }
@@ -71,6 +82,9 @@ $info:       #2E86AB;
   background-color: #f8f9fa;
   color: #000;
 }
+.navbar .dropdown:hover .dropdown-menu {
+  display: block;
+}
 
 .navbar i {
   margin-right: 0.5rem;
@@ -85,25 +99,37 @@ $info:       #2E86AB;
 }
 
 .flash-messages {
-  background: $primary;
+  margin: 0;
+  padding: 0;
 
-  margin-bottom: 0 !important;
-
-  .alert {
-    margin-bottom: 0 !important;
+  .alert.no-gap-alert {
+    margin: 0;
+    border-radius: 0;
+    padding: 1rem 1.25rem;
+    text-align: center;
+    color: #fff; // default text color
   }
-}
 
-.alert-success {
-  background-color: $success;
-  color: white;
-  border: none;
-}
+  .alert-success {
+    background-color: $success;
+  }
 
-.alert-danger {
-  background-color: $danger;
-  color: white;
-  border: none;
+  .alert-danger {
+    background-color: $danger;
+  }
+
+  .alert-info {
+    background-color: $info;
+  }
+
+  .alert-warning {
+    background-color: $warning-light;
+    color: $text; // use dark text for light warning background
+  }
+
+  .btn-close {
+    filter: invert(1); // ensures visibility on dark backgrounds
+  }
 }
 
 footer.bg-primary {
@@ -118,6 +144,10 @@ footer.bg-primary {
 
 .text-info {
   color: $info !important;
+}
+
+.text-warning-light {
+  color: #F4B400 !important;
 }
 
 .container-lg,
@@ -152,6 +182,22 @@ footer.bg-primary {
   background: linear-gradient(180deg, $primary, #005F73);
 }
 
+.btn-primary {
+  background-color: #002B45 !important;
+  border-color: #002B45;
+
+  &:hover,
+  &:focus {
+    background-color: darken(#002B45, 7%) !important; // or use a specific hex
+    border-color: darken(#002B45, 7%) !important;
+  }
+
+  &:active {
+    background-color: darken(#002B45, 10%) !important;
+    border-color: darken(#002B45, 10%) !important;
+  }
+}
+
 .problem {
     width: 100%;
     height: 100%;
@@ -159,6 +205,7 @@ footer.bg-primary {
     margin-left: auto;
     margin-right: auto;
 }
+
 .pagination {
   gap: 0.5rem;
   justify-content: center;
@@ -180,7 +227,6 @@ footer.bg-primary {
   align-items: center;
   justify-content: center;
   text-align: center;
-  // padding-top: 6rem; // needed if navbar is fixed
   position: relative;
   overflow: hidden;
 }
@@ -343,7 +389,7 @@ h1 {
 /* Answer section styling */
 .text-success {
   font-size: 1.1rem;
-  color: #28a745;
+  color: $success;
 }
 
 .text-muted {
@@ -359,11 +405,20 @@ h1 {
 }
 
 .btn-warning {
-  background-color: #F4B400;
+  background-color: $warning;
   color: #1A1A1A; // Use dark text instead of white
 }
 .btn-warning:hover {
-  background-color: darken(#F4B400, 10%);
+  background-color: darken($warning, 10%);
+  color: #000;
+}
+
+.btn-warning-light {
+  background-color: $warning-light;
+  color: #1A1A1A; // Use dark text instead of white
+}
+.btn-warning-light:hover {
+  background-color: darken($warning-light, 10%);
   color: #000;
 }
 
@@ -377,12 +432,12 @@ h1 {
 }
 
 .btn-success {
-  background-color: #28a745;
+  background-color: $success;
   color: white;
 }
 
 .btn-success:hover {
-  background-color: #218838;
+  background-color: darken($success, 10%);
 }
 
 /* Form styling */

@@ -35,7 +35,7 @@ RSpec.context 'Interacting with the profile page' do
       fill_in 'Name', with: 'New Name'
       fill_in 'Location', with: 'London'
       fill_in 'Bio', with: 'Tech enthusiast.'
-      click_on 'Save Profile'
+      click_on 'Update Profile'
 
       expect(page).to have_content 'Profile updated successfully!'
       expect(page).to have_content 'New Name'
@@ -50,7 +50,7 @@ RSpec.context 'Interacting with the profile page' do
       select 'Level 5', from: 'Level'
       click_on 'Update Skills'
 
-      expect(page).to have_content 'Communication Level 5'
+      expect(page).to have_content 'Communication (L5)'
     end
 
     specify 'I can add multiple SFIA skills dynamically', js: true do
@@ -70,14 +70,14 @@ RSpec.context 'Interacting with the profile page' do
 
       click_on 'Update Skills'
 
-      within all('.list-group-item')[0] do
+      within all('.skill-badge')[0] do
         expect(page).to have_content('Communication')
-        expect(page).to have_content('Level 3')
+        expect(page).to have_content('(L3)')
       end
 
-      within all('.list-group-item')[1] do
+      within all('.skill-badge')[1] do
         expect(page).to have_content('Leadership')
-        expect(page).to have_content('Level 4')
+        expect(page).to have_content('(L4)')
       end
     end
 
@@ -100,8 +100,8 @@ RSpec.context 'Interacting with the profile page' do
 
       expect(page).to have_content 'Skills updated successfully!'
       expect(page).to have_content 'Communication'
-      expect(page).to have_content 'Level 3'
-      expect(page).to have_selector('.list-group-item', count: 1)
+      expect(page).to have_content '(L3)'
+      expect(page).to have_selector('.skill-badge', count: 1)
     end
 
     specify 'I can edit an existing SFIA skill', js: true do
@@ -115,9 +115,9 @@ RSpec.context 'Interacting with the profile page' do
 
       click_on 'Update Skills'
 
-      within all('.list-group-item')[0] do
+      within all('.skill-badge')[0] do
         expect(page).to have_content('Communication')
-        expect(page).to have_content('Level 5')
+        expect(page).to have_content('(L5)')
       end
     end
 
@@ -150,7 +150,7 @@ RSpec.context 'Interacting with the profile page' do
 
       click_on 'Edit Profile'
       select career.name, from: 'Current Career'
-      click_button 'Save Profile'
+      click_button 'Update Profile'
 
       expect(page).to have_content 'Profile updated successfully!'
       expect(page).to have_content career.name
@@ -161,7 +161,7 @@ RSpec.context 'Interacting with the profile page' do
 
       click_on 'Edit Profile'
       select mid_level_career.name, from: 'Career Goal'
-      click_button 'Save Profile'
+      click_button 'Update Profile'
 
       expect(page).to have_content 'Profile updated successfully!'
       expect(page).to have_content mid_level_career.name

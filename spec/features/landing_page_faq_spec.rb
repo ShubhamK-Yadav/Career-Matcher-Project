@@ -65,7 +65,7 @@ RSpec.context 'Interacting with the FAQ page as a user -' do
         click_on 'FAQ'
       end
 
-      click_on 'Thumbs Up'
+      click_on 'Likes'
 
       expect(page).to have_content 'Question was successfully liked.'
 
@@ -80,7 +80,7 @@ RSpec.context 'Interacting with the FAQ page as a user -' do
         click_on 'FAQ'
       end
 
-      click_on 'Thumbs Up'
+      click_on 'Likes'
 
       expect(page).to have_content 'Error occurred. Try later.'
     end
@@ -91,7 +91,7 @@ RSpec.context 'Interacting with the FAQ page as a user -' do
         click_on 'FAQ'
       end
 
-      click_on 'Thumbs Down'
+      click_on 'Dislikes'
 
       expect(page).to have_content 'Question was successfully disliked.'
 
@@ -106,7 +106,7 @@ RSpec.context 'Interacting with the FAQ page as a user -' do
         click_on 'FAQ'
       end
 
-      click_on 'Thumbs Down'
+      click_on 'Dislikes'
 
       expect(page).to have_content 'Error occurred. Try later.'
     end
@@ -122,7 +122,7 @@ RSpec.context 'Interacting with the FAQ page as a user -' do
       click_on 'Submit'
 
       expect(page).to have_content 'Question was successfully rated.'
-      expect(page).to have_content '3 Stars'
+      expect(page).to have_content '3/5'
     end
 
     specify 'After visiting the FAQ page, I can rate a FAQ question 3 stars' do
@@ -175,7 +175,7 @@ RSpec.context 'Interacting with the FAQ page as a user -' do
       fill_in 'Your Email', with: 'Test Email'
       click_on 'Submit Question'
 
-      within(:css, '.list-group') do
+      within(:css, '.card-body') do
         fill_in 'Write your answer here...', with: 'TestAnswer'
         click_on 'Submit Answer'
       end
@@ -196,7 +196,7 @@ RSpec.context 'Interacting with the FAQ page as a user -' do
       fill_in 'Your Email', with: 'Test Email'
       click_on 'Submit Question'
 
-      within(:css, '.list-group') do
+      within(:css, '.card-body') do
         fill_in 'Write your answer here...', with: 'TestAnswer'
         click_on 'Submit Answer'
       end

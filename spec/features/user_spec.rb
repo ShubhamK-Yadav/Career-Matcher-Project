@@ -8,7 +8,7 @@ RSpec.feature 'User Registration' do
     fill_in 'Email', with: 'test@example.com'
     fill_in 'Password', with: 'passwordF123#'
     fill_in 'Password confirmation', with: 'passwordF123#'
-    click_button 'Sign up'
+    click_button 'Sign Up'
 
     expect(page).to have_content('Welcome! Please take a moment to complete your profile so we can tailor your experience.') # rubocop:disable Layout/LineLength
   end
@@ -18,7 +18,7 @@ RSpec.feature 'User Registration' do
     fill_in 'Email', with: 'invalid_email@mail.com'
     fill_in 'Password', with: 'pass'
     fill_in 'Password confirmation', with: 'pass'
-    click_button 'Sign up'
+    click_button 'Sign Up'
 
     expect(page).to have_content('Password is too short')
   end
@@ -31,7 +31,7 @@ RSpec.feature 'User Login' do
     visit 'users/sign_in'
     fill_in 'Email', with: 'test@example.com'
     fill_in 'Password', with: 'passwordF123#'
-    click_button 'Log in'
+    click_button 'Log In'
 
     expect(page).to have_content('Signed in successfully')
   end
@@ -40,7 +40,7 @@ RSpec.feature 'User Login' do
     visit 'users/sign_in'
     fill_in 'Email', with: 'test@example.com'
     fill_in 'Password', with: 'wrong_password'
-    click_button 'Log in'
+    click_button 'Log In'
 
     expect(page).to have_content('Invalid Email or password.')
   end
@@ -53,9 +53,9 @@ RSpec.feature 'User Logout' do
     visit 'users/sign_in'
     fill_in 'Email', with: 'test@example.com'
     fill_in 'Password', with: 'passwordF123#'
-    click_button 'Log in'
+    click_button 'Log In'
 
-    find('a', text: 'test@example.com').click
+    find('li', text: 'test@example.com').click
 
     click_link 'Log out'
 
@@ -75,8 +75,8 @@ RSpec.feature 'Product Owner' do
 
     fill_in 'Email', with: 'testnormal@example.com'
     fill_in 'Password', with: 'passwordF123#'
-    select 'normal', from: 'Role'
-    click_button 'Save'
+    select 'Normal', from: 'Role'
+    click_button 'New User'
 
     expect(page).to have_content('User was successfully created.')
   end
@@ -90,8 +90,8 @@ RSpec.feature 'Product Owner' do
 
     fill_in 'Email', with: 'testnormal@example.com'
     fill_in 'Password', with: 'passwordF123#'
-    select 'normal', from: 'Role'
-    click_button 'Save'
+    select 'Normal', from: 'Role'
+    click_button 'New User'
 
     expect(page).to_not have_content('User was successfully created.')
   end
@@ -103,8 +103,8 @@ RSpec.feature 'Product Owner' do
 
     fill_in 'Email', with: 'testreporter@example.com'
     fill_in 'Password', with: 'passwordF123#'
-    select 'reporter', from: 'Role'
-    click_button 'Save'
+    select 'Reporter', from: 'Role'
+    click_button 'New User'
 
     expect(page).to have_content('User was successfully created.')
   end
@@ -116,8 +116,8 @@ RSpec.feature 'Product Owner' do
 
     fill_in 'Email', with: 'testowner@example.com'
     fill_in 'Password', with: 'passwordF123#'
-    select 'product_owner', from: 'Role'
-    click_button 'Save'
+    select 'Product Owner', from: 'Role'
+    click_button 'New User'
 
     expect(page).to have_content('User was successfully created.')
   end
@@ -129,19 +129,19 @@ RSpec.feature 'Product Owner' do
 
     fill_in 'Email', with: 'normal_user@example.com'
     fill_in 'Password', with: 'passwordF123#'
-    select 'normal', from: 'Role'
-    click_button 'Save'
+    select 'Normal', from: 'Role'
+    click_button 'New User'
 
     row = find('tr', text: 'normal_user@example.com')
     within(row) do
       click_link 'Edit'
     end
 
-    select 'reporter', from: 'Role'
-    click_button 'Save'
+    select 'Reporter', from: 'Role'
+    click_button 'Update User'
 
     within(row) do
-      expect(page).to have_content('reporter')
+      expect(page).to have_content('Reporter')
     end
   end
 
@@ -152,19 +152,19 @@ RSpec.feature 'Product Owner' do
 
     fill_in 'Email', with: 'normal_user@example.com'
     fill_in 'Password', with: 'passwordF123#'
-    select 'normal', from: 'Role'
-    click_button 'Save'
+    select 'Normal', from: 'Role'
+    click_button 'New User'
 
     row = find('tr', text: 'normal_user@example.com')
     within(row) do
       click_link 'Edit'
     end
 
-    select 'product_owner', from: 'Role'
-    click_button 'Save'
+    select 'Product Owner', from: 'Role'
+    click_button 'Update User'
 
     within(row) do
-      expect(page).to have_content('product_owner')
+      expect(page).to have_content('Product Owner')
     end
   end
 
@@ -175,8 +175,8 @@ RSpec.feature 'Product Owner' do
 
     fill_in 'Email', with: 'normal_user@example.com'
     fill_in 'Password', with: 'passwordF123#'
-    select 'normal', from: 'Role'
-    click_button 'Save'
+    select 'Normal', from: 'Role'
+    click_button 'New User'
 
     allow_any_instance_of(User).to receive(:valid?).and_return(false)
 
@@ -185,10 +185,10 @@ RSpec.feature 'Product Owner' do
       click_link 'Edit'
     end
 
-    select 'product_owner', from: 'Role'
-    click_button 'Save'
+    select 'Product Owner', from: 'Role'
+    click_button 'Update User'
 
-    expect(page).to have_content 'Editing User'
+    expect(page).to have_content 'Edit User'
   end
 
   specify 'I can delete a user', js: true do
@@ -198,14 +198,14 @@ RSpec.feature 'Product Owner' do
 
     fill_in 'Email', with: 'normal_user@example.com'
     fill_in 'Password', with: 'passwordF123#'
-    select 'normal', from: 'Role'
-    click_button 'Save'
+    select 'Normal', from: 'Role'
+    click_button 'New User'
 
     expect(page).to have_content('normal_user@example.com')
 
     row = find('tr', text: 'normal_user@example.com')
     within(row) do
-      click_link 'Destroy'
+      click_link 'Delete'
     end
 
     page.driver.browser.switch_to.alert.accept

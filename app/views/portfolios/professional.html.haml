@@ -2,7 +2,27 @@
   .row.justify-content-center
     .col-lg-8
       %h1.text-center.text-primary.mb-4 Creating a Professional Portfolio
- 
+
+      %nav.mb-5
+        .card.shadow-sm.border-1
+          .card-body
+            %h5.card-title.text-secondary.mb-3 Table of Contents
+            %ul.list-unstyled.mb-0
+              %li.mb-2
+                = link_to "Step 1: Understand the Purpose of Your Portfolio", "#step-1", class: "text-decoration-none d-block py-1 px-2 rounded hover-bg-light"
+              %li.mb-2
+                = link_to "Step 2: Choose the Right Format", "#step-2", class: "text-decoration-none d-block py-1 px-2 rounded hover-bg-light"
+              %li.mb-2
+                = link_to "Step 3: Key Elements Every Portfolio Needs", "#step-3", class: "text-decoration-none d-block py-1 px-2 rounded hover-bg-light"
+              %li.mb-2
+                = link_to "Step 4: Make Your Portfolio Stand Out", "#step-4", class: "text-decoration-none d-block py-1 px-2 rounded hover-bg-light"
+              %li.mb-2
+                = link_to "Step 5: Optimising for Hiring Managers", "#step-5", class: "text-decoration-none d-block py-1 px-2 rounded hover-bg-light"
+              %li.mb-2
+                = link_to "Step 6: Keep It Updated", "#step-6", class: "text-decoration-none d-block py-1 px-2 rounded hover-bg-light"
+              %li.mb-2
+                = link_to "Want to Tailor Your Portfolio for Your Industry?", "#tailor-portfolio", class: "text-decoration-none d-block py-1 px-2 rounded hover-bg-light"
+
       %p.lead.text-muted
         A professional portfolio goes beyond a simple collection of work—it's a 
         %em strategic tool
@@ -10,11 +30,11 @@
         Whether you're applying for jobs, freelancing, or building a personal brand, a 
         %em strong portfolio
         helps you stand out.
- 
+
       %hr
- 
-      %h2.text-secondary.mt-4 Step 1: Understand the Purpose of Your Portfolio
- 
+
+      %h2.text-secondary.mt-4{id: "step-1"} Step 1: Understand the Purpose of Your Portfolio
+
       %p
         Before you start, determine the 
         %em 
@@ -33,12 +53,12 @@
         %li.list-group-item 
           %strong Career Transitions: 
           Present transferable skills when switching industries.
- 
-      %h2.text-secondary.mt-4 Step 2: Choose the Right Format for Your Industry
- 
+
+      %h2.text-secondary.mt-4{id: "step-2"} Step 2: Choose the Right Format for Your Industry
+
       %p
         The best format for your portfolio depends on your field. Here are some recommendations:
- 
+
       %div.row
         .col-md-6
           %h4 Web-Based Portfolios (Best for digital careers)
@@ -62,15 +82,15 @@
           %p 
             %strong Best Practice:
             Keep it concise, customise for different audiences.
- 
-      %h2.text-secondary.mt-4 Step 3: Key Elements Every Portfolio Needs
- 
+
+      %h2.text-secondary.mt-4{id: "step-3"} Step 3: Key Elements Every Portfolio Needs
+
       %p
         To make your portfolio 
         %em 
         effective and professional
         , it should include:
- 
+
       %ol.list-group.list-group-numbered
         %li.list-group-item
           %strong A Captivating Introduction:
@@ -97,9 +117,9 @@
           %em
           next step
           whether it's contacting you, downloading your resume, or exploring your work further.
- 
-      %h2.text-secondary.mt-4 Step 4: Make Your Portfolio Stand Out
- 
+
+      %h2.text-secondary.mt-4{id: "step-4"} Step 4: Make Your Portfolio Stand Out
+
       %p
         To create a 
         %em
@@ -118,9 +138,9 @@
         %li.list-group-item 
           %strong Add a Blog or Thought Leadership Content:
           Writing about your industry builds credibility.
- 
-      %h2.text-secondary.mt-4 Step 5: Optimising for Hiring Managers & Clients
- 
+
+      %h2.text-secondary.mt-4{id: "step-5"} Step 5: Optimising for Hiring Managers & Clients
+
       %p
         Your portfolio should not just 
         %em
@@ -142,9 +162,9 @@
         %li.list-group-item 
           %strong Link to Your Resume & Socials: 
           Make it easy for hiring managers to connect with you.
- 
-      %h2.text-secondary.mt-4 Step 6: Keep Your Portfolio Updated & Relevant
- 
+
+      %h2.text-secondary.mt-4{id: "step-6"} Step 6: Keep Your Portfolio Updated & Relevant
+
       %p
         A professional portfolio is not a static document, it should evolve with your career.  
         Keep it fresh by:
@@ -153,11 +173,20 @@
         %li.list-group-item Updating testimonials and recommendations.
         %li.list-group-item Refreshing the layout to keep it modern.
         %li.list-group-item Monitoring engagement (if it's online) to see what gets the most interest.
- 
-      %h2.text-secondary.mt-4 Want to Tailor Your Portfolio for Your Industry?
- 
-      .alert.alert-info
-        %p.mb-0
-          Now that you've structured your portfolio, the next step is to customise it for your industry.  
-          Learn how to meet specific employer expectations in your field with our  
-          = link_to "Industry-Specific Portfolio Guide", industry_specific_path, class: "fw-bold text-decoration-none text-primary"
+
+      %h2.text-secondary.mt-4{id: "tailor-portfolio"} Want to Tailor Your Portfolio for Your Industry?
+
+      .alert.alert-info.text-center
+        %p.mb-2.fw-normal.text-dark
+          Learn how to meet specific employer expectations in your field.  
+        %p.mb-2.fw-bold.text-dark  
+          Ready for the next step?
+
+        = link_to industry_specific_path, class: "btn btn-primary btn-sm" do
+          %i.bi-lightbulb.me-1
+          View Guide: Industry-Specific Portfolio
+
+        .text-center.mt-3.mb-2
+          = link_to portfolios_path, class: 'btn btn-outline-primary btn-sm' do
+            %i.bi-list-ul.me-1
+            Back to Portfolio Guide Index

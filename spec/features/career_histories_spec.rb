@@ -29,10 +29,11 @@ RSpec.context 'Interacting with the career history page' do
     specify 'I can access the career history page' do
       visit '/'
       within '.navbar', text: normal_user.email do
-        click_on 'Career History'
+        click_on 'Profile'
       end
+      click_on 'Career History'
 
-      expect(page).to have_content 'Career Histories'
+      expect(page).to have_content 'Career History'
     end
 
     specify 'I can add a current career and see it on career history' do
@@ -40,7 +41,7 @@ RSpec.context 'Interacting with the career history page' do
 
       click_on 'Edit Profile'
       select career.name, from: 'Current Career'
-      click_button 'Save Profile'
+      click_button 'Update Profile'
 
       visit '/career_histories'
 
@@ -52,11 +53,11 @@ RSpec.context 'Interacting with the career history page' do
 
       click_on 'Edit Profile'
       select career.name, from: 'Current Career'
-      click_button 'Save Profile'
+      click_button 'Update Profile'
 
       click_on 'Edit Profile'
       select mid_level_career.name, from: 'Current Career'
-      click_button 'Save Profile'
+      click_button 'Update Profile'
 
       visit '/career_histories'
 
@@ -68,15 +69,15 @@ RSpec.context 'Interacting with the career history page' do
 
       click_on 'Edit Profile'
       select career.name, from: 'Current Career'
-      click_button 'Save Profile'
+      click_button 'Update Profile'
 
       click_on 'Edit Profile'
       select mid_level_career.name, from: 'Current Career'
-      click_button 'Save Profile'
+      click_button 'Update Profile'
 
       click_on 'Edit Profile'
       select '', from: 'Current Career'
-      click_button 'Save Profile'
+      click_button 'Update Profile'
 
       visit '/career_histories'
 

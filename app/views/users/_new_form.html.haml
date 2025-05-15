@@ -1,12 +1,30 @@
--# frozen_string_literal: true
+- footer_buttons = capture do
+  .d-flex.justify-content-end.gap-2
+    = button_tag type:'submit', class: 'btn btn-success btn-sm' do
+      %i.bi-check-circle.me-1
+      New User
+    = link_to users_path, class: 'btn btn-outline-secondary btn-sm' do
+      %i.bi-arrow-left.me-1
+      Back
 
-= simple_form_for(@new_user, url: users_create_user_path ) do |f|
-  .card-body
-    = f.input :email, required: true, wrapper_html: { class: 'mb-3' }
-    = f.input :password, required: true, wrapper_html: { class: 'mb-3' }
-    = f.input :role, collection: User.roles.keys, include_blank: false
-    
-  .card-footer.d-flex
-    %button.btn.btn-primary{ type: 'submit' }
-      Save
-    = link_to 'Back', users_path, class: 'btn btn-link ms-auto'
+= simple_form_for @new_user, url: users_create_user_path do |f|
+  = render 'shared/card_page',
+    title: 'New User',
+    icon: 'person-plus',
+    footer: footer_buttons do
+
+    = f.input :email,
+      required: true,
+      wrapper_html: { class: 'mb-3' },
+      input_html: { class: 'form-control' }
+
+    = f.input :password,
+      required: true,
+      wrapper_html: { class: 'mb-3' },
+      input_html: { class: 'form-control' }
+
+    = f.input :role,
+      collection: User.roles.keys.map { |r| [role_label(r), r] },
+      include_blank: false,
+      wrapper_html: { class: 'mb-3' },
+      input_html: { class: 'form-select' }

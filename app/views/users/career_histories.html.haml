@@ -1,11 +1,25 @@
-%h1 Career Histories
+- back_button = link_to profile_path, class: 'btn btn-outline-secondary btn-sm' do
+  %i.bi-arrow-left.me-1
+  Back to Profile
 
-%table.table
-  %thead
-    %tr
-      %th Career Name
-      %th= sort_link(@q, :changed_at, "Changed At", default_order: :asc)
-  %tbody
-    = render partial: 'career_histories', collection: @career_histories
+= render 'shared/card_page',
+  title: 'Career History',
+  icon: 'clock-history',
+  footer: back_button do
 
-= will_paginate @career_histories
+  - if @career_histories.any?
+    %table.table.table-hover.table-striped.border.shadow-sm
+      %thead.table-secondary
+        %tr
+          %th Career Name
+          %th= sort_link(@q, :changed_at, "Changed At", default_order: :asc)
+
+      %tbody
+        = render partial: 'career_histories', collection: @career_histories
+
+    .text-center.mt-4
+      = will_paginate @career_histories, renderer: BootstrapPagination::Rails
+  - else
+    .alert.alert-info.text-center
+      %i.bi-info-circle.me-2
+      No career history records found.

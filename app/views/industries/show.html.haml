@@ -1,13 +1,18 @@
-.row.justify-content-center
-  .col-sm-8.col-lg-6
-    .card
-      .card-header
-        Industry details
-      .card-body
-        %dl.row.mb-0
-          %dt.col-md-3 Name:
-          %dd.col-md-9= @industry.name
-      .card-footer.d-flex
-        - if can?(:manage, Industry)
-          = link_to 'Edit', edit_industry_path(@industry), class: 'btn btn-link'
-        = link_to 'Back', industries_path, class: 'btn btn-link ms-auto'
+- footer_buttons = capture do
+  .d-flex.flex-wrap.justify-content-end.gap-2
+    - if can?(:manage, Industry)
+      = link_to edit_industry_path(@industry), class: 'btn btn-outline-warning btn-sm' do
+        %i.bi-pencil.me-1
+        Edit
+    = link_to industries_path, class: 'btn btn-outline-secondary btn-sm' do
+      %i.bi-arrow-left.me-1
+      Back
+
+= render 'shared/card_page',
+         title: 'Industry Details',
+         icon: 'diagram-3',
+         footer: footer_buttons do
+
+  .mb-3
+    %p.mb-1.text-muted.fw-semibold Name
+    %p= @industry.name

@@ -24,7 +24,7 @@ RSpec.feature 'Mock interviews securities' do
     click_on 'Training'
     click_on 'Mock Interviews'
 
-    click_button 'Create New Mock Interview'
+    click_button 'Create New'
 
     fill_in 'Your reply...', with: '<script>alert("XSS")</script>'
     click_button 'Reply'
@@ -37,7 +37,7 @@ RSpec.feature 'Mock interviews securities' do
     click_on 'Training'
     click_on 'Mock Interviews'
 
-    click_button 'Create New Mock Interview'
+    click_button 'Create New'
 
     fill_in 'Your reply...', with: '\'OR 1=1 --'
     click_button 'Reply'

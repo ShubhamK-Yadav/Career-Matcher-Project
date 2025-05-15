@@ -1,99 +1,100 @@
-.row.justify-content-center
-  .col-sm-10.col-lg-8
-    .card.shadow-lg
-      .card-header.bg-primary.text-white
-        %h4.mb-0= @career.name
+- footer_content = capture do
+  .d-flex.flex-wrap.justify-content-end.gap-2
+    - if can?(:manage, Career)
+      = link_to edit_career_path(@career), class: 'btn btn-outline-warning btn-sm' do
+        %i.bi-pencil.me-1
+        Edit
 
-      .card-body
-        %dl.row.mb-4
-          %dt.col-md-4.text-muted Description:
-          %dd.col-md-8= @career.description
+    - if !current_user.bookmarked_careers.include?(@career)
+      = button_to career_bookmark_path(@career), method: :post, class: 'btn btn-success btn-sm', aria: { label: "Bookmark #{@career.name}" } do
+        %i.bi-bookmark-plus.me-1
+        Bookmark
+    - else
+      = button_to career_bookmark_path(@career), method: :delete, class: 'btn btn-danger btn-sm', aria: { label: "Remove Bookmark #{@career.name}" } do
+        %i.bi-bookmark-x.me-1
+        Remove Bookmark
 
-          %dt.col-md-4.text-muted Industries:
-          %dd.col-md-8= @career.industry_names.join(", ")
+    = link_to careers_path, class: 'btn btn-outline-secondary btn-sm' do
+      %i.bi-arrow-left.me-1
+      Back
 
-          %dt.col-md-4.text-muted Salary Range:
-          %dd.col-md-8= @career.salary_range
+= render 'shared/card_page',
+         title: @career.name,
+         icon: 'briefcase',
+         footer: footer_content do
 
-          %dt.col-md-4.text-muted Career Type:
-          %dd.col-md-8= @career.career_type.title
+  %h5.text-secondary.fw-semibold.mb-3 Details
 
-          %dt.col-md-4.text-muted Level:
-          %dd.col-md-8= @career.level
+  .mb-3
+    %p.mb-1.text-muted.fw-semibold Name
+    %p= @career.name
 
-        %hr
+  .mb-3
+    %p.mb-1.text-muted.fw-semibold Description
+    %p= @career.description
 
-        - if @career.sfia_skills.any?
-          %h5.mt-4.text-primary Required Skills
-          %ul.list-group.mb-4
-            - @career.career_sfia_skills.includes(:sfia_skill).each do |css|
-              %li.list-group-item.d-flex.justify-content-between.align-items-center
-                = css.sfia_skill.title
-                %span.badge.bg-secondary.ms-auto Level #{css.sfia_level || 'N/A'}
-        - else
-          %p.text-muted.mt-3 No required skills specified.
+  .mb-3
+    %p.mb-1.text-muted.fw-semibold Industries
+    %div.d-flex.flex-wrap.gap-2
+      - @career.industries.each do |industry|
+        %span.badge.bg-info.text-white.py-2.px-3.fw-semibold.fs-6= industry.name
 
-        %hr
+  .mb-3
+    %p.mb-1.text-muted.fw-semibold Salary
+    %p= @career.salary_combined
 
-        - if @career.qualifications.any?
-          %h5.mt-4.text-primary Recommended Qualifications
-          - @career.career_qualifications.includes(:qualification).group_by { |cq| cq.qualification.education_level }.sort.each do |level, qualifications|
-            %h6.mt-3.mb-2.text-secondary Level #{level} Qualifications
-            %ul.list-group.mb-3
-              - qualifications.each do |cq|
-                %li.list-group-item.d-flex.justify-content-between.align-items-center
-                  %div
-                    %strong.me-2= "#{cq.qualification.prefix}:"
-                    = cq.qualification.title
-                    - if cq.optional
-                      %span.badge.bg-info.ms-2 Optional
-                  - if cq.min_grade.present? && !cq.optional
-                    %span.badge.bg-secondary.ms-auto Min Grade #{cq.qualification.grade_text(cq.min_grade)}
-        - else
-          %p.text-muted.mt-3 No recommended qualifications specified.
+  .mb-3
+    %p.mb-1.text-muted.fw-semibold Skills
+    - if @career.sfia_skills.any?
+      %div.d-flex.flex-wrap.gap-2
+        - @career.career_sfia_skills.includes(:sfia_skill).each do |css|
+          %span.badge.bg-danger.text-white.py-2.px-3.fw-semibold.fs-6= "#{css.sfia_skill.title} (L#{css.sfia_level || 'N/A'})"
+    - else
+      %span.text-muted No skills assigned.
+  .mb-3
+    - if @career.qualifications.any?
+      %h5.mt-4.text-primary Recommended Qualifications
+      - @career.career_qualifications.includes(:qualification).group_by { |cq| cq.qualification.education_level }.sort.each do |level, qualifications|
+        %h6.mt-3.mb-2.text-secondary Level #{level} Qualifications
+        %ul.list-group.mb-3
+          - qualifications.each do |cq|
+            %li.list-group-item.d-flex.justify-content-between.align-items-center
+              %div
+                %strong.me-2= "#{cq.qualification.prefix}:"
+                = cq.qualification.title
+                - if cq.optional
+                  %span.badge.bg-info.ms-2 Optional
+              - if cq.min_grade.present? && !cq.optional
+                %span.badge.bg-secondary.ms-auto Min Grade #{cq.qualification.grade_text(cq.min_grade)}
+    - else
+      %p.text-muted.mt-3 No recommended qualifications specified.
 
-      .card-footer.bg-light.d-flex
-        - if can?(:manage, Career)
-          = link_to 'Edit', edit_career_path(@career), class: 'btn btn-link'
-        - if !current_user.bookmarked_careers.include?(@career)
-          = button_to "Bookmark Career", career_bookmark_path(@career), method: :post, class: "btn btn-success", aria: {label: 'Bookmark #{@career.name}'}
-        - else
-          = button_to "Remove Bookmark", career_bookmark_path(@career), method: :delete, class: "btn btn-danger", aria: {label: 'Remove Bookmark #{@career.name}'}
-        = link_to 'Back', careers_path, class: 'btn btn-link ms-auto'
 
-    %h2.pt-4.text-primary Career Progression
-    .card.mb-4
-      .card-header.bg-light
-        %h5.mb-0 Successors
-      .card-body
-        - if @career.successors.exists?
-          %ul.list-group
-            - @career.successors.each do |successor|
-              %li.list-group-item
-                = link_to successor.name, career_path(successor), class: 'link-info link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover'
-        - else
-          %p.text-muted No successors available.
+  %hr
 
-    .card.mb-4
-      .card-header.bg-light
-        %h5.mb-0 Predecessors
-      .card-body
-        - if @career.predecessors.exists?
-          %ul.list-group
-            - @career.predecessors.each do |predecessor|
-              %li.list-group-item
-                = link_to predecessor.name, career_path(predecessor), class: 'link-info link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover'
-        - else
-          %p.text-muted No predecessors available.
-    
-    .card.mb-4
-      .card-header.bg-light
-        %h5.mb-0 Similar Level Adjacent Careers
-      .card-body
-        - if !@career.similar_level_adjacent_careers.empty?
-          %ul.list-group
-            - @career.similar_level_adjacent_careers.each do |adjacent|
-              %li.list-group-item
-                = link_to adjacent.name, career_path(adjacent), class: 'link-info link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover'
-        - else
-          %p.text-muted No adjacent careers available.
+  %h5.text-secondary.fw-semibold.mb-2 Successors
+  - if @career.successors.exists?
+    %div.d-flex.flex-wrap.gap-2.py-1
+      - @career.successors.each do |successor|
+        = link_to successor.name, career_path(successor),
+          class: 'badge bg-primary text-white py-2 px-3 fw-semibold fs-6 text-decoration-none'
+  - else
+    %p.text-muted No successors
+
+  %h5.text-secondary.fw-semibold.mb-2 Predecessors
+  - if @career.predecessors.exists?
+    %div.d-flex.flex-wrap.gap-2.py-1
+      - @career.predecessors.each do |predecessor|
+        = link_to predecessor.name, career_path(predecessor),
+          class: 'badge bg-secondary text-white py-2 px-3 fw-semibold fs-6 text-decoration-none'
+  - else
+    %p.text-muted No predecessors
+
+  %h5.text-secondary.fw-semibold.mb-2 Adjacents
+  - if @career.similar_level_adjacent_careers.any?
+    %div.d-flex.flex-wrap.gap-2.py-1
+      - @career.similar_level_adjacent_careers.each do |adjacent|
+        = link_to adjacent.name, career_path(adjacent),
+          class: 'badge bg-warning text-white py-2 px-3 fw-semibold fs-6 text-decoration-none'
+  - else
+    %p.text-muted No adjacent careers

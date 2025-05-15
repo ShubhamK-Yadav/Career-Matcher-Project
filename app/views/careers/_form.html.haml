@@ -1,97 +1,96 @@
--# frozen_string_literal: true
-= simple_form_for(@career) do |f|
-  .card-body
-    = f.input :name, wrapper_html: { class: 'mb-3' }
-    = f.input :description, wrapper_html: { class: 'mb-3' }
-    = f.input :level, wrapper_html: { class: 'mb-3' }, input_html: { max: 9, min: 1 }
-    = f.input :career_type_id, collection: CareerType.all, label_method: :title, value_method: :id, prompt: "Select a Career Type", wrapper_html: { class: 'mb-3' }
-    = f.input :salary_upper, wrapper_html: { class: 'mb-3' }
-    = f.input :salary_lower, wrapper_html: { class: 'mb-3' }
+.card-body
+  = f.input :name, wrapper_html: { class: 'mb-3' }
+  = f.input :description, wrapper_html: { class: 'mb-3' }
+  = f.input :level, label: 'Career Level', wrapper_html: { class: 'mb-3' }, input_html: { max: 9, min: 1 }
+  = f.input :career_type_id, collection: CareerType.all, label_method: :title, value_method: :id, prompt: "Select a Career Type", wrapper_html: { class: 'mb-3' }
+  = f.input :salary_upper, wrapper_html: { class: 'mb-3' }
+  = f.input :salary_lower, wrapper_html: { class: 'mb-3' }
 
-    %hr
-    %h5.mb-3 SFIA Skills
+  %hr
+  %h5.mb-3.text-secondary.fw-semibold SFIA Skills
 
-    #skills-container
-      = f.simple_fields_for :career_sfia_skills do |skill_form|
-        .nested-skill.card.mb-3
-          .card-body
-            .row
-              .col-md-6
-                = skill_form.input :sfia_skill_id,
-                  as: :select,
-                  collection: @sfia_skills,
-                  label_method: :title,
-                  value_method: :id,
-                  include_blank: false,
-                  label: 'Skill',
-                  input_html: { class: 'form-control' }
+  #skills-container
+    = f.simple_fields_for :career_sfia_skills do |skill_form|
+      .nested-skill.card.mb-3.shadow-sm
+        .card-body
+          .row
+            .col-md-6
+              = skill_form.input :sfia_skill_id,
+                as: :select,
+                collection: @sfia_skills,
+                label_method: :title,
+                value_method: :id,
+                include_blank: false,
+                label: 'Skill',
+                input_html: { class: 'form-control' }
 
-              .col-md-4
-                = skill_form.input :sfia_level,
-                  as: :select,
-                  collection: @sfia_levels,
-                  label_method: :first,
-                  value_method: :last,
-                  include_blank: false,
-                  label: 'Level',
-                  input_html: { class: 'form-control' }
+            .col-md-4
+              = skill_form.input :sfia_level,
+                as: :select,
+                collection: @sfia_levels,
+                label_method: :first,
+                value_method: :last,
+                include_blank: false,
+                label: 'Level',
+                input_html: { class: 'form-control' }
 
-              .col-md-2.d-flex.align-items-end
-                = skill_form.input :_destroy, as: :hidden
-                = button_tag 'Remove', type: 'button', class: 'btn btn-danger btn-sm remove-skill w-100'
+            .col-md-2.d-flex.align-items-end
+              = skill_form.input :_destroy, as: :hidden
+              = button_tag type: 'button', class: 'btn btn-danger btn-sm remove-skill w-100' do
+                %i.bi-x-circle.me-1
+                Remove
 
-    .text-end
-      = button_tag 'Add Another Skill', type: 'button', class: 'btn btn-secondary', id: 'add-skill'
+  .text-end.mt-3
+    = button_tag type: 'button', class: 'btn btn-outline-secondary btn-sm', id: 'add-skill' do
+      %i.bi-plus-circle.me-1
+      Add Another Skill
 
-    %hr
-    %h5.mb-3 Recommended Qualifications
+  %hr
+  %h5.mb-3.text-secondary.fw-semibold Recommended Qualifications
 
-    #qualifications-container
-      = f.simple_fields_for :career_qualifications do |qualifications_form|
-        .nested-qualification.card.mb-3
-          .card-body
-            .row
-              .col-md-6
-                = qualifications_form.input :qualification_id,
-                  as: :grouped_select,
-                  collection: @qualifications.group_by(&:prefix),
-                  group_method: :last,
-                  group_label_method: :first,
-                  label_method: :title,
-                  value_method: :id,
-                  include_blank: false,
-                  label: 'Qualification',
-                  input_html: { class: 'form-control qualification-selector', data: { grade_formats: @qualification_grades_map.to_json } }
+  #qualifications-container
+    = f.simple_fields_for :career_qualifications do |qualifications_form|
+      .nested-qualification.card.mb-3
+        .card-body
+          .row
+            .col-md-6
+              = qualifications_form.input :qualification_id,
+                as: :grouped_select,
+                collection: @qualifications.group_by(&:prefix),
+                group_method: :last,
+                group_label_method: :first,
+                label_method: :title,
+                value_method: :id,
+                include_blank: false,
+                label: 'Qualification',
+                input_html: { class: 'form-control qualification-selector', data: { grade_formats: @qualification_grades_map.to_json } }
 
-              .col-md-4
-                - # All grade inputs use the same :grade field but are shown/hidden based on qualification type
-                - # Percentage input (text field)
-                %div.grade-input.grade-format-0{ style: "display: none;" }
+            .col-md-4
+              - # All grade inputs use the same :grade field but are shown/hidden based on qualification type
+              - # Percentage input (text field)
+              %div.grade-input.grade-format-0{ style: "display: none;" }
+                = qualifications_form.input :min_grade,
+                  as: :numeric,
+                  label: 'Grade (%)',
+                  input_html: { class: 'form-control numeric-grade', min: 0, max: 100, placeholder: 'Enter percentage' }
+              
+              - # Grade formats 1-5 (dropdowns for select grades))
+              - Qualification::GRADE_FORMATS.except(0).each do |format_id, format_grades|
+                %div{class: "grade-input grade-format-#{format_id}", style: "display: none;"}
                   = qualifications_form.input :min_grade,
-                    as: :numeric,
-                    label: 'Grade (%)',
-                    input_html: { class: 'form-control numeric-grade', min: 0, max: 100, placeholder: 'Enter percentage' }
-                
-                - # Grade formats 1-5 (dropdowns for select grades))
-                - Qualification::GRADE_FORMATS.except(0).each do |format_id, format_grades|
-                  %div{class: "grade-input grade-format-#{format_id}", style: "display: none;"}
-                    = qualifications_form.input :min_grade,
-                      as: :select,
-                      collection: format_grades.map { |value, label| [label, value] }.sort_by(&:last).reverse,
-                      include_blank: false,
-                      label: "Grade (#{['GCSE 9-1', 'GCSE/A-Level', 'BTEC', 'Pass/Fail', 'Degree'][format_id-1]})",
-                      input_html: { class: 'form-control dropdown-grade' }
+                    as: :select,
+                    collection: format_grades.map { |value, label| [label, value] }.sort_by(&:last).reverse,
+                    include_blank: false,
+                    label: "Grade (#{['GCSE 9-1', 'GCSE/A-Level', 'BTEC', 'Pass/Fail', 'Degree'][format_id-1]})",
+                    input_html: { class: 'form-control dropdown-grade' }
 
-              .col-md-2.d-flex.align-items-end
-                = qualifications_form.input :_destroy, as: :hidden
-                = button_tag 'Remove',
-                  type: 'button',
-                  class: 'btn btn-danger btn-sm remove-qualification w-100'
+            .col-md-2.d-flex.align-items-end
+              = qualifications_form.input :_destroy, as: :hidden
+              = button_tag type: 'button', class: 'btn btn-danger btn-sm remove-skill w-100' do
+                %i.bi-x-circle.me-1
+                Remove
 
-    .text-end
-      = button_tag 'Add Another Qualification', type: 'button', class: 'btn btn-secondary', id: 'add-qualification'
-
-  .card-footer.d-flex
-    %button.btn.btn-primary{ type: 'submit' }
-      Save
-    = link_to 'Back', careers_path, class: 'btn btn-link ms-auto'
+  .text-end
+    = button_tag type: 'button', class: 'btn btn-outline-secondary btn-sm', id: 'add-qualification' do
+      %i.bi-plus-circle.me-1
+      Add Another Qualification

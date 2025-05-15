@@ -51,10 +51,7 @@ RSpec.context 'Interacting with the career graph page' do
 
   context 'As a non logged in user' do
     specify 'I cannot access the career page' do
-      visit '/'
-      within '.navbar', text: 'Career' do
-        click_on 'Career Graph'
-      end
+      visit '/careers/graph'
 
       expect(page).to have_content 'You need to sign in or sign up before continuing.'
     end
@@ -81,7 +78,7 @@ RSpec.context 'Interacting with the career graph page' do
       select current_career.name, from: 'Current Career' if current_career
       select goal_career.name, from: 'Career Goal' if goal_career
 
-      click_button 'Save Profile'
+      click_button 'Update Profile'
     end
 
     def set_skills # rubocop:disable Metrics/AbcSize,Metrics/MethodLength

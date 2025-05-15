@@ -1,0 +1,28 @@
+- footer_buttons = capture do
+  .d-flex.justify-content-between.flex-wrap.gap-2
+    - if can?(:edit, @tool)
+      = link_to edit_tool_and_technique_path(@tool), class: 'btn btn-outline-warning btn-sm' do
+        %i.bi-pencil.me-1
+        Edit
+
+    = link_to tool_and_techniques_path, class: 'btn btn-outline-secondary btn-sm' do
+      %i.bi-arrow-left.me-1
+      Back
+
+= render 'shared/card_page',
+         title: @tool.name,
+         icon: 'briefcase',
+         footer: footer_buttons do
+
+  .mb-3
+    %p.mb-1.text-muted.fw-semibold Name
+    %p= @tool.name
+  .mb-3
+    %p.mb-1.text-muted.fw-semibold Description
+    %p= @tool.description
+  .mb-3
+    %p.mb-1.text-muted.fw-semibold Category
+    %p= @tool.category
+  .mb-3
+    %p.mb-1.text-muted.fw-semibold URL
+    %p= @tool.url

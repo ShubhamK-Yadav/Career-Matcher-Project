@@ -1,72 +1,99 @@
 .row.justify-content-center
   .col-sm-10.col-lg-8
-    .card.shadow-lg
-      .card-header.bg-primary.text-white
-        %h4.mb-0 Your Profile
+    .card.shadow.border-0
+      .card-header.bg-primary.text-white.text-center.py-3
+        %h4.mb-0.fw-bold
+          %i.bi-person-circle.me-2
+          Your Profile
 
       .card-body
-        %dl.row.mb-4
-          %dt.col-md-4.text-muted Name:
-          %dd.col-md-8= @user.name.presence || "No name yet"
+        %div.mb-4
+          %h5.text-secondary.fw-semibold.mb-3 Personal Info
 
-          %dt.col-md-4.text-muted Email:
-          %dd.col-md-8= @user.email
+          %dl.row
+            %dt.col-sm-4.text-muted Name
+            %dd.col-sm-8= @user.name.presence || "Not set"
 
-          %dt.col-md-4.text-muted Paid:
-          %dd.col-md-8= @user.paid? ? "Yes" : "No"
+            %dt.col-sm-4.text-muted Email
+            %dd.col-sm-8= @user.email
 
-          %dt.col-md-4.text-muted Location:
-          %dd.col-md-8= @user.location.presence || "Not set"
+            %dt.col-md-4.text-muted Paid:
+            %dd.col-md-8= @user.paid? ? "Yes" : "No"
 
-          %dt.col-md-4.text-muted Bio:
-          %dd.col-md-8= @user.bio.presence || "No bio yet"
+            %dt.col-sm-4.text-muted Location
+            %dd.col-sm-8= @user.location.presence || "Not set"
 
-          %dt.col-md-4.text-muted Current Career:
-          %dd.col-md-8= @user.career&.name || "No current career set"
+            %dt.col-sm-4.text-muted Bio
+            %dd.col-sm-8= @user.bio.presence || "Not set"
 
-          %dt.col-md-4.text-muted Career Goal:
-          %dd.col-md-8= @user.career_goal&.name || "No career goal set"
+        %div.mb-4
+          %h5.text-secondary.fw-semibold.mb-3 Career Summary
 
-        %hr
+          %dl.row
+            %dt.col-sm-4.text-muted Current Career
+            %dd.col-sm-8= @user.career&.name || "Not set"
 
-        - if @user.user_sfia_skills.any?
-          %h5.mt-4.text-primary SFIA Skills
-          %ul.list-group.mb-4
-            - @user.user_sfia_skills.each do |skill|
-              %li.list-group-item.d-flex.justify-content-between.align-items-center
-                = skill.sfia_skill.title
-                %span.badge.bg-secondary.ms-auto Level #{skill.sfia_level}
-        - else
-          %p.text-muted.mt-3 No SFIA skills added yet.
+            %dd.col-md-8= link_to 'View tools', tool_and_techniques_view_path
 
-        %hr
 
-        - if @user.user_qualifications.any?
-          %h5.mt-4.text-primary Qualifications
-          %ul.list-group.mb-4
-            - @user.user_qualifications.each do |qualification|
-              %li.list-group-item.d-flex.justify-content-between.align-items-center
-                %strong.me-2= "#{qualification.qualification.prefix}:"
-                %span= qualification.qualification.title
-                %span.badge.bg-secondary.ms-auto #{qualification.grade_text}
-        - else
-          %p.text-muted.mt-3 No qualifications added yet.
+            %dt.col-sm-4.text-muted Career Goal
+            %dd.col-sm-8= @user.career_goal&.name || "Not set"
 
-      .card-footer.bg-light.text-end
-        .d-flex.align-items-center
-          - if current_user.free?
-            = link_to ("Become paid member"), become_paid_profile_path, method: "patch", class: 'btn btn-primary btn-sm me-2'
+        %div.mb-4
+          %h5.text-secondary.fw-semibold.mb-3 Insights
+
+          .d-flex.flex-wrap.gap-2
+            = link_to career_histories_path, class: 'btn btn-outline-info btn-sm', aria: { label: 'Career history' } do
+              %i.bi-clock-history.me-1
+              Career History
+
+            = link_to career_skills_path, class: 'btn btn-outline-info btn-sm', aria: { label: 'Career skills breakdown' } do
+              %i.bi-bar-chart-steps.me-1
+              Career Skills Breakdown
+
+        %div
+          %h5.text-secondary.fw-semibold.mb-3 SFIA Skills
+          - if @user.user_sfia_skills.any?
+            %div.d-flex.flex-wrap.gap-2.mb-4
+              - @user.user_sfia_skills.each do |skill|
+                %span.badge.bg-success.text-white.py-2.px-3.fw-semibold.fs-6.skill-badge= "#{skill.sfia_skill.title} (L#{skill.sfia_level})"
           - else
-            = link_to ("Become free member"), become_free_profile_path, method: "patch", class: 'btn btn-secondary btn-sm me-2'
+            %p.text-muted No SFIA skills added yet.
+        
+        %div
+          %h5.text-secondary.fw-semibold.mb-3 Qualifications
+          - if @user.user_qualifications.any?
+            %ul.list-group.mb-4
+              - @user.user_qualifications.each do |qualification|
+                %li.list-group-item.d-flex.justify-content-between.align-items-center
+                  %strong.me-2= "#{qualification.qualification.prefix}:"
+                  %span= qualification.qualification.title
+                  %span.badge.bg-secondary.ms-auto #{qualification.grade_text}
+          - else
+            %p.text-muted.mt-3 No qualifications added yet.
 
+      .card-footer.bg-white.border-top-0.text-end
+        - if current_user.free?
+          = link_to become_paid_profile_path, method: :patch, class: 'btn btn-primary btn-sm me-2' do
+            %i.bi-gem.me-1
+            Become paid member
+        - else
+          = link_to become_free_profile_path, method: :patch, class: 'btn btn-secondary btn-sm me-2' do
+            %i.bi-person-dash.me-1
+            Become free member
 
-        = link_to (current_user.user_sfia_skills.any? ? "Edit Skills" : "Add Skills"),
-                  edit_skills_profile_path,
-                  class: 'btn btn-outline-secondary btn-sm me-2'
+        = link_to edit_skills_profile_path, class: 'btn btn-outline-secondary btn-sm me-2' do
+          %i.bi-plus-circle.me-1
+          = current_user.user_sfia_skills.any? ? "Edit Skills" : "Add Skills"
+        
+        = link_to edit_qualifications_profile_path, class: 'btn btn-outline-secondary btn-sm me-2' do
+          %i.bi-plus-circle.me-1
+          = current_user.user_qualifications.any? ? "Edit Qualifications" : "Add Qualifications"
 
-        = link_to (current_user.user_qualifications.any? ? "Edit Qualifications" : "Add Qualifications"),
-                  edit_qualifications_profile_path,
-                  class: 'btn btn-outline-secondary btn-sm me-2'
+        = link_to edit_password_profile_path, class: 'btn btn-outline-secondary btn-sm me-2' do
+          %i.bi-shield-lock.me-1
+          Change Password
 
-        = link_to "Change Password", edit_password_profile_path, class: 'btn btn-outline-secondary btn-sm me-2'
-        = link_to "Edit Profile", edit_profile_path, class: 'btn btn-primary btn-sm'
+        = link_to edit_profile_path, class: 'btn btn-primary btn-sm' do
+          %i.bi-pencil-square.me-1
+          Edit Profile

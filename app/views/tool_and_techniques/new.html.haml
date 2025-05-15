@@ -1,0 +1,14 @@
+- footer_buttons = capture do
+  .d-flex.justify-content-end.align-items-center.gap-2
+    = button_tag type: 'submit', class: 'btn btn-success btn-sm' do
+      %i.bi-check-circle.me-1
+      Create
+    = link_to tool_and_techniques_path(@tool), class: 'btn btn-outline-secondary btn-sm' do
+      %i.bi-arrow-left.me-1
+      Back
+= simple_form_for @tool do |f|
+  = render 'shared/card_page',
+    title: 'New Tool and Technique',
+    icon: 'plus-circle',
+    footer: footer_buttons do
+    = render 'form', f: f

@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', function() {
             navigator.share(obj).then(() => shareLink.text = "Share again!");
         }
         );
-        shareLink.text = "Share on other platforms";
+        shareLink.text = "Share via Device";
         shareLink.classList.remove('d-none');
     }
 });

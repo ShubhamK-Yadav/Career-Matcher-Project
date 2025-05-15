@@ -1,5 +1,15 @@
-%h1 New Career Type
+- footer_buttons = capture do
+  .d-flex.justify-content-end.gap-2
+    = button_tag type:'submit', class: 'btn btn-success btn-sm' do
+      %i.bi-check-circle.me-1
+      Create Career Type
+    = link_to career_types_path, class: 'btn btn-outline-secondary btn-sm' do
+      %i.bi-arrow-left.me-1
+      Back
 
-= render 'form', career_type: @career_type
-
-= link_to 'Back', career_types_path, class: 'btn btn-secondary mt-3'
+= simple_form_for @career_type do |f|
+  = render 'shared/card_page',
+    title: 'New Career Type',
+    icon: 'diagram-3',
+    footer: footer_buttons do
+    = render 'form', f: f, career_type: @career_type

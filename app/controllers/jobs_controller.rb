@@ -31,7 +31,7 @@ class JobsController < ApplicationController # rubocop:disable Metrics/ClassLeng
     @job.career_type = @job.career&.career_type
 
     if @job.save
-      redirect_to @job, notice: 'Job was successfully created.'
+      redirect_to @job, notice: 'Vacancy was successfully created.'
     else
       load_associations
       render :new, status: :unprocessable_entity
@@ -50,7 +50,7 @@ class JobsController < ApplicationController # rubocop:disable Metrics/ClassLeng
     @job.career_type = @job.career&.career_type
 
     if @job.save
-      redirect_to @job, notice: 'Job was successfully updated.', status: :see_other
+      redirect_to @job, notice: 'Vacancy was successfully updated.', status: :see_other
     else
       load_associations
       render :edit, status: :unprocessable_entity
@@ -59,7 +59,7 @@ class JobsController < ApplicationController # rubocop:disable Metrics/ClassLeng
 
   def destroy
     @job.destroy
-    redirect_to jobs_path, notice: 'Job was successfully deleted.', status: :see_other
+    redirect_to jobs_path, notice: 'Vacancy was successfully deleted.', status: :see_other
   end
 
   private

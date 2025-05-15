@@ -1592,6 +1592,226 @@ subject_career_mapping.each do |subject, career_mappings|
     end
   end
 end
+# Tools and Techniques seed
+recruiter = CareerType.find_by(title: "Recruiter")
+recruiter_tools = [
+  { name: "LinkedIn Recruiter", category: "Tools", description: "Platform for sourcing and reaching out to candidates.", url: "https://www.linkedin.com/talent-solutions/recruiter" },
+  { name: "Applicant Tracking System (ATS)", category: "Tools", description: "Software for managing hiring workflows.", url: "https://en.wikipedia.org/wiki/Applicant_tracking_system" },
+  { name: "SQL", category: "Tools", description: "Used to query and manage candidate data in recruitment databases.", url: "https://en.wikipedia.org/wiki/SQL" }
+]
+recruiter_tools.each do |tool_data|
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
+  recruiter.tool_and_techniques << tool
+end
+
+software_engineer = CareerType.find_by(title: "Software Engineer")
+software_engineer_tools = [
+  { name: "Version Control (Git)", category: "Tools", description: "Tracks and manages changes to codebases.", url: "https://git-scm.com/" },
+  { name: "Unit Testing", category: "Tools", description: "Tests individual components of software for correctness.", url: "https://en.wikipedia.org/wiki/Unit_testing" },
+  { name: "Data Structures", category: "Techniques", description: "Efficient data organization for algorithms.", url: "https://en.wikipedia.org/wiki/Data_structure" },
+  { name: "Object-Oriented Programming (OOP)", category: "Techniques", description: "Organizes code into reusable objects and classes.", url: "https://en.wikipedia.org/wiki/Object-oriented_programming" },
+  { name: "Continuous Integration/Continuous Deployment (CI/CD)", category: "Tools", description: "Automates testing and deployment of code.", url: "https://en.wikipedia.org/wiki/CI/CD" }
+]
+software_engineer_tools.each do |tool_data|
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
+  software_engineer.tool_and_techniques << tool
+end
+
+data_scientist = CareerType.find_by(title: "Data Scientist")
+data_scientist_tools = [
+  { name: "Pandas", category: "Tools", description: "Python library for data manipulation and analysis.", url: "https://pandas.pydata.org/" },
+  { name: "Scikit-learn", category: "Tools", description: "Machine learning library in Python.", url: "https://scikit-learn.org/" },
+  { name: "Neural Networks", category: "Techniques", description: "Machine learning models inspired by the human brain.", url: "https://en.wikipedia.org/wiki/Artificial_neural_network" },
+  { name: "K-Means Clustering", category: "Techniques", description: "Groups data into clusters using similarity.", url: "https://en.wikipedia.org/wiki/K-means_clustering" },
+  { name: "Logistic Regression", category: "Techniques", description: "Used for binary classification tasks.", url: "https://en.wikipedia.org/wiki/Logistic_regression" }
+]
+data_scientist_tools.each do |tool_data|
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
+  data_scientist.tool_and_techniques << tool
+end
+
+project_manager = CareerType.find_by(title: "Project Manager")
+project_manager_tools = [
+  { name: "Trello", category: "Tools", description: "Visual project management and task tracking software.", url: "https://trello.com/" },
+  { name: "Gantt Charts", category: "Techniques", description: "Visual project scheduling tool.", url: "https://en.wikipedia.org/wiki/Gantt_chart" },
+  { name: "JIRA", category: "Tools", description: "Project tracking and issue management tool.", url: "https://www.atlassian.com/software/jira" }
+]
+project_manager_tools.each do |tool_data|
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
+  project_manager.tool_and_techniques << tool
+end
+
+cybersecurity_engineer = CareerType.find_by(title: "Cybersecurity Engineer")
+cybersecurity_engineer_tools = [
+  { name: "Wireshark", category: "Tools", description: "Network protocol analyzer for troubleshooting and security analysis.", url: "https://www.wireshark.org/" },
+  { name: "Metasploit", category: "Tools", description: "Penetration testing framework for discovering vulnerabilities.", url: "https://www.metasploit.com/" },
+  { name: "Kali Linux", category: "Tools", description: "Linux distribution for digital forensics and penetration testing.", url: "https://www.kali.org/" }
+]
+cybersecurity_engineer_tools.each do |tool_data|
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
+  cybersecurity_engineer.tool_and_techniques << tool
+end
+
+devops_engineer = CareerType.find_by(title: "DevOps Engineer")
+devops_engineer_tools = [
+  { name: "Docker", category: "Tools", description: "Containerization platform for consistent deployment.", url: "https://www.docker.com/" },
+  { name: "Kubernetes", category: "Tools", description: "System for automating deployment and management of containerized applications.", url: "https://kubernetes.io/" },
+  { name: "Terraform", category: "Tools", description: "Infrastructure as code software tool.", url: "https://www.terraform.io/" }
+]
+devops_engineer_tools.each do |tool_data|
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
+  devops_engineer.tool_and_techniques << tool
+end
+
+business_consultant = CareerType.find_by(title: "Business Consultant")
+business_consultant_tools = [
+  { name: "Excel", category: "Tools", description: "Spreadsheet software used for analysis and modeling.", url: "https://www.microsoft.com/en-us/microsoft-365/excel" },
+  { name: "Power BI", category: "Tools", description: "Business analytics tool for data visualization.", url: "https://powerbi.microsoft.com/" },
+  { name: "SWOT Analysis", category: "Techniques", description: "Strategy framework for identifying strengths, weaknesses, opportunities, and threats.", url: "https://en.wikipedia.org/wiki/SWOT_analysis" }
+]
+business_consultant_tools.each do |tool_data|
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
+  business_consultant.tool_and_techniques << tool
+end
+
+research_scientist = CareerType.find_by(title: "Research Scientist")
+research_scientist_tools = [
+  { name: "MATLAB", category: "Tools", description: "High-level programming platform for numerical computation and simulation.", url: "https://www.mathworks.com/products/matlab.html" },
+  { name: "LaTeX", category: "Tools", description: "Typesetting system commonly used for research papers and technical documentation.", url: "https://www.latex-project.org/" }
+]
+research_scientist_tools.each do |tool_data|
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
+  research_scientist.tool_and_techniques << tool
+end
+
+business_analyst = CareerType.find_by(title: "Business Analyst")
+business_analyst_tools = [
+  { name: "SQL", category: "Tools", description: "Used to query and manage data in relational databases.", url: "https://en.wikipedia.org/wiki/SQL" },
+  { name: "Tableau", category: "Tools", description: "Data visualization tool for business intelligence.", url: "https://www.tableau.com/" }
+]
+business_analyst_tools.each do |tool_data|
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
+  business_analyst.tool_and_techniques << tool
+end
+
+secondary_school_teacher = CareerType.find_by(title: "Secondary School Teacher")
+secondary_school_teacher_tools = [
+  { name: "Google Classroom", category: "Tools", description: "Learning management system for educators to manage assignments and feedback.", url: "https://edu.google.com/products/classroom/" },
+  { name: "Kahoot!", category: "Tools", description: "Game-based learning platform for quizzes and classroom engagement.", url: "https://kahoot.com/" }
+]
+secondary_school_teacher_tools.each do |tool_data|
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
+  secondary_school_teacher.tool_and_techniques << tool
+end
+
+university_professor = CareerType.find_by(title: "University Professor")
+university_professor_tools = [
+  { name: "Moodle", category: "Tools", description: "Open-source learning platform for higher education.", url: "https://moodle.org/" },
+  { name: "Zotero", category: "Tools", description: "Reference management software for academic research.", url: "https://www.zotero.org/" }
+]
+university_professor_tools.each do |tool_data|
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
+  university_professor.tool_and_techniques << tool
+end
+
+electrical_engineer = CareerType.find_by(title: "Electrical and Electronics Engineer")
+electrical_engineer_tools = [
+  { name: "MATLAB", category: "Tools", description: "Software used for numerical computing and simulations in engineering.", url: "https://www.mathworks.com/products/matlab.html" },
+  { name: "Multisim", category: "Tools", description: "Circuit simulation software used in electronic design.", url: "https://www.ni.com/en-us/support/downloads/software-products/download.multisim.html" },
+  { name: "AutoCAD Electrical", category: "Tools", description: "Design software for electrical control systems.", url: "https://www.autodesk.com/products/autocad/included-toolsets/autocad-electrical" }
+]
+electrical_engineer_tools.each do |tool_data|
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
+  electrical_engineer.tool_and_techniques << tool
+end
+
+mechanical_engineer = CareerType.find_by(title: "Mechanical Engineer")
+mechanical_engineer_tools = [
+  { name: "SolidWorks", category: "Tools", description: "CAD software for 3D modeling and mechanical design.", url: "https://www.solidworks.com/" },
+  { name: "ANSYS", category: "Tools", description: "Engineering simulation software used in mechanical analysis.", url: "https://www.ansys.com/" },
+  { name: "AutoCAD", category: "Tools", description: "Design and drafting software for 2D and 3D CAD.", url: "https://www.autodesk.com/products/autocad/overview" }
+]
+mechanical_engineer_tools.each do |tool_data|
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
+  mechanical_engineer.tool_and_techniques << tool
+end
+
+civil_engineer = CareerType.find_by(title: "Civil Engineer")
+civil_engineer_tools = [
+  { name: "STAAD.Pro", category: "Tools", description: "Structural analysis and design software for buildings and bridges.", url: "https://www.bentley.com/software/staad/" },
+  { name: "AutoCAD Civil 3D", category: "Tools", description: "Civil engineering design and documentation software.", url: "https://www.autodesk.com/products/civil-3d/overview" },
+  { name: "Revit", category: "Tools", description: "BIM software for structural engineering and construction.", url: "https://www.autodesk.com/products/revit/overview" }
+]
+civil_engineer_tools.each do |tool_data|
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
+  civil_engineer.tool_and_techniques << tool
+end
+
+systems_architect = CareerType.find_by(title: "Systems Architect")
+systems_architect_tools = [
+  { name: "UML (Unified Modeling Language)", category: "Techniques", description: "Modeling language for designing software architecture.", url: "https://en.wikipedia.org/wiki/Unified_Modeling_Language" },
+  { name: "Enterprise Architect", category: "Tools", description: "Visual modeling and design tool for system architects.", url: "https://sparxsystems.com/products/ea/" },
+  { name: "Version Control (Git)", category: "Tools", description: "Tracks and manages changes to architecture documents and codebases.", url: "https://git-scm.com/" }
+]
+systems_architect_tools.each do |tool_data|
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
+  systems_architect.tool_and_techniques << tool
+end
+
+network_engineer = CareerType.find_by(title: "Network Engineer")
+network_engineer_tools = [
+  { name: "Cisco Packet Tracer", category: "Tools", description: "Network simulation tool for practicing configuration and troubleshooting.", url: "https://www.netacad.com/courses/packet-tracer" },
+  { name: "Wireshark", category: "Tools", description: "Analyzes network protocols for troubleshooting and diagnostics.", url: "https://www.wireshark.org/" },
+  { name: "SolarWinds Network Performance Monitor", category: "Tools", description: "Tool for monitoring and optimizing network performance.", url: "https://www.solarwinds.com/network-performance-monitor" }
+]
+network_engineer_tools.each do |tool_data|
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
+  network_engineer.tool_and_techniques << tool
+end
+
+data_engineer = CareerType.find_by(title: "Data Engineer")
+data_engineer_tools = [
+  { name: "Apache Spark", category: "Tools", description: "Unified analytics engine for big data processing.", url: "https://spark.apache.org/" },
+  { name: "Airflow", category: "Tools", description: "Platform for programmatically authoring, scheduling, and monitoring workflows.", url: "https://airflow.apache.org/" },
+  { name: "SQL", category: "Tools", description: "Used for querying and transforming structured data.", url: "https://en.wikipedia.org/wiki/SQL" }
+]
+data_engineer_tools.each do |tool_data|
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
+  data_engineer.tool_and_techniques << tool
+end
+
+data_analyst = CareerType.find_by(title: "Data Analyst")
+data_analyst_tools = [
+  { name: "Excel", category: "Tools", description: "Spreadsheet software for data organization and basic analysis.", url: "https://www.microsoft.com/en-us/microsoft-365/excel" },
+  { name: "Power BI", category: "Tools", description: "Business intelligence platform for interactive dashboards.", url: "https://powerbi.microsoft.com/" },
+  { name: "SQL", category: "Tools", description: "Used to access, analyze, and manipulate structured data.", url: "https://en.wikipedia.org/wiki/SQL" }
+]
+data_analyst_tools.each do |tool_data|
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
+  data_analyst.tool_and_techniques << tool
+end
+
+computer_forensic_analyst = CareerType.find_by(title: "Computer Forensic Analyst")
+computer_forensic_analyst_tools = [
+  { name: "FTK (Forensic Toolkit)", category: "Tools", description: "Tool for digital investigation and incident response.", url: "https://www.exterro.com/ftk-forensic-toolkit" },
+  { name: "EnCase", category: "Tools", description: "Digital forensic tool for examining and analyzing data.", url: "https://www.opentext.com/products/encase-forensic" },
+  { name: "Autopsy", category: "Tools", description: "Open-source tool for digital forensic analysis.", url: "https://www.sleuthkit.org/autopsy/" }
+]
+computer_forensic_analyst_tools.each do |tool_data|
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
+  computer_forensic_analyst.tool_and_techniques << tool
+end
+
+site_reliability_engineer = CareerType.find_by(title: "Site Reliability Engineer")
+site_reliability_engineer_tools = [
+  { name: "Prometheus", category: "Tools", description: "Monitoring system and time series database.", url: "https://prometheus.io/" },
+  { name: "Grafana", category: "Tools", description: "Open-source visualization and analytics platform.", url: "https://grafana.com/" },
+  { name: "Terraform", category: "Tools", description: "Infrastructure as code for automating cloud provisioning.", url: "https://www.terraform.io/" }
+]
+site_reliability_engineer_tools.each do |tool_data|
+  tool = ToolAndTechnique.where(name: tool_data[:name]).first_or_create!(tool_data)
+  site_reliability_engineer.tool_and_techniques << tool
+end
 
 CareerHopDistanceService.new.recalculate_all
 

@@ -1,11 +1,17 @@
 -# frozen_string_literal: true
-= simple_form_for(@project) do |f|
-  .card-body
-    = f.input :name, wrapper_html: { class: 'mb-3' }
-    = f.input :description, wrapper_html: { class: 'mb-3' }, input_html: { max: 9, min: 1 }
-    = f.input :sfia_skill_ids, label: 'Sfia skills (hold control key to multi-select)', wrapper_html: { class: 'mb-3' }, collection: SfiaSkill.all, label_method: :title, value_method: :id, input_html: { multiple: true, size: 20 }, as: :select
 
-  .card-footer.d-flex
-    %button.btn.btn-primary{ type: 'submit' }
-      Save
-    = link_to 'Back', practice_projects_path, class: 'btn btn-link ms-auto'
+= f.input :name,
+  wrapper_html: { class: 'mb-3' }
+
+= f.input :description,
+  wrapper_html: { class: 'mb-3' },
+  input_html: { max: 9, min: 1 }
+
+= f.input :sfia_skill_ids,
+  label: 'SFIA Skills (hold Ctrl to multi-select)',
+  wrapper_html: { class: 'mb-3' },
+  collection: SfiaSkill.all,
+  label_method: :title,
+  value_method: :id,
+  input_html: { multiple: true, size: 10, class: 'form-select' },
+  as: :select

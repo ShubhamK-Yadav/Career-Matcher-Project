@@ -26,7 +26,7 @@ RSpec.context 'As any user' do
     check feature.name.to_s
 
     click_button 'Share'
-    expect(page).to have_content 'Use the below links to share our features'
+    expect(page).to have_content 'Share your selected features via the options below:'
     expect(page).to have_content 'Email'
     expect(page).to have_content 'Twitter'
     # This is before the javascript runs, needs DOM javascript wait checking, but timebased checking doesn't work
