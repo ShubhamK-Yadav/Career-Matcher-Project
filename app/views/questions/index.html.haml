@@ -3,70 +3,75 @@
   Add a Question
 
 = render 'shared/card_page', title: 'Frequently Asked Questions', icon: 'question-circle', footer: footer do
-  - @questions.each do |question|
-    .card.shadow-sm.mb-4
-      .card-body{id: dom_id(question)}
-        .d-flex.justify-content-between.align-items-start.mb-2
-          .flex-grow-1
-            %h5.fw-bold.mb-2= sanitize question.content
-            %p.text-muted.mb-0.small
-              %i.bi-person-circle.me-1
-              = sanitize question.email
-          - if can?(:archive, question)
-            = link_to archive_question_path(question), method: :get, class: 'btn btn-warning-light btn-sm', aria: { label: 'Toggle archive' } do
-              %i{ class: "bi-#{question.archived ? 'box-arrow-in-down' : 'box-arrow-up'} me-1" }
-              = question.archived ? 'Unarchive' : 'Archive'
+  - if @questions.any?
+    - @questions.each do |question|
+      .card.shadow-sm.mb-4
+        .card-body{id: dom_id(question)}
+          .d-flex.justify-content-between.align-items-start.mb-2
+            .flex-grow-1
+              %h5.fw-bold.mb-2= sanitize question.content
+              %p.text-muted.mb-0.small
+                %i.bi-person-circle.me-1
+                = sanitize question.email
+            - if can?(:archive, question)
+              = link_to archive_question_path(question), method: :get, class: 'btn btn-warning-light btn-sm', aria: { label: 'Toggle archive' } do
+                %i{ class: "bi-#{question.archived ? 'box-arrow-in-down' : 'box-arrow-up'} me-1" }
+                = question.archived ? 'Unarchive' : 'Archive'
 
-        %hr
+          %hr
 
-        - if question.answer
-          %p.fw-semibold.text-success.mt-2
-            %i.bi-check-circle.me-1
-            Answer:
-          %p.text-dark= question.answer.content
-        - elsif can?(:create, Answer)
-          %p.text-muted.mt-2
-            %i.bi-info-circle.me-1
-            No answer yet. Be the first to respond!
+          - if question.answer
+            %p.fw-semibold.text-success.mt-2
+              %i.bi-check-circle.me-1
+              Answer:
+            %p.text-dark= question.answer.content
+          - elsif can?(:create, Answer)
+            %p.text-muted.mt-2
+              %i.bi-info-circle.me-1
+              No answer yet. Be the first to respond!
 
-        - if can?(:edit, question.answer)
-          = link_to edit_question_answer_path(question, question.answer), class: 'btn btn-outline-warning btn-sm mt-2' do
-            %i.bi-pencil.me-1
-            Edit Answer
+          - if can?(:edit, question.answer)
+            = link_to edit_question_answer_path(question, question.answer), class: 'btn btn-outline-warning btn-sm mt-2' do
+              %i.bi-pencil.me-1
+              Edit Answer
 
-        - if can?(:create, Answer)
-          .mt-3
-            = form_with model: [question, Answer.new], local: true, class: 'mt-3' do |f|
-              = f.label :content, 'Your Answer', class: 'form-label fw-semibold'
-              = f.text_area :content, class: 'form-control', rows: 3, required: true, placeholder: 'Write your answer here...'
-              .mt-2.text-end
-                = button_tag type:'submit', class: 'btn btn-primary btn-sm' do
-                  %i.bi-send.me-1
-                  Submit Answer
+          - if can?(:create, Answer)
+            .mt-3
+              = form_with model: [question, Answer.new], local: true, class: 'mt-3' do |f|
+                = f.label :content, 'Your Answer', class: 'form-label fw-semibold'
+                = f.text_area :content, class: 'form-control', rows: 3, required: true, placeholder: 'Write your answer here...'
+                .mt-2.text-end
+                  = button_tag type:'submit', class: 'btn btn-primary btn-sm' do
+                    %i.bi-send.me-1
+                    Submit Answer
 
-        .d-flex.justify-content-between.align-items-center.mt-4.flex-wrap.gap-2
-          .d-flex.gap-2
-            = link_to like_question_path(question), method: :get, class: 'btn btn-outline-success btn-sm', title: 'Like this question' do
-              %i.bi-hand-thumbs-up-fill.me-1
-              = question.likes
-              %span.ms-1 Likes
+          .d-flex.justify-content-between.align-items-center.mt-4.flex-wrap.gap-2
+            .d-flex.gap-2
+              = link_to like_question_path(question), method: :get, class: 'btn btn-outline-success btn-sm', title: 'Like this question' do
+                %i.bi-hand-thumbs-up-fill.me-1
+                = question.likes
+                %span.ms-1 Likes
 
-            = link_to dislike_question_path(question), method: :get, class: 'btn btn-outline-danger btn-sm', title: 'Dislike this question' do
-              %i.bi-hand-thumbs-down-fill.me-1
-              = question.dislikes
-              %span.ms-1 Dislikes
+              = link_to dislike_question_path(question), method: :get, class: 'btn btn-outline-danger btn-sm', title: 'Dislike this question' do
+                %i.bi-hand-thumbs-down-fill.me-1
+                = question.dislikes
+                %span.ms-1 Dislikes
 
-          .d-flex.align-items-center.gap-3
-            .d-flex.align-items-center.gap-1
-              - question.stars.times do
-                %i.bi-star-fill.text-warning-light
-              - (5 - question.stars).times do
-                %i.bi-star.text-muted
-              %span.small.ms-2= "#{question.stars}/5"
+            .d-flex.align-items-center.gap-3
+              .d-flex.align-items-center.gap-1
+                - question.stars.times do
+                  %i.bi-star-fill.text-warning-light
+                - (5 - question.stars).times do
+                  %i.bi-star.text-muted
+                %span.small.ms-2= "#{question.stars}/5"
 
-            = form_for question, url: star_question_path(question), method: :get, html: { class: 'd-flex align-items-center' } do |f|
-              %label.me-2.mb-0 Rate:
-              = f.select :stars, options_for_select([1, 2, 3, 4, 5], selected: question.stars), {}, class: 'form-select form-select-sm w-auto me-2'
-              = button_tag type:'submit', class: 'btn btn-outline-warning btn-sm' do
-                %i.bi-star.me-1
-                Submit
+              = form_for question, url: star_question_path(question), method: :get, html: { class: 'd-flex align-items-center' } do |f|
+                %label.me-2.mb-0 Rate:
+                = f.select :stars, options_for_select([1, 2, 3, 4, 5], selected: question.stars), {}, class: 'form-select form-select-sm w-auto me-2'
+                = button_tag type:'submit', class: 'btn btn-outline-warning btn-sm' do
+                  %i.bi-star.me-1
+                  Submit
+  - else
+    .alert.alert-info.text-center
+      %i.bi-info-circle.me-1
+      No questions have been posted yet.
