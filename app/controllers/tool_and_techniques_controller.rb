@@ -12,6 +12,16 @@ class ToolAndTechniquesController < ApplicationController
 
   def edit; end
 
+  def search
+    @tools = ToolAndTechnique.all
+    if params[:search][:name].present?
+      @tools = @tools.where('name ILIKE ?',
+                            "%#{ToolAndTechnique.sanitize_sql_like(params[:search][:name])}%")
+    end
+    @tools = @tools.page(params[:page]).per_page(10).decorate
+    render :index
+  end
+
   def new
     @tool = ToolAndTechnique.new
   end

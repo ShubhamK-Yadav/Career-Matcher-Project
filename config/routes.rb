@@ -74,6 +74,9 @@ Rails.application.routes.draw do
   resources :industries do
     post :search, on: :collection
   end
+  resources :tool_and_techniques do
+    post :search, on: :collection
+  end
   
   get 'interview_questions', to: 'interview_questions#index'
   
