@@ -1,6 +1,18 @@
-%h1 Editing Qualification
+-# frozen_string_literal: true
 
-= render 'form', qualification: @qualification
+- footer = capture do
+  .d-flex.justify-content-between.flex-wrap.gap-2
+    = button_tag type: 'submit', class: 'btn btn-success btn-sm', form: 'qualification_form' do
+      %i.bi-check-circle.me-1
+      Update Qualification
 
-= link_to 'Show', @qualification, class: 'btn btn-info mt-3'
-= link_to 'Back', qualifications_path, class: 'btn btn-secondary mt-3'
+    = link_to qualifications_path, class: 'btn btn-outline-secondary btn-sm' do
+      %i.bi-arrow-left.me-1
+      Back
+
+= render 'shared/card_page',
+         title: 'Edit Qualification',
+         icon: 'mortarboard',
+         footer: footer do
+
+  = render 'form', qualification: @qualification

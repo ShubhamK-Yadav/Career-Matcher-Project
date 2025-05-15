@@ -17,6 +17,10 @@
   .mb-3
     %p.mb-1.text-muted.fw-semibold Industry
     %span.badge.bg-info.text-white.py-2.px-3.fw-semibold.fs-6= @job.industry.name
+  
+  .mb-3
+    %p.mb-1.text-muted.fw-semibold Description
+    = simple_format(@job.description)
 
   - if @job.career_type
     .mb-3
@@ -40,10 +44,6 @@
           %li= "#{jq.qualification.title} (Min Grade #{jq.qualification.grade_text(jq.min_grade) || 'N/A'})"
     - else
       %span.text-muted No qualifications listed.
-
-  .mb-3
-    %p.mb-1.text-muted.fw-semibold Description
-    %p= @job.description.presence || "No description provided."
 
   - if viewing_own_job?(current_user, @job)
     .mt-4

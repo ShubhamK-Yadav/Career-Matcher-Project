@@ -1,34 +1,51 @@
-%h1 Qualifications
+.row.justify-content-center
+  .col-sm-10.col-lg-8
+    .card.shadow.border-0
+      .card-header.bg-primary.text-white.d-flex.align-items-center.justify-content-between
+        %h5.mb-0.fw-bold
+          %i.bi-mortarboard.me-2
+          Qualification Listings
 
-= form_with url: qualifications_path, method: :get, local: true, class: 'row g-3 mb-4' do |f|
-  .col-md-4
-    = label_tag :search_title, 'Search by Title'
-    = text_field_tag 'search[title]', params.dig(:search, :title), class: 'form-control'
+        - if can? :create, Qualification
+          = link_to new_qualification_path, class: 'btn btn-outline-light btn-sm' do
+            %i.bi-plus-circle.me-1
+            New Qualification
 
-  .col-md-4
-    = label_tag :search_prefix, 'Search by Prefix'
-    = text_field_tag 'search[prefix]', params.dig(:search, :prefix), class: 'form-control'
+      .card-body
+        = form_with url: qualifications_path, method: :get, local: true, html: { class: 'mb-4' } do
+          .row.g-3
+            .col-md-4
+              = label_tag :search_title, 'Search by Title', class: 'fw-bold text-secondary'
+              = text_field_tag 'search[title]', params.dig(:search, :title), placeholder: 'e.g. Computer Science', class: 'form-control shadow-sm'
 
-  .col-md-4.align-self-end
-    .d-flex.gap-2
-      = submit_tag 'Search', class: 'btn btn-primary'
-      = link_to 'Reset', qualifications_path, class: 'btn btn-outline-secondary'
-      - if can? :create, Qualification
-        = link_to 'New Qualification', new_qualification_path, class: 'btn btn-success'
+            .col-md-4
+              = label_tag :search_prefix, 'Search by Prefix', class: 'fw-bold text-secondary'
+              = text_field_tag 'search[prefix]', params.dig(:search, :prefix), placeholder: 'e.g. BSc, MSc', class: 'form-control shadow-sm'
 
-.card.shadow-lg.mt-4
-  .card-body
-    %table.table.table-bordered.table-striped
-      %thead
-        %tr
-          %th Title
-          %th Prefix
-          %th Education Level
-          %th Grade Format
-          %th Actions
-      %tbody
-        - @qualifications.each do |qualification|
-          = render 'qualification', qualification: qualification
+            .col-md-4.text-end.align-self-end
+              .btn-group.mt-2
+                = button_tag type: 'submit', class: 'btn btn-primary shadow-sm' do
+                  %i.bi-search.me-1
+                  Search
+                = link_to qualifications_path, class: 'btn btn-outline-secondary shadow-sm' do 
+                  %i.bi-arrow-counterclockwise.me-1
+                  Reset
 
-    .text-center.mt-4
-      = will_paginate @qualifications, renderer: BootstrapPagination::Rails
+        - if @qualifications.any?
+          %table.table.table-hover.table-striped.border.shadow-sm
+            %thead.text-white.bg-secondary
+              %tr
+                %th Title
+                %th Prefix
+                %th Education Level
+                %th Grade Format
+                %th.text-center Actions
+            %tbody
+              - @qualifications.each do |qualification|
+                = render 'qualification', qualification: qualification
+        - else
+          .alert.alert-info.mt-4.text-center
+            No qualifications found.
+
+        .text-center.mt-4
+          = will_paginate @qualifications, renderer: BootstrapPagination::Rails

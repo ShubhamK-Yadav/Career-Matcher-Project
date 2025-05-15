@@ -371,6 +371,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_05_12_163639) do
     t.text "bio"
     t.string "location"
     t.bigint "career_goal_id"
+    t.integer "user_type", default: 0, null: false
     t.bigint "career_id"
     t.index ["career_goal_id"], name: "index_users_on_career_goal_id"
     t.index ["career_id"], name: "index_users_on_career_id"

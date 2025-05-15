@@ -1,21 +1,27 @@
 -# frozen_string_literal: true
-.card.shadow-lg
-  .card-header.bg-primary.text-white
-    %h2.mb-0= @qualification.title
-  .card-body
-    %dl.row
-      %dt.col-sm-3 Prefix
-      %dd.col-sm-9= @qualification.prefix
 
-      %dt.col-sm-3 Education Level
-      %dd.col-sm-9= @qualification.education_level
+- footer = capture do
+  - if can? :update, @qualification
+    = link_to edit_qualification_path(@qualification), class: 'btn btn-outline-warning btn-sm me-1' do
+      %i.bi-pencil.me-1
+      Edit
+  = link_to qualifications_path, class: 'btn btn-outline-secondary btn-sm' do
+    %i.bi-arrow-left.me-1
+    Back
 
-      %dt.col-sm-3 Grade Format
-      %dd.col-sm-9= @qualification.grade_format
+= render 'shared/card_page',
+         title: @qualification.title,
+         icon: 'mortarboard',
+         footer: footer do
 
-    .mt-4
-      - if can? :update, @qualification
-        = link_to 'Edit', edit_qualification_path(@qualification), class: 'btn btn-primary me-2'
-      - if can? :destroy, @qualification
-        = link_to 'Delete', qualification_path(@qualification), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-danger me-2'
-      = link_to 'Back', qualifications_path, class: 'btn btn-outline-secondary'
+  .mb-3
+    %p.mb-1.text-muted.fw-semibold Prefix
+    %p= @qualification.prefix
+
+  .mb-3
+    %p.mb-1.text-muted.fw-semibold Education Level
+    %p= @qualification.education_level
+
+  .mb-3
+    %p.mb-1.text-muted.fw-semibold Grade Format
+    %p= @qualification.grade_format

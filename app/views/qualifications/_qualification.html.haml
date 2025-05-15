@@ -1,13 +1,20 @@
--# frozen_string_literal: true
 %tr
   %td= qualification.title
   %td= qualification.prefix
   %td= "Level #{qualification.education_level}"
   %td= qualification.grade_format
-  %td
-    = link_to 'Show', qualification_path(qualification), class: 'btn btn-outline-secondary btn-sm'
-    = link_to 'Edit', edit_qualification_path(qualification), class: 'btn btn-outline-secondary ms-1 btn-sm'
-    = link_to 'Destroy', qualification_path(qualification),
+  %td.text-end
+    = link_to qualification_path(qualification), class: 'btn btn-outline-info btn-sm me-1', title: 'Show' do
+      %i.bi-eye.me-1
+      Show
+
+    = link_to edit_qualification_path(qualification), class: 'btn btn-outline-warning btn-sm me-1', title: 'Edit' do
+      %i.bi-pencil.me-1
+      Edit
+
+    = link_to qualification_path(qualification),
               method: :delete,
               data: { confirm: 'Are you sure?' },
-              class: 'btn btn-outline-danger ms-1 btn-sm' 
+              class: 'btn btn-outline-danger btn-sm', title: 'Delete' do
+      %i.bi-trash.me-1
+      Delete

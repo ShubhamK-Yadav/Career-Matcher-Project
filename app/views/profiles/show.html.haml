@@ -17,6 +17,9 @@
             %dt.col-sm-4.text-muted Email
             %dd.col-sm-8= @user.email
 
+            %dt.col-md-4.text-muted Paid:
+            %dd.col-md-8= @user.paid? ? "Yes" : "No"
+
             %dt.col-sm-4.text-muted Location
             %dd.col-sm-8= @user.location.presence || "Not set"
 
@@ -67,6 +70,15 @@
             %p.text-muted.mt-3 No qualifications added yet.
 
       .card-footer.bg-white.border-top-0.text-end
+        - if current_user.free?
+          = link_to become_paid_profile_path, method: :patch, class: 'btn btn-primary btn-sm me-2' do
+            %i.bi-gem.me-1
+            Become paid member
+        - else
+          = link_to become_free_profile_path, method: :patch, class: 'btn btn-secondary btn-sm me-2' do
+            %i.bi-person-dash.me-1
+            Become free member
+
         = link_to edit_skills_profile_path, class: 'btn btn-outline-secondary btn-sm me-2' do
           %i.bi-plus-circle.me-1
           = current_user.user_sfia_skills.any? ? "Edit Skills" : "Add Skills"
