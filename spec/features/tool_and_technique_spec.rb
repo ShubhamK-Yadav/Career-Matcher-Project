@@ -60,7 +60,7 @@ RSpec.context 'Interacting with the tools and technique page' do
       login_as normal_user
     end
     specify 'displays message when current user career is not added' do
-      normal_user.update!(current_career: nil)
+      normal_user.update!(career: nil)
       visit '/profile'
       click_on 'View tools'
 
@@ -68,7 +68,7 @@ RSpec.context 'Interacting with the tools and technique page' do
       expect(page).to have_content 'Add it in your profile to see relevant Tools and Techniques.'
     end
     specify 'I can view my relevant tools and techniques' do
-      normal_user.update!(current_career: career)
+      normal_user.update!(career: career)
 
       visit '/profile'
       click_on 'View tools'
@@ -80,7 +80,7 @@ RSpec.context 'Interacting with the tools and technique page' do
       expect(page).not_to have_content 'R2'
     end
     specify 'I can view my relevant tools and techniques' do
-      normal_user.update!(current_career: researcher)
+      normal_user.update!(career: researcher)
 
       visit '/profile'
       click_on 'View tools'
@@ -92,7 +92,7 @@ RSpec.context 'Interacting with the tools and technique page' do
       expect(page).not_to have_content 'Agile'
     end
     specify 'I cannot view others relevant tools and techniques by editing link' do
-      normal_user.update!(current_career: researcher)
+      normal_user.update!(career: researcher)
 
       visit '/profile'
       click_on 'View tools'
