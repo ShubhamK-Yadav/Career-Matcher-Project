@@ -33,9 +33,6 @@
             %dt.col-sm-4.text-muted Current Career
             %dd.col-sm-8= @user.career&.name || "Not set"
 
-            %dd.col-md-8= link_to 'View tools', tool_and_techniques_view_path
-
-
             %dt.col-sm-4.text-muted Career Goal
             %dd.col-sm-8= @user.career_goal&.name || "Not set"
 
@@ -50,6 +47,10 @@
             = link_to career_skills_path, class: 'btn btn-outline-info btn-sm', aria: { label: 'Career skills breakdown' } do
               %i.bi-bar-chart-steps.me-1
               Career Skills Breakdown
+            
+            = link_to tool_and_techniques_view_path, class: 'btn btn-outline-info btn-sm', aria: { label: 'View  Tools and Technique' } do
+              %i.bi-tools.me-1
+              View tools
 
         %div
           %h5.text-secondary.fw-semibold.mb-3 SFIA Skills
@@ -74,11 +75,11 @@
 
       .card-footer.bg-white.border-top-0.text-end
         - if current_user.free?
-          = link_to become_paid_profile_path, method: :patch, class: 'btn btn-primary btn-sm me-2' do
+          = link_to become_paid_profile_path, method: :get, class: 'btn btn-primary btn-sm me-2' do
             %i.bi-gem.me-1
             Become paid member
         - else
-          = link_to become_free_profile_path, method: :patch, class: 'btn btn-secondary btn-sm me-2' do
+          = link_to become_free_profile_path, method: :get, class: 'btn btn-secondary btn-sm me-2' do
             %i.bi-person-dash.me-1
             Become free member
 
