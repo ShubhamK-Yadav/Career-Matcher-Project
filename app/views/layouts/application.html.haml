@@ -154,6 +154,11 @@
                       = link_to sfia_skills_path, class: 'dropdown-item' do
                         %i.bi-award-fill.me-2
                         Skills
+                  - if can?(:index, Qualification)
+                    %li
+                      = link_to qualifications_path, class: 'dropdown-item' do
+                        %i.bi-mortarboard-fill.me-2
+                        Qualifications
                   - if can?(:manage, CareerType)
                     %li
                       = link_to career_types_path, class: 'dropdown-item' do

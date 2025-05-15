@@ -2,14 +2,14 @@
   .d-flex.justify-content-end.gap-2
     = button_tag type: 'submit', class: 'btn btn-success btn-sm' do
       %i.bi-check-circle.me-1
-      Create Job
+      Create Vacancy
     = link_to jobs_path, class: 'btn btn-outline-secondary btn-sm' do
       %i.bi-arrow-left.me-1
       Back
 
 = simple_form_for @job do |f|
   = render 'shared/card_page',
-    title: 'New Job',
+    title: 'New Vacancy',
     icon: 'plus-circle',
     footer: footer_buttons do
     = render 'form', f: f
