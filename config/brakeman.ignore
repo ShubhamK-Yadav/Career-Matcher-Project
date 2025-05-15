@@ -7,7 +7,7 @@
       "check_name": "PermitAttributes",
       "message": "Potentially dangerous key allowed for mass assignment",
       "file": "app/controllers/users_controller.rb",
-      "line": 80,
+      "line": 86,
       "link": "https://brakemanscanner.org/docs/warning_types/mass_assignment/",
       "code": "params.require(:user).permit(:email, :password, :password_confirmation, :role)",
       "render_path": null,
@@ -30,7 +30,7 @@
       "check_name": "SQL",
       "message": "Possible SQL injection",
       "file": "app/models/career.rb",
-      "line": 153,
+      "line": 170,
       "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
       "code": "joins(\"LEFT JOIN career_hop_distances ON (careers.id = career_hop_distances.career_a_id AND career_hop_distances.career_b_id = #{current_career_id}) OR (careers.id = career_hop_distances.career_b_id AND career_hop_distances.career_a_id = #{current_career_id})\")",
       "render_path": null,
@@ -53,7 +53,7 @@
       "check_name": "Render",
       "message": "Render path contains parameter value",
       "file": "app/views/careers/index.html.haml",
-      "line": 39,
+      "line": 40,
       "link": "https://brakemanscanner.org/docs/warning_types/dynamic_render_path/",
       "code": "render(action => build_career_query(params[:q]).result.page(params[:page]).per_page(10).decorate, {})",
       "render_path": [
@@ -61,7 +61,7 @@
           "type": "controller",
           "class": "CareersController",
           "method": "index",
-          "line": 14,
+          "line": 15,
           "file": "app/controllers/careers_controller.rb",
           "rendered": {
             "name": "careers/index",
@@ -81,40 +81,6 @@
       "note": "the path only contains page related params"
     },
     {
-      "warning_type": "Cross-Site Scripting",
-      "warning_code": 4,
-      "fingerprint": "89c0dd347118df4933b0f79c85304a0a34ceb88e019a2ccd5888c92e46c4bec1",
-      "check_name": "LinkToHref",
-      "message": "Potentially unsafe model attribute in `link_to` href",
-      "file": "app/views/sfia_skills/show.html.haml",
-      "line": 12,
-      "link": "https://brakemanscanner.org/docs/warning_types/link_to_href",
-      "code": "link_to(SfiaSkill.find(params[:id]).link, SfiaSkill.find(params[:id]).link, :target => \"_blank\")",
-      "render_path": [
-        {
-          "type": "controller",
-          "class": "SfiaSkillsController",
-          "method": "show",
-          "line": 16,
-          "file": "app/controllers/sfia_skills_controller.rb",
-          "rendered": {
-            "name": "sfia_skills/show",
-            "file": "app/views/sfia_skills/show.html.haml"
-          }
-        }
-      ],
-      "location": {
-        "type": "template",
-        "template": "sfia_skills/show"
-      },
-      "user_input": "SfiaSkill.find(params[:id]).link",
-      "confidence": "Weak",
-      "cwe_id": [
-        79
-      ],
-      "note": "Safe to ignore"
-    },
-    {
       "warning_type": "Unmaintained Dependency",
       "warning_code": 120,
       "fingerprint": "d84924377155b41e094acae7404ec2e521629d86f97b0ff628e3d1b263f8101c",
@@ -132,7 +98,41 @@
         1104
       ],
       "note": "Current Rails version we are using. Cannot upgrade."
+    },
+    {
+      "warning_type": "Cross-Site Scripting",
+      "warning_code": 4,
+      "fingerprint": "f249e7d4d9da8977cf0072dc844624c49775c2535d23c73484b963eec9856249",
+      "check_name": "LinkToHref",
+      "message": "Potentially unsafe model attribute in `link_to` href",
+      "file": "app/views/sfia_skills/show.html.haml",
+      "line": 18,
+      "link": "https://brakemanscanner.org/docs/warning_types/link_to_href",
+      "code": "link_to(SfiaSkill.includes(:user_sfia_skills => :user, :job_sfia_skills => ({ :job => :industry })).find(params[:id]).link, SfiaSkill.includes(:user_sfia_skills => :user, :job_sfia_skills => ({ :job => :industry })).find(params[:id]).link, :target => \"_blank\", :class => \"text-decoration-none\")",
+      "render_path": [
+        {
+          "type": "controller",
+          "class": "SfiaSkillsController",
+          "method": "show",
+          "line": 21,
+          "file": "app/controllers/sfia_skills_controller.rb",
+          "rendered": {
+            "name": "sfia_skills/show",
+            "file": "app/views/sfia_skills/show.html.haml"
+          }
+        }
+      ],
+      "location": {
+        "type": "template",
+        "template": "sfia_skills/show"
+      },
+      "user_input": "SfiaSkill.includes(:user_sfia_skills => :user, :job_sfia_skills => ({ :job => :industry })).find(params[:id]).link",
+      "confidence": "Weak",
+      "cwe_id": [
+        79
+      ],
+      "note": "only editable by owners"
     }
   ],
-  "brakeman_version": "7.0.0"
+  "brakeman_version": "7.0.2"
 }
