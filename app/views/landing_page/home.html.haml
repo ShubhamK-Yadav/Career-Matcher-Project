@@ -16,9 +16,14 @@
           We are a student organisation that offers holistic support for professionals and those aspiring to become professionals.
 
         .d-flex.justify-content-center.gap-3
-          = link_to new_user_session_path, class: 'btn btn-warning-light btn-lg shadow', aria: { label: new_user_session_path } do
-            %i.bi-rocket-takeoff-fill 
-            Get Started
+          - if user_signed_in?
+            = link_to graph_careers_path, class: 'btn btn-warning-light btn-lg shadow', aria: { label: graph_careers_path } do
+              %i.bi-rocket-takeoff-fill 
+              Get Started
+          - else
+            = link_to new_user_registration_path, class: 'btn btn-warning-light btn-lg shadow', aria: { label: new_user_registration_path } do
+              %i.bi-rocket-takeoff-fill 
+              Get Started
 
   / ---------- VISION ----------
   %section.py-5
@@ -87,6 +92,11 @@
     .container-fluid.full-width-no-padding
       .container
         %h3.mb-3 Ready to Start Your Career Path?
-        = link_to new_user_session_path, class: 'btn btn-warning-light btn-lg', aria: { label: new_user_session_path } do
-          %i.bi-rocket-takeoff-fill.me-2
-          Get Started Now
+        - if user_signed_in?
+          = link_to graph_careers_path, class: 'btn btn-warning-light btn-lg shadow', aria: { label: graph_careers_path } do
+            %i.bi-rocket-takeoff-fill 
+            Get Started Now
+        - else
+          = link_to new_user_registration_path, class: 'btn btn-warning-light btn-lg shadow', aria: { label: new_user_registration_path } do
+            %i.bi-rocket-takeoff-fill 
+            Get Started Now
