@@ -2,37 +2,59 @@
   .row.justify-content-center
     .col-lg-8
       %h1.text-center.text-primary.mb-4 Tailoring Your Portfolio for Your Industry
- 
+
+      %nav.mb-5
+        .card.shadow-sm.border-1
+          .card-body
+            %h5.card-title.text-secondary.mb-3 Table of Contents
+            %ul.list-unstyled.mb-0
+              %li.mb-2
+                = link_to "Technology & Software Development", "#technology-software-development", class: "text-decoration-none d-block py-1 px-2 rounded hover-bg-light"
+              %li.mb-2
+                = link_to "Design & Creative Fields", "#design-creative-fields", class: "text-decoration-none d-block py-1 px-2 rounded hover-bg-light"
+              %li.mb-2
+                = link_to "Writing & Content Creation", "#writing-content-creation", class: "text-decoration-none d-block py-1 px-2 rounded hover-bg-light"
+              %li.mb-2
+                = link_to "Business & Consulting", "#business-consulting", class: "text-decoration-none d-block py-1 px-2 rounded hover-bg-light"
+              %li.mb-2
+                = link_to "Education & Research", "#education-research", class: "text-decoration-none d-block py-1 px-2 rounded hover-bg-light"
+              %li.mb-2
+                = link_to "Healthcare & Medical Fields", "#healthcare-medical-fields", class: "text-decoration-none d-block py-1 px-2 rounded hover-bg-light"
+              %li.mb-2
+                = link_to "Trade & Skilled Professions", "#trade-skilled-professions", class: "text-decoration-none d-block py-1 px-2 rounded hover-bg-light"
+              %li.mb-2
+                = link_to "Adapting Your Portfolio for Career Changes", "#adapting-your-portfolio", class: "text-decoration-none d-block py-1 px-2 rounded hover-bg-light"
+              %li.mb-2
+                = link_to "Want More Help on Structuring Your Portfolio?", "#structuring-your-portfolio", class: "text-decoration-none d-block py-1 px-2 rounded hover-bg-light"
+      
       %p.lead.text-muted
         Every industry has unique expectations for portfolios.  
         A graphic designer's portfolio looks different from a software engineer's, and a writer's portfolio follows different best practices than a marketing professional's.  
         This guide will help you customize your portfolio to align with industry standards.
- 
+
       %hr
- 
-      %h2.text-secondary.mt-4 Technology & Software Development
- 
+
+      %h2.text-secondary.mt-4{id: "technology-software-development"} Technology & Software Development
       %p
         If you're a software engineer, web developer, or data scientist, your portfolio should demonstrate your coding skills, problem-solving abilities, and technical knowledge.
       %ul.list-group.list-group-flush.mb-4
         %li.list-group-item 
-          %strong GitHub Repositories: 
+          %strong GitHub Repositories:
           Employers often check your GitHub for clean, well-documented code.
         %li.list-group-item 
-          %strong Live Projects: 
+          %strong Live Projects:
           Showcase working applications with a link to a live demo.
         %li.list-group-item 
-          %strong Case Studies: 
+          %strong Case Studies:
           Include problem-solving approaches, not just final code.
         %li.list-group-item 
           %strong Tech Stack:
           Clearly mention languages, frameworks, and tools used.
         %li.list-group-item 
-          %strong Blog or Tutorials: 
+          %strong Blog or Tutorials:
           Writing about coding challenges and solutions builds credibility.
- 
-      %h2.text-secondary.mt-4 Design & Creative Fields
- 
+
+      %h2.text-secondary.mt-4{id: "design-creative-fields"} Design & Creative Fields
       %p
         If you're a graphic designer, UI/UX designer, or visual artist, your portfolio should highlight creativity, aesthetic sense, and design thinking.
       %ul.list-group.list-group-flush.mb-4
@@ -40,125 +62,119 @@
           %strong High-Quality Visuals:
           Use platforms like Behance or Dribbble to showcase work.
         %li.list-group-item 
-          %strong Design Process: 
+          %strong Design Process:
           Explain how you approached a project, from concept to final execution.
         %li.list-group-item
-          %strong Interactive Prototype Links
+          %strong Interactive Prototype Links:
           If applicable, include Figma or Adobe XD links.
         %li.list-group-item 
-          %strong Branding & Consistency: 
+          %strong Branding & Consistency:
           Your portfolio itself should reflect strong design principles.
         %li.list-group-item 
-          %strong Typography & Colour Choices: 
+          %strong Typography & Colour Choices:
           Show attention to detail in how you present your work.
- 
-      %h2.text-secondary.mt-4 Writing & Content Creation
- 
+
+      %h2.text-secondary.mt-4{id: "writing-content-creation"} Writing & Content Creation
       %p
         Writers, copywriters, and content creators need portfolios that demonstrate their ability to engage audiences, write persuasively, and adapt to different tones.
       %ul.list-group.list-group-flush.mb-4
         %li.list-group-item 
-          %strong Published Work Links: 
+          %strong Published Work Links:
           Showcase articles, blog posts, or marketing copy.
         %li.list-group-item 
-          %strong Writing Samples: 
+          %strong Writing Samples:
           If unpublished, create a collection of sample pieces.
         %li.list-group-item 
-          %strong Versatility: 
+          %strong Versatility:
           Show ability to write for different industries and formats (technical writing, storytelling, SEO content).
         %li.list-group-item 
-          %strong Testimonials & Metrics: 
+          %strong Testimonials & Metrics:
           Highlight engagement stats or impact of your content.
         %li.list-group-item 
           %strong Personal Blog or Medium Account:
           Regular writing helps establish authority.
- 
-      %h2.text-secondary.mt-4 Business & Consulting
- 
+
+      %h2.text-secondary.mt-4{id: "business-consulting"} Business & Consulting
       %p
         Professionals in business, finance, marketing, or consulting should focus on strategy, problem-solving, and measurable results.
       %ul.list-group.list-group-flush.mb-4
         %li.list-group-item 
-          %strong Case Studies: 
+          %strong Case Studies:
           Showcase data-driven problem-solving and business impact.
         %li.list-group-item 
-          %strong Slide Decks or Reports: 
+          %strong Slide Decks or Reports:
           Use PowerPoint or Notion for professional presentation.
         %li.list-group-item 
-          %strong Data Visualizations: 
+          %strong Data Visualizations:
           Charts, reports, and KPIs make your work more compelling.
         %li.list-group-item 
-          %strong Testimonials from Clients/Employers: 
+          %strong Testimonials from Clients/Employers:
           Social proof boosts credibility.
         %li.list-group-item 
-          %strong Thought Leadership: 
+          %strong Thought Leadership:
           Publishing articles on LinkedIn or industry blogs adds value.
- 
-      %h2.text-secondary.mt-4 Education & Research
- 
+
+      %h2.text-secondary.mt-4{id: "education-research"} Education & Research
       %p
         If you're in academia, education, or research, your portfolio should demonstrate subject-matter expertise and impact.
       %ul.list-group.list-group-flush.mb-4
         %li.list-group-item 
-          %strong Published Papers & Research: 
+          %strong Published Papers & Research:
           Provide links to academic journals or reports.
         %li.list-group-item 
-          %strong Teaching Materials: Showcase 
-          lesson plans, recorded lectures, or slides.
+          %strong Teaching Materials:
+          Showcase lesson plans, recorded lectures, or slides.
         %li.list-group-item 
-          %strong Certifications & Credentials: 
+          %strong Certifications & Credentials:
           Highlight degrees, certifications, and expertise.
         %li.list-group-item 
-          %strong Public Speaking & Conferences: 
+          %strong Public Speaking & Conferences:
           If you’ve presented at conferences, include video links.
         %li.list-group-item 
           %strong Educational Blog:
           Sharing knowledge establishes authority in your field.
- 
-      %h2.text-secondary.mt-4 Healthcare & Medical Fields
- 
+
+      %h2.text-secondary.mt-4{id: "healthcare-medical-fields"} Healthcare & Medical Fields
       %p
         Healthcare professionals should emphasize clinical experience, patient impact, and credentials.
       %ul.list-group.list-group-flush.mb-4
         %li.list-group-item 
-          %strong Case Studies: 
+          %strong Case Studies:
           If applicable, present patient success stories (without violating privacy laws).
         %li.list-group-item 
-          %strong Certifications & Licenses: 
+          %strong Certifications & Licenses:
           Clearly list medical degrees, training, and qualifications.
         %li.list-group-item 
-          %strong Research & Publications: 
+          %strong Research & Publications:
           Showcase contributions to medical journals.
         %li.list-group-item 
-          %strong Health Education Content: 
+          %strong Health Education Content:
           Blogs, articles, or social media posts build credibility.
         %li.list-group-item 
-          %strong Patient Testimonials: 
+          %strong Patient Testimonials:
           If permitted, include feedback from patients or peers.
- 
-      %h2.text-secondary.mt-4 Trade & Skilled Professions
- 
+
+      %h2.text-secondary.mt-4{id: "trade-skilled-professions"} Trade & Skilled Professions
       %p
         If you work in skilled trades (e.g., carpentry, plumbing, automotive repair, or culinary arts), your portfolio should showcase practical expertise.
       %ul.list-group.list-group-flush.mb-4
         %li.list-group-item 
-          %strong Before & After Photos: 
+          %strong Before & After Photos:
           Show transformation in completed projects.
         %li.list-group-item 
-          %strong Certifications & Training: 
+          %strong Certifications & Training:
           Highlight specialized skills.
         %li.list-group-item 
-          %strong Customer Testimonials: 
+          %strong Customer Testimonials:
           Reviews build trust in your workmanship.
         %li.list-group-item 
-          %strong Process Videos: 
+          %strong Process Videos:
           Demonstrate techniques and craftsmanship.
         %li.list-group-item 
-          %strong Pricing & Service Listings: 
+          %strong Pricing & Service Listings:
           If applicable, include clear service offerings.
- 
-      %h2.text-secondary.mt-4 Adapting Your Portfolio for Career Changes
- 
+
+      %h2.text-secondary.mt-4{id: "adapting-your-portfolio"} Adapting Your Portfolio for Career Changes
       %p
         If you're transitioning careers, highlight transferable skills:
       %ul.list-group.list-group-flush.mb-4
@@ -168,19 +184,18 @@
           %strong Include projects from freelancing or side work.
         %li.list-group-item 
           %strong Reframe past experience to align with new industry expectations.
- 
-      %h2.text-secondary.mt-4 Want More Help on Structuring Your Portfolio?
+
+      %h2.text-secondary.mt-4{id: "structuring-your-portfolio"} Want More Help on Structuring Your Portfolio?
       .alert.alert-info.text-center
         %p.mb-2.fw-normal.text-dark
           If you're ready to build your portfolio but need help with layout and content structure.
         %p.mb-2.fw-bold.text-dark  
           Check out:
 
-          
         = link_to professional_path, class: "btn btn-primary btn-sm" do
           %i.bi-lightbulb.me-1
           View Guide: Creating a Professional Portfolio
-        
+
         .text-center.mt-3.mb-2
           = link_to portfolios_path, class: 'btn btn-outline-primary btn-sm' do
             %i.bi-list-ul.me-1

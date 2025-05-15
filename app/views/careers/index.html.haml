@@ -14,25 +14,35 @@
 
       .card-body.justify-content-center
         = simple_form_for :search, url: search_careers_path, method: :get do |f|
-          .row.p-3.justify-content-center
+          .row.p-3.justify-content-start
             .col-md-4
               = f.input :name,  label: 'Search by Title', label_html: {class: 'fw-bold text-secondary'}, placeholder: 'e.g. Software Engineer'
             .col-md-3
               = f.input :industry_id, collection: Industry.order(:name), label_method: :name, value_method: :id, prompt: "Select an Industry",
               label_html: {class: 'fw-bold text-secondary'}
-            .col-md-2
+            .col-md-2.mx-auto
               = f.input :min_salary, as: :integer, input_html: { min: 0, step: 5000 }, label_html: {class: 'fw-bold text-secondary'}
             .col-md-2
               = f.input :max_salary, as: :integer, input_html: { min: 0, step: 5000 }, label_html: {class: 'fw-bold text-secondary'}
-          .row.p-3.justify-content-center
-            .col-md-4.d-flex.align-items-end
+          
+          .row.px-3.justify-content-between.align-items-end
+            .col-md-6
               .btn-group
                 = button_tag type: 'submit', class: 'btn btn-primary shadow-sm d-flex align-items-center', aria: { label: 'Search' } do
                   %i.bi.bi-search.me-2
                   Search
-                = link_to careers_path, class: 'btn btn-outline-secondary px-4', aria: {label: 'Reset'} do
+                = link_to careers_path, class: 'btn btn-outline-secondary px-4', aria: { label: 'Reset' } do
                   %i.bi-arrow-counterclockwise.me-1
                   Reset
+
+            .col-md-6.text-end
+              .btn-group
+                = link_to match_careers_path, class: 'btn btn-outline-info btn-sm', aria: { label: 'Career matches to profile' } do
+                  %i.bi-stars.me-1
+                  Career Matches
+                = link_to potential_career_match_careers_path, class: 'btn btn-outline-warning btn-sm', aria: { label: 'Explore what-if career matches' } do
+                  %i.bi-lightbulb.me-1
+                  Potential Matches
           .row.p-3.justify-content-end
             .dropdown
               %button.btn.btn-sm.btn-outline-secondary.dropdown-toggle{ type: "button", data: { bs_toggle: "dropdown" }, "aria-expanded": "false" }

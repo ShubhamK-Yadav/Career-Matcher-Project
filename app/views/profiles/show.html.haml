@@ -33,6 +33,18 @@
             %dt.col-sm-4.text-muted Career Goal
             %dd.col-sm-8= @user.career_goal&.name || "Not set"
 
+        %div.mb-4
+          %h5.text-secondary.fw-semibold.mb-3 Insights
+
+          .d-flex.flex-wrap.gap-2
+            = link_to career_histories_path, class: 'btn btn-outline-info btn-sm', aria: { label: 'Career history' } do
+              %i.bi-clock-history.me-1
+              Career History
+
+            = link_to career_skills_path, class: 'btn btn-outline-info btn-sm', aria: { label: 'Career skills breakdown' } do
+              %i.bi-bar-chart-steps.me-1
+              Career Skills Breakdown
+
         %div
           %h5.text-secondary.fw-semibold.mb-3 SFIA Skills
           - if @user.user_sfia_skills.any?

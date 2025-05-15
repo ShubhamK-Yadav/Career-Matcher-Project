@@ -9,7 +9,7 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
   # GET /careers
   def index
     @q = build_career_query(params[:q])
-    @careers = @q.result.page(params[:page]).per_page(10).decorate
+    @careers = @q.result.page(params[:page]).per_page(12).decorate
     @industries = Industry.all
   end
 
@@ -28,7 +28,7 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
 
     @q = @careers.ransack(params[:q], auth_object: current_user&.id)
     @careers = @q.result
-    @careers = @careers.page(params[:page]).per_page(10).decorate
+    @careers = @careers.page(params[:page]).per_page(12).decorate
     @industries = Industry.all
     render :index
   end
