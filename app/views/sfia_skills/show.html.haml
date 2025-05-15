@@ -17,7 +17,7 @@
           %dd.col-sm-8= @sfia_skill.description
 
           %dt.col-sm-4.text-muted Link
-          %dd.col-sm-8= link_to @sfia_skill.link, @sfia_skill.link, target: '_blank', rel: 'noopener', class: 'link-info'
+          %dd.col-sm-8= link_to "View More Information", @sfia_skill.link, target: '_blank', rel: 'noopener', class: 'link-info'
 
       .card-footer.d-flex.justify-content-end.gap-2
         = link_to edit_sfia_skill_path(@sfia_skill), class: 'btn btn-outline-warning btn-sm' do

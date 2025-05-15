@@ -122,14 +122,14 @@ RSpec.describe 'Interacting with the Career Types page' do
     end
 
     expect(page).to have_content 'Healthcare' # Checks if checkbox exists
-    check "career_type_industry_ids_#{healthcare_industry.id}"
+    check "industry_#{healthcare_industry.id}"
 
     click_on 'Update Career Type'
 
     expect(page).to have_content 'Career type was successfully updated.'
 
     # Check if the Healthcare industry is selected
-    expect(page).to have_checked_field("career_type_industry_ids_#{healthcare_industry.id}")
+    expect(page).to have_checked_field("industry_#{healthcare_industry.id}")
   end
 
   specify 'I can remove a Career Adjacent' do
@@ -174,7 +174,7 @@ RSpec.describe 'Interacting with the Career Types page' do
 
     fill_in 'career_type_title', with: 'Software Worker'
     fill_in 'career_type_description', with: 'Software Engineers write code'
-    check "career_type_industry_ids_#{healthcare_industry.id}"
+    check "industry_#{healthcare_industry.id}"
     select software_developer_type.title.to_s, from: 'career_type[adjacent_career_type_ids][]'
 
     click_on 'Create Career Type'
@@ -183,5 +183,32 @@ RSpec.describe 'Interacting with the Career Types page' do
 
     expect(page).to have_content 'Software Worker'
     expect(page).to have_content 'Software Engineers write code'
+  end
+end
+
+RSpec.describe 'Interacting with the Career Types page' do
+  let(:user) { FactoryBot.create(:user) }
+  let(:career_type) { FactoryBot.create(:career_type) }
+
+  before do
+    login_as user
+  end
+
+  specify 'I cannot access the Career Types page' do
+    visit career_types_path
+
+    expect(page).to have_content 'You are not authorized to access this page.'
+  end
+
+  specify 'I cannot access the New Career Type page' do
+    visit new_career_type_path
+
+    expect(page).to have_content 'You are not authorized to access this page.'
+  end
+
+  specify 'I cannot access the Edit Career Type page' do
+    visit edit_career_type_path(career_type)
+
+    expect(page).to have_content 'You are not authorized to access this page.'
   end
 end
