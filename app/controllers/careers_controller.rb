@@ -3,6 +3,7 @@
 # Careers Controller
 class CareersController < ApplicationController # rubocop:disable Metrics/ClassLength
   before_action :set_career, only: %i[show edit update destroy]
+  before_action :set_request_store_user_id
 
   authorize_resource
 
@@ -119,6 +120,10 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
   end
 
   private
+
+  def set_request_store_user_id
+    RequestStore.store[:current_user_id] = current_user&.career_id
+  end
 
   # Use callbacks to share common setup or constraints between actions.
   def set_career

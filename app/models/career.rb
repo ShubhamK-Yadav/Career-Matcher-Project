@@ -155,6 +155,7 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
         .group('careers.id, career_hop_distances.hop_distance')
     else
       select('careers.*, -1 as hop_distance')
+        .group('careers.id, hop_distance')
     end
   }
 
@@ -180,7 +181,7 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
         )
         .group('careers.id, career_hop_distances.hop_distance')
     else
-      all
+      select('careers.*, -1 as hop_distance').group('careers.id, hop_distance')
     end
   }
 
@@ -238,17 +239,14 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
     end
   end
 
-  ransacker :hop_distance do |parent|
-    # Only apply hop distance sorting if there's a current user
-    if parent.table[:current_user_id].present?
-      # The cases are done to return the sort criteria which is hop_distance after some
-      # preconversion has occured. This is done in SQL so ransacker can be used same as other columns
+  ransacker :hop_distance, formatter: ->(v) { v }, type: :numeric do |parent|
+    if RequestStore.store[:current_user_id].present?
       Arel::Nodes::Case.new
                        .when(Arel::Nodes::SqlLiteral.new('hop_distance = -1'))
                        .then(Arel::Nodes::SqlLiteral.new('999999'))
                        .else(Arel::Nodes::SqlLiteral.new('hop_distance'))
     else
-      Arel::Nodes::SqlLiteral.new('0')
+      Arel::Nodes::SqlLiteral.new('hop_distance')
     end
   end
 
