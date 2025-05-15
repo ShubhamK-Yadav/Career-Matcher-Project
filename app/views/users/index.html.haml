@@ -54,7 +54,7 @@
                           %i.bi-trash.me-1
                           Delete
           .text-center.mt-4
-            = will_paginate @users, renderer: BootstrapPagination::Rails
+            = will_paginate @users
         - else
           .alert.alert-info.text-center.mt-4
             No users found.
