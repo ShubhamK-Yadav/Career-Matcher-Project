@@ -119,5 +119,18 @@
           %h5.career-name.mb-3
           .career-status.mb-3
           .career-requirements.mb-3
+            .qualifications-section.mb-4
+              %h6.text-primary.mb-3
+                %i.fas.fa-graduation-cap.me-2
+                Qualifications
+              .highly-recommended-qualifications.mb-3
+                %h6.text-secondary.mb-2 Highly Recommended
+                .qualifications-list
+              .user-qualifications.mb-3
+                %h6.text-secondary.mb-2 Your Qualifications
+                .qualifications-list
+              .missing-qualifications
+                %h6.text-secondary.mb-2 Required Qualifications
+                .qualifications-list
           .career-link.mb-0
             = link_to "View Full Career Details", "#", class: "btn btn-primary career-page-link"

@@ -200,273 +200,273 @@ def subject_career_mapping_data
   {
     # GCSE Subjects
     "English Language" => [
-      ["Business Analyst", true],
-      ["Business Consultant", true],
-      ["Project Manager", true]
+      ["Business Analyst", false],
+      ["Business Consultant", false],
+      ["Project Manager", false]
     ],
     "English Literature" => [
-      ["Business Analyst", true],
-      ["Business Consultant", true],
-      ["Project Manager", true]
+      ["Business Analyst", false],
+      ["Business Consultant", false],
+      ["Project Manager", false]
     ],
     "Mathematics" => [
-      ["Software Engineer", false],
-      ["Data Scientist", false],
-      ["Data Analyst", false],
-      ["Data Engineer", false],
-      ["Business Analyst", true],
-      ["Project Manager", true]
+      ["Software Engineer", true],
+      ["Data Scientist", true],
+      ["Data Analyst", true],
+      ["Data Engineer", true],
+      ["Business Analyst", false],
+      ["Project Manager", false]
     ],
     "Biology" => [
-      ["Research Scientist", false],
-      ["Data Scientist", true],
-      ["Data Analyst", true]
+      ["Research Scientist", true],
+      ["Data Scientist", false],
+      ["Data Analyst", false]
     ],
     "Chemistry" => [
-      ["Research Scientist", false],
-      ["Data Scientist", true],
-      ["Data Analyst", true]
+      ["Research Scientist", true],
+      ["Data Scientist", false],
+      ["Data Analyst", false]
     ],
     "Physics" => [
-      ["Research Scientist", false],
+      ["Research Scientist", true],
       ["Data Scientist", false],
       ["Data Analyst", false],
       ["Software Engineer", false]
     ],
     "Computer Science" => [
       ["Software Engineer", true],
-      ["Data Scientist", true],
-      ["Data Engineer", false],
-      ["Data Analyst", true],
-      ["Cybersecurity Engineer", false],
-      ["DevOps Engineer", false],
-      ["Network Engineer", false],
-      ["Systems Architect", false],
+      ["Data Scientist", false],
+      ["Data Engineer", true],
+      ["Data Analyst", false],
+      ["Cybersecurity Engineer", true],
+      ["DevOps Engineer", true],
+      ["Network Engineer", true],
+      ["Systems Architect", true],
       ["Computer Forensic Analyst", true],
-      ["Site Reliability Engineer", false]
+      ["Site Reliability Engineer", true]
     ],
     "Design and Technology" => [
-      ["Mechanical Engineer", false],
-      ["Electrical and Electronics Engineer", false],
-      ["Civil Engineer", false],
+      ["Mechanical Engineer", true],
+      ["Electrical and Electronics Engineer", true],
+      ["Civil Engineer", true],
       ["Systems Architect", false]
     ],
     "Geography" => [
-      ["Data Analyst", true],
-      ["Business Analyst", true],
-      ["Business Consultant", true],
+      ["Data Analyst", false],
+      ["Business Analyst", false],
+      ["Business Consultant", false]
     ],
     "History" => [
-      ["Data Analyst", true],
-      ["Business Analyst", true],
-      ["Business Consultant", true],
-      ["Project Manager", true]
-    ],
-    "French" => [
-      ["Business Analyst", true],
-      ["Business Consultant", true],
-      ["Project Manager", true]
-    ],
-    "German" => [
-      ["Business Analyst", true],
-      ["Business Consultant", true],
-      ["Project Manager", true]
-    ],
-    "Spanish" => [
-      ["Business Analyst", true],
-      ["Business Consultant", true],
-      ["Project Manager", true]
-    ],
-    "Business Studies" => [
+      ["Data Analyst", false],
       ["Business Analyst", false],
       ["Business Consultant", false],
       ["Project Manager", false]
     ],
+    "French" => [
+      ["Business Analyst", false],
+      ["Business Consultant", false],
+      ["Project Manager", false]
+    ],
+    "German" => [
+      ["Business Analyst", false],
+      ["Business Consultant", false],
+      ["Project Manager", false]
+    ],
+    "Spanish" => [
+      ["Business Analyst", false],
+      ["Business Consultant", false],
+      ["Project Manager", false]
+    ],
+    "Business Studies" => [
+      ["Business Analyst", true],
+      ["Business Consultant", true],
+      ["Project Manager", true]
+    ],
     "Economics" => [
+      ["Business Analyst", true],
+      ["Business Consultant", true],
+      ["Data Analyst", true],
+      ["Project Manager", false]
+    ],
+    "Psychology" => [
       ["Business Analyst", false],
       ["Business Consultant", false],
       ["Data Analyst", false],
-      ["Project Manager", true]
-    ],
-    "Psychology" => [
-      ["Business Analyst", true],
-      ["Business Consultant", true],
-      ["Data Analyst", true],
       ["Research Scientist", true]
     ],
     "Sociology" => [
-      ["Business Analyst", true],
-      ["Business Consultant", true],
-      ["Data Analyst", true],
+      ["Business Analyst", false],
+      ["Business Consultant", false],
+      ["Data Analyst", false],
       ["Research Scientist", true]
     ],
     "Religious Studies" => [
-      ["Business Analyst", true],
-      ["Business Consultant", true],
-      ["Project Manager", true]
+      ["Business Analyst", false],
+      ["Business Consultant", false],
+      ["Project Manager", false]
     ],
 
     # A-Level Subjects (additional to GCSE)
     "Further Mathematics" => [
-      ["Software Engineer", false],
-      ["Data Scientist", false],
-      ["Data Analyst", false],
-      ["Data Engineer", false],
-      ["Business Analyst", true],
-      ["Project Manager", true]
+      ["Software Engineer", true],
+      ["Data Scientist", true],
+      ["Data Analyst", true],
+      ["Data Engineer", true],
+      ["Business Analyst", false],
+      ["Project Manager", false]
     ],
     "Politics" => [
-      ["Business Analyst", true],
-      ["Business Consultant", true],
-      ["Project Manager", true]
-    ],
-    "Law" => [
-      ["Business Analyst", true],
-      ["Business Consultant", true],
-      ["Project Manager", true]
-    ],
-    "Philosophy" => [
-      ["Business Analyst", true],
-      ["Business Consultant", true],
-      ["Project Manager", true]
-    ],
-    "Classical Civilisation" => [
-      ["Business Analyst", true],
-      ["Business Consultant", true],
-      ["Project Manager", true]
-    ],
-    "Drama and Theatre" => [
-      ["Business Analyst", true],
-      ["Business Consultant", true],
-      ["Project Manager", true]
-    ],
-    "Media Studies" => [
-      ["Business Analyst", true],
-      ["Business Consultant", true],
-      ["Project Manager", true]
-    ],
-    "Film Studies" => [
-      ["Business Analyst", true],
-      ["Business Consultant", true],
-      ["Project Manager", true]
-    ],
-    "Accounting" => [
       ["Business Analyst", false],
       ["Business Consultant", false],
-      ["Project Manager", true]
+      ["Project Manager", false]
+    ],
+    "Law" => [
+      ["Business Analyst", false],
+      ["Business Consultant", false],
+      ["Project Manager", false]
+    ],
+    "Philosophy" => [
+      ["Business Analyst", false],
+      ["Business Consultant", false],
+      ["Project Manager", false]
+    ],
+    "Classical Civilisation" => [
+      ["Business Analyst", false],
+      ["Business Consultant", false],
+      ["Project Manager", false]
+    ],
+    "Drama and Theatre" => [
+      ["Business Analyst", false],
+      ["Business Consultant", false],
+      ["Project Manager", false]
+    ],
+    "Media Studies" => [
+      ["Business Analyst", false],
+      ["Business Consultant", false],
+      ["Project Manager", false]
+    ],
+    "Film Studies" => [
+      ["Business Analyst", false],
+      ["Business Consultant", false],
+      ["Project Manager", false]
+    ],
+    "Accounting" => [
+      ["Business Analyst", true],
+      ["Business Consultant", true],
+      ["Project Manager", false]
     ],
     "Environmental Science" => [
-      ["Data Analyst", true],
-      ["Business Analyst", true],
+      ["Data Analyst", false],
+      ["Business Analyst", false],
       ["Research Scientist", true]
     ],
 
     # BTEC Subjects
     "Applied Science" => [
-      ["Research Scientist", false],
-      ["Data Scientist", true],
-      ["Data Analyst", true]
+      ["Research Scientist", true],
+      ["Data Scientist", false],
+      ["Data Analyst", false]
     ],
     "Business" => [
+      ["Business Analyst", true],
+      ["Business Consultant", true],
+      ["Project Manager", true]
+    ],
+    "Computing" => [
+      ["Software Engineer", true],
+      ["Data Scientist", false],
+      ["Data Engineer", true],
+      ["Data Analyst", false],
+      ["Cybersecurity Engineer", true],
+      ["DevOps Engineer", true],
+      ["Network Engineer", true],
+      ["Systems Architect", true],
+      ["Computer Forensic Analyst", true],
+      ["Site Reliability Engineer", true]
+    ],
+    "Engineering" => [
+      ["Mechanical Engineer", true],
+      ["Electrical and Electronics Engineer", true],
+      ["Civil Engineer", true],
+      ["Systems Architect", false],
+      ["Network Engineer", false],
+      ["DevOps Engineer", false]
+    ],
+    "Health and Social Care" => [
       ["Business Analyst", false],
       ["Business Consultant", false],
       ["Project Manager", false]
     ],
-    "Computing" => [
-      ["Software Engineer", false],
-      ["Data Scientist", false],
-      ["Data Engineer", false],
-      ["Data Analyst", false],
-      ["Cybersecurity Engineer", false],
-      ["DevOps Engineer", false],
-      ["Network Engineer", false],
-      ["Systems Architect", false],
-      ["Computer Forensic Analyst", false],
-      ["Site Reliability Engineer", false]
-    ],
-    "Engineering" => [
-      ["Mechanical Engineer", false],
-      ["Electrical and Electronics Engineer", false],
-      ["Civil Engineer", false],
-      ["Systems Architect", false],
-      ["Network Engineer", true],
-      ["DevOps Engineer", true]
-    ],
-    "Health and Social Care" => [
-      ["Business Analyst", true],
-      ["Business Consultant", true],
-      ["Project Manager", true]
-    ],
     "Information Technology" => [
-      ["Software Engineer", false],
-      ["Data Engineer", false],
+      ["Software Engineer", true],
+      ["Data Engineer", true],
       ["Data Analyst", false],
-      ["Cybersecurity Engineer", false],
-      ["DevOps Engineer", false],
-      ["Network Engineer", false],
-      ["Systems Architect", false],
-      ["Computer Forensic Analyst", false],
-      ["Site Reliability Engineer", false]
+      ["Cybersecurity Engineer", true],
+      ["DevOps Engineer", true],
+      ["Network Engineer", true],
+      ["Systems Architect", true],
+      ["Computer Forensic Analyst", true],
+      ["Site Reliability Engineer", true]
     ],
     "Media" => [
-      ["Business Analyst", true],
-      ["Business Consultant", true],
-      ["Project Manager", true]
+      ["Business Analyst", false],
+      ["Business Consultant", false],
+      ["Project Manager", false]
     ],
     "Performing Arts" => [
-      ["Business Analyst", true],
-      ["Business Consultant", true],
-      ["Project Manager", true]
+      ["Business Analyst", false],
+      ["Business Consultant", false],
+      ["Project Manager", false]
     ],
     "Construction" => [
-      ["Civil Engineer", false],
-      ["Mechanical Engineer", true],
-      ["Electrical and Electronics Engineer", true],
-      ["Systems Architect", true]
+      ["Civil Engineer", true],
+      ["Mechanical Engineer", false],
+      ["Electrical and Electronics Engineer", false],
+      ["Systems Architect", false]
     ],
     "Creative Media Production" => [
-      ["Business Analyst", true],
-      ["Business Consultant", true],
-      ["Project Manager", true]
+      ["Business Analyst", false],
+      ["Business Consultant", false],
+      ["Project Manager", false]
     ],
     "Digital Media" => [
-      ["Business Analyst", true],
-      ["Business Consultant", true],
-      ["Project Manager", true]
+      ["Business Analyst", false],
+      ["Business Consultant", false],
+      ["Project Manager", false]
     ],
     "Electrical and Electronic Engineering" => [
       ["Electrical and Electronics Engineer", true],
-      ["Network Engineer", false],
+      ["Network Engineer", true],
       ["Systems Architect", false],
       ["DevOps Engineer", false]
     ],
     "Mechanical Engineering" => [
-      ["Mechanical Engineer", false],
-      ["Systems Architect", true],
-      ["DevOps Engineer", true]
+      ["Mechanical Engineer", true],
+      ["Systems Architect", false],
+      ["DevOps Engineer", false]
     ],
     "Public Services" => [
-      ["Business Analyst", true],
-      ["Business Consultant", true],
-      ["Project Manager", true]
+      ["Business Analyst", false],
+      ["Business Consultant", false],
+      ["Project Manager", false]
     ],
     "Science" => [
       ["Research Scientist", true],
-      ["Data Scientist", true],
-      ["Data Analyst", true]
+      ["Data Scientist", false],
+      ["Data Analyst", false]
     ],
     "Music Technology" => [
-      ["Business Analyst", true],
-      ["Business Consultant", true],
-      ["Project Manager", true]
+      ["Business Analyst", false],
+      ["Business Consultant", false],
+      ["Project Manager", false]
     ],
     "Hospitality" => [
-      ["Business Analyst", true],
-      ["Business Consultant", true],
-      ["Project Manager", true]
+      ["Business Analyst", false],
+      ["Business Consultant", false],
+      ["Project Manager", false]
     ]
   }
-end 
+end
 
 def professional_certs_data
   [

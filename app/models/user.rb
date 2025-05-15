@@ -62,4 +62,6 @@ class User < ApplicationRecord
   has_many :mock_interviews
   has_many :bookmarks, dependent: :destroy
   has_many :bookmarked_careers, through: :bookmarks, source: :career
+
+  validates :email, presence: true, uniqueness: true
 end

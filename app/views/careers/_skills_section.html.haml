@@ -1,0 +1,28 @@
+- if @career.sfia_skills.any?
+  - if current_user && @career_match
+    %h5.mt-4.text-primary Your Skills Match
+    - if @career_match.matched_skills.any?
+      %ul.list-group.mb-4
+        - @career_match.matched_skills.each do |ms|
+          %li.list-group-item.d-flex.justify-content-between.align-items-center
+            = ms.sfia_skill.title
+            %span.badge.bg-success.ms-auto Level #{ms.sfia_level}
+    - else
+      %p.text-muted.mt-3 No matched skills found.
+
+    - if @career_match.missing_skills.any?
+      %h5.mt-4.text-primary Skills to Develop
+      %ul.list-group.mb-4
+        - @career_match.missing_skills.each do |ms|
+          %li.list-group-item.d-flex.justify-content-between.align-items-center
+            = ms.sfia_skill.title
+            %span.badge.bg-danger.ms-auto Level #{ms.sfia_level}
+  - else
+    %h5.mt-4.text-primary Required Skills
+    %ul.list-group.mb-4
+      - @career.career_sfia_skills.each do |css|
+        %li.list-group-item.d-flex.justify-content-between.align-items-center
+          = css.sfia_skill.title
+          %span.badge.bg-secondary.ms-auto Level #{css.sfia_level || 'N/A'}
+- else
+  %p.text-muted.mt-3 No required skills specified. 

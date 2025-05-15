@@ -198,13 +198,17 @@
       
       &.regular-path {
         &.adjacent {
-          stroke-dasharray: 8,8;
-          stroke-width: 4;
+          stroke: $tol-blue;
+          stroke-width: 2;
+          stroke-dasharray: 5,5;
+          stroke-opacity: 0.7;
         }
         
         &.successor {
+          stroke: $tol-purple;
+          stroke-width: 2;
           stroke-dasharray: none;
-          stroke-width: 5;
+          stroke-opacity: 0.7;
         }
         
         // For regular paths (not from user career), add faded colors based on hop distance

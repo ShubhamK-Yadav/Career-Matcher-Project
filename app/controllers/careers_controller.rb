@@ -36,6 +36,10 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
   # GET /careers/1
   def show
     @career = @career.decorate
+    if current_user
+      matcher = CareerMatcher.new(current_user)
+      @career_match = matcher.calculate_match(@career)
+    end
   end
 
   # GET /careers/new
@@ -118,9 +122,21 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
 
   # Use callbacks to share common setup or constraints between actions.
   def set_career
-    @career = Career.find(params[:id])
+    @career = Career.includes(
+      :career_type,
+      career_sfia_skills: :sfia_skill,
+      career_qualifications: :qualification,
+      successors: [],
+      predecessors: [],
+      adjacent_careers: []
+    ).find(params[:id])
     # Add industry data separately to avoid issues with regroup_industries and hop_distance
     @career = Career.with_industries.where(id: @career.id).regroup_industries.first
+    
+    # Load user qualifications if user is logged in
+    if current_user
+      @user_qualifications = current_user.user_qualifications.index_by(&:qualification_id)
+    end
   end
 
   def load_associations # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
@@ -146,7 +162,7 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
   def career_params
     params.require(:career).permit(:name, :description, :career_type_id, :level, :salary_upper, :salary_lower,
                                    career_sfia_skills_attributes: %i[id sfia_skill_id sfia_level _destroy],
-                                   career_qualifications_attributes: %i[id qualification_id min_grade _destroy])
+                                   career_qualifications_attributes: %i[id qualification_id min_grade highly_recommended _destroy])
   end
 
   # fail safe when the dynamic removal of selected skills from the dropdown does not work

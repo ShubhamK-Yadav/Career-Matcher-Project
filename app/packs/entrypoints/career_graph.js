@@ -547,7 +547,14 @@ const simulation = forceSimulation(graphData.nodes)
       statusDiv.innerHTML = generateBadge('bg-danger', 'Not Qualified');
     }
 
+    // Career Details
+    let detailsHtml = '<div class="career-details mb-3">';
+    detailsHtml += `<p class="mb-2"><strong>Salary Range:</strong> £${career.salary_lower.toLocaleString()} - £${career.salary_upper.toLocaleString()}</p>`;
+
     // Requirements
+    let requirementsHtml = '<div class="career-requirements">';
+    
+    // Skills Section
     if (career.sfia_skills && career.sfia_skills.length > 0) {
       let matchingSkills = [];
       let missingSkills = [];
@@ -571,39 +578,110 @@ const simulation = forceSimulation(graphData.nodes)
       } else {
         missingSkills = career.sfia_skills;
       }
-      let skillsHtml = '';
+      
+      requirementsHtml += '<div class="skills-section mb-4">';
+      requirementsHtml += '<h6 class="text-primary mb-3"><i class="fas fa-tools me-2"></i>Skills</h6>';
+      
       if (matchingSkills.length > 0) {
-        skillsHtml += '<h6 class="small text-muted">Skills You Have:</h6>';
-        skillsHtml += '<ul class="list-unstyled small mb-2">';
+        requirementsHtml += '<h6 class="small text-muted">Skills You Have:</h6>';
+        requirementsHtml += '<ul class="list-unstyled small mb-2">';
         matchingSkills.forEach(skill => {
           const icon = skill.hasRequiredLevel ? 
             '<i class="fas fa-check-circle text-success me-1"></i>' : 
             '<i class="fas fa-exclamation-circle text-warning me-1"></i>';
-          skillsHtml += `<li>${icon}${skill.title} (Your Level: ${skill.userLevel}, Required: ${skill.requiredLevel})</li>`;
+          requirementsHtml += `<li>${icon}${skill.title} (Your Level: ${skill.userLevel}, Required: ${skill.requiredLevel})</li>`;
         });
-        skillsHtml += '</ul>';
+        requirementsHtml += '</ul>';
       }
+      
       if (missingSkills.length > 0) {
-        skillsHtml += '<h6 class="small text-muted mt-2">Skills You Need:</h6>';
-        skillsHtml += '<ul class="list-unstyled small mb-2">';
+        requirementsHtml += '<h6 class="small text-muted mt-2">Skills You Need:</h6>';
+        requirementsHtml += '<ul class="list-unstyled small mb-2">';
         missingSkills.forEach(skill => {
-          skillsHtml += `<li><i class="fas fa-times-circle text-danger me-1"></i>${skill.title} (Level ${skill.level})</li>`;
+          requirementsHtml += `<li><i class="fas fa-times-circle text-danger me-1"></i>${skill.title} (Level ${skill.level})</li>`;
         });
-        skillsHtml += '</ul>';
+        requirementsHtml += '</ul>';
       }
+      
       if (isUserNode(career)) {
         // No summary for current role
       } else if (missingSkills.length === 0 && matchingSkills.every(s => s.hasRequiredLevel)) {
-        skillsHtml += generateAlert('alert-success', 'You have all the required skills for this role.');
+        requirementsHtml += generateAlert('alert-success', 'You have all the required skills for this role.');
       } else if (missingSkills.length > 0 && matchingSkills.length === 0) {
-        skillsHtml += generateAlert('alert-danger', 'You need to acquire all the required skills for this role.');
+        requirementsHtml += generateAlert('alert-danger', 'You need to acquire all the required skills for this role.');
       } else {
-        skillsHtml += generateAlert('alert-warning', 'You need to improve or acquire some skills for this role.');
+        requirementsHtml += generateAlert('alert-warning', 'You need to improve or acquire some skills for this role.');
       }
-      requirementsDiv.innerHTML = skillsHtml;
-    } else {
-      requirementsDiv.innerHTML = '<p class="small mb-0">No specific skill requirements.</p>';
+      requirementsHtml += '</div>';
     }
+
+    // Qualifications Section
+    if (career.qualifications && career.qualifications.length > 0) {
+      requirementsHtml += '<div class="qualifications-section mb-4">';
+      requirementsHtml += '<h6 class="text-primary mb-3"><i class="fas fa-graduation-cap me-2"></i>Qualifications</h6>';
+      
+      // Match user qualifications with career qualifications
+      let matchingQualifications = [];
+      let missingQualifications = [];
+      let highlyRecommendedQualifications = [];
+      
+      if (userQualifications.length > 0) {
+        const userQualsMap = {};
+        userQualifications.forEach(qual => { userQualsMap[qual.id] = qual; });
+        career.qualifications.forEach(careerQual => {
+          if (userQualsMap[careerQual.id]) {
+            matchingQualifications.push(careerQual);
+          } else if (careerQual.highly_recommended) {
+            highlyRecommendedQualifications.push(careerQual);
+          } else {
+            missingQualifications.push(careerQual);
+          }
+        });
+      } else {
+        career.qualifications.forEach(careerQual => {
+          if (careerQual.highly_recommended) {
+            highlyRecommendedQualifications.push(careerQual);
+          } else {
+            missingQualifications.push(careerQual);
+          }
+        });
+      }
+
+      if (matchingQualifications.length > 0) {
+        requirementsHtml += '<h6 class="small text-muted">Qualifications You Have:</h6>';
+        requirementsHtml += '<ul class="list-unstyled small mb-2">';
+        matchingQualifications.forEach(qual => {
+          requirementsHtml += `<li><i class="fas fa-check-circle text-success me-1"></i>${qual.title}</li>`;
+        });
+        requirementsHtml += '</ul>';
+      }
+
+      if (highlyRecommendedQualifications.length > 0) {
+        requirementsHtml += '<h6 class="small text-muted mt-2">Highly Recommended Qualifications:</h6>';
+        requirementsHtml += '<ul class="list-unstyled small mb-2">';
+        highlyRecommendedQualifications.forEach(qual => {
+          requirementsHtml += `<li><i class="fas fa-star text-warning me-1"></i>${qual.title}</li>`;
+        });
+        requirementsHtml += '</ul>';
+      }
+
+      if (isUserNode(career)) {
+        // No summary for current role
+      } else if (missingQualifications.length === 0) {
+        requirementsHtml += generateAlert('alert-success', 'You have every qualification that could be needed for this role.');
+      } else if (missingQualifications.length > 0 && matchingQualifications.length === 0) {
+        requirementsHtml += generateAlert('alert-danger', 'You don\'t have any specific qualifications for this role.');
+      } else {
+        requirementsHtml += generateAlert('alert-warning', 'You have some qualifications that could be useful, but here are some more:');
+      }
+      requirementsHtml += '</div>';
+    }
+
+    requirementsHtml += '</div>';
+
+    // Combine all sections
+    requirementsDiv.innerHTML = detailsHtml + requirementsHtml;
+
     if (linkElement) {
       linkElement.href = `/careers/${career.id}`;
     }

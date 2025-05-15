@@ -23,34 +23,9 @@
 
         %hr
 
-        - if @career.sfia_skills.any?
-          %h5.mt-4.text-primary Required Skills
-          %ul.list-group.mb-4
-            - @career.career_sfia_skills.includes(:sfia_skill).each do |css|
-              %li.list-group-item.d-flex.justify-content-between.align-items-center
-                = css.sfia_skill.title
-                %span.badge.bg-secondary.ms-auto Level #{css.sfia_level || 'N/A'}
-        - else
-          %p.text-muted.mt-3 No required skills specified.
-
+        = render 'skills_section'
         %hr
-
-        - if @career.qualifications.any?
-          %h5.mt-4.text-primary Recommended Qualifications
-          - @career.career_qualifications.includes(:qualification).group_by { |cq| cq.qualification.education_level }.sort.each do |level, qualifications|
-            %h6.mt-3.mb-2.text-secondary Level #{level} Qualifications
-            %ul.list-group.mb-3
-              - qualifications.each do |cq|
-                %li.list-group-item.d-flex.justify-content-between.align-items-center
-                  %div
-                    %strong.me-2= "#{cq.qualification.prefix}:"
-                    = cq.qualification.title
-                    - if cq.optional
-                      %span.badge.bg-info.ms-2 Optional
-                  - if cq.min_grade.present? && !cq.optional
-                    %span.badge.bg-secondary.ms-auto Min Grade #{cq.qualification.grade_text(cq.min_grade)}
-        - else
-          %p.text-muted.mt-3 No recommended qualifications specified.
+        = render 'qualifications_section'
 
       .card-footer.bg-light.d-flex
         - if can?(:manage, Career)
@@ -61,39 +36,4 @@
           = button_to "Remove Bookmark", career_bookmark_path(@career), method: :delete, class: "btn btn-danger", aria: {label: 'Remove Bookmark #{@career.name}'}
         = link_to 'Back', careers_path, class: 'btn btn-link ms-auto'
 
-    %h2.pt-4.text-primary Career Progression
-    .card.mb-4
-      .card-header.bg-light
-        %h5.mb-0 Successors
-      .card-body
-        - if @career.successors.exists?
-          %ul.list-group
-            - @career.successors.each do |successor|
-              %li.list-group-item
-                = link_to successor.name, career_path(successor), class: 'link-info link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover'
-        - else
-          %p.text-muted No successors available.
-
-    .card.mb-4
-      .card-header.bg-light
-        %h5.mb-0 Predecessors
-      .card-body
-        - if @career.predecessors.exists?
-          %ul.list-group
-            - @career.predecessors.each do |predecessor|
-              %li.list-group-item
-                = link_to predecessor.name, career_path(predecessor), class: 'link-info link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover'
-        - else
-          %p.text-muted No predecessors available.
-    
-    .card.mb-4
-      .card-header.bg-light
-        %h5.mb-0 Similar Level Adjacent Careers
-      .card-body
-        - if !@career.similar_level_adjacent_careers.empty?
-          %ul.list-group
-            - @career.similar_level_adjacent_careers.each do |adjacent|
-              %li.list-group-item
-                = link_to adjacent.name, career_path(adjacent), class: 'link-info link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover'
-        - else
-          %p.text-muted No adjacent careers available.
+    = render 'career_progression'
