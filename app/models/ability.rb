@@ -27,6 +27,7 @@ class Ability
       can [:read], Job
       can %i[career_skills career_histories], User
       can :read, CareerHistory, user_id: user.id
+      can [:read], ToolAndTechnique
     end
 
     if user.reporter?
@@ -58,5 +59,6 @@ class Ability
     can [:manage], InterviewQuestion
     can [:manage], Certificate
     can [:manage], PracticeProject
+    can [:manage], ToolAndTechnique
   end
 end

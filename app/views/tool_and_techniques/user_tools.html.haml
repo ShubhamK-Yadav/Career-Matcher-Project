@@ -1,0 +1,20 @@
+.row.justify-content-center
+  .col-sm-8.col-lg-6
+    .card
+      .card-header
+        Tools and Techniques
+      .card-body
+      - if current_user.current_career.nil?
+        .alert.alert-warning.text-center{ role: "alert" }
+          %i.bi-exclamation-triangle.me-2
+          You haven't added your current career. Add it in your profile to see relevant Tools and Techniques.
+          %br
+          = link_to profile_path, class: "btn btn-warning-light mt-3" do 
+            %i.bi-person-circle
+            Go to Profile
+      - else
+        %dl.row.mb-0
+          %dd.col-md-9
+          - @tools.each do |tool|
+            %li= link_to tool.name, tool
+      .card-footer.d-flex
