@@ -1,8 +1,10 @@
 .row.justify-content-center
   .col-sm-8.col-lg-6
-    .card
-      .card-header
-        Tools and Techniques
+    .card.shadow.border-0
+      .card-header.bg-primary.text-white.d-flex.align-items-center.justify-content-between
+        %h5.mb-0.fw-bold
+          %i.bi-diagram-3.me-2
+            Tools and Techniques
       .card-body
       - if current_user.career.nil?
         .alert.alert-warning.text-center{ role: "alert" }
@@ -17,4 +19,7 @@
           %dd.col-md-9
           - @tools.each do |tool|
             %li= link_to tool.name, tool
-      .card-footer.d-flex
+      .card-footer.d-flex.justify-content-end
+        = link_to profile_path, class: 'btn btn-outline-secondary btn-sm' do
+          %i.bi-arrow-left.me-1
+          Back
