@@ -69,6 +69,20 @@ export function setupAddQualificationButton(containerId = "qualifications-contai
     });
   }
 
+  // Format qualification options to include prefix
+  function formatQualificationOptions() {
+    container.querySelectorAll(".nested-qualification select[name*='qualification_id']").forEach((select) => {
+      Array.from(select.options).forEach((option) => {
+        if (option.value && !option.text.includes(':')) {
+          const prefix = option.closest('optgroup')?.label;
+          if (prefix) {
+            option.text = `${prefix}: ${option.text}`;
+          }
+        }
+      });
+    });
+  }
+
   // Adds a New Qualification Block by cloning the template
   addQualificationButton.addEventListener("click", () => {
     const template = container.querySelector(".nested-qualification");
@@ -154,6 +168,7 @@ export function setupAddQualificationButton(containerId = "qualifications-contai
     }
 
     updateQualificationDropdowns();
+    formatQualificationOptions();
   });
 
   // Watch for changes in qualification selects
@@ -161,6 +176,7 @@ export function setupAddQualificationButton(containerId = "qualifications-contai
     if (e.target.name && e.target.name.includes("qualification_id")) {
       updateGradeInputs(e.target);
       updateQualificationDropdowns();
+      formatQualificationOptions();
     }
   });
 
@@ -173,4 +189,5 @@ export function setupAddQualificationButton(containerId = "qualifications-contai
   });
 
   updateQualificationDropdowns(); // Initial run
+  formatQualificationOptions();
 }

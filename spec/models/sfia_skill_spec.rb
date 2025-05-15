@@ -21,7 +21,7 @@ require 'rails_helper'
 
 RSpec.describe SfiaSkill, type: :model do
   let(:career) { create(:career) }
-  let(:sfia_skill) { create(:programming_skill) }
+  let(:sfia_skill) { create(:programming_skill, acronym: 'ABCD', title: 'Programming', link: 'https://sfia-online.org/en/programming') }
   let(:career_sfia_skill_prepped) { create(:career_sfia_skill, sfia_skill: sfia_skill, career: career) }
 
   describe 'associations' do

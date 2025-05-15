@@ -19,7 +19,7 @@
       - @career_match.missing_qualifications.group_by { |mq| mq.qualification.education_level }.sort.each do |level, qualifications|
         .accordion-item
           %h2.accordion-header
-            %button.accordion-button.collapsed{"data-bs-toggle" => "collapse", "data-bs-target" => "#missingLevel#{level}", :type => "button", "aria-expanded" => "false", "aria-controls" => "missingLevel#{level}"}
+            %button.accordion-button.collapsed{"data-bs-toggle" => "collapse", "data-bs-target" => "#missingLevel#{level}", :type => "button", "aria-expanded" => "false", "aria-controls" => "missingLevel#{level}", class: "missingLevel#{level}", "aria-label" => "Missing #{Qualification.education_level_name(level)} Qualifications"}
               = Qualification.education_level_name(level)
           .accordion-collapse.collapse{"data-bs-parent" => "#missingQualificationsAccordion", :id => "missingLevel#{level}"}
             .accordion-body
@@ -37,7 +37,7 @@
     - @career.career_qualifications.group_by { |cq| cq.qualification.education_level }.sort.each do |level, qualifications|
       .accordion-item
         %h2.accordion-header
-          %button.accordion-button.collapsed{"data-bs-toggle" => "collapse", "data-bs-target" => "#level#{level}", :type => "button", "aria-expanded" => "false", "aria-controls" => "level#{level}"}
+          %button.accordion-button.collapsed{"data-bs-toggle" => "collapse", "data-bs-target" => "#level#{level}", :type => "button", "aria-expanded" => "false", "aria-controls" => "level#{level}", class: "level#{level}", "aria-label" => "#{Qualification.education_level_name(level)} Qualifications"}
             = Qualification.education_level_name(level)
         .accordion-collapse.collapse{"data-bs-parent" => "#qualificationsAccordion", :id => "level#{level}"}
           .accordion-body

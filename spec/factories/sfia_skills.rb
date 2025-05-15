@@ -19,11 +19,11 @@
 #
 FactoryBot.define do
   factory :sfia_skill do
-    sequence(:title) { |n| "SFIA Skill #{n}" }
-    sequence(:acronym) { |n| format('SK%02d', n) } # Ensures 4 characters (SK01, SK02, etc.)
-    description { 'Description for SFIA skill' }
-    sequence(:link) { |n| "https://sfia-online.org/en/sfia-9/skills/SK#{n}" }
-    time_estimation_in_weeks { 4 }
+    sequence(:title) { |n| "Skill #{n}" }
+    sequence(:acronym) { |n| "SK#{n.to_s.rjust(2, '0')}" }
+    sequence(:link) { |n| "https://sfia-online.org/en/skill_#{n}" }
+    time_estimation_in_weeks { rand(2..12) }
+    description { "Description for #{title}" }
   end
 
   # Programming/Development Skills

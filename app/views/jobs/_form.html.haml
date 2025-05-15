@@ -58,7 +58,7 @@
                   collection: @qualifications.group_by(&:prefix),
                   group_method: :last,
                   group_label_method: :first,
-                  label_method: :title,
+                  label_method: ->(q) { "#{q.prefix}: #{q.title}" },
                   value_method: :id,
                   include_blank: false,
                   label: 'Qualification',

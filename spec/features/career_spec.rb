@@ -649,15 +649,20 @@ RSpec.context 'Interacting with the career page' do
         # Wait for and select the grade
         expect(page).to have_selector('select[name*="grade"]', wait: 2)
         select '2:1', from: 'Grade'
+
+        # Check the Highly Recommended checkbox
+        expect(page).to have_selector('input[name*="highly_recommended"]', wait: 2)
+        check 'Highly Recommended'
       end
 
       # Wait for and click the Save button
       expect(page).to have_button('Save', wait: 2)
       click_on 'Save'
 
+      find('.missingLevel7').click
       # Wait for the qualification to be displayed
       expect(page).to have_content("Master's Degree in Computer Science", wait: 2)
-      expect(page).to have_content('Min Grade 2:1', wait: 2)
+      expect(page).to have_content('Ideal Grade 2:1', wait: 2)
 
       # Wait for and click the Edit button
       expect(page).to have_link('Edit', wait: 2)
