@@ -23,6 +23,8 @@ module Project
   class Application < Rails::Application
     config.load_defaults 7.0
 
+    config.exceptions_app = self.routes
+
     config.active_job.queue_adapter = :delayed_job
 
     # Handle invalid MIME types and URIs

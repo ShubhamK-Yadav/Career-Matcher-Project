@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 Rails.application.routes.draw do
+  get 'errors/not_found'
   get 'career_types/index'
   get 'career_types/show'
   get 'career_types/new'
@@ -18,6 +19,8 @@ Rails.application.routes.draw do
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   root 'landing_page#home'
+  get '/404', to: 'errors#not_found'
+  match "/404", to: "errors#not_found", via: :all
 
   get 'landing_page/product_service', to: 'landing_page#product_service'
   get 'landing_page/pricing', to: 'landing_page#pricing'
