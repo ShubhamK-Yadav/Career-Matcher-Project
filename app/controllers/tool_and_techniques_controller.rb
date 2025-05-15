@@ -39,7 +39,9 @@ class ToolAndTechniquesController < ApplicationController
     redirect_to tool_and_techniques_path, notice: 'Tool was successfully destroyed.', status: :see_other
   end
 
-  def user_tools; end
+  def user_tools
+    puts @tools.to_sql
+  end
 
   private
 
@@ -48,7 +50,14 @@ class ToolAndTechniquesController < ApplicationController
   end
 
   def set_your_tools
-    @tools = ToolAndTechnique.includes(:career_types).accessible_by(current_ability).distinct
+    puts "ct :: #{current_user.current_career&.career_type.id}"
+    if current_user.product_owner?
+      @tools = ToolAndTechnique.includes(:career_types).distinct
+    elsif current_user.current_career&.career_type
+      @tools = ToolAndTechnique.includes(:career_types).where(career_types: { id: current_user.current_career&.career_type_id }).distinct
+    else 
+      @tools = ToolAndTechnique.includes(:career_types).distinct
+    end
   end
 
   def tool_params
