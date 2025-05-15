@@ -1,52 +1,51 @@
-- if @career.qualifications.any?
-  - if current_user && @career_match
-    - if @career_match.matched_qualifications.any?
-      %h5.mt-4.text-primary Your Qualifications Match
-      - @career_match.matched_qualifications.group_by { |mq| mq.qualification.education_level }.sort.each do |level, qualifications|
-        %h6.mt-3.mb-2.text-secondary Level #{level} Qualifications
-        %ul.list-group.mb-3
-          - qualifications.each do |mq|
-            %li.list-group-item.d-flex.justify-content-between.align-items-center
-              %div
-                %strong.me-2= "#{mq.qualification.prefix}:"
-                = mq.qualification.title
-                - if mq.highly_recommended
-                  %span.badge.bg-info.ms-2 Highly Recommended
-              %span.badge.bg-success.ms-auto Grade #{mq.qualification.grade_text(@user_qualifications[mq.qualification_id].grade)}
+- if current_user && @career_match
+  - if @career_match.matched_qualifications.any?
+    %h5.mt-4.text-primary Your Qualifications Match
+    - @career_match.matched_qualifications.group_by { |mq| mq.qualification.education_level }.sort.each do |level, qualifications|
+      %h6.mt-3.mb-2.text-secondary= Qualification.education_level_name(level)
+      %ul.list-group.mb-3
+        - qualifications.each do |mq|
+          %li.list-group-item.d-flex.justify-content-between.align-items-center
+            %div
+              %strong.me-2= "#{mq.qualification.prefix}:"
+              = mq.qualification.title
+              - if mq.highly_recommended
+                %span.badge.bg-info.ms-2 Highly Recommended
+            %span.badge.bg-success.ms-auto Grade #{mq.qualification.grade_text(@user_qualifications[mq.qualification_id].grade)}
 
-    - if @career_match.missing_qualifications.any?
-      %h5.mt-4.text-primary Recommended Qualifications
-      .accordion#missingQualificationsAccordion
-        - @career_match.missing_qualifications.group_by { |mq| mq.qualification.education_level }.sort.each do |level, qualifications|
-          .accordion-item
-            %h2.accordion-header
-              %button.accordion-button.collapsed{"data-bs-toggle" => "collapse", "data-bs-target" => "#missingLevel#{level}", :type => "button", "aria-expanded" => "false", "aria-controls" => "missingLevel#{level}"}
-                Level #{level} Qualifications
-            .accordion-collapse.collapse{"data-bs-parent" => "#missingQualificationsAccordion", :id => "missingLevel#{level}"}
-              .accordion-body
-                %ul.list-group.mb-3
-                  - qualifications.each do |mq|
-                    %li.list-group-item.d-flex.justify-content-between.align-items-center
-                      %div
-                        %strong.me-2= "#{mq.qualification.prefix}:"
-                        = mq.qualification.title
-                      - if mq.min_grade.present? && mq.qualification.grade_format != 4
-                        %span.badge.bg-info.ms-auto Ideal Grade #{mq.qualification.grade_text(mq.min_grade)}
-  - else
+  - if @career_match.missing_qualifications.any?
     %h5.mt-4.text-primary Recommended Qualifications
-    .accordion#qualificationsAccordion
-      - @career.career_qualifications.group_by { |cq| cq.qualification.education_level }.sort.each do |level, qualifications|
+    .accordion#missingQualificationsAccordion
+      - @career_match.missing_qualifications.group_by { |mq| mq.qualification.education_level }.sort.each do |level, qualifications|
         .accordion-item
           %h2.accordion-header
-            %button.accordion-button.collapsed{"data-bs-toggle" => "collapse", "data-bs-target" => "#level#{level}", :type => "button", "aria-expanded" => "false", "aria-controls" => "level#{level}"}
-              Level #{level} Qualifications
-          .accordion-collapse.collapse{"data-bs-parent" => "#qualificationsAccordion", :id => "level#{level}"}
+            %button.accordion-button.collapsed{"data-bs-toggle" => "collapse", "data-bs-target" => "#missingLevel#{level}", :type => "button", "aria-expanded" => "false", "aria-controls" => "missingLevel#{level}"}
+              = Qualification.education_level_name(level)
+          .accordion-collapse.collapse{"data-bs-parent" => "#missingQualificationsAccordion", :id => "missingLevel#{level}"}
             .accordion-body
               %ul.list-group.mb-3
-                - qualifications.each do |cq|
+                - qualifications.each do |mq|
                   %li.list-group-item.d-flex.justify-content-between.align-items-center
                     %div
-                      %strong.me-2= "#{cq.qualification.prefix}:"
-                      = cq.qualification.title
-                    - if cq.min_grade.present? && cq.qualification.grade_format != 4
-                      %span.badge.bg-secondary.ms-auto Required Grade #{cq.qualification.grade_text(cq.min_grade)} 
+                      %strong.me-2= "#{mq.qualification.prefix}:"
+                      = mq.qualification.title
+                    - if mq.min_grade.present? && mq.qualification.grade_format != 4
+                      %span.badge.bg-info.ms-auto Ideal Grade #{mq.qualification.grade_text(mq.min_grade)}
+- else
+  %h5.mt-4.text-primary Recommended Qualifications
+  .accordion#qualificationsAccordion
+    - @career.career_qualifications.group_by { |cq| cq.qualification.education_level }.sort.each do |level, qualifications|
+      .accordion-item
+        %h2.accordion-header
+          %button.accordion-button.collapsed{"data-bs-toggle" => "collapse", "data-bs-target" => "#level#{level}", :type => "button", "aria-expanded" => "false", "aria-controls" => "level#{level}"}
+            = Qualification.education_level_name(level)
+        .accordion-collapse.collapse{"data-bs-parent" => "#qualificationsAccordion", :id => "level#{level}"}
+          .accordion-body
+            %ul.list-group.mb-3
+              - qualifications.each do |cq|
+                %li.list-group-item.d-flex.justify-content-between.align-items-center
+                  %div
+                    %strong.me-2= "#{cq.qualification.prefix}:"
+                    = cq.qualification.title
+                  - if cq.min_grade.present? && cq.qualification.grade_format != 4
+                    %span.badge.bg-secondary.ms-auto Required Grade #{cq.qualification.grade_text(cq.min_grade)} 

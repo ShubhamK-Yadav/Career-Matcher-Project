@@ -25,5 +25,44 @@
 require 'rails_helper'
 
 RSpec.describe UserSfiaSkill, type: :model do
-  pending "add some examples to (or delete) #{__FILE__}"
+  describe 'validations' do
+    let(:user) { create(:user) }
+    let(:sfia_skill) { create(:sfia_skill) }
+
+    it 'is valid with valid attributes' do
+      user_sfia_skill = build(:user_sfia_skill, user: user, sfia_skill: sfia_skill, sfia_level: 4)
+      expect(user_sfia_skill).to be_valid
+    end
+
+    it 'is invalid without a sfia_level' do
+      user_sfia_skill = build(:user_sfia_skill, user: user, sfia_skill: sfia_skill, sfia_level: nil)
+      expect(user_sfia_skill).not_to be_valid
+      expect(user_sfia_skill.errors[:sfia_level]).to include("can't be blank")
+    end
+
+    it 'is invalid with a sfia_level less than 1' do
+      user_sfia_skill = build(:user_sfia_skill, user: user, sfia_skill: sfia_skill, sfia_level: 0)
+      expect(user_sfia_skill).not_to be_valid
+      expect(user_sfia_skill.errors[:sfia_level]).to include('must be greater than or equal to 1')
+    end
+
+    it 'is invalid with a sfia_level greater than 7' do
+      user_sfia_skill = build(:user_sfia_skill, user: user, sfia_skill: sfia_skill, sfia_level: 8)
+      expect(user_sfia_skill).not_to be_valid
+      expect(user_sfia_skill.errors[:sfia_level]).to include('must be less than or equal to 7')
+    end
+
+    it 'is invalid with a non-integer sfia_level' do
+      user_sfia_skill = build(:user_sfia_skill, user: user, sfia_skill: sfia_skill, sfia_level: 3.5)
+      expect(user_sfia_skill).not_to be_valid
+      expect(user_sfia_skill.errors[:sfia_level]).to include('must be an integer')
+    end
+
+    it 'is invalid with duplicate user_id and sfia_skill_id' do
+      create(:user_sfia_skill, user: user, sfia_skill: sfia_skill)
+      duplicate = build(:user_sfia_skill, user: user, sfia_skill: sfia_skill)
+      expect(duplicate).not_to be_valid
+      expect(duplicate.errors[:sfia_skill_id]).to include('has already been added')
+    end
+  end
 end

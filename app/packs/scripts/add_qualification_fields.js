@@ -22,6 +22,11 @@ export function setupAddQualificationButton(containerId = "qualifications-contai
       const targetInput = qualificationBlock.querySelector(`.grade-format-${gradeFormat}`);
       if (targetInput) {
         targetInput.style.display = 'block';
+        // Set the grade select to its first option if it exists
+        const gradeSelect = targetInput.querySelector('select');
+        if (gradeSelect && gradeSelect.options.length > 0) {
+          gradeSelect.value = gradeSelect.options[0].value;
+        }
       }
     }
   }
@@ -97,7 +102,7 @@ export function setupAddQualificationButton(containerId = "qualifications-contai
       });
     }
 
-    // Resets the select names/ids so the attribute corresponds 
+    // Resets the select names/ids and sets default values
     clone.querySelectorAll("select").forEach((select) => {
       const name = select.getAttribute("name");
       if (!name) return;
@@ -107,7 +112,10 @@ export function setupAddQualificationButton(containerId = "qualifications-contai
         "id",
         `career_career_qualifications_attributes_${index}_${select.getAttribute("name").split("[").pop().split("]")[0]}`
       );
-      select.value = "";
+      // Set to first option if available
+      if (select.options.length > 0) {
+        select.value = select.options[0].value;
+      }
     });
 
     // Resets the checkboxes and hidden fields
@@ -138,6 +146,12 @@ export function setupAddQualificationButton(containerId = "qualifications-contai
     // Adds the new qualification block to the container
     container.appendChild(clone);
     index++;
+
+    // Update grade inputs for the new qualification
+    const newQualificationSelect = clone.querySelector("select[name*='qualification_id']");
+    if (newQualificationSelect) {
+      updateGradeInputs(newQualificationSelect);
+    }
 
     updateQualificationDropdowns();
   });

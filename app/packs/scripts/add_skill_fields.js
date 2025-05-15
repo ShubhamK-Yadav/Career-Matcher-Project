@@ -32,7 +32,7 @@ export function setupAddSkillButton(containerId = "skills-container", buttonId =
 
     const clone = template.cloneNode(true);
 
-    // Reset select names/ids
+    // Reset select names/ids and set default values
     clone.querySelectorAll("select").forEach((select) => {
       const name = select.getAttribute("name");
       const newName = name.replace(/\d+/, index);
@@ -41,7 +41,11 @@ export function setupAddSkillButton(containerId = "skills-container", buttonId =
         "id",
         `user_user_sfia_skills_attributes_${index}_${select.getAttribute("name").split("[").pop().split("]")[0]}`
       );
-      select.value = "";
+      
+      // Set default value to first option
+      if (select.options.length > 0) {
+        select.value = select.options[0].value;
+      }
     });
 
     // Reset _destroy hidden field

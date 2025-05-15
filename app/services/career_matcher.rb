@@ -65,7 +65,7 @@ class CareerMatcher
 
       if user_qual.nil?
         missing << req if req.highly_recommended
-      elsif user_qual.grade >= req.min_grade
+      elsif req.min_grade.nil? || user_qual.grade >= req.min_grade
         matched << req
       else
         missing << req if req.highly_recommended

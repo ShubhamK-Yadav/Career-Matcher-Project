@@ -122,6 +122,7 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
 
   # Use callbacks to share common setup or constraints between actions.
   def set_career
+    # First load the career with all its associations
     @career = Career.includes(
       :career_type,
       career_sfia_skills: :sfia_skill,
@@ -130,8 +131,15 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
       predecessors: [],
       adjacent_careers: []
     ).find(params[:id])
-    # Add industry data separately to avoid issues with regroup_industries and hop_distance
-    @career = Career.with_industries.where(id: @career.id).regroup_industries.first
+    
+    # Then load the industry data separately
+    industry_data = Career.with_industries
+                         .where(id: @career.id)
+                         .regroup_industries
+                         .first
+    if industry_data
+      @career.instance_variable_set(:@industries, industry_data.instance_variable_get(:@industries))
+    end
     
     # Load user qualifications if user is logged in
     if current_user

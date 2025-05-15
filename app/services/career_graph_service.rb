@@ -167,7 +167,8 @@ class CareerGraphService # rubocop:disable Metrics/ClassLength
         id: cq.qualification.id,
         title: cq.qualification.title,
         prefix: cq.qualification.prefix,
-        highly_recommended: cq.highly_recommended
+        highly_recommended: cq.highly_recommended,
+        education_level: cq.qualification.education_level
       }
     end
   end

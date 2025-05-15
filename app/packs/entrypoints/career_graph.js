@@ -2,7 +2,9 @@
 
 import * as bootstrap from "bootstrap";
 
-// Color variables
+// =============================================
+// Constants and Configuration
+// =============================================
 const COLORS = {
   // Base colors
   SUCCESSOR: "#c26a77", // Light Pink Purl from Paul Tol's Bright Colourblind Safe Palettee
@@ -30,7 +32,9 @@ import {
   drag
 } from "d3";
 
-
+// =============================================
+// Utility Functions
+// =============================================
 const generateBadge = (className, text) => {
   return `<span class="badge ${className}">${text}</span>`;
 };
@@ -39,6 +43,78 @@ const generateAlert = (className, message) => {
   return `<div class="alert ${className} py-2 small">${message}</div>`;
 };
 
+// =============================================
+// Panel Management
+// =============================================
+const initializeInfoPanel = () => {
+  const careerInfoPanel = document.getElementById('career-info-panel');
+  if (!careerInfoPanel) return;
+  
+  careerInfoPanel.classList.remove('active');
+  
+  if (window.innerWidth >= 768) {
+    careerInfoPanel.classList.remove('mobile');
+    careerInfoPanel.classList.add('desktop');
+  } else {
+    careerInfoPanel.classList.remove('desktop');
+    careerInfoPanel.classList.add('mobile');
+  }
+  
+  const defaultMessage = careerInfoPanel.querySelector('.default-message');
+  const careerContent = careerInfoPanel.querySelector('.career-content');
+  
+  if (defaultMessage) defaultMessage.classList.remove('d-none');
+  if (careerContent) careerContent.classList.add('d-none');
+  
+  window.addEventListener('resize', () => {
+    const isActive = careerInfoPanel.classList.contains('active');
+    
+    if (window.innerWidth >= 768) {
+      careerInfoPanel.classList.remove('mobile');
+      careerInfoPanel.classList.add('desktop');
+    } else {
+      careerInfoPanel.classList.remove('desktop');
+      careerInfoPanel.classList.add('mobile');
+    }
+  });
+  
+  const closeButton = careerInfoPanel.querySelector('.btn-close');
+  if (closeButton) {
+    closeButton.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      updateCareerInfo(null);
+    });
+  }
+};
+
+const setMainContentId = () => {
+  const svg = document.getElementById('career-graph-svg');
+  if (!svg) return;
+
+  const existingMainContent = document.getElementById('main-content');
+  if (existingMainContent) {
+    existingMainContent.removeAttribute('id');
+  }
+
+  if (userCareerIdNum) {
+    const userNode = document.getElementById(`career-node-${userCareerIdNum}`);
+    if (userNode) {
+      userNode.id = 'main-content';
+    }
+  } else if (careerGoalIdNum) {
+    const goalNode = document.getElementById(`career-node-${careerGoalIdNum}`);
+    if (goalNode) {
+      goalNode.id = 'main-content';
+    }
+  } else {
+    svg.id = 'main-content';
+  }
+};
+
+// =============================================
+// Main Initialization
+// =============================================
 document.addEventListener("DOMContentLoaded", () => {
 
   // Loads graph data and parses career info
@@ -61,35 +137,6 @@ document.addEventListener("DOMContentLoaded", () => {
   // Track the last focused node globally
   window.lastFocusedNode = null;
 
-  // Set main-content ID based on conditions
-  const setMainContentId = () => {
-    const svg = document.getElementById('career-graph-svg');
-    if (!svg) return;
-
-    // Remove any existing main-content ID
-    const existingMainContent = document.getElementById('main-content');
-    if (existingMainContent) {
-      existingMainContent.removeAttribute('id');
-    }
-
-    if (userCareerIdNum) {
-      // If user career is set, put ID on the user career node
-      const userNode = document.getElementById(`career-node-${userCareerIdNum}`);
-      if (userNode) {
-        userNode.id = 'main-content';
-      }
-    } else if (careerGoalIdNum) {
-      // If no user career but goal is set, put ID on the goal node
-      const goalNode = document.getElementById(`career-node-${careerGoalIdNum}`);
-      if (goalNode) {
-        goalNode.id = 'main-content';
-      }
-    } else {
-      // If neither is set, put ID on the SVG
-      svg.id = 'main-content';
-    }
-  };
-
   // Parse user skills and qualifications data
   const userSkills = JSON.parse(graphElement.dataset.userSkills || "[]");
   const userQualifications = JSON.parse(graphElement.dataset.userQualifications || "[]");
@@ -98,66 +145,9 @@ document.addEventListener("DOMContentLoaded", () => {
   console.log("User Qualifications:", userQualifications);
   console.log("Career Goal ID:", careerGoalIdNum);
 
-  // Initialize career info panel in a hidden state
-  const initializeInfoPanel = () => {
-    const careerInfoPanel = document.getElementById('career-info-panel');
-    if (!careerInfoPanel) return;
-    
-    // Clear any existing classes that might interfere
-    careerInfoPanel.classList.remove('active');
-    
-    // Set initial position based on screen size
-    if (window.innerWidth >= 768) {
-      careerInfoPanel.classList.remove('mobile');
-      careerInfoPanel.classList.add('desktop');
-    } else {
-      careerInfoPanel.classList.remove('desktop');
-      careerInfoPanel.classList.add('mobile');
-    }
-    
-    // Make default message visible, career content hidden
-    const defaultMessage = careerInfoPanel.querySelector('.default-message');
-    const careerContent = careerInfoPanel.querySelector('.career-content');
-    
-    if (defaultMessage) defaultMessage.classList.remove('d-none');
-    if (careerContent) careerContent.classList.add('d-none');
-    
-    // Handle window resize
-    window.addEventListener('resize', () => {
-      const isActive = careerInfoPanel.classList.contains('active');
-      
-      if (window.innerWidth >= 768) {
-        careerInfoPanel.classList.remove('mobile');
-        careerInfoPanel.classList.add('desktop');
-      } else {
-        careerInfoPanel.classList.remove('desktop');
-        careerInfoPanel.classList.add('mobile');
-      }
-    });
-    
-    // Add close button event listener
-    const closeButton = careerInfoPanel.querySelector('.btn-close');
-    if (closeButton) {
-      closeButton.addEventListener('click', (event) => {
-        event.preventDefault();
-        event.stopPropagation();
-        updateCareerInfo(null);
-      });
-    }
-  };
-  
-  // Call initialization
-  initializeInfoPanel();
-
-    const width = graphElement.clientWidth;
-    const height = graphElement.clientHeight;
-  const centerX = width / 2;
-  const centerY = height / 2;
-  const baseRadius = Math.min(width, height) * 0.3;
-  const baseSize = Math.min(width, height) / 2;
-  const nodeRadius = baseSize * 0.5;
-  const fontSize = baseSize * 0.08;
-
+  // =============================================
+  // Graph Utility Functions
+  // =============================================
   const getHopDistance = d => {
     const hop = d.hop_distance === -1 ? maxHopDistance + 1 : (d.hop_distance || 6);
     console.log(`Node ${d.name}: hop_distance = ${hop}`);
@@ -165,12 +155,8 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const calculateSizeMultiplier = hop => {
-    // If hop is maxHopDistance + 1 (no connection), return minimum size
     if (hop === maxHopDistance + 1) return 0.3;
-    // For managing roles (furthest away), use minimum size
     if (hop === maxHopDistance) return 0.3;
-    // For other roles, calculate size based on hop distance - closer nodes are larger
-    // Use a steeper decay curve to make size differences more pronounced
     const size = Math.max(1.2 * Math.exp(-0.6 * hop), 0.3);
     console.log(`Hop ${hop}: size multiplier = ${size}`);
     return size;
@@ -180,37 +166,50 @@ document.addEventListener("DOMContentLoaded", () => {
     const nodeId = typeof d === 'object' ? d.id : d;
     return nodeId === userCareerIdNum;
   };
+
   const isCareerGoalNode = d => {
     if (!careerGoalIdNum) return false;
     const nodeId = typeof d === 'object' ? d.id : d;
     return nodeId === careerGoalIdNum;
   };
 
-    const nodesByHop = {};
-    graphData.nodes.forEach(node => {
+  // Initialize components
+  initializeInfoPanel();
+
+  const width = graphElement.clientWidth;
+  const height = graphElement.clientHeight;
+  const centerX = width / 2;
+  const centerY = height / 2;
+  const baseRadius = Math.min(width, height) * 0.3;
+  const baseSize = Math.min(width, height) / 2;
+  const nodeRadius = baseSize * 0.5;
+  const fontSize = baseSize * 0.08;
+
+  const nodesByHop = {};
+  graphData.nodes.forEach(node => {
     const hop = getHopDistance(node);
     (nodesByHop[hop] = nodesByHop[hop] || []).push(node);
   });
 
-    graphData.nodes.forEach(node => {
+  graphData.nodes.forEach(node => {
     if (isUserNode(node)) {
       Object.assign(node, { x: centerX, y: centerY, fx: centerX, fy: centerY });
-        } else {
+    } else {
       const hop = getHopDistance(node);
       const index = nodesByHop[hop].indexOf(node);
       const angle = (index / nodesByHop[hop].length) * 2 * Math.PI;
-            const radius = baseRadius * (hop + 1);
+      const radius = baseRadius * (hop + 1);
       Object.assign(node, {
         x: centerX + radius * Math.cos(angle),
         y: centerY + radius * Math.sin(angle),
         fx: null,
         fy: null
       });
-        }
-    });
+    }
+  });
 
-    // Create SVG element to contain the graph
-    const svg = select(graphElement)
+  // Create SVG element to contain the graph
+  const svg = select(graphElement)
     .append("svg")
     .attr("width", width)
     .attr("height", height)
@@ -219,29 +218,25 @@ document.addEventListener("DOMContentLoaded", () => {
     .attr("id", "career-graph-svg")
     .attr("aria-label", "Career graph visualization")
     .on('click', function (event) {
-        // Only hide if the click target is the SVG background itself
-        // and not during drag operations
-        if (event.target === this && !event.defaultPrevented) {
-            event.preventDefault();
-            event.stopPropagation();
-            
-            // Hide the info panel using the updateCareerInfo function
-            updateCareerInfo(null);
-        }
-      });
+      if (event.target === this && !event.defaultPrevented) {
+        event.preventDefault();
+        event.stopPropagation();
+        
+        updateCareerInfo(null);
+      }
+    });
 
   const g = svg.append("g");
 
   // Handles the zooming and panning of the graph
   const zoomBehavior = zoom()
-  .scaleExtent([0.1, 4])
-  .on("zoom", event => {
-    g.attr("transform", event.transform);
-    // Update zoom level indicator when zooming
-    updateZoomLevelIndicator(event.transform.k);
-  });
+    .scaleExtent([0.1, 4])
+    .on("zoom", event => {
+      g.attr("transform", event.transform);
+      updateZoomLevelIndicator(event.transform.k);
+    });
 
-svg.call(zoomBehavior);
+  svg.call(zoomBehavior);
 
   // Add zoom level indicator in top left corner
   const zoomLevelIndicator = svg.append("text")
@@ -259,33 +254,32 @@ svg.call(zoomBehavior);
 
   // Add keyboard event listener for zooming
   document.addEventListener('keydown', (event) => {
-    // Check if an input field is active/focused
     if (event.target.tagName === 'INPUT' || event.target.tagName === 'TEXTAREA') return;
         
-        if (event.key === '+' || event.key === '=') {
-            event.preventDefault();
+    if (event.key === '+' || event.key === '=') {
+      event.preventDefault();
       const currentTransform = zoomTransform(svg.node());
       svg.transition().duration(200).call(zoomBehavior.scaleTo, currentTransform.k * 1.2);
-        } else if (event.key === '-') {
-            event.preventDefault();
+    } else if (event.key === '-') {
+      event.preventDefault();
       const currentTransform = zoomTransform(svg.node());
       svg.transition().duration(200).call(zoomBehavior.scaleTo, currentTransform.k / 1.2);
     }
   });
 
   // Converts the graph edges into links, so we can see connections between nodes
-    if (graphData.edges && !graphData.links) {
-        graphData.links = graphData.edges.map(edge => ({
-            source: edge.source,
-            target: edge.target,
-            type: edge.type,
+  if (graphData.edges && !graphData.links) {
+    graphData.links = graphData.edges.map(edge => ({
+      source: edge.source,
+      target: edge.target,
+      type: edge.type,
       dashed: edge.type === "adjacent",
-            fromUserCareer: edge.source === userCareerIdNum,
-            toUserCareer: edge.target === userCareerIdNum
-        }));
-    } else {
-        graphData.links = graphData.links || [];
-    }
+      fromUserCareer: edge.source === userCareerIdNum,
+      toUserCareer: edge.target === userCareerIdNum
+    }));
+  } else {
+    graphData.links = graphData.links || [];
+  }
 
   // We have different colour arrow markers that correspond to the type of link
   const defs = svg.append("defs");
@@ -377,11 +371,11 @@ svg.call(zoomBehavior);
       }
     });
 
-    const node = g.append("g")
+  const node = g.append("g")
     .attr("class", "nodes")
     .selectAll("g")
-        .data(graphData.nodes)
-        .enter()
+    .data(graphData.nodes)
+    .enter()
     .append("g")
     .attr("class", d => {
       let classes = 'node-group career-node';
@@ -398,19 +392,18 @@ svg.call(zoomBehavior);
     })
     .attr("role", "button")
     .on("click", (event, d) => {
-        event.preventDefault();
-        event.stopPropagation();
-        // Store the node element
-        window.lastFocusedNode = event.currentTarget;
-        updateCareerInfo(d);
+      event.preventDefault();
+      event.stopPropagation();
+      window.lastFocusedNode = event.currentTarget;
+      updateCareerInfo(d);
     })
     .on("keydown", (event, d) => {
       if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            event.stopPropagation();
-            window.lastFocusedNode = event.currentTarget;
-            updateCareerInfo(d);
-        }
+        event.preventDefault();
+        event.stopPropagation();
+        window.lastFocusedNode = event.currentTarget;
+        updateCareerInfo(d);
+      }
     })
     .call(drag()
       .on("start", dragstarted)
@@ -477,6 +470,9 @@ svg.call(zoomBehavior);
       if (isUserNode(d)) {
         return fontSize * 1.5; // Make text larger for user node
       }
+      if (isCareerGoalNode(d)) {
+        return fontSize * 1.3; // Make text larger for goal node
+      }
       const hop = getHopDistance(d);
       // Use hop distance to identify managing roles
       if (hop === maxHopDistance) return 24;
@@ -491,7 +487,7 @@ svg.call(zoomBehavior);
       return `translate(0,${yOffset})`;
     });
 
-const simulation = forceSimulation(graphData.nodes)
+  const simulation = forceSimulation(graphData.nodes)
     .force("link", forceLink(graphData.links).id(d => d.id).distance(300).strength(0.2))
     .force("charge", forceManyBody().strength(-8000))
     .force("center", forceCenter(centerX, centerY))
@@ -502,13 +498,323 @@ const simulation = forceSimulation(graphData.nodes)
       const hop = getHopDistance(d);
       if (hop === maxHopDistance + 1) return nodeRadius * 0.3 + 15;
       return nodeRadius * calculateSizeMultiplier(hop) + 15;
-        }))
-        .alpha(1)
-        .alphaDecay(0.005)
-        .alphaMin(0.001)
-        .velocityDecay(0.1);
+    }))
+    .alpha(1)
+    .alphaDecay(0.005)
+    .alphaMin(0.001)
+    .velocityDecay(0.1);
 
-  // Helper function to update career info modal
+  // =============================================
+  // Drag Event Handlers
+  // =============================================
+  function dragstarted(event, d) {
+    if (!event.active) simulation.alphaTarget(0.3).restart();
+    d.fx = d.x;
+    d.fy = d.y;
+  }
+  
+  function dragged(event, d) {
+    d.fx = event.x;
+    d.fy = event.y;
+  }
+  
+  function dragended(event, d) {
+    if (!event.active) simulation.alphaTarget(0);
+    if (!isUserNode(d)) {
+      d.fx = null;
+      d.fy = null;
+    }
+  }
+
+  // =============================================
+  // Career Info Management
+  // =============================================
+  const generateCareerStatus = (career) => {
+    if (isUserNode(career)) {
+      return generateBadge('bg-primary', 'Current Role');
+    } else if (isCareerGoalNode(career)) {
+      return generateBadge('bg-warning text-dark', 'Desired Goal');
+    } else if (career.accessible_with_skills) {
+      return generateBadge('bg-success', 'Qualified');
+    } else if (career.accessible_needs_skills) {
+      return generateBadge('bg-warning text-dark', 'Needs Requirements');
+    } else if (career.below_grade) {
+      return generateBadge('bg-info', 'Below Current Level');
+    } else {
+      return generateBadge('bg-danger', 'Not Qualified');
+    }
+  };
+
+  const generateCareerDetails = (career) => {
+    let html = '<div class="career-details mb-3">';
+    html += `<p class="mb-2"><strong>Salary Range:</strong> £${career.salary_lower.toLocaleString()} - £${career.salary_upper.toLocaleString()}</p>`;
+    html += '</div>';
+    return html;
+  };
+
+  const generateSkillsSection = (career) => {
+    if (!career.sfia_skills || career.sfia_skills.length === 0) return '';
+
+    const { matchingSkills, missingSkills } = categorizeSkills(career);
+    let html = '<div class="skills-section mb-4">';
+    
+    html += generateMatchingSkillsList(matchingSkills);
+    html += generateMissingSkillsList(missingSkills);
+    html += generateSkillsSummary(career, matchingSkills, missingSkills);
+    
+    html += '</div>';
+    return html;
+  };
+
+  const categorizeSkills = (career) => {
+    let matchingSkills = [];
+    let missingSkills = [];
+    
+    if (userSkills.length > 0) {
+      const userSkillsMap = {};
+      userSkills.forEach(skill => { userSkillsMap[skill.id] = skill; });
+      career.sfia_skills.forEach(careerSkill => {
+        const userSkill = userSkillsMap[careerSkill.id];
+        if (userSkill) {
+          matchingSkills.push({
+            title: careerSkill.title,
+            userLevel: userSkill.level,
+            requiredLevel: careerSkill.level,
+            hasRequiredLevel: userSkill.level >= careerSkill.level,
+            link: careerSkill.link,
+            time_estimation_in_weeks: careerSkill.time_estimation_in_weeks
+          });
+        } else {
+          missingSkills.push(careerSkill);
+        }
+      });
+    } else {
+      missingSkills = career.sfia_skills;
+    }
+    
+    return { matchingSkills, missingSkills };
+  };
+
+  const generateMatchingSkillsList = (matchingSkills) => {
+    if (matchingSkills.length === 0) return '';
+    
+    let html = '<h6 class="small text-muted">Skills You Have:</h6>';
+    html += '<ul class="list-unstyled small mb-2">';
+    matchingSkills.forEach(skill => {
+      const icon = skill.hasRequiredLevel ? 
+        '<i class="fas fa-check-circle text-success me-1"></i>' : 
+        '<i class="fas fa-exclamation-circle text-warning me-1"></i>';
+      const skillLink = skill.link ? 
+        `<a href="${skill.link}" target="_blank" class="text-decoration-none" title="View SFIA skill details"><i class="fas fa-external-link-alt me-1"></i>${skill.title}</a>` :
+        skill.title;
+      html += `<li>${icon}${skillLink} (Your Level: ${skill.userLevel}, Required: ${skill.requiredLevel})</li>`;
+    });
+    html += '</ul>';
+    return html;
+  };
+
+  const generateMissingSkillsList = (missingSkills) => {
+    if (missingSkills.length === 0) return '';
+    
+    let html = '<h6 class="small text-muted mt-2">Skills You Need:</h6>';
+    html += '<ul class="list-unstyled small mb-2">';
+    let totalTimeToAcquire = 0;
+    
+    missingSkills.forEach(skill => {
+      const skillLink = skill.link ? 
+        `<a href="${skill.link}" target="_blank" class="text-decoration-none" title="View SFIA skill details"><i class="fas fa-external-link-alt me-1"></i>${skill.title}</a>` :
+        skill.title;
+      const timeEstimation = skill.time_estimation_in_weeks ? 
+        `<span class="text-muted"> (${skill.time_estimation_in_weeks} weeks to acquire)</span>` : '';
+      totalTimeToAcquire += skill.time_estimation_in_weeks || 0;
+      html += `<li><i class="fas fa-times-circle text-danger me-1"></i>${skillLink} (Level ${skill.level})${timeEstimation}</li>`;
+    });
+    html += '</ul>';
+    
+    if (totalTimeToAcquire > 0) {
+      html += generateTimeEstimationAlert(totalTimeToAcquire);
+    }
+    
+    return html;
+  };
+
+  const generateTimeEstimationAlert = (totalWeeks) => {
+    const months = Math.floor(totalWeeks / 4);
+    const remainingWeeks = totalWeeks % 4;
+    let timeEstimationText = '';
+    
+    if (months > 0) {
+      timeEstimationText += `${months} month${months > 1 ? 's' : ''}`;
+      if (remainingWeeks > 0) {
+        timeEstimationText += ` and ${remainingWeeks} week${remainingWeeks > 1 ? 's' : ''}`;
+      }
+    } else {
+      timeEstimationText += `${remainingWeeks} week${remainingWeeks > 1 ? 's' : ''}`;
+    }
+    
+    return `<div class="alert alert-info mt-2 mb-3"><i class="fas fa-clock me-2"></i>Estimated time to acquire all missing skills: ${timeEstimationText}</div>`;
+  };
+
+  const generateSkillsSummary = (career, matchingSkills, missingSkills) => {
+    if (isUserNode(career)) return '';
+    
+    if (missingSkills.length === 0 && matchingSkills.every(s => s.hasRequiredLevel)) {
+      return generateAlert('alert-success', 'You have all the required skills for this role.');
+    } else if (missingSkills.length > 0 && matchingSkills.length === 0) {
+      return generateAlert('alert-danger', 'You need to acquire all the required skills for this role.');
+    } else {
+      return generateAlert('alert-warning', 'You need to improve or acquire some skills for this role.');
+    }
+  };
+
+  const generateQualificationsSection = (career) => {
+    if (!career.qualifications || career.qualifications.length === 0) return '';
+
+    const { matchingQualifications, highlyRecommendedQualifications } = categorizeQualifications(career);
+    let html = '<div class="qualifications-section mb-4">';
+    
+    html += generateMatchingQualificationsList(matchingQualifications);
+    html += generateRecommendedQualificationsList(highlyRecommendedQualifications);
+    html += generateQualificationsSummary(career, matchingQualifications, highlyRecommendedQualifications);
+    
+    html += '</div>';
+    return html;
+  };
+
+  const categorizeQualifications = (career) => {
+    let matchingQualifications = [];
+    let highlyRecommendedQualifications = [];
+    
+    if (userQualifications.length > 0) {
+      const userQualsMap = {};
+      userQualifications.forEach(qual => { userQualsMap[qual.id] = qual; });
+      career.qualifications.forEach(careerQual => {
+        if (careerQual.highly_recommended) {
+          if (userQualsMap[careerQual.id]) {
+            matchingQualifications.push(careerQual);
+          } else {
+            highlyRecommendedQualifications.push(careerQual);
+          }
+        }
+      });
+    } else {
+      career.qualifications.forEach(careerQual => {
+        if (careerQual.highly_recommended) {
+          highlyRecommendedQualifications.push(careerQual);
+        }
+      });
+    }
+    
+    return { matchingQualifications, highlyRecommendedQualifications };
+  };
+
+  const generateMatchingQualificationsList = (matchingQualifications) => {
+    if (matchingQualifications.length === 0) return '';
+    
+    let html = '<h6 class="small text-muted">Useful Qualifications You Have:</h6>';
+    html += '<div class="mb-3">';
+    
+    const qualificationsByLevel = groupQualificationsByLevel(matchingQualifications);
+    html += generateQualificationsByLevelList(qualificationsByLevel);
+    
+    html += '</div>';
+    return html;
+  };
+
+  const groupQualificationsByLevel = (qualifications) => {
+    return qualifications.reduce((acc, qual) => {
+      const level = qual.education_level || 0;
+      if (!acc[level]) acc[level] = [];
+      acc[level].push(qual);
+      return acc;
+    }, {});
+  };
+
+  const getEducationLevelName = (level) => {
+    const levelNames = {
+      0: 'Professional Certifications',
+      2: 'GCSE',
+      3: 'A-Level/BTEC',
+      6: 'Bachelor\'s Degree',
+      7: 'Master\'s Degree',
+      8: 'Doctoral Degree'
+    };
+    return levelNames[level] || `Level ${level}`;
+  };
+
+  const generateQualificationsByLevelList = (qualificationsByLevel) => {
+    let html = '';
+    Object.entries(qualificationsByLevel)
+      .sort(([levelA], [levelB]) => parseInt(levelA) - parseInt(levelB))
+      .forEach(([level, quals]) => {
+        const levelName = getEducationLevelName(level);
+        html += `<div class="mb-2"><strong>${levelName}:</strong> `;
+        html += quals
+          .sort((a, b) => a.prefix.localeCompare(b.prefix))
+          .map(qual => `${qual.prefix} ${qual.title}`)
+          .join(', ');
+        html += '</div>';
+      });
+    return html;
+  };
+
+  const generateRecommendedQualificationsList = (highlyRecommendedQualifications) => {
+    if (highlyRecommendedQualifications.length === 0) return '';
+    
+    let html = '<h6 class="small text-muted mt-2">Highly Recommended Qualifications:</h6>';
+    html += '<div class="accordion" id="recommendedQualificationsAccordion">';
+    
+    const recommendedByLevel = groupQualificationsByLevel(highlyRecommendedQualifications);
+    html += generateQualificationsAccordion(recommendedByLevel);
+    
+    html += '</div>';
+    return html;
+  };
+
+  const generateQualificationsAccordion = (recommendedByLevel) => {
+    return Object.entries(recommendedByLevel)
+      .sort(([levelA], [levelB]) => parseInt(levelA) - parseInt(levelB))
+      .map(([level, quals]) => {
+        const levelName = getEducationLevelName(level);
+        return `
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+                data-bs-target="#recommendedLevel${level}" aria-expanded="false" aria-controls="recommendedLevel${level}">
+                ${levelName}
+              </button>
+            </h2>
+            <div id="recommendedLevel${level}" class="accordion-collapse collapse" data-bs-parent="#recommendedQualificationsAccordion">
+              <div class="accordion-body">
+                <ul class="list-unstyled small mb-2">
+                  ${quals.sort((a, b) => a.prefix.localeCompare(b.prefix))
+                    .map(qual => `
+                      <li>
+                        <i class="fas fa-star text-warning me-1"></i>
+                        <span class="badge bg-secondary me-2">${qual.prefix}</span>
+                        ${qual.title}
+                      </li>
+                    `).join('')}
+                </ul>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+  };
+
+  const generateQualificationsSummary = (career, matchingQualifications, highlyRecommendedQualifications) => {
+    if (isUserNode(career)) return '';
+    
+    if (highlyRecommendedQualifications.length > 0) {
+      if (matchingQualifications.length === 0) {
+        return generateAlert('alert-danger', 'You don\'t have any specific qualifications for this role.');
+      } else {
+        return generateAlert('alert-warning', 'You have some qualifications that could be useful, but here are some more:');
+      }
+    }
+    return '';
+  };
+
   const updateCareerInfo = (career) => {
     console.log('updateCareerInfo called with:', career);
     const modal = document.getElementById('career-info-modal');
@@ -519,7 +825,6 @@ const simulation = forceSimulation(graphData.nodes)
     const requirementsDiv = careerContent.querySelector('.career-requirements');
     const linkElement = careerContent.querySelector('.career-page-link');
 
-    // Always hide the modal before updating content
     const bsModal = bootstrap.Modal.getOrCreateInstance(modal);
     bsModal.hide();
 
@@ -531,202 +836,39 @@ const simulation = forceSimulation(graphData.nodes)
       return;
     }
 
+    // Update name and status
     nameEl.textContent = career.name;
-    // Status badge logic
-    if (isUserNode(career)) {
-      statusDiv.innerHTML = generateBadge('bg-primary', 'Current Role');
-    } else if (isCareerGoalNode(career)) {
-      statusDiv.innerHTML = generateBadge('bg-warning text-dark', 'Desired Goal');
-    } else if (career.accessible_with_skills) {
-      statusDiv.innerHTML = generateBadge('bg-success', 'Qualified');
-    } else if (career.accessible_needs_skills) {
-      statusDiv.innerHTML = generateBadge('bg-warning text-dark', 'Needs Requirements');
-    } else if (career.below_grade) {
-      statusDiv.innerHTML = generateBadge('bg-info', 'Below Current Level');
-    } else {
-      statusDiv.innerHTML = generateBadge('bg-danger', 'Not Qualified');
-    }
+    statusDiv.innerHTML = generateCareerStatus(career);
 
-    // Career Details
-    let detailsHtml = '<div class="career-details mb-3">';
-    detailsHtml += `<p class="mb-2"><strong>Salary Range:</strong> £${career.salary_lower.toLocaleString()} - £${career.salary_upper.toLocaleString()}</p>`;
-
-    // Requirements
-    let requirementsHtml = '<div class="career-requirements">';
+    // Generate content
+    const detailsHtml = generateCareerDetails(career);
+    const skillsHtml = generateSkillsSection(career);
+    const qualificationsHtml = generateQualificationsSection(career);
     
-    // Skills Section
-    if (career.sfia_skills && career.sfia_skills.length > 0) {
-      let matchingSkills = [];
-      let missingSkills = [];
-      if (userSkills.length > 0) {
-        const userSkillsMap = {};
-        userSkills.forEach(skill => { userSkillsMap[skill.id] = skill; });
-        career.sfia_skills.forEach(careerSkill => {
-          const userSkill = userSkillsMap[careerSkill.id];
-          if (userSkill) {
-            const hasRequiredLevel = userSkill.level >= careerSkill.level;
-            matchingSkills.push({
-              title: careerSkill.title,
-              userLevel: userSkill.level,
-              requiredLevel: careerSkill.level,
-              hasRequiredLevel,
-              link: careerSkill.link,
-              time_estimation_in_weeks: careerSkill.time_estimation_in_weeks
-            });
-          } else {
-            missingSkills.push(careerSkill);
-          }
-        });
-      } else {
-        missingSkills = career.sfia_skills;
-      }
-      
-      requirementsHtml += '<div class="skills-section mb-4">';
-      requirementsHtml += '<h6 class="text-primary mb-3"><i class="fas fa-tools me-2"></i>Skills</h6>';
-      
-      if (matchingSkills.length > 0) {
-        requirementsHtml += '<h6 class="small text-muted">Skills You Have:</h6>';
-        requirementsHtml += '<ul class="list-unstyled small mb-2">';
-        matchingSkills.forEach(skill => {
-          const icon = skill.hasRequiredLevel ? 
-            '<i class="fas fa-check-circle text-success me-1"></i>' : 
-            '<i class="fas fa-exclamation-circle text-warning me-1"></i>';
-          const skillLink = skill.link ? 
-            `<a href="${skill.link}" target="_blank" class="text-decoration-none" title="View SFIA skill details"><i class="fas fa-external-link-alt me-1"></i>${skill.title}</a>` :
-            skill.title;
-          requirementsHtml += `<li>${icon}${skillLink} (Your Level: ${skill.userLevel}, Required: ${skill.requiredLevel})</li>`;
-        });
-        requirementsHtml += '</ul>';
-      }
-      
-      if (missingSkills.length > 0) {
-        requirementsHtml += '<h6 class="small text-muted mt-2">Skills You Need:</h6>';
-        requirementsHtml += '<ul class="list-unstyled small mb-2">';
-        let totalTimeToAcquire = 0;
-        missingSkills.forEach(skill => {
-          const skillLink = skill.link ? 
-            `<a href="${skill.link}" target="_blank" class="text-decoration-none" title="View SFIA skill details"><i class="fas fa-external-link-alt me-1"></i>${skill.title}</a>` :
-            skill.title;
-          const timeEstimation = skill.time_estimation_in_weeks ? 
-            `<span class="text-muted"> (${skill.time_estimation_in_weeks} weeks to acquire)</span>` : '';
-          totalTimeToAcquire += skill.time_estimation_in_weeks || 0;
-          requirementsHtml += `<li><i class="fas fa-times-circle text-danger me-1"></i>${skillLink} (Level ${skill.level})${timeEstimation}</li>`;
-        });
-        requirementsHtml += '</ul>';
-        
-        if (totalTimeToAcquire > 0) {
-          const months = Math.floor(totalTimeToAcquire / 4);
-          const remainingWeeks = totalTimeToAcquire % 4;
-          let timeEstimationText = '';
-          if (months > 0) {
-            timeEstimationText += `${months} month${months > 1 ? 's' : ''}`;
-            if (remainingWeeks > 0) {
-              timeEstimationText += ` and ${remainingWeeks} week${remainingWeeks > 1 ? 's' : ''}`;
-            }
-          } else {
-            timeEstimationText += `${remainingWeeks} week${remainingWeeks > 1 ? 's' : ''}`;
-          }
-          requirementsHtml += `<div class="alert alert-info mt-2 mb-3"><i class="fas fa-clock me-2"></i>Estimated time to acquire all missing skills: ${timeEstimationText}</div>`;
-        }
-      }
-      
-      if (isUserNode(career)) {
-        // No summary for current role
-      } else if (missingSkills.length === 0 && matchingSkills.every(s => s.hasRequiredLevel)) {
-        requirementsHtml += generateAlert('alert-success', 'You have all the required skills for this role.');
-      } else if (missingSkills.length > 0 && matchingSkills.length === 0) {
-        requirementsHtml += generateAlert('alert-danger', 'You need to acquire all the required skills for this role.');
-      } else {
-        requirementsHtml += generateAlert('alert-warning', 'You need to improve or acquire some skills for this role.');
-      }
-      requirementsHtml += '</div>';
-    }
-
-    // Qualifications Section
-    if (career.qualifications && career.qualifications.length > 0) {
-      requirementsHtml += '<div class="qualifications-section mb-4">';
-      requirementsHtml += '<h6 class="text-primary mb-3"><i class="fas fa-graduation-cap me-2"></i>Qualifications</h6>';
-      
-      // Match user qualifications with career qualifications
-      let matchingQualifications = [];
-      let missingQualifications = [];
-      let highlyRecommendedQualifications = [];
-      
-      if (userQualifications.length > 0) {
-        const userQualsMap = {};
-        userQualifications.forEach(qual => { userQualsMap[qual.id] = qual; });
-        career.qualifications.forEach(careerQual => {
-          if (userQualsMap[careerQual.id]) {
-            matchingQualifications.push(careerQual);
-          } else if (careerQual.highly_recommended) {
-            highlyRecommendedQualifications.push(careerQual);
-          } else {
-            missingQualifications.push(careerQual);
-          }
-        });
-      } else {
-        career.qualifications.forEach(careerQual => {
-          if (careerQual.highly_recommended) {
-            highlyRecommendedQualifications.push(careerQual);
-          } else {
-            missingQualifications.push(careerQual);
-          }
-        });
-      }
-
-      if (matchingQualifications.length > 0) {
-        requirementsHtml += '<h6 class="small text-muted">Qualifications You Have:</h6>';
-        requirementsHtml += '<ul class="list-unstyled small mb-2">';
-        matchingQualifications
-          .sort((a, b) => a.prefix.localeCompare(b.prefix))
-          .forEach(qual => {
-            requirementsHtml += `<li><i class="fas fa-check-circle text-success me-1"></i><span class="badge bg-secondary me-2">${qual.prefix}</span> ${qual.title}</li>`;
-          });
-        requirementsHtml += '</ul>';
-      }
-
-      if (highlyRecommendedQualifications.length > 0) {
-        requirementsHtml += '<h6 class="small text-muted mt-2">Highly Recommended Qualifications:</h6>';
-        requirementsHtml += '<ul class="list-unstyled small mb-2">';
-        highlyRecommendedQualifications
-          .sort((a, b) => a.prefix.localeCompare(b.prefix))
-          .forEach(qual => {
-            requirementsHtml += `<li><i class="fas fa-star text-warning me-1"></i><span class="badge bg-secondary me-2">${qual.prefix}</span> ${qual.title}</li>`;
-          });
-        requirementsHtml += '</ul>';
-      }
-
-      if (isUserNode(career)) {
-        // No summary for current role
-      } else if (missingQualifications.length === 0) {
-        requirementsHtml += generateAlert('alert-success', 'You have every qualification that could be needed for this role.');
-      } else if (missingQualifications.length > 0 && matchingQualifications.length === 0) {
-        requirementsHtml += generateAlert('alert-danger', 'You don\'t have any specific qualifications for this role.');
-      } else {
-        requirementsHtml += generateAlert('alert-warning', 'You have some qualifications that could be useful, but here are some more:');
-      }
-      requirementsHtml += '</div>';
-    }
-
-    requirementsHtml += '</div>';
-
     // Combine all sections
-    requirementsDiv.innerHTML = detailsHtml + requirementsHtml;
+    requirementsDiv.innerHTML = detailsHtml + skillsHtml + qualificationsHtml;
 
+    // Update link
     if (linkElement) {
       linkElement.href = `/careers/${career.id}`;
     }
-
-    // Show the modal using Bootstrap's JS API
+    
     bsModal.show();
   };
 
-  // Call setMainContentId after the graph is fully rendered
+  // Set up event listeners
+  const modal = document.getElementById('career-info-modal');
+  modal.addEventListener('hidden.bs.modal', function () {
+    if (window.lastFocusedNode) {
+      window.lastFocusedNode.focus();
+    }
+  });
+  
+  // Set up simulation
   simulation.on("end", () => {
     setMainContentId();
   });
-
-  // Also call setMainContentId when nodes are updated
+  
   simulation.on("tick", () => {
     node.attr("transform", d => `translate(${d.x},${d.y})`);
     link.attr("d", d => {
@@ -745,34 +887,5 @@ const simulation = forceSimulation(graphData.nodes)
       
       return `M${source.x},${source.y} Q${cpX},${cpY} ${target.x},${target.y}`;
     });
-  });
-
-  // Add drag event handlers
-  function dragstarted(event, d) {
-    if (!event.active) simulation.alphaTarget(0.3).restart();
-    d.fx = d.x;
-    d.fy = d.y;
-  }
-  
-  function dragged(event, d) {
-    d.fx = event.x;
-    d.fy = event.y;
-  }
-  
-  function dragended(event, d) {
-    if (!event.active) simulation.alphaTarget(0);
-    // Only release non-user nodes
-    if (!isUserNode(d)) {
-      d.fx = null;
-      d.fy = null;
-    }
-  }
-
-  // Add event listener to restore focus when modal closes
-  const modal = document.getElementById('career-info-modal');
-  modal.addEventListener('hidden.bs.modal', function () {
-    if (window.lastFocusedNode) {
-      window.lastFocusedNode.focus();
-    }
   });
 });
