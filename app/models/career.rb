@@ -239,7 +239,7 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
     end
   end
 
-  ransacker :hop_distance, formatter: ->(v) { v }, type: :numeric do |parent|
+  ransacker :hop_distance, formatter: ->(v) { v }, type: :numeric do |_parent|
     if RequestStore.store[:current_user_id].present?
       Arel::Nodes::Case.new
                        .when(Arel::Nodes::SqlLiteral.new('hop_distance = -1'))
@@ -284,72 +284,131 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
   def self.with_matches_for_user(user)
     return all unless user
 
-    # Preload all necessary associations including graph-related data
-    careers = includes(
-      :career_type,
-      :industries,
-      :sfia_skills,
-      :qualifications,
-      :successors,
-      :predecessors,
-      :adjacent_careers,
-      :hop_distances_as_a,
-      :hop_distances_as_b,
+    careers = preload_career_associations
+    user_data = extract_user_data(user)
+
+    careers.map do |career|
+      add_match_data_to_career(career, user_data)
+    end
+  end
+
+  def self.preload_career_associations
+    includes(
+      *base_associations,
+      *graph_associations,
       career_sfia_skills: :sfia_skill,
       career_qualifications: :qualification
     )
+  end
 
-    # Get user's skills and qualifications
-    user_skills = user.sfia_skills.pluck(:id)
-    user_qualifications = user.qualifications.pluck(:id)
+  def self.base_associations
+    %i[career_type industries sfia_skills qualifications]
+  end
 
-    # Get user's current career if they have one
-    current_career_id = user.career_id
+  def self.graph_associations
+    %i[successors predecessors adjacent_careers hop_distances_as_a hop_distances_as_b]
+  end
 
-    # Add match data to each career
-    careers.map do |career|
-      # Calculate skill matches
-      career_skills = career.career_sfia_skills
-      matched_skills = career_skills.select { |cs| user_skills.include?(cs.sfia_skill_id) }
-      missing_skills = career_skills.reject { |cs| user_skills.include?(cs.sfia_skill_id) }
+  def self.extract_user_data(user)
+    {
+      skills: user.sfia_skills.pluck(:id),
+      qualifications: user.qualifications.pluck(:id),
+      current_career_id: user.career_id
+    }
+  end
 
-      # Calculate qualification matches
-      career_quals = career.career_qualifications
-      matched_qualifications = career_quals.select { |cq| user_qualifications.include?(cq.qualification_id) }
-      missing_qualifications = career_quals.reject { |cq| user_qualifications.include?(cq.qualification_id) }
+  def self.add_match_data_to_career(career, user_data)
+    skill_matches = calculate_skill_matches(career, user_data[:skills])
+    qualification_matches = calculate_qualification_matches(career, user_data[:qualifications])
+    graph_data = calculate_graph_data(career, user_data[:current_career_id])
 
-      # Calculate graph-related data
-      graph_data = if current_career_id
-        {
-          hop_distance: career.hop_distance_to(Career.find(current_career_id)),
-          is_successor: career.predecessors.exists?(current_career_id),
-          is_predecessor: career.successors.exists?(current_career_id),
-          is_adjacent: career.adjacent_careers.exists?(current_career_id)
-        }
-      else
-        {
-          hop_distance: -1,
-          is_successor: false,
-          is_predecessor: false,
-          is_adjacent: false
-        }
-      end
-
-      # Add match data to career object
-      career.define_singleton_method(:match_data) do
-        {
-          matched_skills: matched_skills,
-          missing_skills: missing_skills,
-          matched_qualifications: matched_qualifications,
-          missing_qualifications: missing_qualifications,
-          match_percentage: calculate_match_percentage(matched_skills.size, missing_skills.size,
-                                                    matched_qualifications.size, missing_qualifications.size),
-          graph_data: graph_data
-        }
-      end
-
-      career
+    career.define_singleton_method(:match_data) do
+      create_match_data(skill_matches, qualification_matches, graph_data)
     end
+
+    career
+  end
+
+  # rubocop:disable Metrics/MethodLength
+
+  def self.create_match_data(skill_matches, qualification_matches, graph_data)
+    {
+      **skill_match_data(skill_matches),
+      **qualification_match_data(qualification_matches),
+      match_percentage: calculate_match_percentage(
+        skill_matches[:matched].size,
+        skill_matches[:missing].size,
+        qualification_matches[:matched].size,
+        qualification_matches[:missing].size
+      ),
+      graph_data: graph_data
+    }
+  end
+
+  # rubocop:enable Metrics/MethodLength
+
+  def self.skill_match_data(skill_matches)
+    {
+      matched_skills: skill_matches[:matched],
+      missing_skills: skill_matches[:missing]
+    }
+  end
+
+  def self.qualification_match_data(qualification_matches)
+    {
+      matched_qualifications: qualification_matches[:matched],
+      missing_qualifications: qualification_matches[:missing]
+    }
+  end
+
+  def self.calculate_skill_matches(career, user_skills)
+    career_skills = career.career_sfia_skills
+    {
+      matched: career_skills.select { |cs| user_skills.include?(cs.sfia_skill_id) },
+      missing: career_skills.reject { |cs| user_skills.include?(cs.sfia_skill_id) }
+    }
+  end
+
+  def self.calculate_qualification_matches(career, user_qualifications)
+    career_quals = career.career_qualifications
+    {
+      matched: career_quals.select { |cq| user_qualifications.include?(cq.qualification_id) },
+      missing: career_quals.reject { |cq| user_qualifications.include?(cq.qualification_id) }
+    }
+  end
+
+  def self.calculate_graph_data(career, current_career_id)
+    return default_graph_data unless current_career_id
+
+    {
+      hop_distance: career.hop_distance_to(Career.find(current_career_id)),
+      **career_relationship_data(career, current_career_id)
+    }
+  end
+
+  def self.default_graph_data
+    {
+      hop_distance: -1,
+      is_successor: false,
+      is_predecessor: false,
+      is_adjacent: false
+    }
+  end
+
+  def self.career_relationship_data(career, current_career_id)
+    {
+      is_successor: career.predecessors.exists?(current_career_id),
+      is_predecessor: career.successors.exists?(current_career_id),
+      is_adjacent: career.adjacent_careers.exists?(current_career_id)
+    }
+  end
+
+  def self.calculate_match_percentage(matched_skills, missing_skills, matched_quals, missing_quals)
+    total_requirements = matched_skills + missing_skills + matched_quals + missing_quals
+    return 0 if total_requirements.zero?
+
+    total_matches = matched_skills + matched_quals
+    ((total_matches.to_f / total_requirements) * 100).round(2)
   end
 
   private
@@ -385,13 +444,5 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
     # When a career is destroyed, update all careers that were connected to it
     affected_career_ids = (successors + predecessors + adjacent_careers).uniq.map(&:id)
     CareerHopDistanceUpdateJob.perform_later(affected_career_ids)
-  end
-
-  def self.calculate_match_percentage(matched_skills, missing_skills, matched_quals, missing_quals)
-    total_requirements = matched_skills + missing_skills + matched_quals + missing_quals
-    return 0 if total_requirements.zero?
-
-    total_matches = matched_skills + matched_quals
-    ((total_matches.to_f / total_requirements) * 100).round(2)
   end
 end

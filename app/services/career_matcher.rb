@@ -38,7 +38,7 @@ class CareerMatcher
     at_least_one = matched_skills.any?
 
     MatchResult.new(career.decorate, match_percent, missing_skills, matched_skills, underleveled_skills,
-                   matched_quals, missing_quals, at_least_one)
+                    matched_quals, missing_quals, at_least_one)
   end
 
   def categorize_skills(required_skills)
@@ -67,8 +67,8 @@ class CareerMatcher
         missing << req if req.highly_recommended
       elsif req.min_grade.nil? || user_qual.grade >= req.min_grade
         matched << req
-      else
-        missing << req if req.highly_recommended
+      elsif req.highly_recommended
+        missing << req
       end
     end
   end

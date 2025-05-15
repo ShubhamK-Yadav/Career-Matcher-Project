@@ -37,10 +37,10 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
   # GET /careers/1
   def show
     @career = @career.decorate
-    if current_user
-      matcher = CareerMatcher.new(current_user)
-      @career_match = matcher.calculate_match(@career)
-    end
+    return unless current_user
+
+    matcher = CareerMatcher.new(current_user)
+    @career_match = matcher.calculate_match(@career)
   end
 
   # GET /careers/new
@@ -136,11 +136,11 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
       predecessors: [],
       adjacent_careers: []
     ).regroup_industries.first
-    
+
     # Load user qualifications if user is logged in
-    if current_user
-      @user_qualifications = current_user.user_qualifications.index_by(&:qualification_id)
-    end
+    return unless current_user
+
+    @user_qualifications = current_user.user_qualifications.index_by(&:qualification_id)
   end
 
   def load_associations # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
@@ -164,9 +164,13 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
 
   # Only allow a list of trusted parameters through.
   def career_params
-    params.require(:career).permit(:name, :description, :career_type_id, :level, :salary_upper, :salary_lower,
-                                   career_sfia_skills_attributes: %i[id sfia_skill_id sfia_level _destroy],
-                                   career_qualifications_attributes: %i[id qualification_id min_grade highly_recommended _destroy])
+    params.require(:career).permit(
+      :name, :description, :career_type_id, :level, :salary_upper, :salary_lower,
+      career_sfia_skills_attributes: %i[id sfia_skill_id sfia_level _destroy],
+      career_qualifications_attributes: %i[
+        id qualification_id min_grade highly_recommended _destroy
+      ]
+    )
   end
 
   # fail safe when the dynamic removal of selected skills from the dropdown does not work

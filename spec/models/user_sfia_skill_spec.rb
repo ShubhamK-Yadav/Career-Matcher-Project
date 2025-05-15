@@ -28,7 +28,6 @@ RSpec.describe UserSfiaSkill, type: :model do
   describe 'validations' do
     let(:user) { create(:user) }
     let(:sfia_skill) { create(:sfia_skill, acronym: 'ABCD', title: 'Programming', link: 'https://sfia-online.org/en/programming') }
-    
 
     it 'is valid with valid attributes' do
       user_sfia_skill = build(:user_sfia_skill, user: user, sfia_skill: sfia_skill, sfia_level: 4)
