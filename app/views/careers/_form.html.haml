@@ -86,11 +86,11 @@
 
             .col-md-2.d-flex.align-items-end
               = qualifications_form.input :_destroy, as: :hidden
-              = button_tag type: 'submit', class: 'btn btn-danger btn-sm remove-skill w-100' do
+              = button_tag type: 'button', class: 'btn btn-danger btn-sm remove-skill w-100' do
                 %i.bi-x-circle.me-1
                 Remove
 
-    .text-end
-      = button_tag type: 'button', class: 'btn btn-outline-secondary btn-sm', id: 'add-qualification' do
-        %i.bi-plus-circle.me-1
-        Add Another Qualification
+  .text-end
+    = button_tag type: 'button', class: 'btn btn-outline-secondary btn-sm', id: 'add-qualification' do
+      %i.bi-plus-circle.me-1
+      Add Another Qualification

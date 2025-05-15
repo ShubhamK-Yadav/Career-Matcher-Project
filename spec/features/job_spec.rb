@@ -141,7 +141,7 @@ RSpec.context 'Interacting with the job page' do
 
     specify 'I can view the jobs listing' do
       visit '/jobs'
-      expect(page).to have_content 'Job Listings'
+      expect(page).to have_content 'Vacancies'
     end
   end
 
@@ -162,7 +162,7 @@ RSpec.context 'Interacting with the job page' do
     describe 'Creating and managing jobs' do
       specify 'I can create a new job' do
         visit '/jobs/new'
-        expect(page).to have_content 'New Job'
+        expect(page).to have_content 'New Vacancy'
       end
 
       specify 'I can create a job with nested SFIA skills', js: true do
@@ -176,15 +176,15 @@ RSpec.context 'Interacting with the job page' do
         select 'Programming', from: 'Skill'
         select 'Level 5', from: 'Level'
 
-        click_on 'Create Job'
+        click_on 'Create Vacancy'
 
-        expect(page).to have_content 'Job was successfully created.'
+        expect(page).to have_content 'Vacancy was successfully created.'
         expect(page).to have_content 'Machine Learning Engineer'
       end
 
       specify 'I see validation errors for missing fields' do
         visit '/jobs/new'
-        click_on 'Create Job'
+        click_on 'Create Vacancy'
 
         expect(page).to have_content "Title can't be blank"
         expect(page).to have_content "Description can't be blank"
@@ -198,9 +198,9 @@ RSpec.context 'Interacting with the job page' do
         visit "/jobs/#{job.id}/edit"
 
         fill_in 'Title', with: 'Updated Backend Engineer'
-        click_on 'Update Job'
+        click_on 'Update Vacancy'
 
-        expect(page).to have_content 'Job was successfully updated.'
+        expect(page).to have_content 'Vacancy was successfully updated.'
         expect(page).to have_content 'Updated Backend Engineer'
       end
 
@@ -209,16 +209,16 @@ RSpec.context 'Interacting with the job page' do
 
         click_on 'Remove'
 
-        click_on 'Update Job'
+        click_on 'Update Vacancy'
 
-        expect(page).to have_content 'Job was successfully updated.'
+        expect(page).to have_content 'Vacancy was successfully updated.'
         expect(page).to_not have_content sfia_skill.title.to_s
       end
 
       specify 'I can edit a Job Qualifications', js: true do
         visit '/'
 
-        click_on 'Jobs'
+        click_on 'Vacancies'
 
         within "#job_#{mid_level_job.id}" do
           click_on 'Edit'
@@ -229,13 +229,13 @@ RSpec.context 'Interacting with the job page' do
           find('select[name*="grade"]').select '2:1'
         end
 
-        click_on 'Update Job'
+        click_on 'Update Vacancy'
 
         expect(page).to have_content 'Master\'s Degree in Computer Science (Min Grade 2:1)'
 
         visit '/'
 
-        click_on 'Jobs'
+        click_on 'Vacancies'
 
         within "#job_#{mid_level_job.id}" do
           click_on 'Edit'
@@ -245,9 +245,8 @@ RSpec.context 'Interacting with the job page' do
           click_on 'Remove'
         end
 
-        click_on 'Update Job'
-
-        expect(page).to have_content 'Job was successfully updated.'
+        click_on 'Update Vacancy'
+        expect(page).to have_content 'Vacancy was successfully updated.'
         expect(page).to_not have_content 'Master\'s Degree in Computer Science (Min Grade 2:1)'
       end
 

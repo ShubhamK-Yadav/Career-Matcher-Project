@@ -624,13 +624,13 @@ RSpec.context 'Interacting with the career page' do
         click_on 'Edit'
       end
 
+
       within all('.nested-qualification').first do
         find('select[name*="qualification_id"]').select 'Master\'s Degree in Computer Science'
         find('select[name*="grade"]').select '2:1'
       end
-
+      
       click_on 'Update Career'
-
       expect(page).to have_content "Master's Degree in Computer Science"
       expect(page).to have_content 'Min Grade 2:1'
 
@@ -639,9 +639,8 @@ RSpec.context 'Interacting with the career page' do
       within '.nested-qualification' do
         click_on 'Remove'
       end
-
+      
       click_on 'Update Career'
-
       expect(page).to have_content 'Career was successfully updated.'
       expect(page).to_not have_content 'Master\'s Degree in Computer Science (Min Grade 2:1)'
     end
