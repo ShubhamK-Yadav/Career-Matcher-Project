@@ -7,6 +7,10 @@
     %p In the last six months we had: #{@interests_last_six_months} registrations
     %p In the last 12 months we had: #{@interests_last_twelve_months} registrations
 
+  %h2 Conversion Rate
+  %div
+    %p Currently we are at: #{@conversion_rate}% paid users
+
   %h2 Plans
   %div
     %table.table
@@ -69,6 +73,9 @@
     %p In the last six months we had: #{@visits_last_six_months} visits
     %p In the last 12 months we had: #{@visits_last_twelve_months} visits
 
+  %h2 Visitor to User Conversion Rate
+  %div
+    %p Visitor to User Conversion Rate: #{@visitor_to_user_conversion_rate}%
 
   %h2 Geolocation Visits
   %div
@@ -83,4 +90,3 @@
           %tr
             %td= ISO3166::Country.find_country_by_alpha2(country).common_name
             %td= count
-  

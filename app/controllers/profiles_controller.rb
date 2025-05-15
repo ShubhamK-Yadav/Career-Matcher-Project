@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # Profiles Controller
-class ProfilesController < ApplicationController
+class ProfilesController < ApplicationController # rubocop:disable Metrics/ClassLength
   before_action :authenticate_user!
   before_action :set_user
 
@@ -61,6 +61,22 @@ class ProfilesController < ApplicationController
       redirect_to profile_path, notice: 'Password updated successfully!'
     else
       render :edit_password, status: :unprocessable_entity
+    end
+  end
+
+  def become_paid
+    if @user.update(user_type: :paid)
+      redirect_to profile_path, notice: 'You are now a paid user!'
+    else
+      redirect_to profile_path, alert: 'Failed to upgrade to paid user.'
+    end
+  end
+
+  def become_free
+    if @user.update(user_type: :free)
+      redirect_to profile_path, notice: 'You are now a free user!'
+    else
+      redirect_to profile_path, alert: 'Failed to downgrade to free user.'
     end
   end
 
