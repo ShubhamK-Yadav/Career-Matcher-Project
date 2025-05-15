@@ -1591,7 +1591,7 @@ subject_career_mapping.each do |subject, career_mappings|
       end
     end
   end
-
+end
 
 software_engineer = CareerType.find_by(title: "Software Engineer")
 software_engineer_tools = [

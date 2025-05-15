@@ -50,12 +50,11 @@ class ToolAndTechniquesController < ApplicationController
   end
 
   def set_your_tools
-    # puts "ct :: #{current_user.current_career&.career_type.id}"
     if current_user.product_owner?
       @tools = ToolAndTechnique.includes(:career_types).distinct
-    elsif current_user.current_career&.career_type
+    elsif current_user.career&.career_type
       @tools = ToolAndTechnique.includes(:career_types)
-                               .where(career_types: { id: current_user.current_career&.career_type_id }).distinct
+                               .where(career_types: { id: current_user.career&.career_type_id }).distinct
     end
   end
 

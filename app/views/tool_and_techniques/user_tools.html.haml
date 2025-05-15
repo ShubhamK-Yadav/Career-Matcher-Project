@@ -4,7 +4,7 @@
       .card-header
         Tools and Techniques
       .card-body
-      - if current_user.current_career.nil?
+      - if current_user.career.nil?
         .alert.alert-warning.text-center{ role: "alert" }
           %i.bi-exclamation-triangle.me-2
           You haven't added your current career. Add it in your profile to see relevant Tools and Techniques.

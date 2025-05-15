@@ -27,7 +27,7 @@ class Ability
       can [:read], Job
       can %i[career_skills career_histories], User
       can :read, CareerHistory, user_id: user.id
-      can [:read], ToolAndTechnique
+      can %i[read user_tools], ToolAndTechnique
     end
 
     if user.reporter?
