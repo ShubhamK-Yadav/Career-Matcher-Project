@@ -14,6 +14,6 @@ module IndustryHelpers
     visit_tool_and_technique_page
     click_on 'New Tool'
     fill_in 'Name', with: name
-    click_on 'Save'
+    click_on 'Create'
   end
 end

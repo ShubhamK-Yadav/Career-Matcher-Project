@@ -32,7 +32,7 @@ RSpec.context 'Interacting with the tools and technique page' do
     specify 'I can edit a tool' do
       visit edit_tool_and_technique_path(tool)
       fill_in 'Name', with: 'Updated Tool'
-      click_on 'Save'
+      click_on 'Update'
       expect(page).to have_content 'Tool was successfully updated.'
       expect(page).to have_content 'Updated Tool'
     end

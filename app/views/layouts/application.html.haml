@@ -166,7 +166,7 @@
                         Career Types
                   - if can?(:manage, ToolAndTechnique)
                     %li
-                      = link_to tool_and_techniques_path, class: 'active nav-link' do
+                      = link_to tool_and_techniques_path, class: 'dropdown-item' do
                         %i.bi-tools
                         Tools
                   - if can?(:read, User)

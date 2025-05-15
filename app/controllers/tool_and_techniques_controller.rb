@@ -49,12 +49,13 @@ class ToolAndTechniquesController < ApplicationController
     @tool = ToolAndTechnique.find(params[:id])
   end
 
-  def set_your_tools
+  def set_your_tools # rubocop:disable Metrics/AbcSize
     if current_user.product_owner?
-      @tools = ToolAndTechnique.includes(:career_types).distinct
+      @tools = ToolAndTechnique.includes(:career_types).distinct.page(params[:page]).per_page(15)
     elsif current_user.career&.career_type
       @tools = ToolAndTechnique.includes(:career_types)
-                               .where(career_types: { id: current_user.career&.career_type_id }).distinct
+                               .where(career_types: { id: current_user.career&.career_type_id })
+                               .distinct.page(params[:page]).per_page(15)
     end
   end
 
