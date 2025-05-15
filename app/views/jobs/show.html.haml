@@ -15,7 +15,7 @@
 
         %p
           %strong Description:
-          = @job.description
+          = simple_format(@job.description)
 
         %p
           %strong Required Skills:
@@ -25,6 +25,15 @@
                 %li= "#{skill.sfia_skill.title} (Level #{skill.sfia_level})"
           - else
             %em No skills listed.
+        
+          %strong Required Qualifications:
+          - if @job.qualifications.any?
+            %ul
+              - @job.job_qualifications.includes(:qualification).each do |jq|
+                %li
+                  = "#{jq.qualification.title} (Min Grade #{jq.qualification.grade_text(jq.min_grade) || 'N/A'})"
+          - else
+            %em No qualifications listed.
 
         - if viewing_own_job?(current_user, @job)
           %p

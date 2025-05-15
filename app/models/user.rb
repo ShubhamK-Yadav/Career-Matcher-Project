@@ -22,6 +22,7 @@
 #  role                   :integer          default("normal")
 #  sign_in_count          :integer          default(0), not null
 #  unlock_token           :string
+#  user_type              :integer          default("free"), not null
 #  created_at             :datetime         not null
 #  updated_at             :datetime         not null
 #  career_goal_id         :bigint
@@ -47,6 +48,7 @@ class User < ApplicationRecord
          :secure_validatable, :pwned_password
 
   enum role: { normal: 0, reporter: 1, product_owner: 2 }
+  enum user_type: { free: 0, paid: 1 }
 
   belongs_to :career, optional: true
   belongs_to :career_goal, class_name: 'Career', optional: true
@@ -55,7 +57,30 @@ class User < ApplicationRecord
   has_many :sfia_skills, through: :user_sfia_skills
   accepts_nested_attributes_for :user_sfia_skills, allow_destroy: true
 
+  has_many :user_qualifications, dependent: :destroy
+  has_many :qualifications, through: :user_qualifications
+  accepts_nested_attributes_for :user_qualifications, allow_destroy: true
+
   has_many :mock_interviews
   has_many :bookmarks, dependent: :destroy
   has_many :bookmarked_careers, through: :bookmarks, source: :career
+
+  belongs_to :current_career, class_name: 'Career', optional: true
+  belongs_to :career_goal, class_name: 'Career', optional: true
+
+  def self.conversion_rate
+    free_users = where(user_type: 'free').count
+    paid_users = where(user_type: 'paid').count
+    return 0 if User.count.zero?
+
+    ((paid_users.to_f / (free_users + paid_users)) * 100).round(2)
+  end
+
+  def self.visitor_to_user_conversion_rate
+    total_visitors = GeolocationVisit.count
+    total_users = User.count
+    return 0 if total_visitors.zero?
+
+    ((total_users.to_f / total_visitors) * 100).round(2)
+  end
 end
