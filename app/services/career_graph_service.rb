@@ -154,7 +154,9 @@ class CareerGraphService # rubocop:disable Metrics/ClassLength
       {
         id: cs.sfia_skill.id,
         title: cs.sfia_skill.title,
-        level: cs.sfia_level
+        level: cs.sfia_level,
+        link: cs.sfia_skill.link,
+        time_estimation_in_weeks: cs.sfia_skill.time_estimation_in_weeks
       }
     end
   end
@@ -163,7 +165,9 @@ class CareerGraphService # rubocop:disable Metrics/ClassLength
     career.career_qualifications.map do |cq|
       {
         id: cq.qualification.id,
-        title: cq.qualification.title
+        title: cq.qualification.title,
+        prefix: cq.qualification.prefix,
+        highly_recommended: cq.highly_recommended
       }
     end
   end

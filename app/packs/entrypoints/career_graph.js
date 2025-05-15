@@ -569,7 +569,9 @@ const simulation = forceSimulation(graphData.nodes)
               title: careerSkill.title,
               userLevel: userSkill.level,
               requiredLevel: careerSkill.level,
-              hasRequiredLevel
+              hasRequiredLevel,
+              link: careerSkill.link,
+              time_estimation_in_weeks: careerSkill.time_estimation_in_weeks
             });
           } else {
             missingSkills.push(careerSkill);
@@ -589,7 +591,10 @@ const simulation = forceSimulation(graphData.nodes)
           const icon = skill.hasRequiredLevel ? 
             '<i class="fas fa-check-circle text-success me-1"></i>' : 
             '<i class="fas fa-exclamation-circle text-warning me-1"></i>';
-          requirementsHtml += `<li>${icon}${skill.title} (Your Level: ${skill.userLevel}, Required: ${skill.requiredLevel})</li>`;
+          const skillLink = skill.link ? 
+            `<a href="${skill.link}" target="_blank" class="text-decoration-none" title="View SFIA skill details"><i class="fas fa-external-link-alt me-1"></i>${skill.title}</a>` :
+            skill.title;
+          requirementsHtml += `<li>${icon}${skillLink} (Your Level: ${skill.userLevel}, Required: ${skill.requiredLevel})</li>`;
         });
         requirementsHtml += '</ul>';
       }
@@ -597,10 +602,32 @@ const simulation = forceSimulation(graphData.nodes)
       if (missingSkills.length > 0) {
         requirementsHtml += '<h6 class="small text-muted mt-2">Skills You Need:</h6>';
         requirementsHtml += '<ul class="list-unstyled small mb-2">';
+        let totalTimeToAcquire = 0;
         missingSkills.forEach(skill => {
-          requirementsHtml += `<li><i class="fas fa-times-circle text-danger me-1"></i>${skill.title} (Level ${skill.level})</li>`;
+          const skillLink = skill.link ? 
+            `<a href="${skill.link}" target="_blank" class="text-decoration-none" title="View SFIA skill details"><i class="fas fa-external-link-alt me-1"></i>${skill.title}</a>` :
+            skill.title;
+          const timeEstimation = skill.time_estimation_in_weeks ? 
+            `<span class="text-muted"> (${skill.time_estimation_in_weeks} weeks to acquire)</span>` : '';
+          totalTimeToAcquire += skill.time_estimation_in_weeks || 0;
+          requirementsHtml += `<li><i class="fas fa-times-circle text-danger me-1"></i>${skillLink} (Level ${skill.level})${timeEstimation}</li>`;
         });
         requirementsHtml += '</ul>';
+        
+        if (totalTimeToAcquire > 0) {
+          const months = Math.floor(totalTimeToAcquire / 4);
+          const remainingWeeks = totalTimeToAcquire % 4;
+          let timeEstimationText = '';
+          if (months > 0) {
+            timeEstimationText += `${months} month${months > 1 ? 's' : ''}`;
+            if (remainingWeeks > 0) {
+              timeEstimationText += ` and ${remainingWeeks} week${remainingWeeks > 1 ? 's' : ''}`;
+            }
+          } else {
+            timeEstimationText += `${remainingWeeks} week${remainingWeeks > 1 ? 's' : ''}`;
+          }
+          requirementsHtml += `<div class="alert alert-info mt-2 mb-3"><i class="fas fa-clock me-2"></i>Estimated time to acquire all missing skills: ${timeEstimationText}</div>`;
+        }
       }
       
       if (isUserNode(career)) {
@@ -650,18 +677,22 @@ const simulation = forceSimulation(graphData.nodes)
       if (matchingQualifications.length > 0) {
         requirementsHtml += '<h6 class="small text-muted">Qualifications You Have:</h6>';
         requirementsHtml += '<ul class="list-unstyled small mb-2">';
-        matchingQualifications.forEach(qual => {
-          requirementsHtml += `<li><i class="fas fa-check-circle text-success me-1"></i>${qual.title}</li>`;
-        });
+        matchingQualifications
+          .sort((a, b) => a.prefix.localeCompare(b.prefix))
+          .forEach(qual => {
+            requirementsHtml += `<li><i class="fas fa-check-circle text-success me-1"></i><span class="badge bg-secondary me-2">${qual.prefix}</span> ${qual.title}</li>`;
+          });
         requirementsHtml += '</ul>';
       }
 
       if (highlyRecommendedQualifications.length > 0) {
         requirementsHtml += '<h6 class="small text-muted mt-2">Highly Recommended Qualifications:</h6>';
         requirementsHtml += '<ul class="list-unstyled small mb-2">';
-        highlyRecommendedQualifications.forEach(qual => {
-          requirementsHtml += `<li><i class="fas fa-star text-warning me-1"></i>${qual.title}</li>`;
-        });
+        highlyRecommendedQualifications
+          .sort((a, b) => a.prefix.localeCompare(b.prefix))
+          .forEach(qual => {
+            requirementsHtml += `<li><i class="fas fa-star text-warning me-1"></i><span class="badge bg-secondary me-2">${qual.prefix}</span> ${qual.title}</li>`;
+          });
         requirementsHtml += '</ul>';
       }
 
