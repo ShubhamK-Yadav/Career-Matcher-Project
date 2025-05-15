@@ -40,7 +40,7 @@ class ToolAndTechniquesController < ApplicationController
   end
 
   def user_tools
-    puts @tools.to_sql
+    # puts @tools.to_sql
   end
 
   private
@@ -54,9 +54,8 @@ class ToolAndTechniquesController < ApplicationController
     if current_user.product_owner?
       @tools = ToolAndTechnique.includes(:career_types).distinct
     elsif current_user.current_career&.career_type
-      @tools = ToolAndTechnique.includes(:career_types).where(career_types: { id: current_user.current_career&.career_type_id }).distinct
-    else 
-      @tools = ToolAndTechnique.includes(:career_types).distinct
+      @tools = ToolAndTechnique.includes(:career_types)
+                               .where(career_types: { id: current_user.current_career&.career_type_id }).distinct
     end
   end
 
