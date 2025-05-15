@@ -15,7 +15,7 @@
         %th
     %tbody
       - @tools.each do |tool|
-        %tr
+        %tr{id: dom_id(tool)}
           %td= tool.name
           %td= tool.description
           %td= tool.url
@@ -26,4 +26,4 @@
               = link_to 'Show', tool, class: 'btn btn-outline-secondary btn-sm'
               - if can?(:manage, ToolAndTechnique)
                 = link_to 'Edit', edit_tool_and_technique_path(tool), class: 'btn btn-outline-secondary ms-1 btn-sm'
-                = link_to 'Destroy', tool, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'
+                = link_to 'Delete', tool, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'
