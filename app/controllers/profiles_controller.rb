@@ -5,7 +5,13 @@ class ProfilesController < ApplicationController
   before_action :authenticate_user!
   before_action :set_user
 
-  def show; end
+  def show
+    @user = current_user
+    @user = User.includes(
+      user_qualifications: :qualification,
+      user_sfia_skills: :sfia_skill
+    ).find(@user.id)
+  end
 
   def edit; end
 
@@ -22,8 +28,9 @@ class ProfilesController < ApplicationController
   end
 
   def edit_skills
+    @user = current_user
+    @user = User.includes(user_sfia_skills: :sfia_skill).find(@user.id)
     load_skills
-    @user.user_sfia_skills.build if @user.user_sfia_skills.empty?
   end
 
   def update_skills
@@ -38,8 +45,11 @@ class ProfilesController < ApplicationController
   end
 
   def edit_qualifications
-    load_qualifications
-    @user.user_qualifications.build if @user.user_qualifications.empty?
+    @user = current_user
+    @user = User.includes(user_qualifications: :qualification).find(@user.id)
+    @qualifications = Qualification.order(:prefix, :title)
+    @qualification_grades_map = Qualification.pluck(:id, :grade_format).to_h
+    @qualifications_data = @qualifications.map { |q| { id: q.id, prefix: q.prefix, title: q.title } }.to_json
   end
 
   def update_qualifications
@@ -105,7 +115,7 @@ class ProfilesController < ApplicationController
   end
 
   def user_qualifications_params
-    params.require(:user).permit(user_qualifications_attributes: %i[id qualification_id grade _destroy])
+    params.require(:user).permit(user_qualifications_attributes: %i[id qualification_id grade selected_prefix _destroy])
   end
 
   # fail safe when the dynamic removal of selected skills from the dropdown does not work
