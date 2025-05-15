@@ -99,25 +99,37 @@ $info:       #1f6f90;
 }
 
 .flash-messages {
-  background: rgba(0, 0, 0, 0.3);
+  margin: 0;
+  padding: 0;
 
-  margin-bottom: 0 !important;
-
-  .alert {
-    margin-bottom: 0 !important;
+  .alert.no-gap-alert {
+    margin: 0;
+    border-radius: 0;
+    padding: 1rem 1.25rem;
+    text-align: center;
+    color: #fff; // default text color
   }
-}
 
-.alert-success {
-  background-color: $success;
-  color: white;
-  border: none;
-}
+  .alert-success {
+    background-color: $success;
+  }
 
-.alert-danger {
-  background-color: $danger;
-  color: white;
-  border: none;
+  .alert-danger {
+    background-color: $danger;
+  }
+
+  .alert-info {
+    background-color: $info;
+  }
+
+  .alert-warning {
+    background-color: $warning-light;
+    color: $text; // use dark text for light warning background
+  }
+
+  .btn-close {
+    filter: invert(1); // ensures visibility on dark backgrounds
+  }
 }
 
 footer.bg-primary {
