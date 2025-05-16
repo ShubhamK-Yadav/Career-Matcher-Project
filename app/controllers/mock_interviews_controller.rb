@@ -21,7 +21,9 @@ class MockInterviewsController < ApplicationController
     end
   end
 
-  def show; end
+  def show
+    @mock_replies = MockReply.where(mock_interview_id: params[:id]).includes(:user)
+  end
 
   def create
     default_question = 'What is recent problem you had and how did you fix it?'

@@ -1,0 +1,18 @@
+%tr[tool_and_technique]
+  %td= tool_and_technique.name
+  %td= tool_and_technique.description
+  %td= link_to 'View', tool_and_technique.url, target: '_blank', class: 'link-info text-decoration-underline'
+  %td= tool_and_technique.category
+  %td= tool_and_technique.career_types.map(&:title).join(", ")
+  %td
+    .btn-toolbar.float-end
+      = link_to tool_and_technique, class: 'btn btn-outline-info btn-sm me-1' do
+        %i.bi-eye.me-1
+        Show
+      - if can?(:manage, ToolAndTechnique)
+        = link_to edit_tool_and_technique_path(tool_and_technique), class: 'btn btn-outline-warning btn-sm me-1' do
+          %i.bi-pencil.me-1
+          Edit
+        = link_to tool_and_technique, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger btn-sm' do
+          %i.bi-trash.me-1
+          Delete

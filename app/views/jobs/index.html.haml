@@ -1,7 +1,7 @@
 .row.justify-content-center
   .col-sm-10.col-lg-8
     / === Job Listing Card ===
-    .card.shadow.border-0
+    .card.border-0
       .card-header.bg-primary.text-white.d-flex.align-items-center.justify-content-between
         %h5.mb-0.fw-bold
           %i.bi-diagram-3.me-2
@@ -54,27 +54,10 @@
                 %th.text-center Actions
 
             %tbody
-              - @jobs.each do |job|
-                %tr{id: dom_id(job)}
-                  %td.align-middle= link_to job.title, job_path(job), class: 'text-primary fw-semibold'
-                  %td.align-middle= job.industry.name
-                  %td.align-middle= job.career_type&.title || "N/A"
-                  - if can?(:manage, Job)
-                    %td.align-middle.text-muted= job.views_count || 0
-                  %td.align-middle.text-center
-                    .btn-toolbar.justify-content-end
-                      = link_to job_path(job), class: 'btn btn-outline-info btn-sm me-1' do
-                        %i.bi-eye.me-1
-                        Show
-                      - if can?(:manage, Job)
-                        = link_to edit_job_path(job), class: 'btn btn-outline-warning btn-sm me-1' do
-                          %i.bi-pencil.me-1
-                          Edit
-                        = link_to job_path(job), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger btn-sm' do
-                          %i.bi-trash.me-1
-                          Delete
+              = render partial: 'job', collection: @jobs
+
         - else
           .alert.alert-info.mt-4.text-center
             No jobs found.
 
-    = will_paginate @jobs, renderer: BootstrapPagination::Rails
+    = will_paginate @jobs

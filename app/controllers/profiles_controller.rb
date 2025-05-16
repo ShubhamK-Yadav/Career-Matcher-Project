@@ -5,7 +5,9 @@ class ProfilesController < ApplicationController # rubocop:disable Metrics/Class
   before_action :authenticate_user!
   before_action :set_user
 
-  def show; end
+  def show
+    @user = User.includes(user_sfia_skills: :sfia_skill, user_qualifications: :qualification).find(current_user.id)
+  end
 
   def edit; end
 
@@ -93,8 +95,7 @@ class ProfilesController < ApplicationController # rubocop:disable Metrics/Class
 
   def load_qualifications
     # Eager loads associations to prevent N+1 queries
-    @qualifications = Qualification.includes(:user_qualifications)
-                                   .order(:prefix, :title)
+    @qualifications = Qualification.order(:prefix, :title)
 
     # Prepares the qualification grade mapping for the view
     @qualification_grades_map = {}
