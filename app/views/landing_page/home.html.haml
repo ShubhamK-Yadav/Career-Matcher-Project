@@ -19,11 +19,11 @@
 
         .d-flex.justify-content-center.gap-3
           - if user_signed_in?
-            = link_to graph_careers_path, class: 'btn btn-warning btn-lg shadow', aria: { label: graph_careers_path } do
+            = link_to graph_careers_path, class: 'btn btn-warning-light btn-lg shadow', aria: { label: graph_careers_path } do
               %i.bi-rocket-takeoff-fill 
               Get Started
           - else
-            = link_to new_user_registration_path, class: 'btn btn-warning btn-lg shadow', aria: { label: new_user_registration_path } do
+            = link_to new_user_registration_path, class: 'btn btn-warning-light btn-lg shadow', aria: { label: new_user_registration_path } do
               %i.bi-rocket-takeoff-fill 
               Get Started
 

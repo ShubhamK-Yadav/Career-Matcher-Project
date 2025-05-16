@@ -1,14 +1,20 @@
-export function setupToggleVisibility(toggleId, inputId) {
-  const toggle = document.getElementById(toggleId);
-  const input = document.getElementById(inputId);
+document.addEventListener('DOMContentLoaded', () => {
+  // This will scan for all password toggle triggers and attach handlers
+  document.querySelectorAll('[data-toggle-password]').forEach(toggle => {
+    const inputId = toggle.getAttribute('data-toggle-password');
+    const input = document.getElementById(inputId);
 
-  if (toggle && input) {
-    toggle.addEventListener('click', function () {
-      const icon = this.querySelector('i');
-      const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
-      input.setAttribute('type', type);
-      icon.classList.toggle('bi-eye');
-      icon.classList.toggle('bi-eye-slash');
-    });
-  }
-}
+    if (input) {
+      toggle.addEventListener('click', () => {
+        const icon = toggle.querySelector('i');
+        const isPassword = input.type === 'password';
+        input.type = isPassword ? 'text' : 'password';
+
+        if (icon) {
+          icon.classList.toggle('bi-eye-slash', !isPassword);
+          icon.classList.toggle('bi-eye', isPassword);
+        }
+      });
+    }
+  });
+});
