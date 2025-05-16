@@ -1,0 +1,72 @@
+# frozen_string_literal: true
+
+# Career Matcher Service to allow users to match with careers
+class CareerMatcherService
+  MatchResult = Struct.new(:career, :match_percent, :missing_skills, :matched_skills, :underleveled_skills,
+                           :at_least_one)
+
+  def initialize(user, skills = nil)
+    @user = user
+    @user_skills = skills || user.user_sfia_skills.index_by(&:sfia_skill_id)
+  end
+
+  def ranked_matches(min_percent: 0)
+    matches = Career.joins(:career_sfia_skills)
+                    .select('careers.*, COUNT(career_sfia_skills.id) AS total_skills, SUM(CASE WHEN user_sfia_skills.sfia_level >= career_sfia_skills.sfia_level THEN 1 ELSE 0 END) AS matched_skills_count')
+                    .joins("LEFT JOIN user_sfia_skills ON user_sfia_skills.sfia_skill_id = career_sfia_skills.sfia_skill_id AND user_sfia_skills.user_id = #{@user.id}")
+                    .group('careers.id')
+                    .having('SUM(CASE WHEN user_sfia_skills.sfia_level >= career_sfia_skills.sfia_level THEN 1 ELSE 0 END) / COUNT(career_sfia_skills.id)::float * 100 >= ?', min_percent)
+                    .order('matched_skills_count DESC')
+
+    matches.map do |career|
+      calculate_match(career)
+    end
+  end
+
+  def at_least_one_matches
+    matches = Career.joins(:career_sfia_skills)
+                    .select('careers.*, COUNT(career_sfia_skills.id) AS total_skills, SUM(CASE WHEN user_sfia_skills.sfia_level >= career_sfia_skills.sfia_level THEN 1 ELSE 0 END) AS matched_skills_count')
+                    .joins("LEFT JOIN user_sfia_skills ON user_sfia_skills.sfia_skill_id = career_sfia_skills.sfia_skill_id AND user_sfia_skills.user_id = #{@user.id}")
+                    .group('careers.id')
+                    .having('SUM(CASE WHEN (user_sfia_skills.sfia_level + 2) >= career_sfia_skills.sfia_level THEN 1 ELSE 0 END) > 0')
+                    .order('matched_skills_count DESC')
+
+    matches.map do |career|
+      calculate_match(career)
+    end
+  end
+
+  def calculate_match(career)
+    return nil if career.nil? || career.career_sfia_skills.empty?
+
+    required_skills = career.career_sfia_skills
+
+    matched, missing, underleveled = categorize_skills(required_skills)
+    match_percent = calculate_percentage(matched.size, required_skills.size)
+    at_least_one = matched.any?
+
+    MatchResult.new(career.decorate, match_percent, missing, matched, underleveled, at_least_one)
+  end
+
+  def categorize_skills(required_skills)
+    required_skills.each_with_object([[], [], []]) do |req, result|
+      categorize_skill(req, result)
+    end
+  end
+
+  def categorize_skill(req, (matched, missing, underleveled))
+    user_skill = @user_skills[req.sfia_skill_id]
+
+    if user_skill.nil?
+      missing << req
+    elsif user_skill.sfia_level >= req.sfia_level
+      matched << req
+    else
+      underleveled << req
+    end
+  end
+
+  def calculate_percentage(matched_count, total_count)
+    ((matched_count.to_f / total_count) * 100).round
+  end
+end
