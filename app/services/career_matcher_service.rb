@@ -10,28 +10,39 @@ class CareerMatcherService
     @user_skills = skills || user.user_sfia_skills.index_by(&:sfia_skill_id)
   end
 
-  def ranked_matches(min_percent: 0)
+  def ranked_matches(min_percent: 0) # rubocop:disable Metrics/MethodLength
     matches = Career.joins(:career_sfia_skills)
-                    .select('careers.*, COUNT(career_sfia_skills.id) AS total_skills, SUM(CASE WHEN user_sfia_skills.sfia_level >= career_sfia_skills.sfia_level THEN 1 ELSE 0 END) AS matched_skills_count')
-                    .joins("LEFT JOIN user_sfia_skills ON user_sfia_skills.sfia_skill_id = career_sfia_skills.sfia_skill_id AND user_sfia_skills.user_id = #{@user.id}")
+                    .select('careers.*, COUNT(career_sfia_skills.id) AS total_skills,' \
+                            'SUM(CASE WHEN user_sfia_skills.sfia_level' \
+                            '>= career_sfia_skills.sfia_level THEN 1 ELSE 0 END) AS matched_skills_count')
+                    .joins('LEFT JOIN user_sfia_skills ON user_sfia_skills.sfia_skill_id ' \
+                           "= career_sfia_skills.sfia_skill_id AND user_sfia_skills.user_id = #{@user.id}")
                     .group('careers.id')
-                    .having('SUM(CASE WHEN user_sfia_skills.sfia_level >= career_sfia_skills.sfia_level THEN 1 ELSE 0 END) / COUNT(career_sfia_skills.id)::float * 100 >= ?', min_percent)
+                    .having('SUM(CASE WHEN user_sfia_skills.sfia_level >= ' \
+                            'career_sfia_skills.sfia_level THEN 1 ELSE 0 END) / COUNT(career_sfia_skills.id)::float ' \
+                            '* 100 >= ?', min_percent)
                     .order('matched_skills_count DESC')
 
     matches.map do |career|
+      career = Career.includes(career_sfia_skills: :sfia_skill).find(career.id)
       calculate_match(career)
     end
   end
 
-  def at_least_one_matches
+  def at_least_one_matches # rubocop:disable Metrics/MethodLength
     matches = Career.joins(:career_sfia_skills)
-                    .select('careers.*, COUNT(career_sfia_skills.id) AS total_skills, SUM(CASE WHEN user_sfia_skills.sfia_level >= career_sfia_skills.sfia_level THEN 1 ELSE 0 END) AS matched_skills_count')
-                    .joins("LEFT JOIN user_sfia_skills ON user_sfia_skills.sfia_skill_id = career_sfia_skills.sfia_skill_id AND user_sfia_skills.user_id = #{@user.id}")
+                    .select('careers.*, COUNT(career_sfia_skills.id) AS total_skills,' \
+                            'SUM(CASE WHEN user_sfia_skills.sfia_level' \
+                            '>= career_sfia_skills.sfia_level THEN 1 ELSE 0 END) AS matched_skills_count')
+                    .joins('LEFT JOIN user_sfia_skills ON user_sfia_skills.sfia_skill_id ' \
+                           "= career_sfia_skills.sfia_skill_id AND user_sfia_skills.user_id = #{@user.id}")
                     .group('careers.id')
-                    .having('SUM(CASE WHEN (user_sfia_skills.sfia_level + 2) >= career_sfia_skills.sfia_level THEN 1 ELSE 0 END) > 0')
+                    .having('SUM(CASE WHEN (user_sfia_skills.sfia_level + 2) ' \
+                            '>= career_sfia_skills.sfia_level THEN 1 ELSE 0 END) > 0')
                     .order('matched_skills_count DESC')
 
     matches.map do |career|
+      career = Career.includes(career_sfia_skills: :sfia_skill).find(career.id)
       calculate_match(career)
     end
   end

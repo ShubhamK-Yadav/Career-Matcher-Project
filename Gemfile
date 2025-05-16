@@ -107,6 +107,7 @@ group :development do
 end
 
 group :development, :test do
+  gem 'bullet'
   gem 'factory_bot_rails'
   gem 'rspec-rails'
   gem 'rubocop', require: false
