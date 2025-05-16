@@ -144,17 +144,18 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
             'career_hop_distances.career_a_id = :current_id)', current_id: current_career_id)
         .select(
           'careers.*',
-          # The coalesce basically returns the first non null value in the list,
-          # so we get the career_hop_distance which if null is replaced with -1
-          # This is done inside the SQL so we can reduce amount of queries
+          # Use CASE to set hop_distance to career level -1 when distance > 4
           Arel::Nodes::NamedFunction.new('coalesce', [
-                                           Arel::Nodes::SqlLiteral.new('career_hop_distances.hop_distance'),
-                                           Arel::Nodes::SqlLiteral.new('-1')
-                                         ]).as('hop_distance')
+            Arel::Nodes::Case.new
+              .when(Arel::Nodes::SqlLiteral.new('career_hop_distances.hop_distance > 4'))
+              .then(Arel::Nodes::SqlLiteral.new('careers.level'))
+              .else(Arel::Nodes::SqlLiteral.new('career_hop_distances.hop_distance')),
+            Arel::Nodes::SqlLiteral.new('-1')
+          ]).as('hop_distance')
         )
         .group('careers.id, career_hop_distances.hop_distance')
     else
-      select('careers.*, -1 as hop_distance')
+      select('careers.*, careers.level as hop_distance')
         .group('careers.id, hop_distance')
     end
   }
@@ -194,8 +195,10 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
           'careers.*',
           'coalesce(career_hop_distances.hop_distance, -1) as hop_distance'
         )
+        .group('careers.id, career_hop_distances.hop_distance')
     else
       select('careers.*, -1 as hop_distance')
+        .group('careers.id')
     end
   }
 
