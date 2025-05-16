@@ -92,7 +92,7 @@ RSpec.context 'Interacting with the qualifications page' do
       visit '/qualifications'
 
       within('tr', text: qualification1.title) do
-        click_on 'Destroy'
+        click_on 'Delete'
       end
 
       expect(page).to have_content 'Qualification was successfully destroyed.'

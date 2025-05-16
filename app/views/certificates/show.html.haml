@@ -1,24 +1,38 @@
 .row.justify-content-center
-  .col-sm-8.col-lg-6
-    .card
-      .card-header
-        %h4= @certificate.name
+  .col-sm-10.col-lg-8
+    .card.shadow.border-0
+      .card-header.bg-primary.text-white.text-center.py-3
+        %h4.mb-0.fw-bold
+          %i.bi-award.me-2
+          = @certificate.name
+
       .card-body
         %dl.row.mb-0
-          %dt.col-md-3 Description:
-          %dd.col-md-9= @certificate.description
-          %dt.col-md-3 Guide:
-          %dd.col-md-9= @certificate.guide
-          %dt.col-md-3  Related Areas:
-          %dd.col-md-9= @certificate.related_areas 
-          %dt.col-md-3  Category:
-          %dd.col-md-9= @certificate.category  
-          %dt.col-md-3 To know more:
-          %dd.col-md-9= @certificate.external_link
+          %dt.col-md-4.fw-semibold.text-muted Description:
+          %dd.col-md-8= @certificate.description
 
-      .card-footer.d-flex
+          %dt.col-md-4.fw-semibold.text-muted Guide:
+          %dd.col-md-8= @certificate.guide
+
+          %dt.col-md-4.fw-semibold.text-muted Related Areas:
+          %dd.col-md-8= @certificate.related_areas
+
+          %dt.col-md-4.fw-semibold.text-muted Category:
+          %dd.col-md-8= @certificate.category
+
+          %dt.col-md-4.fw-semibold.text-muted To Know More:
+          %dd.col-md-8
+            - if @certificate.external_link.present?
+              = link_to "View more information", @certificate.external_link, target: "_blank", class: "text-decoration-underline"
+            - else
+              %span.text-muted N/A
+
+      .card-footer.d-flex.justify-content-end.flex-wrap.gap-2
         - if can?(:manage, Certificate)
-          = link_to 'Edit', edit_certificate_path(@certificate), class: 'btn btn-link' 
-          = link_to 'Destroy', certificate_path(@certificate), class: 'btn btn-link', method: :delete
+          = link_to edit_certificate_path(@certificate), class: 'btn btn-outline-warning btn-sm' do
+            %i.bi-pencil.me-1
+            Edit
 
-          = link_to 'Back', certificates_path, class: 'btn btn-link ms-auto'
+        = link_to certificates_path, class: 'btn btn-outline-secondary btn-sm' do
+          %i.bi-arrow-left.me-1
+          Back

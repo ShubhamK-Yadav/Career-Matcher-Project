@@ -8,6 +8,17 @@ class MockInterviewsController < ApplicationController
 
   def index
     @mock_interviews = MockInterview.accessible_by(current_ability)
+                                    .includes(:mock_replies).order(sorted_mock)
+  end
+
+  def sorted_mock
+    sort_param = params[:sort].presence_in(%w[created_at replies]) || 'created_at'
+    case sort_param
+    when 'replies'
+      Arel.sql('(SELECT COUNT(*) FROM mock_replies WHERE mock_replies.mock_interview_id = mock_interviews.id) DESC')
+    else
+      'created_at DESC'
+    end
   end
 
   def show; end

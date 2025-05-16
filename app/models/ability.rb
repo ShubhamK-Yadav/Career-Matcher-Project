@@ -23,9 +23,11 @@ class Ability
       can %i[read create], MockInterview, user: user
       can %i[create], MockReply
       can %i[read update], :profile
+      can [:read], PracticeProject
       can [:read], Job
       can %i[career_skills career_histories], User
       can :read, CareerHistory, user_id: user.id
+      can %i[read user_tools], ToolAndTechnique
     end
 
     if user.reporter?
@@ -57,6 +59,6 @@ class Ability
     can [:manage], InterviewQuestion
     can [:manage], Certificate
     can [:manage], PracticeProject
-    can :view_counts, SfiaSkill
+    can [:manage], ToolAndTechnique
   end
 end

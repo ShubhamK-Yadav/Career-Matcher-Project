@@ -10,7 +10,7 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
   # GET /careers
   def index
     @q = build_career_query(params[:q])
-    @careers = @q.result.page(params[:page]).per_page(10).decorate
+    @careers = @q.result.page(params[:page]).per_page(12).decorate
     @industries = Industry.all
   end
 
@@ -29,7 +29,7 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
 
     @q = @careers.ransack(params[:q], auth_object: current_user&.id)
     @careers = @q.result
-    @careers = @careers.page(params[:page]).per_page(10).decorate
+    @careers = @careers.page(params[:page]).per_page(12).decorate
     @industries = Industry.all
     render :index
   end
@@ -213,6 +213,19 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
       .with_job_counts
       .ransack(query_params, auth_object: current_user&.id)
   end
+
+  # def build_career_query(query_params)
+  #   base_query = Career
+  #     .with_industries
+  #     .with_hop_distances_for_sort(current_user&.career_id)
+  #     .regroup_industries
+  #     .with_job_counts
+
+  #   # wrap base query as a subquery to avoid column errors
+  #   derived = Career.from(base_query, :careers)
+
+  #   derived.ransack(query_params, auth_object: current_user&.id)
+  # end
 
   def filter_by_salary(min_salary, max_salary)
     if min_salary.present? && max_salary.present?

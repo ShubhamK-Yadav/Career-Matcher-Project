@@ -1,11 +1,14 @@
 - content_for :title, 'Log In'
 
-.row.justify-content-center.mt-3
-  .col-sm-6.col-lg-4
-    .card.card-light
-      = simple_form_for(resource, as: resource_name, url: session_path(resource_name)) do |f|
-        .card-header
+.row.justify-content-center.mt-5
+  .col-sm-10.col-md-8.col-lg-5
+    .card.shadow.border-0
+      .card-header.bg-primary.text-white.text-center
+        %h4.mb-0.fw-bold
+          %i.bi-box-arrow-in-right.me-2
           Log In
+
+      = simple_form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: 'px-4 pt-3' }) do |f|
         .card-body
           = f.input :email, autofocus: true, required: true
           = render 'devise/shared/password_input',

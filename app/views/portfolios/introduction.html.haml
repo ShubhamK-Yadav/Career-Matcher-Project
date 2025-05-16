@@ -2,15 +2,27 @@
   .row.justify-content-center
     .col-lg-8
       %h1.text-center.text-primary.mb-4 Introduction to Portfolios
- 
+
+      %nav.mb-5
+        .card.shadow-sm.border-1
+          .card-body
+            %h5.card-title.text-secondary.mb-3 Table of Contents
+            %ul.list-unstyled.mb-0
+              %li.mb-2
+                = link_to "Why Portfolios Matter", "#why-portfolios-matter", class: "text-decoration-none d-block py-1 px-2 rounded hover-bg-light"
+              %li.mb-2
+                = link_to "Key Components of a Strong Portfolio", "#key-components", class: "text-decoration-none d-block py-1 px-2 rounded hover-bg-light"
+              %li.mb-2
+                = link_to "Next Steps", "#next-steps", class: "text-decoration-none d-block py-1 px-2 rounded hover-bg-light"
+
       %p.lead.text-muted
         A portfolio is a curated collection of your work, showcasing your skills, experiences, and accomplishments. 
         Whether you are a designer, developer, writer, or artist, a well-structured portfolio helps you stand out to potential employers and clients.
- 
+
       %hr
- 
-      %h2.text-secondary.mt-4 Why Portfolios Matter
- 
+
+      %h2.text-secondary.mt-4{id: "why-portfolios-matter"} Why Portfolios Matter
+
       %ul.list-group.list-group-flush.mb-4
         %li.list-group-item Demonstrates your skills and expertise with real-world examples.
         %li.list-group-item Helps employers or clients assess your work quality and creativity.
@@ -18,9 +30,9 @@
         %li.list-group-item Provides a powerful complement to showcase personal projects beyond your resume.
         %li.list-group-item Useful during a job interview. 
         %li.list-group-item Great way to get noticed.
- 
-      %h2.text-secondary.mt-4 Key Components of a Strong Portfolio
- 
+
+      %h2.text-secondary.mt-4{id: "key-components"} Key Components of a Strong Portfolio
+
       %ol.list-group.list-group-numbered
         %li.list-group-item
           %strong Clear Introduction: 
@@ -43,13 +55,18 @@
         %li.list-group-item
           %strong Up to date: 
           Keep it "live" for any potential employers.
-        
- 
-      %h2.text-secondary.mt-4 Next Steps
- 
-      .alert.alert-info
-        %p.mb-0
-          Now that you understand what a portfolio is and why it's important, the next step is to create a professional portfolio tailored to your industry.  
-          Check out our 
-          = link_to "guide on creating a professional portfolio", professional_path, class: "fw-bold text-decoration-none text-primary"
-          to get started!
+
+      %h2.text-secondary.mt-4{id: "next-steps"} Next Steps
+
+      .alert.alert-info.text-center
+        %p.mb-2.fw-semibold.text-dark
+          Ready to take the next step?
+          
+        = link_to professional_path, class: "btn btn-primary btn-sm" do
+          %i.bi-lightbulb.me-1
+          View Guide: Creating a Professional Portfolio
+
+        .text-center.mt-3.mb-2
+          = link_to portfolios_path, class: 'btn btn-outline-primary btn-sm' do
+            %i.bi-list-ul.me-1
+            Back to Portfolio Guide Index

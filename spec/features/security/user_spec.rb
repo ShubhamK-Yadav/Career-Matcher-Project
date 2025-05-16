@@ -87,7 +87,7 @@ RSpec.feature 'User paths securities' do
 
     fill_in 'Email', with: '<script>alert("XSS")</script>'
     fill_in 'Password', with: '<script>alert("XSS")</script>'
-    click_button 'Log in'
+    click_button 'Log In'
 
     expect(page).not_to have_selector('script', text: 'alert("XSS")', visible: false)
   end
@@ -97,7 +97,7 @@ RSpec.feature 'User paths securities' do
 
     fill_in 'Email', with: '\'OR 1=1 --'
     fill_in 'Password', with: '\'OR 1=1 --'
-    click_button 'Log in'
+    click_button 'Log In'
 
     expect(page).not_to have_content('Signed in successfully.')
   end

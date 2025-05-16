@@ -11,7 +11,6 @@
 #
 FactoryBot.define do
   factory :geolocation_visit do
-    country { 'MyString' }
-    visits { 1 }
+    country { 'GB' }
   end
 end

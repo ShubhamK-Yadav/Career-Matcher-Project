@@ -1,4 +1,4 @@
-// Colorblind-friendly palette (Paul Tol's)
+// Colorblind-friendly palette (Paul Tol's) Career Graph
 $tol-green: #228833;
 $tol-blue: #4477AA;
 $tol-yellow: #CCBB44;
@@ -6,3 +6,18 @@ $tol-red: #EE6677;
 $tol-cyan: #66CCEE;
 $tol-purple: #AA3377;
 $tol-grey: #BBBBBB; 
+
+// Webpages colours
+$primary:    #002B45;
+$secondary:  #006D77;
+$text:       #1A1A1A;
+$background: #ffffff;
+$success:    #157347;
+$warning:    #7a5200;
+$warning-light: #F4B400;
+$danger:     #911f1f;
+$info:       #1f6f90;
+
+@import "~bootstrap/scss/functions";
+@import "~bootstrap/scss/variables";
+@import "~bootstrap/scss/bootstrap";

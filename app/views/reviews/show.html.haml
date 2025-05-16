@@ -1,23 +1,44 @@
 .row.justify-content-center
-  .col-sm-8.col-lg-6
-    .card
-      .card-header
-        Review details
+  .col-sm-10.col-lg-8
+    .card.shadow.border-0
+      .card-header.bg-primary.text-white.text-center.py-3
+        %h4.mb-0.fw-bold
+          %i.bi-chat-left-text.me-2
+          Review Details
+
       .card-body
         %dl.row.mb-0
-          %dt.col-md-3 Content:
-          %dd.col-md-9= sanitize @review.content
-          %dt.col-md-3 Name:
-          %dd.col-md-9= sanitize @review.name
-          %dt.col-md-3 Stars:
-          %dd.col-md-9= @review.stars
-          %dt.col-md-3 Likes:
-          %dd.col-md-9= @review.likes
-          %dt.col-md-3 Dislikes:
-          %dd.col-md-9= @review.dislikes
-          %dt.col-md-3 Archived:
-          %dd.col-md-9= @review.archived
-      .card-footer.d-flex
-        = link_to 'Edit', edit_review_path(@review), class: 'btn btn-warning m-1'
-        = link_to 'Destroy', @review, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-danger m-1'
-        = link_to 'Back', reviews_path, class: 'btn btn-link ms-auto'
+          %dt.col-md-4.text-muted.fw-semibold Content:
+          %dd.col-md-8= sanitize @review.content
+
+          %dt.col-md-4.text-muted.fw-semibold Name:
+          %dd.col-md-8= sanitize @review.name
+
+          %dt.col-md-4.text-muted.fw-semibold Stars:
+          %dd.col-md-8.text-warning-light.fw-semibold.fs-5
+            - @review.stars.times do
+              %i.bi-star-fill.me-1
+
+          %dt.col-md-4.text-muted.fw-semibold Likes:
+          %dd.col-md-8
+            %span.badge.bg-success= @review.likes
+
+          %dt.col-md-4.text-muted.fw-semibold Dislikes:
+          %dd.col-md-8
+            %span.badge.bg-danger= @review.dislikes
+
+          %dt.col-md-4.text-muted.fw-semibold Archived:
+          %dd.col-md-8= @review.archived ? 'Yes' : 'No'
+
+      .card-footer.d-flex.justify-content-end.gap-2
+        = link_to edit_review_path(@review), class: 'btn btn-outline-warning btn-sm' do
+          %i.bi-pencil.me-1
+          Edit
+
+        = link_to @review, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger btn-sm' do
+          %i.bi-trash.me-1
+          Delete
+
+        = link_to reviews_path, class: 'btn btn-outline-secondary btn-sm' do
+          %i.bi-arrow-left.me-1
+          Back

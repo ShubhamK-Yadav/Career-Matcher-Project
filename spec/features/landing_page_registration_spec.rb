@@ -70,11 +70,7 @@ RSpec.context 'Interacting registration as a user -' do
     end
     specify 'I can see the journey for each registration' do
       Interest.all.each do |i|
-        within('tr', text: i.email) do
-          click_on 'Show Journey'
-
-          expect(page).to have_content i.journey.join(' -> ')
-        end
+        expect(page).to have_content i.journey.join(' ')
       end
     end
   end

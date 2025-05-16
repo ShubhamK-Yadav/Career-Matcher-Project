@@ -1,6 +1,13 @@
 # frozen_string_literal: true
 
 Rails.application.routes.draw do
+  get 'errors/not_found'
+  # get 'tool_and_technique/index'
+  # get 'tool_and_technique/show'
+  # get 'tool_and_technique/edit'
+  # get 'tool_and_technique/new'
+  get 'tool_and_techniques/view', to: 'tool_and_techniques#user_tools'
+  resources :tool_and_techniques
   get 'career_types/index'
   get 'career_types/show'
   get 'career_types/new'
@@ -67,6 +74,9 @@ Rails.application.routes.draw do
   resources :industries do
     post :search, on: :collection
   end
+  resources :tool_and_techniques do
+    post :search, on: :collection
+  end
   
   get 'interview_questions', to: 'interview_questions#index'
   
@@ -83,7 +93,7 @@ Rails.application.routes.draw do
   resources :bookmarks, only: [:index]
 
   
-  resources :career_types, only: [:index, :new, :create, :edit, :update, :destroy] do
+  resources :career_types, only: [:index, :new, :create, :show, :edit, :update, :destroy] do
     resources :career_adjacencies, only: [:create, :destroy]
   end
   
@@ -92,6 +102,7 @@ Rails.application.routes.draw do
   end
   
   scope :portfolios, controller: :portfolios  do
+    get '/', action: :index, as: :portfolios
     get :introduction
     get :professional
     get :industry_specific
@@ -106,6 +117,8 @@ Rails.application.routes.draw do
     patch :update_qualifications
     get :edit_password
     patch :update_password
+    get :become_paid
+    get :become_free
   end
 
   resources :jobs

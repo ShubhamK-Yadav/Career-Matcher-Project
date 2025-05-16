@@ -5,10 +5,7 @@ require 'rails_helper'
 RSpec.context 'Interacting with the career page' do
   context 'As a non logged in user' do
     specify 'I cannot access the career page' do
-      visit '/'
-      within '.navbar', text: 'Career' do
-        click_on 'Search Careers'
-      end
+      visit '/careers'
 
       expect(page).to have_content 'You need to sign in or sign up before continuing.'
     end
@@ -81,7 +78,7 @@ RSpec.context 'Interacting with the career page' do
         click_on 'Show'
       end
 
-      click_on 'Bookmark Career'
+      click_on 'Bookmark'
 
       visit '/bookmarks'
 
@@ -100,7 +97,7 @@ RSpec.context 'Interacting with the career page' do
         click_on 'Show'
       end
 
-      click_on 'Bookmark Career'
+      click_on 'Bookmark'
 
       login_as product_owner
 
@@ -125,13 +122,13 @@ RSpec.context 'Interacting with the career page' do
         click_on 'Search Careers'
       end
 
-      fill_in 'Name', with: career.name.to_s
+      fill_in 'Search by Title', with: career.name.to_s
       click_on 'Search'
 
       expect(page).to have_content career.name.to_s
       expect(page).to_not have_content mid_level_career.name.to_s
 
-      fill_in 'Name', with: "#{career.name}') OR '1'--"
+      fill_in 'Search by Title', with: "#{career.name}') OR '1'--"
       click_on 'Search'
 
       expect(page).to_not have_content career.name.to_s
@@ -146,7 +143,7 @@ RSpec.context 'Interacting with the career page' do
 
       expected_current_host = current_host
 
-      fill_in 'Name', with: "<h1>MyContent</h1>
+      fill_in 'Search by Title', with: "<h1>MyContent</h1>
                                 <script>
                                   (function() {
                                     window.location.replace('http://api.rubyonrails.org/classes/ActionView/Helpers/SanitizeHelper.html');

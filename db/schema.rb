@@ -101,6 +101,13 @@ ActiveRecord::Schema[7.0].define(version: 2025_05_14_181617) do
     t.index ["title"], name: "index_career_types_on_title", unique: true
   end
 
+  create_table "career_types_tool_and_techniques", id: false, force: :cascade do |t|
+    t.bigint "career_type_id", null: false
+    t.bigint "tool_and_technique_id", null: false
+    t.index ["career_type_id", "tool_and_technique_id"], name: "index_career_type_tool"
+    t.index ["tool_and_technique_id", "career_type_id"], name: "index_tool_career_type"
+  end
+
   create_table "careers", force: :cascade do |t|
     t.string "name"
     t.text "description"
@@ -330,6 +337,15 @@ ActiveRecord::Schema[7.0].define(version: 2025_05_14_181617) do
     t.index ["title"], name: "index_sfia_skills_on_title"
   end
 
+  create_table "tool_and_techniques", force: :cascade do |t|
+    t.string "name"
+    t.text "description"
+    t.string "url"
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "user_qualifications", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.bigint "qualification_id", null: false
@@ -372,6 +388,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_05_14_181617) do
     t.text "bio"
     t.string "location"
     t.bigint "career_goal_id"
+    t.integer "user_type", default: 0, null: false
     t.bigint "career_id"
     t.index ["career_goal_id"], name: "index_users_on_career_goal_id"
     t.index ["career_id"], name: "index_users_on_career_id"

@@ -1,0 +1,36 @@
+- footer_buttons = capture do
+  .d-flex.justify-content-end.gap-2
+    - if can?(:manage, CareerType)
+      = link_to edit_career_type_path(@career_type), class: 'btn btn-outline-warning btn-sm' do
+        %i.bi-pencil.me-1
+        Edit
+    = link_to career_types_path, class: 'btn btn-outline-secondary btn-sm' do
+      %i.bi-arrow-left.me-1
+      Back
+
+= render 'shared/card_page',
+         title: @career_type.title,
+         icon: 'diagram-3',
+         footer: footer_buttons do
+
+  .mb-3
+    %p.mb-1.text-muted.fw-semibold Description
+    %p= @career_type.description.presence || "No description available."
+
+  .mb-3
+    %p.mb-1.text-muted.fw-semibold Industries
+    - if @career_type.industries.any?
+      %div.d-flex.flex-wrap.gap-2
+        - @career_type.industries.each do |industry|
+          %span.badge.bg-info.text-white.py-2.px-3.fw-semibold.fs-6= industry.name
+    - else
+      %span.text-muted No industries associated.
+
+  .mb-3
+    %p.mb-1.text-muted.fw-semibold Adjacent Career Types
+    - if @career_type.adjacent_career_types.any?
+      %div.d-flex.flex-wrap.gap-2
+        - @career_type.adjacent_career_types.each do |adj|
+          %span.badge.bg-secondary.text-white.py-2.px-3.fw-semibold.fs-6= adj.title
+    - else
+      %span.text-muted No adjacent career types linked.

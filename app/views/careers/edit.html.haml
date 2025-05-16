@@ -1,15 +1,60 @@
 .row.justify-content-center
-  .col-sm-8.col-lg-8
-    .card
-      .card-header Editing Career
-      = render 'form'
-    
-    %h3 Current Successors
-    - @career.successors.each do |successor|
-      %p.d-flex.align-items-center.justify-content-between.mb-1
-      = successor.name
-      = link_to 'Remove Successor', career_career_promotion_path(@career, successor), method: :delete, data: { confirm: 'Are you sure?' }, class: 'link-danger text-decoration-none ms-2'
-    %h3.pt-4 Add a successor
-    = simple_form_for [@career, @career_promotion] do |f|
-      = f.input :successor_id, collection: @successor_careers, label: "Select Successor", prompt: "Choose a career"
-      = f.submit "Add Successor", wrapper_html: { class: 'btn btn-primary' }
+  .col-sm-10.col-lg-8
+
+    / === Main Edit Career Card ===
+    = simple_form_for @career do |f|
+      .card.shadow.border-0.mb-4
+        .card-header.bg-primary.text-white.text-center.py-3
+          %h4.mb-0.fw-bold
+            %i.bi-pencil-square.me-2
+            Edit Career
+
+        .card-body
+          = render 'form', f: f
+
+        .card-footer.d-flex.flex-wrap.justify-content-end.gap-2.mx-0.my-0
+          = button_tag type: 'submit', class: 'btn btn-success btn-sm' do
+            %i.bi-check-circle.me-1
+            Update Career
+          = link_to careers_path, class: 'btn btn-outline-secondary btn-sm' do
+            %i.bi-arrow-left.me-1
+            Back
+
+    / === Successor Management Card ===
+    .card.shadow.border-0
+      .card-header.bg-secondary.text-white.text-center.py-3
+        %h5.mb-0.fw-bold
+          %i.bi-link-45deg.me-2
+          Manage Successors
+
+      .card-body
+        %h6.text-secondary.fw-semibold.mb-3 Current Successors
+        - if @career.successors.any?
+          - @career.successors.each do |successor|
+            %p.d-flex.align-items-center.justify-content-between.mb-2
+              = successor.name
+              = link_to career_career_promotion_path(@career, successor),
+                        method: :delete,
+                        data: { confirm: 'Are you sure?' },
+                        class: 'btn btn-outline-danger btn-sm ms-2' do
+                %i.bi-x-lg.me-1
+                Remove Successor
+        - else
+          %p.text-muted No successors added yet.
+
+        %hr
+
+        %h6.text-secondary.fw-semibold.mb-3 Add a Successor
+        = simple_form_for [@career, @career_promotion], html: { class: 'mt-2' } do |promo_f|
+          .row.g-2.align-items-end
+            .col-md-9
+              = promo_f.input :successor_id,
+                  collection: @successor_careers,
+                  label: false,
+                  prompt: "Choose a career",
+                  input_html: { class: 'form-select' }
+
+            .col-md-3
+              = button_tag type: 'submit', class: 'btn btn-outline-primary btn-sm w-100' do
+                %i.bi-plus-circle.me-1
+                Add Successor

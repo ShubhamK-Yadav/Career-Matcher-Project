@@ -27,7 +27,7 @@ RSpec.feature 'Submitting a Review as a visitor' do
     fill_in 'Content', with: 'A cool product'
     fill_in 'Name', with: 'Team 01'
     select '5', from: 'Stars'
-    click_on 'Save'
+    click_on 'Create Review'
 
     expect(page).to have_content 'A review by Team 01'
     expect(page).to have_content 'A cool product'
@@ -49,7 +49,7 @@ RSpec.feature 'Submitting a Review as a visitor' do
     </script>"
     fill_in 'Name', with: 'Team 01'
     select '5', from: 'Stars'
-    click_on 'Save'
+    click_on 'Create Review'
 
     expect(current_host).to eq expected_current_host
     expect(page).to have_content 'A review by Team 01'
@@ -67,7 +67,7 @@ RSpec.feature 'Submitting a Review as a visitor' do
     fill_in 'Content', with: 'A cool product'
     fill_in 'Name', with: 'Team 01'
     select '5', from: 'Stars'
-    click_on 'Save'
+    click_on 'Create Review'
 
     expect(page).to have_content 'New Review'
   end
@@ -271,7 +271,7 @@ RSpec.feature 'Looking at a review as a Owner' do
       visit '/'
       click_on 'Reviews'
 
-      expect(page).to have_content 'Archive status = false'
+      expect(page).to have_content 'Archived: No'
       expect(page).to have_link('', href: review_archive_path(review1))
     end
 
@@ -281,7 +281,7 @@ RSpec.feature 'Looking at a review as a Owner' do
 
       click_link(href: review_archive_path(review1))
 
-      expect(page).to have_content 'Archive status = true'
+      expect(page).to have_content 'Archived: Yes'
     end
 
     specify 'I can unarchive submitted review' do
@@ -291,7 +291,7 @@ RSpec.feature 'Looking at a review as a Owner' do
       click_link(href: review_archive_path(review1))
       click_link(href: review_archive_path(review1))
 
-      expect(page).to have_content 'Archive status = false'
+      expect(page).to have_content 'Archived: No'
     end
 
     specify 'If liking a submitted review fails it tells me' do
@@ -477,7 +477,7 @@ RSpec.feature 'Looking at a review as a Owner' do
 
       fill_in 'Content', with: 'An edited review'
 
-      click_on 'Save'
+      click_on 'Update Review'
 
       expect(page).to have_content('An edited review')
 
@@ -498,7 +498,7 @@ RSpec.feature 'Looking at a review as a Owner' do
 
       fill_in 'Content', with: 'An edited review'
 
-      click_on 'Save'
+      click_on 'Update Review'
 
       expect(page).to have_content('An edited review')
 
@@ -521,7 +521,7 @@ RSpec.feature 'Looking at a review as a Owner' do
 
       fill_in 'Content', with: 'An edited review'
 
-      click_on 'Save'
+      click_on 'Update Review'
 
       expect(page).to have_content('An edited review')
 
@@ -539,7 +539,7 @@ RSpec.feature 'Looking at a review as a Owner' do
 
       visit review_path(review1)
 
-      click_on 'Destroy'
+      click_on 'Delete'
 
       click_on 'Reviews'
 

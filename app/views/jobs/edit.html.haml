@@ -1,5 +1,16 @@
-.row.justify-content-center
-  .col-sm-8.col-lg-8
-    %h1 Edit Job
-    = render 'form'
-    = link_to 'Back', job_path(@job), class: 'btn btn-outline-secondary mt-3 w-100'
+= simple_form_for @job do |f|
+  - footer_buttons = capture do
+    .d-flex.justify-content-end.align-items-center.gap-2
+      = button_tag type: 'submit', class: 'btn btn-success btn-sm' do
+        %i.bi-check-circle.me-1
+        Update Vacancy
+
+      = link_to job_path(@job), class: 'btn btn-outline-secondary btn-sm' do
+        %i.bi-arrow-left.me-1
+        Back
+
+  = render 'shared/card_page',
+    title: 'Edit Vacancy',
+    icon: 'pencil-square',
+    footer: footer_buttons do
+    = render 'form', f: f

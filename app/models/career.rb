@@ -73,6 +73,7 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
   validates :salary_upper,
             comparison: { greater_than_or_equal_to: :salary_lower,
                           message: 'must be greater than or equal to the lower salary bound' }
+  validates :career_type_id, presence: true
 
   # Custom Ransack sorters
   ransacker :average_salary do
@@ -101,8 +102,7 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
   end
 
   def self.ransackable_attributes(_auth_object = nil)
-    %w[created_at description id name career_type salary_lower salary_upper updated_at lower_name job_count
-       hop_distance]
+    %w[created_at description id name career_type salary_lower salary_upper updated_at lower_name job_count hop_distance]
   end
 
   def self.ransackable_associations(_auth_object = nil)
@@ -160,28 +160,42 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
   }
 
   # Joins dont have parameters, so we dont use direct user intput so safe from sql injection
+  # scope :with_hop_distances_for_sort, lambda { |current_career_id|
+  #   # We can't sort hop distances without a current career id, otherwise we just get all careers
+  #   if current_career_id
+  #     # Performs a left join between the career table and the career_hop_distances table,
+  #     # which joins with an or between two columns
+  #     # This is easier to write in SQL than in rails
+  #     joins('LEFT JOIN career_hop_distances ON (careers.id = career_hop_distances.career_a_id AND ' \
+  #           "career_hop_distances.career_b_id = #{current_career_id}) OR (careers.id = " \
+  #           "career_hop_distances.career_b_id AND career_hop_distances.career_a_id = #{current_career_id})")
+  #       .select(
+  #         'careers.*',
+  #         # The coalesce basically returns the first non null value in the list,
+  #         # so we get the career_hop_distance which if null is replaced with -1
+  #         # This is done inside the SQL so we can reduce amount of queries
+  #         Arel::Nodes::NamedFunction.new('coalesce', [
+  #                                          Arel::Nodes::SqlLiteral.new('career_hop_distances.hop_distance'),
+  #                                          Arel::Nodes::SqlLiteral.new('-1')
+  #                                        ]).as('hop_distance')
+  #       )
+  #       .group('careers.id, career_hop_distances.hop_distance')
+  #   else
+  #     select('careers.*, -1 as hop_distance').group('careers.id, hop_distance')
+  #   end
+  # }
+
   scope :with_hop_distances_for_sort, lambda { |current_career_id|
-    # We can't sort hop distances without a current career id, otherwise we just get all careers
     if current_career_id
-      # Performs a left join between the career table and the career_hop_distances table,
-      # which joins with an or between two columns
-      # This is easier to write in SQL than in rails
       joins('LEFT JOIN career_hop_distances ON (careers.id = career_hop_distances.career_a_id AND ' \
             "career_hop_distances.career_b_id = #{current_career_id}) OR (careers.id = " \
             "career_hop_distances.career_b_id AND career_hop_distances.career_a_id = #{current_career_id})")
         .select(
           'careers.*',
-          # The coalesce basically returns the first non null value in the list,
-          # so we get the career_hop_distance which if null is replaced with -1
-          # This is done inside the SQL so we can reduce amount of queries
-          Arel::Nodes::NamedFunction.new('coalesce', [
-                                           Arel::Nodes::SqlLiteral.new('career_hop_distances.hop_distance'),
-                                           Arel::Nodes::SqlLiteral.new('-1')
-                                         ]).as('hop_distance')
+          'coalesce(career_hop_distances.hop_distance, -1) as hop_distance'
         )
-        .group('careers.id, career_hop_distances.hop_distance')
     else
-      select('careers.*, -1 as hop_distance').group('careers.id, hop_distance')
+      select('careers.*, -1 as hop_distance')
     end
   }
 

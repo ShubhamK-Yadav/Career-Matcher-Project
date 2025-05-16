@@ -8,7 +8,7 @@ class UsersController < ApplicationController
 
   # GET /users
   def index
-    @users = User.all
+    @users = User.order(:email).paginate(page: params[:page], per_page: 10)
   end
 
   # GET /users/1
@@ -55,7 +55,7 @@ class UsersController < ApplicationController
       @users = @users.where('email LIKE ?',
                             "%#{User.sanitize_sql_like(params[:search][:email])}%")
     end
-
+    @users = @users.paginate(page: params[:page], per_page: 10)
     render :index
   end
 

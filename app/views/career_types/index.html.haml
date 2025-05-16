@@ -1,19 +1,54 @@
-%h1 Career Types
+.row.justify-content-center
+  .col-sm-10.col-lg-8
+    .card.shadow.border-0
+      .card-header.bg-primary.text-white.d-flex.align-items-center.justify-content-between
+        %h5.mb-0.fw-bold
+          %i.bi-collection.me-2
+          Listing Career Types
 
-- if can?(:manage, CareerType)
-  = link_to 'New Career Type', new_career_type_path, class: 'btn btn-primary mb-3'
+        - if can?(:manage, CareerType)
+          = link_to new_career_type_path, class: 'btn btn-outline-light btn-sm' do
+            %i.bi-plus-circle.me-1
+            New Career Type
 
-%table.table
-  %thead
-    %tr
-      %th Title
-      %th Description
-      %th Industries
-      %th Actions
-  %tbody
-    - if @career_types.blank?
-      = no_record_tr(5, 'No career types found')
-    - else
-      = render partial: 'career_type', collection: @career_types
+      .card-body
+        - if @career_types.any?
+          %table.table.table-hover.table-striped.border.shadow-sm
+            %thead.text-white.bg-secondary
+              %tr
+                %th Title
+                %th Description
+                %th Industries
+                %th.text-center Actions
+            %tbody
+              - @career_types.each do |career_type|
+                %tr{id: dom_id(career_type)}
+                  %td.align-middle= career_type.title
+                  %td.align-middle= truncate(career_type.description, length: 100)
+                  %td.align-middle
+                    - if career_type.industries.any?
+                      %div.d-flex.flex-wrap.gap-1
+                        - career_type.industries.each do |industry|
+                          %span.badge.bg-info.text-white= industry.name
+                    - else
+                      %span.text-muted N/A
+                  %td.align-middle.text-center
+                    .btn-toolbar.justify-content-center
+                      = link_to career_type_path(career_type), class: 'btn btn-outline-info btn-sm me-1', aria: { label: "Show #{career_type.title}" } do
+                        %i.bi-eye.me-1
+                        Show
 
-= will_paginate @career_types
+                      - if can?(:manage, CareerType)
+                        = link_to edit_career_type_path(career_type), class: 'btn btn-outline-warning btn-sm me-1' do
+                          %i.bi-pencil.me-1
+                          Edit
+                        = link_to career_type_path(career_type), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger btn-sm' do
+                          %i.bi-trash.me-1
+                          Delete
+        - else
+          .alert.alert-info.mt-4.text-center
+            %i.bi-info-circle.me-2
+            No career types found.
+
+    .card-footer.bg-white.border-top-0
+      = will_paginate @career_types, renderer: BootstrapPagination::Rails

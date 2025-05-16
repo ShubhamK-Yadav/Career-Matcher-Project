@@ -1,15 +1,40 @@
--# frozen_string_literal: true
-= simple_form_for(@review) do |f|
-  .card-body
-    = f.input :content, wrapper_html: { class: 'mb-3' , aria: { label: 'Content' }}
-    = f.input :name, wrapper_html: { class: 'mb-3' , aria: { label: 'Name' }}
-    = f.input :stars, collection: 1..5, selected: 5, wrapper_html: { class: 'mb-3' , aria: { label: 'Stars' }}
-    - if can?(:archive, Review)
-      = f.input :likes, wrapper_html: { class: 'mb-3' , aria: { label: 'Likes' }}
-      = f.input :dislikes, wrapper_html: { class: 'mb-3' , aria: { label: 'Dislikes' }}
-      = f.input :archived, wrapper_html: { class: 'mb-3', aria: { label: 'Archived' }}
+- footer_buttons = capture do
+  .d-flex.justify-content-end.gap-2
+    = button_tag type:'submit', class: 'btn btn-success btn-sm', aria: { label: submit_label || 'Update Review' } do
+      %i.bi-check-circle.me-1
+      = submit_label || 'Update Review'
 
-  .card-footer.d-flex
-    %button.btn.btn-primary{ type: 'submit' ,aria: {label: 'Submit'}}
-      Save
-    = link_to 'Back', reviews_path, class: 'btn btn-link ms-auto', aria: {label: 'Back'}
+    = link_to reviews_path, class: 'btn btn-outline-secondary btn-sm', aria: { label: 'Back' } do
+      %i.bi-arrow-left.me-1
+      Back
+
+= render 'shared/card_page',
+  title: form_title || 'Review Form',
+  icon: 'chat-left-text',
+  footer: footer_buttons do
+
+  = f.input :content,
+    wrapper_html: { class: 'mb-3' },
+    input_html: { aria: { label: 'Content' } }
+
+  = f.input :name,
+    wrapper_html: { class: 'mb-3' },
+    input_html: { aria: { label: 'Name' } }
+
+  = f.input :stars,
+    collection: 1..5,
+    wrapper_html: { class: 'mb-3' },
+    input_html: { aria: { label: 'Stars' } }
+
+  - if can?(:archive, Review)
+    = f.input :likes,
+      wrapper_html: { class: 'mb-3' },
+      input_html: { aria: { label: 'Likes' } }
+
+    = f.input :dislikes,
+      wrapper_html: { class: 'mb-3' },
+      input_html: { aria: { label: 'Dislikes' } }
+
+    = f.input :archived,
+      wrapper_html: { class: 'mb-3' },
+      input_html: { aria: { label: 'Archived' } }
