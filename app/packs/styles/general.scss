@@ -1,13 +1,4 @@
-$primary:    #002B45;
-$secondary:  #006D77;
-$text:       #1A1A1A;
-$background: #ffffff;
-$success:    #157347;
-$warning:    #7a5200;
-$light-warning: #F4B400;
-$danger:     #911f1f;
-$info:       #1f6f90;
-
+@import "variables";
 /* General navbar styling */
 .navbar {
   width: 100%;
