@@ -4,10 +4,14 @@
       = link_to edit_tool_and_technique_path(@tool), class: 'btn btn-outline-warning btn-sm' do
         %i.bi-pencil.me-1
         Edit
-
-    = link_to tool_and_techniques_path, class: 'btn btn-outline-secondary btn-sm' do
-      %i.bi-arrow-left.me-1
-      Back
+    - if current_user.product_owner?
+      = link_to tool_and_techniques_path, class: 'btn btn-outline-secondary btn-sm' do
+        %i.bi-arrow-left.me-1
+        Back
+    - if current_user.normal?
+      = link_to tool_and_techniques_view_path, class: 'btn btn-outline-secondary btn-sm' do
+        %i.bi-arrow-left.me-1
+        Back
 
 = render 'shared/card_page',
          title: @tool.name,
