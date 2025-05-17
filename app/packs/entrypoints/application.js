@@ -17,4 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupQualificationGradeFormats();
   console.log("setupQualificationGradeFormats() loaded and ready!");
 
+  // Setup password toggle functionality
+  setupToggleVisibility();
+  console.log("Password toggle functionality loaded and ready!");
 });
