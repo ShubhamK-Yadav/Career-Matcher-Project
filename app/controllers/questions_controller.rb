@@ -25,7 +25,7 @@ class QuestionsController < ApplicationController
     if @question.save
       redirect_to questions_path, notice: 'Your question has been submitted!'
     else
-      redirect_to questions_path, notice: 'Error in creating question. Try later.'
+      render :new, status: :unprocessable_entity
     end
   end
 
