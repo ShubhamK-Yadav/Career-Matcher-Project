@@ -33,7 +33,7 @@
           - total_time = SfiaSkill.total_time_estimation_in_weeks(@career_match.missing_skills.map(&:sfia_skill))
           %p.text-info.mt-3
             %strong Total Time Estimation to Improve Skills:
-            %span.badge.bg-info.me-1= "#{total_time} weeks"
+            %span.badge.bg-info.me-1= "#{total_time}"
         - else
           %p.text-muted You're fully qualified — no gaps!
       - else
@@ -80,7 +80,7 @@
           - total_time = SfiaSkill.total_time_estimation_in_weeks(@career_goal_match.missing_skills.map(&:sfia_skill))
           %p.text-info.mt-3
             %strong Total Time Estimation to Improve Skills:
-            %span.badge.bg-info.me-1= "#{total_time} weeks"
+            %span.badge.bg-info.me-1= "#{total_time}"
         - else
           %p.text-muted You're fully qualified — no gaps!
       - else

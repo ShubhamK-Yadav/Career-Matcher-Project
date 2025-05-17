@@ -18,9 +18,9 @@
                   id: 'password',
                   required: true,
                   autocomplete: 'current-password'
-        .card-footer.border-top
+        .mt-2
           = button_tag type: 'submit', class: 'btn btn-primary btn-lg w-100' do
             %i.bi-box-arrow-in-right.me-2
             Log In
 
-          .mt-3= render "devise/shared/links"
+        .mt-2.mb-2= render "devise/shared/links"

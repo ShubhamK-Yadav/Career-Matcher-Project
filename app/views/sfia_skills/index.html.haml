@@ -3,28 +3,38 @@
     .card.shadow-lg
       .card-header.bg-primary.text-white
         .d-flex.justify-content-between.align-items-center
-          %h3.mb-0 SFIA Skills Directory
+          %h5.mb-0
+            %i.bi-award-fill.me-2
+            SFIA Skills Directory
           - if user_signed_in?
-            = link_to edit_skills_profile_path, class: 'btn btn-light' do
-              %i.bi-award-fill.me-2
+            = link_to edit_skills_profile_path, class: 'btn btn-outline-light' do
+              %i.bi-award.me-2
               Modify My Skills
 
       .card-body
-        = form_with url: sfia_skills_path, method: :get, local: true, class: 'row g-3 mb-4' do |f|
+        = form_with url: sfia_skills_path, method: :get, local: true, class: 'row g-3 align-items-end mb-4' do |f|
           .col-md-4
-            = label_tag :search_title, 'Search by Title'
-            = text_field_tag 'search[title]', params.dig(:search, :title), class: 'form-control'
+            = label_tag :search_title, 'Search by Title', class: 'fw-bold text-secondary'
+            = text_field_tag 'search[title]', params.dig(:search, :title), class: 'form-control shadow-sm', placeholder: 'e.g. Information Security'
 
           .col-md-3
-            = label_tag :search_acronym, 'Search by Acronym'
-            = text_field_tag 'search[acronym]', params.dig(:search, :acronym), class: 'form-control'
+            = label_tag :search_acronym, 'Search by Acronym', class: 'fw-bold text-secondary'
+            = text_field_tag 'search[acronym]', params.dig(:search, :acronym), class: 'form-control shadow-sm', placeholder: 'e.g. SEC'
 
-          .col-md-4.align-self-end
-            .d-flex
-              = submit_tag 'Search', class: 'btn btn-primary'
-              = link_to 'Reset', sfia_skills_path, class: 'btn btn-outline-secondary ms-2'
-              - if can?(:create, SfiaSkill)
-                = link_to 'New SFIA Skill', new_sfia_skill_path, class: 'btn btn-success ms-2'
+          .col-md-5.d-flex.justify-content-end.gap-2
+            .btn-group
+              = button_tag type: 'submit', class: 'btn btn-primary shadow-sm' do
+                %i.bi-search.me-1
+                Search
+              = link_to sfia_skills_path, class: 'btn btn-outline-secondary shadow-sm' do
+                %i.bi-arrow-counterclockwise.me-1
+                Reset
+
+            - if can?(:create, SfiaSkill)
+              = link_to new_sfia_skill_path, class: 'btn btn-outline-primary shadow-sm' do
+                %i.bi-plus-circle.me-1
+                New SFIA Skill
+
 
         - if @sfia_skills.any?
           .table-responsive

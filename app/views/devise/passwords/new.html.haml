@@ -18,10 +18,10 @@
               autofocus: true,
               input_html: { autocomplete: 'email', class: 'form-control' }
 
-        .card-footer.border-top
+        .mt-2
           = button_tag type:'submit', class: 'btn btn-primary btn-lg w-100' do
             %i.bi-send-fill.me-2
             Send Reset Instructions
 
-          .text-center
-            = render 'devise/shared/links'
+        .text-center.my-2
+          = render 'devise/shared/links'
