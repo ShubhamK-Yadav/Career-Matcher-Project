@@ -125,7 +125,7 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
   def set_request_store_user_id
     RequestStore.store[:current_user_id] = current_user&.career_id
   end
-  
+
   def set_page_title
     @page_title = 'Careers'
   end
