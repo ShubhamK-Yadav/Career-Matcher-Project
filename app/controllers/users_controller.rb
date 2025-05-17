@@ -3,6 +3,7 @@
 # User Controller
 class UsersController < ApplicationController
   before_action :set_user, only: %i[show edit update destroy]
+  before_action :set_page_title
 
   authorize_resource
 
@@ -64,6 +65,7 @@ class UsersController < ApplicationController
 
     @career_match = matcher.calculate_match(current_user.career)
     @career_goal_match = matcher.calculate_match(current_user.career_goal)
+    @page_title = 'Career Skills'
 
     render :career_skills
   end
@@ -72,9 +74,14 @@ class UsersController < ApplicationController
     @q = CareerHistory.accessible_by(current_ability).order(changed_at: :desc).ransack(params[:q])
     @career_histories = @q.result
     @career_histories = @career_histories.page(params[:page]).per_page(10).decorate
+    @page_title = 'Career History'
   end
 
   private
+
+  def set_page_title
+    @page_title = 'Users'
+  end
 
   # Use callbacks to share common setup or constraints between actions.
   def set_user

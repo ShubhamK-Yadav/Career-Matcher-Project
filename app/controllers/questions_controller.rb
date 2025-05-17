@@ -5,6 +5,7 @@ class QuestionsController < ApplicationController
   before_action :landing_page_journey
   before_action :set_question, only: %i[like dislike star archive]
   skip_before_action :authenticate_user!, only: %i[index new create like dislike star]
+  before_action :set_page_title
   authorize_resource
 
   def index
@@ -69,6 +70,10 @@ class QuestionsController < ApplicationController
   end
 
   private
+
+  def set_page_title
+    @page_title = 'FAQ'
+  end
 
   def set_question
     @question = Question.find_by(id: params[:id])

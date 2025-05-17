@@ -3,6 +3,7 @@
 # Industries Controller
 class IndustriesController < ApplicationController
   before_action :set_industry, only: %i[show edit update destroy]
+  before_action :set_page_title
 
   authorize_resource
 
@@ -63,6 +64,10 @@ class IndustriesController < ApplicationController
   end
 
   private
+
+  def set_page_title
+    @page_title = 'Industries'
+  end
 
   # Use callbacks to share common setup or constraints between actions.
   def set_industry

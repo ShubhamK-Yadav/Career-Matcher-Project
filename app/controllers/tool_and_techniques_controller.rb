@@ -4,6 +4,7 @@
 class ToolAndTechniquesController < ApplicationController
   before_action :set_tool, only: %i[show edit update destroy]
   before_action :set_your_tools, only: %i[index user_tools]
+  before_action :set_page_title
   authorize_resource
 
   def index; end
@@ -54,6 +55,10 @@ class ToolAndTechniquesController < ApplicationController
   end
 
   private
+
+  def set_page_title
+    @page_title = 'Tool and Techniques'
+  end
 
   def set_tool
     @tool = ToolAndTechnique.find(params[:id])
