@@ -4,6 +4,33 @@ export function setupAddQualificationButton(containerId = "qualifications-contai
   if (!addQualificationButton || !container) return;
   let index = container.getElementsByClassName("nested-qualification").length;
 
+  // Check if this is a career qualification form
+  const isCareerQualification = container.closest('form').querySelector('input[name*="career_qualifications"]') !== null;
+
+  function updateGradeInputs(qualificationSelect) {
+    const qualificationBlock = qualificationSelect.closest('.nested-qualification');
+    const gradeInputs = qualificationBlock.querySelectorAll('.grade-input');
+    const gradeFormats = JSON.parse(qualificationSelect.dataset.gradeFormats || '{}');
+    const selectedQualification = qualificationSelect.value;
+    const gradeFormat = gradeFormats[selectedQualification];
+
+    // Hide all grade inputs first
+    gradeInputs.forEach(input => input.style.display = 'none');
+
+    // Show the appropriate grade input
+    if (gradeFormat !== undefined) {
+      const targetInput = qualificationBlock.querySelector(`.grade-format-${gradeFormat}`);
+      if (targetInput) {
+        targetInput.style.display = 'block';
+        // Set the grade select to its first option if it exists
+        const gradeSelect = targetInput.querySelector('select');
+        if (gradeSelect && gradeSelect.options.length > 0) {
+          gradeSelect.value = gradeSelect.options[0].value;
+        }
+      }
+    }
+  }
+
   // Enables the remove buttons for existing qualifications
   container.querySelectorAll(".remove-qualification").forEach(button => {
     button.addEventListener("click", function() {
@@ -42,6 +69,20 @@ export function setupAddQualificationButton(containerId = "qualifications-contai
     });
   }
 
+  // Format qualification options to include prefix
+  function formatQualificationOptions() {
+    container.querySelectorAll(".nested-qualification select[name*='qualification_id']").forEach((select) => {
+      Array.from(select.options).forEach((option) => {
+        if (option.value && !option.text.includes(':')) {
+          const prefix = option.closest('optgroup')?.label;
+          if (prefix) {
+            option.text = `${prefix}: ${option.text}`;
+          }
+        }
+      });
+    });
+  }
+
   // Adds a New Qualification Block by cloning the template
   addQualificationButton.addEventListener("click", () => {
     const template = container.querySelector(".nested-qualification");
@@ -75,7 +116,7 @@ export function setupAddQualificationButton(containerId = "qualifications-contai
       });
     }
 
-    // Resets the select names/ids so the attribute corresponds 
+    // Resets the select names/ids and sets default values
     clone.querySelectorAll("select").forEach((select) => {
       const name = select.getAttribute("name");
       if (!name) return;
@@ -85,20 +126,10 @@ export function setupAddQualificationButton(containerId = "qualifications-contai
         "id",
         `career_career_qualifications_attributes_${index}_${select.getAttribute("name").split("[").pop().split("]")[0]}`
       );
-      select.value = "";
-    });
-
-    // Resets the numeric inputs
-    clone.querySelectorAll("input[type='number']").forEach((input) => {
-      const name = input.getAttribute("name");
-      if (!name) return;
-      const newName = name.replace(/\d+/, index);
-      input.setAttribute("name", newName);
-      input.setAttribute(
-        "id",
-        `career_career_qualifications_attributes_${index}_${input.getAttribute("name").split("[").pop().split("]")[0]}`
-      );
-      input.value = "";
+      // Set to first option if available
+      if (select.options.length > 0) {
+        select.value = select.options[0].value;
+      }
     });
 
     // Resets the checkboxes and hidden fields
@@ -108,15 +139,14 @@ export function setupAddQualificationButton(containerId = "qualifications-contai
       const newName = name.replace(/\d+/, index);
       input.setAttribute("name", newName);
       
-      // Sets the ID based on field type, so we can handle the optional checkbox and destroy flag for the career_qualification and job_qualification
       const fieldName = input.getAttribute("name").split("[").pop().split("]")[0];
       input.setAttribute(
         "id",
         `career_career_qualifications_attributes_${index}_${fieldName}`
       );
 
-      // Handle optional checkbox specifically
-      if (fieldName === 'optional') {
+      // Handle highly_recommended checkbox only for career qualifications
+      if (isCareerQualification && fieldName === 'highly_recommended') {
         if (input.type === 'checkbox') {
           input.checked = false;
         } else if (input.type === 'hidden') {
@@ -131,15 +161,33 @@ export function setupAddQualificationButton(containerId = "qualifications-contai
     container.appendChild(clone);
     index++;
 
+    // Update grade inputs for the new qualification
+    const newQualificationSelect = clone.querySelector("select[name*='qualification_id']");
+    if (newQualificationSelect) {
+      updateGradeInputs(newQualificationSelect);
+    }
+
     updateQualificationDropdowns();
+    formatQualificationOptions();
   });
 
-  // Watch for changes in selects
+  // Watch for changes in qualification selects
   container.addEventListener("change", (e) => {
     if (e.target.name && e.target.name.includes("qualification_id")) {
+      updateGradeInputs(e.target);
       updateQualificationDropdowns();
+      formatQualificationOptions();
+    }
+  });
+
+  // Initialize grade inputs for existing qualifications
+  container.querySelectorAll(".nested-qualification:not(#qualification-template)").forEach(block => {
+    const qualificationSelect = block.querySelector("select[name*='qualification_id']");
+    if (qualificationSelect && qualificationSelect.value) {
+      updateGradeInputs(qualificationSelect);
     }
   });
 
   updateQualificationDropdowns(); // Initial run
+  formatQualificationOptions();
 }

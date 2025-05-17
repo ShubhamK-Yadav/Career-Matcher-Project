@@ -65,11 +65,11 @@
               collection: @qualifications.group_by(&:prefix),
               group_method: :last,
               group_label_method: :first,
-              label_method: :title,
+              label_method: ->(q) { "#{q.prefix}: #{q.title}" },
               value_method: :id,
               include_blank: false,
               label: 'Qualification',
-              input_html: { class: 'form-control qualification-selector', data: { grade_formats: @qualification_grades_map.to_json } }
+              input_html: {class: 'form-control qualification-selector', data: { grade_formats: @qualification_grades_map.to_json } }
 
           .col-md-4
             / Percentage input (format 0)
@@ -79,7 +79,6 @@
                 label: 'Grade (%)',
                 input_html: { class: 'form-control numeric-grade', min: 0, max: 100, placeholder: 'Enter percentage' }
 
-
             / Other grade formats (1–5)
             - Qualification::GRADE_FORMATS.except(0).each do |format_id, format_grades|
               %div{ class: "grade-input grade-format-#{format_id}", style: 'display: none;' }
@@ -87,7 +86,7 @@
                   as: :select,
                   collection: format_grades.map { |value, label| [label, value] }.sort_by(&:last).reverse,
                   include_blank: false,
-                  label: "Grade (#{['GCSE 9-1', 'GCSE/A-Level', 'BTEC', 'Pass/Fail', 'Degree'][format_id - 1]})",
+                  label: "Grade (#{['GCSE 9-1', 'A*-U', 'BTEC D*-F', 'Pass/Fail', 'Degree'][format_id - 1]})",
                   input_html: { class: 'form-control dropdown-grade' }
 
           .col-md-2.d-flex.align-items-end

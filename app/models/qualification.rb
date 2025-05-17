@@ -84,6 +84,18 @@ class Qualification < ApplicationRecord
     }
   }.freeze
 
+  def self.education_level_name(level)
+    case level
+    when 0 then 'Professional Certifications'
+    when 2 then 'GCSE'
+    when 3 then 'A-Level/BTEC'
+    when 6 then 'Bachelor\'s Degree'
+    when 7 then 'Master\'s Degree'
+    when 8 then 'Doctoral Degree'
+    else "Level #{level}"
+    end
+  end
+
   # This had to be split into 2 functions as RuboCop had a Cyclomatic Complexity Error with the many if statements
   # and return branches
   def grade_text(grade)

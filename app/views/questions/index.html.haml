@@ -1,4 +1,4 @@
-- footer = link_to new_question_path, class: 'btn btn-success btn-lg', aria: { label: 'Add a new question' } do
+- footer = link_to new_question_path, class: 'btn btn-success btn-md', aria: { label: 'Add a new question' } do
   %i.bi-plus-circle.me-1
   Add a Question
 
@@ -65,7 +65,7 @@
                   %i.bi-star.text-muted
                 %span.small.ms-2= "#{question.stars}/5"
 
-              = form_for question, url: star_question_path(question), method: :get, html: { class: 'd-flex align-items-center' } do |f|
+              = form_for question, url: star_question_path(question), method: :patch, html: { class: 'd-flex align-items-center' }, data: { turbo: false } do |f|
                 %label.me-2.mb-0 Rate:
                 = f.select :stars, options_for_select([1, 2, 3, 4, 5], selected: question.stars), {}, class: 'form-select form-select-sm w-auto me-2'
                 = button_tag type:'submit', class: 'btn btn-outline-warning btn-sm' do

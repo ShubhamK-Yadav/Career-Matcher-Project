@@ -7,11 +7,48 @@
       = link_to profile_path, class: 'btn btn-outline-secondary btn-sm' do
         %i.bi-arrow-left.me-1
         Back
+  
+  - skills_index_button = link_to sfia_skills_path, class: 'btn btn-outline-light' do
+    %i.bi-list-ul.me-2
+    View All Skills
 
   = render 'shared/card_page',
     title: 'Manage SFIA Skills',
     icon: 'tools',
-    footer: footer_buttons do
+    footer: footer_buttons,
+    header_action: skills_index_button do
+
+    .row.mb-4
+      .col-12
+        %h4.text-primary.mb-3
+          %i.fas.fa-layer-group.me-2
+          SFIA Level Summaries
+        .card.border-0.bg-light
+          .card-body
+            .row
+              .col-md-6
+                .d-flex.align-items-center.mb-2
+                  %span.badge.bg-primary.me-2 Level 1
+                  %span Follow instructions under supervision
+                .d-flex.align-items-center.mb-2
+                  %span.badge.bg-primary.me-2 Level 2
+                  %span Assist with routine technical tasks
+                .d-flex.align-items-center.mb-2
+                  %span.badge.bg-primary.me-2 Level 3
+                  %span Apply knowledge to solve problems
+                .d-flex.align-items-center.mb-2
+                  %span.badge.bg-primary.me-2 Level 4
+                  %span Enable others to achieve goals
+              .col-md-6
+                .d-flex.align-items-center.mb-2
+                  %span.badge.bg-primary.me-2 Level 5
+                  %span Ensure quality and provide guidance
+                .d-flex.align-items-center.mb-2
+                  %span.badge.bg-primary.me-2 Level 6
+                  %span Initiate change and influence direction
+                .d-flex.align-items-center.mb-2
+                  %span.badge.bg-primary.me-2 Level 7
+                  %span Set vision and lead transformation
 
     #skills-container
       = f.simple_fields_for :user_sfia_skills, @user.user_sfia_skills do |skill_form|

@@ -3,11 +3,12 @@
 # Career Matcher Service to allow users to match with careers
 class CareerMatcherService
   MatchResult = Struct.new(:career, :match_percent, :missing_skills, :matched_skills, :underleveled_skills,
-                           :at_least_one)
+                           :matched_qualifications, :missing_qualifications, :at_least_one)
 
-  def initialize(user, skills = nil)
+  def initialize(user, skills = nil, qualifications = nil)
     @user = user
     @user_skills = skills || user.user_sfia_skills.index_by(&:sfia_skill_id)
+    @user_qualifications = qualifications || user.user_qualifications.index_by(&:qualification_id)
   end
 
   def ranked_matches(min_percent: 0) # rubocop:disable Metrics/MethodLength
@@ -51,12 +52,15 @@ class CareerMatcherService
     return nil if career.nil? || career.career_sfia_skills.empty?
 
     required_skills = career.career_sfia_skills
+    required_qualifications = career.career_qualifications
 
-    matched, missing, underleveled = categorize_skills(required_skills)
-    match_percent = calculate_percentage(matched.size, required_skills.size)
-    at_least_one = matched.any?
+    matched_skills, missing_skills, underleveled_skills = categorize_skills(required_skills)
+    matched_quals, missing_quals = categorize_qualifications(required_qualifications)
+    match_percent = calculate_percentage(matched_skills.size, required_skills.size)
+    at_least_one = matched_skills.any?
 
-    MatchResult.new(career.decorate, match_percent, missing, matched, underleveled, at_least_one)
+    MatchResult.new(career.decorate, match_percent, missing_skills, matched_skills, underleveled_skills, matched_quals,
+                    missing_quals, at_least_one)
   end
 
   def categorize_skills(required_skills)
@@ -74,6 +78,20 @@ class CareerMatcherService
       matched << req
     else
       underleveled << req
+    end
+  end
+
+  def categorize_qualifications(required_qualifications)
+    required_qualifications.each_with_object([[], []]) do |req, (matched, missing)|
+      user_qual = @user_qualifications[req.qualification_id]
+
+      if user_qual.nil?
+        missing << req if req.highly_recommended
+      elsif req.min_grade.nil? || user_qual.grade >= req.min_grade
+        matched << req
+      elsif req.highly_recommended
+        missing << req
+      end
     end
   end
 

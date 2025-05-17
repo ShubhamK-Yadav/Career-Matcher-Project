@@ -31,7 +31,7 @@ RSpec.context 'As any user' do
     click_on 'Interview Questions'
     click_on 'Start'
 
-    expect(page).to_not have_content(interview_question1.answer)
+    expect(page).to_not have_content interview_question1.answer
     expect(page).to_not have_content interview_question2.answer
 
     click_on 'Show Example Answer'

@@ -34,7 +34,7 @@ Rails.application.routes.draw do
       get :archive
       get :like
       get :dislike
-      get :star
+      patch :star
     end
     resources :answers, only: [:create, :edit, :update]
   end

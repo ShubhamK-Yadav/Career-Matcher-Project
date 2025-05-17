@@ -17,7 +17,7 @@
   .mb-3
     %p.mb-1.text-muted.fw-semibold Industry
     %span.badge.bg-info.text-white.py-2.px-3.fw-semibold.fs-6= @job.industry.name
-  
+
   .mb-3
     %p.mb-1.text-muted.fw-semibold Description
     = simple_format(@job.description)
@@ -28,7 +28,7 @@
       %p= @job.career_type.title
 
   .mb-3
-    %p.mb-1.text-muted.fw-semibold Required Skills
+    %p.mb-1.text-muted.fw-semibold Required Skills:
     - if @job.job_sfia_skills.any?
       %div.d-flex.flex-wrap.gap-2
         - @job.job_sfia_skills.each do |skill|
@@ -37,15 +37,16 @@
       %span.text-muted No skills listed.
 
   .mb-3
-    %p.mb-1.text-muted.fw-semibold Required Qualifications
+    %p.mb-1.text-muted.fw-semibold Required Qualifications:
     - if @job.qualifications.any?
       %ul
         - @job.job_qualifications.includes(:qualification).each do |jq|
-          %li= "#{jq.qualification.title} (Min Grade #{jq.qualification.grade_text(jq.min_grade) || 'N/A'})"
+          %li
+            = "#{jq.qualification.title} (Min Grade #{jq.qualification.grade_text(jq.min_grade) || 'N/A'})"
     - else
-      %span.text-muted No qualifications listed.
+      %em No qualifications listed.
 
   - if viewing_own_job?(current_user, @job)
-    .mt-4
-      %p.mb-1.text-muted.fw-semibold Views
-      %p= @job.views_count || 0
+    .mb-3
+      %p.mb-1.text-muted.fw-semibold Views:
+      = @job.views_count

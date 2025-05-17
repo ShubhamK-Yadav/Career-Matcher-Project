@@ -1,0 +1,26 @@
+%h5.text-secondary.fw-semibold.mb-2 Successors
+- if @career.successors.exists?
+  %div.d-flex.flex-wrap.gap-2.py-1
+    - @career.successors.each do |successor|
+      = link_to successor.name, career_path(successor),
+        class: 'badge bg-primary text-white py-2 px-3 fw-semibold fs-6 text-decoration-none'
+- else
+  %p.text-muted No successors
+
+%h5.text-secondary.fw-semibold.mb-2 Predecessors
+- if @career.predecessors.exists?
+  %div.d-flex.flex-wrap.gap-2.py-1
+    - @career.predecessors.each do |predecessor|
+      = link_to predecessor.name, career_path(predecessor),
+        class: 'badge bg-secondary text-white py-2 px-3 fw-semibold fs-6 text-decoration-none'
+- else
+  %p.text-muted No predecessors
+
+%h5.text-secondary.fw-semibold.mb-2 Adjacents
+- if @career.similar_level_adjacent_careers.any?
+  %div.d-flex.flex-wrap.gap-2.py-1
+    - @career.similar_level_adjacent_careers.each do |adjacent|
+      = link_to adjacent.name, career_path(adjacent),
+        class: 'badge bg-warning text-white py-2 px-3 fw-semibold fs-6 text-decoration-none'
+- else
+  %p.text-muted No adjacent careers

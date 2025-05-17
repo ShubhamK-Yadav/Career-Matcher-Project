@@ -33,7 +33,7 @@ RSpec.describe Job, type: :model do
   let(:industry)      { create(:industry) }
   let(:career_type)   { create(:career_type) }
   let(:career)        { create(:career, career_type: career_type) }
-  let(:sfia_skill)    { create(:sfia_skill) }
+  let(:sfia_skill)    { create(:sfia_skill, acronym: 'SK01') }
   let(:job)           { create(:job, industry: industry, career: career, career_type: career_type) }
   let!(:job_sfia_skill) { create(:job_sfia_skill, job: job, sfia_skill: sfia_skill) }
 

@@ -41,8 +41,6 @@ RSpec.context 'Interacting with the FAQ page as a user -' do
     end
 
     specify 'After visiting the FAQ page, I can submit a FAQ question and if it fails it tells me' do
-      allow_any_instance_of(Question).to receive(:valid?).and_return(false)
-
       visit '/'
       within '.navbar', text: 'FAQ' do
         click_on 'FAQ'
@@ -53,10 +51,10 @@ RSpec.context 'Interacting with the FAQ page as a user -' do
       click_on 'Add a Question'
 
       fill_in 'Your Question', with: 'MyContent'
-      fill_in 'Your Email', with: 'MyEmail@gmail.com'
+      fill_in 'Your Email', with: 'MyEmail'
       click_on 'Submit Question'
 
-      expect(page).to have_content 'Error in creating question. Try later.'
+      expect(page).to have_content 'Email must be a valid email address'
     end
 
     specify 'After visiting the FAQ page, I can like a FAQ question' do
@@ -172,7 +170,7 @@ RSpec.context 'Interacting with the FAQ page as a user -' do
 
       click_on 'Add a Question'
       fill_in 'Your Question', with: 'Test Question'
-      fill_in 'Your Email', with: 'Test Email'
+      fill_in 'Your Email', with: 'MyEmail@gmail.com'
       click_on 'Submit Question'
 
       within(:css, '.card-body') do
@@ -193,7 +191,7 @@ RSpec.context 'Interacting with the FAQ page as a user -' do
 
       click_on 'Add a Question'
       fill_in 'Your Question', with: 'Test Question'
-      fill_in 'Your Email', with: 'Test Email'
+      fill_in 'Your Email', with: 'MyEmail@gmail.com'
       click_on 'Submit Question'
 
       within(:css, '.card-body') do
