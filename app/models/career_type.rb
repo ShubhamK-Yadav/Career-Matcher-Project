@@ -15,6 +15,8 @@
 class CareerType < ApplicationRecord
   has_many :careers, dependent: :destroy
   has_many :industry_careers, dependent: :delete_all
+  has_many :jobs, dependent: :destroy
+  has_many :job_sfia_skills, through: :jobs, dependent: :destroy
   has_many :industries, through: :industry_careers
   has_many :career_adjacencies, foreign_key: :career_type_id, dependent: :destroy
   has_many :reverse_career_adjacencies, foreign_key: :adjacent_id, class_name: 'CareerAdjacency', dependent: :destroy

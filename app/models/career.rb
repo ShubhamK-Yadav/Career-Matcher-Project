@@ -27,7 +27,7 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
   belongs_to :career_type
 
   # Jobs association
-  has_many :jobs, dependent: :delete_all
+  has_many :jobs, dependent: :destroy
 
   # Industry association - using the join table
   # Has many industry_careers through career_type

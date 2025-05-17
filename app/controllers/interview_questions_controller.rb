@@ -10,11 +10,15 @@ class InterviewQuestionsController < ApplicationController
   end
 
   def show
+    redirect_to interview_questions_path and return unless current_question.present?
+
     @question = current_question
     @show = params[:toggle] == 'true'
   end
 
   def next
+    redirect_to interview_questions_path and return unless current_field.present?
+
     session[:current_interview_question] = InterviewQuestion.random_question_in_field(current_field)
     redirect_to interview_question_show_path(toggle: 'false')
   end
