@@ -1,6 +1,39 @@
 {
   "ignored_warnings": [
     {
+      "warning_type": "Cross-Site Scripting",
+      "warning_code": 4,
+      "fingerprint": "1a79ed4ef789d105b414c4ddf77b865e29bd6a213cf3da7541b33b81b3cfff01",
+      "check_name": "LinkToHref",
+      "message": "Potentially unsafe model attribute in `link_to` href",
+      "file": "app/views/tool_and_techniques/_tool_and_technique.html.haml",
+      "line": 4,
+      "link": "https://brakemanscanner.org/docs/warning_types/link_to_href",
+      "code": "link_to(\"View\", (Unresolved Model).new.url, :target => \"_blank\", :class => \"link-info text-decoration-underline\")",
+      "render_path": [
+        {
+          "type": "template",
+          "name": "tool_and_techniques/index",
+          "line": 37,
+          "file": "app/views/tool_and_techniques/index.html.haml",
+          "rendered": {
+            "name": "tool_and_techniques/_tool_and_technique",
+            "file": "app/views/tool_and_techniques/_tool_and_technique.html.haml"
+          }
+        }
+      ],
+      "location": {
+        "type": "template",
+        "template": "tool_and_techniques/_tool_and_technique"
+      },
+      "user_input": "(Unresolved Model).new.url",
+      "confidence": "Weak",
+      "cwe_id": [
+        79
+      ],
+      "note": "Only editable by owner"
+    },
+    {
       "warning_type": "Mass Assignment",
       "warning_code": 105,
       "fingerprint": "3983ab100b32af481f4ea42e00560b35e33221c3cf7950aaee60242acf54ee34",
@@ -83,70 +116,35 @@
     {
       "warning_type": "Cross-Site Scripting",
       "warning_code": 4,
-      "fingerprint": "accc3e225e4a15f53c9e8353badce320ab9367d37c09b819f93f108bcfe97f23",
+      "fingerprint": "8d600ae5ae7b30553b622af220b060f675363d4b35631896359031d5f178ec7f",
       "check_name": "LinkToHref",
       "message": "Potentially unsafe model attribute in `link_to` href",
-      "file": "app/views/sfia_skills/show.html.haml",
-      "line": 20,
+      "file": "app/views/sfia_skills/_sfia_skill.html.haml",
+      "line": 4,
       "link": "https://brakemanscanner.org/docs/warning_types/link_to_href",
-      "code": "link_to(\"View More Information\", SfiaSkill.includes(:user_sfia_skills => :user, :job_sfia_skills => ({ :job => :industry })).find(params[:id]).link, :target => \"_blank\", :rel => \"noopener\", :class => \"link-info\")",
+      "code": "link_to(\"View\", (Unresolved Model).new.link, :target => \"_blank\", :class => \"link-info text-decoration-underline\")",
       "render_path": [
         {
-          "type": "controller",
-          "class": "SfiaSkillsController",
-          "method": "show",
-          "line": 21,
-          "file": "app/controllers/sfia_skills_controller.rb",
+          "type": "template",
+          "name": "sfia_skills/index",
+          "line": 42,
+          "file": "app/views/sfia_skills/index.html.haml",
           "rendered": {
-            "name": "sfia_skills/show",
-            "file": "app/views/sfia_skills/show.html.haml"
+            "name": "sfia_skills/_sfia_skill",
+            "file": "app/views/sfia_skills/_sfia_skill.html.haml"
           }
         }
       ],
       "location": {
         "type": "template",
-        "template": "sfia_skills/show"
+        "template": "sfia_skills/_sfia_skill"
       },
-      "user_input": "SfiaSkill.includes(:user_sfia_skills => :user, :job_sfia_skills => ({ :job => :industry })).find(params[:id]).link",
+      "user_input": "(Unresolved Model).new.link",
       "confidence": "Weak",
       "cwe_id": [
         79
       ],
-      "note": "Only editable by owners"
-    },
-    {
-      "warning_type": "Cross-Site Scripting",
-      "warning_code": 4,
-      "fingerprint": "cf5d8c3ee9338bcc85e2fad8e9af4f5e289946c1f589cb55d3707e5087989d8c",
-      "check_name": "LinkToHref",
-      "message": "Potentially unsafe model attribute in `link_to` href",
-      "file": "app/views/tool_and_techniques/index.html.haml",
-      "line": 41,
-      "link": "https://brakemanscanner.org/docs/warning_types/link_to_href",
-      "code": "link_to(\"View\", (Unresolved Model).new.url, :target => \"_blank\", :class => \"link-info text-decoration-underline\")",
-      "render_path": [
-        {
-          "type": "controller",
-          "class": "ToolAndTechniquesController",
-          "method": "search",
-          "line": 22,
-          "file": "app/controllers/tool_and_techniques_controller.rb",
-          "rendered": {
-            "name": "tool_and_techniques/index",
-            "file": "app/views/tool_and_techniques/index.html.haml"
-          }
-        }
-      ],
-      "location": {
-        "type": "template",
-        "template": "tool_and_techniques/index"
-      },
-      "user_input": "(Unresolved Model).new.url",
-      "confidence": "Weak",
-      "cwe_id": [
-        79
-      ],
-      "note": "Just link only editable by owners"
+      "note": "Only editable by owner"
     },
     {
       "warning_type": "Unmaintained Dependency",
@@ -155,7 +153,7 @@
       "check_name": "EOLRails",
       "message": "Support for Rails 7.0.8.7 ended on 2025-04-01",
       "file": "Gemfile.lock",
-      "line": 271,
+      "line": 277,
       "link": "https://brakemanscanner.org/docs/warning_types/unmaintained_dependency/",
       "code": null,
       "render_path": null,

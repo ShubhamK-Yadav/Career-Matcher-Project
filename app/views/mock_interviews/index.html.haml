@@ -19,12 +19,7 @@
 
         - if @mock_interviews.any?
           .list-group
-            - @mock_interviews.each do |interview|
-              = link_to mock_interview_path(interview), class: 'list-group-item list-group-item-action d-flex justify-content-between align-items-center text-decoration-none' do
-                %span.fw-semibold.text-primary= interview.question
-                %span.badge.bg-secondary.rounded-pill
-                  %i.bi-chat-left-text.me-1
-                  Replies: #{interview.mock_replies.count}
+            = render partial: 'mock_interview', collection: @mock_interviews
         - else
           .alert.alert-info.text-center
             %i.bi-info-circle.me-2

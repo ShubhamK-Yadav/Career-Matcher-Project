@@ -1,0 +1,14 @@
+%tr[user]
+  %td.align-middle= sanitize user.email
+  %td.align-middle.text-capitalize= role_label(user.role)
+  %td.align-middle.text-center
+    .btn-toolbar.justify-content-center
+      - if can?(:edit, User)
+        = link_to edit_user_path(user), class: 'btn btn-outline-warning btn-sm me-1' do
+          %i.bi-pencil.me-1
+          Edit
+
+      - if can?(:destroy, User)
+        = link_to user_path(user), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger btn-sm' do
+          %i.bi-trash.me-1
+          Delete

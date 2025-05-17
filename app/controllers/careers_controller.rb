@@ -39,7 +39,7 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
     @career = @career.decorate
     return unless current_user
 
-    matcher = CareerMatcher.new(current_user)
+    matcher = CareerMatcherService.new(current_user)
     @career_match = matcher.calculate_match(@career)
   end
 
@@ -87,7 +87,7 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
   end
 
   def match
-    matcher = CareerMatcher.new(current_user)
+    matcher = CareerMatcherService.new(current_user)
     @matches = matcher.ranked_matches(min_percent: 40)
   end
 
@@ -99,7 +99,7 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
       skill.sfia_level = [skill.sfia_level + @level_increase, 7].min
     end
     better_skills = better_skills.index_by(&:sfia_skill_id)
-    matcher = CareerMatcher.new(current_user, better_skills)
+    matcher = CareerMatcherService.new(current_user, better_skills)
     @matches = matcher.at_least_one_matches
   end
 

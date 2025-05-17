@@ -47,10 +47,10 @@
                   %th= sort_link(@q, :views_count, 'Views')
                 %th.text-center Actions
             %tbody
-              - @jobs.each do |job|
-                = render partial: 'job', locals: { job: job }
+              = render partial: 'job', collection: @jobs
+
         - else
           .alert.alert-info.mt-4.text-center
             No jobs found.
 
-    = will_paginate @jobs, renderer: BootstrapPagination::Rails
+    = will_paginate @jobs

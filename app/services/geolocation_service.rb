@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # Service class to get a geolocation of request
-class Geolocation
+class GeolocationService
   def self.get_location_with_ip(ip_addr)
     return 'GB' if Rails.env.development? || Rails.env.test?
 

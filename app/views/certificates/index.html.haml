@@ -40,27 +40,8 @@
                 %th.text-center Actions
 
             %tbody
-              - @certificates.each do |c|
-                %tr
-                  %td.align-middle
-                    = link_to c.name, certificate_path(c), class: 'fw-semibold text-decoration-none text-primary'
-
-                  %td.align-middle= c.related_areas
-                  %td.align-middle= c.category
-                  %td.align-middle.text-center
-                    .btn-toolbar.justify-content-center.gap-2
-                      = link_to certificate_path(c), class: 'btn btn-outline-info btn-sm', aria: { label: "Show #{c.name}" } do
-                        %i.bi-eye.me-1
-                        Show
-
-                      - if can?(:manage, Certificate)
-                        = link_to edit_certificate_path(c), class: 'btn btn-outline-warning btn-sm' do
-                          %i.bi-pencil.me-1
-                          Edit
-
-                        = link_to certificate_path(c), method: :delete, data: { confirm: 'Are you sure you want to delete this certificate?' }, class: 'btn btn-outline-danger btn-sm' do
-                          %i.bi-trash.me-1
-                          Delete
+              = render partial: 'certificate', collection: @certificates
+                
         - else
           .alert.alert-info.text-center
             %i.bi-info-circle.me-2

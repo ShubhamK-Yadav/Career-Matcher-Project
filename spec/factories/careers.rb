@@ -124,4 +124,13 @@ FactoryBot.define do
       CareerPromotion.find_or_create_by(career: career, successor: successor)
     end
   end
+
+  factory :career_special, class: 'Career' do
+    sequence(:name) { |n| "Career Special #{n}" }
+    description { 'Special or Something' }
+    level { 1 }
+    salary_upper { 30_000 }
+    salary_lower { 20_000 }
+    association :career_type, factory: :software_developer_type
+  end
 end

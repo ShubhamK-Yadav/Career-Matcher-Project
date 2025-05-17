@@ -26,49 +26,26 @@
               - if can?(:create, SfiaSkill)
                 = link_to 'New SFIA Skill', new_sfia_skill_path, class: 'btn btn-success ms-2'
 
-        .table-responsive
-          %table.table.table-hover.table-striped
-            %thead.table-light
-              %tr
-                %th Title
-                %th Acronym
-                %th Description
-                - if can?(:view_counts, SfiaSkill)
-                  %th.text-center Users
-                  %th.text-center Jobs
-                - if user_signed_in?
-                  %th.text-center My Level
-                %th.text-center Actions
-
-            %tbody
-              - @sfia_skills.each do |skill|
+        - if @sfia_skills.any?
+          .table-responsive
+            %table.table.table-hover.table-striped
+              %thead.table-light
                 %tr
-                  %td= link_to skill.title, sfia_skill_path(skill), class: 'text-decoration-none'
-                  %td= skill.acronym
-                  %td= truncate(skill.description, length: 100)
-
+                  %th Title
+                  %th Acronym
+                  %th Description
                   - if can?(:view_counts, SfiaSkill)
-                    %td.text-center
-                      %span.badge.bg-info= @user_sfia_skills_count[skill.id] || 0
-                    %td.text-center
-                      %span.badge.bg-success= @job_sfia_skills_count[skill.id] || 0
-
+                    %th.text-center Users
+                    %th.text-center Jobs
                   - if user_signed_in?
-                    %td.text-center
-                      - if user_skill = @user_sfia_skills_hash[skill.id]
-                        %span.badge.bg-primary Level #{user_skill.sfia_level}
-                      - else
-                        %span.badge.bg-secondary Not Added
+                    %th.text-center My Level
+                  %th.text-center Actions
 
-                  %td.text-center
-                    .btn-group
-                      = link_to 'Visit SFIA Page', skill.link, target: '_blank', class: 'btn btn-sm btn-outline-primary'
-                      - if can?(:edit, skill)
-                        = link_to 'Edit', edit_sfia_skill_path(skill), class: 'btn btn-sm btn-outline-secondary'
-                        = link_to 'Delete', sfia_skill_path(skill),
-                          method: :delete,
-                          data: { confirm: 'Are you sure?' },
-                          class: 'btn btn-sm btn-outline-danger'
+              %tbody
+                = render partial: 'sfia_skill', collection: @sfia_skills
+        - else
+          .alert.alert-info.text-center.mt-4
+            No SFIA skills found.
 
         .text-center.mt-4
           = will_paginate @sfia_skills, renderer: BootstrapPagination::Rails
