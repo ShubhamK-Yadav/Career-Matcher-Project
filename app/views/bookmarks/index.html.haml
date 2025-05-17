@@ -15,12 +15,8 @@
                 %th Created at
                 %th
             %tbody
-              - current_user.bookmarks.each do |bookmark|
-                %tr{id: dom_id(bookmark)}
-                  %td= link_to bookmark.career.name.to_s, career_path(bookmark.career), class: 'link-info link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover'
-                  %td= bookmark.created_at.strftime('%d %B %Y at %I:%M %p')
-                  %td= button_to "Remove Bookmark", career_bookmark_path(bookmark.career), method: :delete, params: { career_id: bookmark.career.id }, class: 'btn btn-danger btn-sm'
+              = render partial: 'bookmark', collection: current_user.bookmarks
         - else
           .text-center.text-muted.fst-italic.py-4
             %i.bi-bookmark-x-fill.me-2
-            You haven’t bookmarked any careers yet.
+            You haven't bookmarked any careers yet.

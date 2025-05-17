@@ -20,7 +20,7 @@
 FactoryBot.define do
   factory :sfia_skill do
     sequence(:title) { |n| "Skill #{n}" }
-    sequence(:acronym) { |n| "SK#{n.to_s.rjust(2, '0')}" }
+    sequence(:acronym) { |n| "#{n.to_s.rjust(4, '0')}" }
     sequence(:link) { |n| "https://sfia-online.org/en/skill_#{n}" }
     time_estimation_in_weeks { rand(2..12) }
     description { "Description for #{title}" }

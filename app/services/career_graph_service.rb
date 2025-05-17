@@ -20,7 +20,7 @@ class CareerGraphService # rubocop:disable Metrics/ClassLength
     return generate_full_graph unless current_career_id
 
     current_career = find_current_career(current_career_id)
-    all_careers = Career.includes(:career_type).to_a
+    all_careers = Career.all.to_a
     successor_map = load_successors(all_careers)
     adjacent_map = load_adjacents
 
@@ -46,8 +46,6 @@ class CareerGraphService # rubocop:disable Metrics/ClassLength
   def find_current_career(career_id)
     Career.includes(
       :career_type,
-      successors: [],
-      career_promotions: [],
       career_qualifications: :qualification,
       career_sfia_skills: :sfia_skill
     ).find(career_id)
@@ -187,8 +185,6 @@ class CareerGraphService # rubocop:disable Metrics/ClassLength
       career_sfia_skills: :sfia_skill,
       career_qualifications: :qualification,
       career_type: [],
-      hop_distances_as_a: [],
-      hop_distances_as_b: [],
       successors: [],
       adjacent_careers: []
     ).all

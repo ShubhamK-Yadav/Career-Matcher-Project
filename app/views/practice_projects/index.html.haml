@@ -36,32 +36,8 @@
                 %th.text-center Actions
 
             %tbody
-              - @projects.each do |p|
-                %tr
-                  %td.align-middle
-                    = link_to p.name, practice_project_path(p), class: 'fw-semibold text-decoration-none text-primary'
+              = render partial: 'practice_project', collection: @projects
 
-                  %td.align-middle
-                    - if p.sfia_skills.any?
-                      - p.sfia_skills.each do |skill|
-                        %span.badge.bg-info.text-white.me-1.fw-semibold.fs-8= "#{skill.title} (#{skill.acronym})"
-                    - else
-                      %span.text-muted No skills listed
-
-                  %td.align-middle.text-center
-                    .d-flex.justify-content-center.gap-2.flex-wrap
-                      = link_to practice_project_path(p), class: 'btn btn-outline-info btn-sm me-1', aria: { label: "Show #{p.name}" } do
-                        %i.bi-eye.me-1
-                        Show
-
-                      - if can?(:manage, PracticeProject)
-                        = link_to edit_practice_project_path(p), class: 'btn btn-outline-warning btn-sm me-1' do
-                          %i.bi-pencil.me-1.my-2
-                          Edit
-
-                        = link_to practice_project_path(p), method: :delete, data: { confirm: 'Are you sure you want to delete this project?' }, class: 'btn btn-outline-danger btn-sm' do
-                          %i.bi-trash.me-1
-                          Delete
         - else
           .alert.alert-info.text-center
             %i.bi-info-circle.me-2

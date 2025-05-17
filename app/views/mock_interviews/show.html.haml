@@ -13,7 +13,7 @@
         %h5.text-secondary.fw-semibold.mb-2 Replies:
         - if @mock_interview.mock_replies.any?
           .list-group.mb-4
-            - @mock_interview.mock_replies.each do |reply|
+            - @mock_replies.each do |reply|
               .list-group-item
                 %strong= reply.user.email
                 = ": #{reply.content}"

@@ -18,7 +18,7 @@
         = render partial: 'career_histories', collection: @career_histories
 
     .text-center.mt-4
-      = will_paginate @career_histories, renderer: BootstrapPagination::Rails
+      = will_paginate @career_histories
   - else
     .alert.alert-info.text-center
       %i.bi-info-circle.me-2

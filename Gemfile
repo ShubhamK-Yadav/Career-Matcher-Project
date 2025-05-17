@@ -107,6 +107,7 @@ group :development do
 end
 
 group :development, :test do
+  gem 'bullet'
   gem 'factory_bot_rails'
   gem 'rspec-rails'
   gem 'rubocop', require: false
@@ -116,6 +117,7 @@ group :test do
   gem 'capybara'
   gem 'database_cleaner'
   gem 'launchy'
+  gem 'rspec-benchmark'
   gem 'selenium-webdriver'
   gem 'simplecov'
 end

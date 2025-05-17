@@ -1,0 +1,31 @@
+.col
+  .card.h-100.shadow-sm.review[review]
+    .card-body
+      %h5.card-title.fw-semibold A review by #{sanitize review.name}
+      %p.card-text.text-muted= sanitize review.content
+      - if can?(:archive, Review)
+        %p.mb-1.small.text-muted
+          %strong Archived:
+          = review.archived ? "Yes" : "No"
+
+    .card-footer.d-flex.flex-wrap.align-items-center.justify-content-between.gap-2
+      %span.text-muted
+        %i.bi-star-fill.text-warning-light.me-1
+        = "#{review.stars} stars"
+
+      .d-flex.gap-2
+        = link_to review_like_path(review), class: 'btn btn-outline-success btn-sm', title: 'Like' do
+          %i.bi-hand-thumbs-up.me-1
+          = review.likes
+
+        = link_to review_dislike_path(review), class: 'btn btn-outline-danger btn-sm', title: 'Dislike' do
+          %i.bi-hand-thumbs-down.me-1
+          = review.dislikes
+
+        = link_to review_path(review), class: 'btn btn-outline-info btn-sm', title: 'Show' do
+          %i.bi-eye.me-1
+          Show
+
+        - if can?(:archive, Review)
+          = link_to review_archive_path(review), class: 'btn btn-outline-secondary btn-sm', title: 'Archive' do
+            %i.bi-archive
