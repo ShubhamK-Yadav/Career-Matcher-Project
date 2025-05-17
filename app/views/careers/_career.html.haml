@@ -20,8 +20,7 @@
       .p.mb-1.text-muted.fw-semibold
         Graph Hops: 
         .fw-medium
-        - if current_user&.career.present?
-          - distance = career.attributes['hop_distance']
+          - distance = career.attributes['sort_hop_distance']
           - if distance == 0
             %span.badge.bg-success Current career
           - else

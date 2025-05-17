@@ -211,21 +211,9 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
       .with_hop_distances_for_sort(current_user&.career_id)
       .regroup_industries
       .with_job_counts
+      .left_joins(:hop_distances_as_a, :hop_distances_as_b)
       .ransack(query_params, auth_object: current_user&.id)
   end
-
-  # def build_career_query(query_params)
-  #   base_query = Career
-  #     .with_industries
-  #     .with_hop_distances_for_sort(current_user&.career_id)
-  #     .regroup_industries
-  #     .with_job_counts
-
-  #   # wrap base query as a subquery to avoid column errors
-  #   derived = Career.from(base_query, :careers)
-
-  #   derived.ransack(query_params, auth_object: current_user&.id)
-  # end
 
   def filter_by_salary(min_salary, max_salary)
     if min_salary.present? && max_salary.present?

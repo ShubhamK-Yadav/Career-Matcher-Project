@@ -143,32 +143,16 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
         .select(
           'careers.*',
           "CASE WHEN careers.id = #{current_career_id} THEN 0 " \
-          'WHEN careers.level = 0 THEN 1 ' \
-          'ELSE coalesce(career_hop_distances.hop_distance, careers.level) END as hop_distance'
+          'ELSE LEAST(careers.level, coalesce(career_hop_distances.hop_distance, careers.level)) END as sort_hop_distance'
         )
-        .group('career_hop_distances.hop_distance, careers.id')
+        .group('careers.id, career_hop_distances.hop_distance')
     else
       select(
         'careers.*',
-        'CASE WHEN careers.level = 0 THEN 1 ELSE careers.level END as hop_distance'
+        'careers.level as sort_hop_distance'
       )
-        .group('careers.id, career_hop_distances.hop_distance')
+        .group('careers.id, careers.level')
     end
-  }
-
-  scope :sorted_by_hop_distance, lambda { |current_career_id, direction = 'asc'|
-    return all unless current_career_id
-
-    with_hop_distances(current_career_id)
-      .order(
-        # These case statements replace result values of -1 with 99999,
-        # and still allow us to perform the search without leaving SQL
-        Arel::Nodes::Case.new
-          .when(Arel::Nodes::SqlLiteral.new('hop_distance = -1'))
-          .then(Arel::Nodes::SqlLiteral.new('999999'))
-          .else(Arel::Nodes::SqlLiteral.new('hop_distance'))
-          .send(direction == 'desc' ? :desc : :asc)
-      )
   }
   scope :with_job_counts, lambda {
     select('careers.*, COUNT(jobs.id) as jobs_count')
@@ -202,10 +186,7 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
 
   ransacker :hop_distance, formatter: ->(v) { v }, type: :numeric do |_parent|
     if RequestStore.store[:current_user_id].present?
-      Arel::Nodes::Case.new
-                       .when(Arel::Nodes::SqlLiteral.new('hop_distance = -1'))
-                       .then(Arel::Nodes::SqlLiteral.new('999999'))
-                       .else(Arel::Nodes::SqlLiteral.new('hop_distance'))
+      Arel::Nodes::SqlLiteral.new('sort_hop_distance')
     else
       Arel::Nodes::SqlLiteral.new('hop_distance')
     end
