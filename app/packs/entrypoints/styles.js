@@ -5,3 +5,4 @@ import '../styles/twitter_bootstrap';
 import '../styles/layout';
 import '../styles/general';
 import '../styles/career_graph';
+import '../images/faviconTree.png';

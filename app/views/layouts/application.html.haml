@@ -8,7 +8,11 @@
     - if content_for(:description)
       %meta{ content: content_for(:description), name: 'description' }
 
-    %title= ["Project", content_for(:title)].compact.join(' - ')
+    - og_title = ["CareerTree", content_for(:title) || @page_title].compact.join(' - ')
+    %title= og_title
+    %meta{ property: 'og:title', content: og_title }
+    = favicon_link_tag asset_pack_path('static/images/faviconTree.png')
+
 
     %link{
       href: "https://fonts.googleapis.com/css2?family=Lexend&display=swap",

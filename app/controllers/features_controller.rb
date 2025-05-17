@@ -4,6 +4,7 @@
 class FeaturesController < ApplicationController
   # authorize_resource class: false
   skip_before_action :authenticate_user!, only: %i[share new_share visit]
+  before_action :set_page_title
 
   def share
     authorize! :share, :feature
@@ -40,5 +41,11 @@ class FeaturesController < ApplicationController
     feature.save
 
     redirect_to :root
+  end
+
+  private
+
+  def set_page_title
+    @page_title = 'Share'
   end
 end

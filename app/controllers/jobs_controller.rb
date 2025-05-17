@@ -6,6 +6,8 @@ class JobsController < ApplicationController # rubocop:disable Metrics/ClassLeng
   include JobsHelper
 
   before_action :set_job, only: %i[show edit update destroy]
+  before_action :set_page_title
+
   authorize_resource
 
   def index
@@ -63,6 +65,10 @@ class JobsController < ApplicationController # rubocop:disable Metrics/ClassLeng
   end
 
   private
+
+  def set_page_title
+    @page_title = 'Vacancies'
+  end
 
   def set_job
     @job = Job.find(params[:id])

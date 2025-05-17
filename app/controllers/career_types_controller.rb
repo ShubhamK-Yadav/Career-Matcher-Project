@@ -3,6 +3,7 @@
 # Career Types Controller
 class CareerTypesController < ApplicationController
   before_action :set_career_type, only: %i[show edit update destroy]
+  before_action :set_page_title
   authorize_resource
 
   def index
@@ -45,6 +46,10 @@ class CareerTypesController < ApplicationController
   end
 
   private
+
+  def set_page_title
+    @page_title = 'Career Types'
+  end
 
   def set_career_type
     @career_type = CareerType.includes(:career_adjacencies, career_adjacencies: :adjacent).find(params[:id])

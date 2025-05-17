@@ -6,6 +6,7 @@ class ReviewsController < ApplicationController
   before_action :set_review, only: %i[show edit update destroy]
   before_action :set_review_like_dislike, only: %i[like dislike archive]
   skip_before_action :authenticate_user!, only: %i[index new create like dislike]
+  before_action :set_page_title
   authorize_resource
 
   # GET /reviews
@@ -98,6 +99,10 @@ class ReviewsController < ApplicationController
   end
 
   private
+
+  def set_page_title
+    @page_title = 'Reviews'
+  end
 
   # Use callbacks to share common setup or constraints between actions.
   def set_review

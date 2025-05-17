@@ -4,6 +4,7 @@
 class InterestsController < ApplicationController
   before_action :authenticate_user!, only: %i[index]
   skip_before_action :authenticate_user!, only: %i[new create]
+  before_action :set_page_title
   authorize_resource
 
   def index
@@ -26,6 +27,10 @@ class InterestsController < ApplicationController
   end
 
   private
+
+  def set_page_title
+    @page_title = 'Interests'
+  end
 
   def interest_params
     params.require(:interest).permit(:plan_id, :name, :email, :country)

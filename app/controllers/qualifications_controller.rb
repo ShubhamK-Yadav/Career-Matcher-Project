@@ -3,6 +3,7 @@
 # Qualifications Controller
 class QualificationsController < ApplicationController
   before_action :set_qualification, only: %i[show edit update destroy]
+  before_action :set_page_title
   authorize_resource
 
   def index
@@ -43,6 +44,10 @@ class QualificationsController < ApplicationController
   end
 
   private
+
+  def set_page_title
+    @page_title = 'Qualifications'
+  end
 
   def set_qualification
     @qualification = Qualification.find(params[:id])

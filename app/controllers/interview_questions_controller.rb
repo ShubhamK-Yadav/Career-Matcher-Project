@@ -4,6 +4,7 @@
 class InterviewQuestionsController < ApplicationController
   before_action :authenticate_user!
   before_action :ensure_field_session
+  before_action :set_page_title
 
   def index
     @fields = InterviewQuestion.all_fields
@@ -25,6 +26,10 @@ class InterviewQuestionsController < ApplicationController
   end
 
   private
+
+  def set_page_title
+    @page_title = 'Interview Questions'
+  end
 
   def current_field
     session[:current_interview_question_field]

@@ -3,6 +3,7 @@
 # SFIA Skills Controller
 class SfiaSkillsController < ApplicationController
   before_action :set_sfia_skill, only: %i[show edit update destroy]
+  before_action :set_page_title
   authorize_resource
 
   def index
@@ -58,6 +59,10 @@ class SfiaSkillsController < ApplicationController
   end
 
   private
+
+  def set_page_title
+    @page_title = 'Skills'
+  end
 
   def set_sfia_skill
     @sfia_skill = SfiaSkill.find(params[:id])

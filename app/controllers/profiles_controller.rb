@@ -4,6 +4,7 @@
 class ProfilesController < ApplicationController # rubocop:disable Metrics/ClassLength
   before_action :authenticate_user!
   before_action :set_user
+  before_action :set_page_title
 
   def show
     @user = User.includes(user_sfia_skills: :sfia_skill, user_qualifications: :qualification).find(current_user.id)
@@ -92,6 +93,10 @@ class ProfilesController < ApplicationController # rubocop:disable Metrics/Class
   end
 
   private
+
+  def set_page_title
+    @page_title = 'Profile'
+  end
 
   def set_user
     @user = current_user

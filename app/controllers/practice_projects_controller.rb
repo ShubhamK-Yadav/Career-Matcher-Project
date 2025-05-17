@@ -2,6 +2,7 @@
 
 class PracticeProjectsController < ApplicationController # rubocop:disable Style/Documentation
   before_action :authenticate_user!, only: %i[new create edit]
+  before_action :set_page_title
   authorize_resource
 
   def index
@@ -71,6 +72,10 @@ class PracticeProjectsController < ApplicationController # rubocop:disable Style
   end
 
   private
+
+  def set_page_title
+    @page_title = 'Practice Projects'
+  end
 
   def project_params
     params.require(:practice_project).permit(:description, :name, :practice_project_sfia_skills, sfia_skill_ids: [])

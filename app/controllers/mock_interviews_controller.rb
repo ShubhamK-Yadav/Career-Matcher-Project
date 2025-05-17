@@ -3,6 +3,7 @@
 # MockInterviewsController
 class MockInterviewsController < ApplicationController
   before_action :set_mock_interview, only: %i[show destroy]
+  before_action :set_page_title
 
   authorize_resource
 
@@ -38,6 +39,10 @@ class MockInterviewsController < ApplicationController
   end
 
   private
+
+  def set_page_title
+    @page_title = 'Mock Interviews'
+  end
 
   # Use callbacks to share common setup or constraints between actions.
   def set_mock_interview
