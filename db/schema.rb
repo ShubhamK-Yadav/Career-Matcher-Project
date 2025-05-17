@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_05_12_163639) do
+ActiveRecord::Schema[7.0].define(version: 2025_05_17_103432) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -78,11 +78,11 @@ ActiveRecord::Schema[7.0].define(version: 2025_05_12_163639) do
     t.bigint "qualification_id", null: false
     t.integer "grade_format"
     t.integer "min_grade"
-    t.boolean "optional"
+    t.boolean "highly_recommended"
     t.index ["career_id", "qualification_id"], name: "index_career_qualifications_on_career_id_and_qualification_id"
     t.index ["grade_format", "min_grade"], name: "index_career_qualifications_on_grade_format_and_min_grade"
+    t.index ["highly_recommended"], name: "index_career_qualifications_on_highly_recommended"
     t.index ["min_grade"], name: "index_career_qualifications_on_min_grade"
-    t.index ["optional"], name: "index_career_qualifications_on_optional"
   end
 
   create_table "career_sfia_skills", force: :cascade do |t|
@@ -117,7 +117,6 @@ ActiveRecord::Schema[7.0].define(version: 2025_05_12_163639) do
     t.datetime "updated_at", null: false
     t.integer "level"
     t.bigint "career_type_id", null: false
-    t.integer "job_count"
     t.index ["career_type_id"], name: "index_careers_on_career_type_id"
     t.index ["level"], name: "index_careers_on_level"
   end
@@ -333,6 +332,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_05_12_163639) do
     t.string "link"
     t.integer "time_estimation_in_weeks"
     t.index ["acronym"], name: "index_sfia_skills_on_acronym"
+    t.index ["link"], name: "index_sfia_skills_on_link", unique: true
     t.index ["title"], name: "index_sfia_skills_on_title"
   end
 

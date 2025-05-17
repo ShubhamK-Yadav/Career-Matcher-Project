@@ -1,3 +1,5 @@
+@import 'variables';
+
 #career-graph {
   .node {
     cursor: pointer;
@@ -70,15 +72,13 @@
     }
     &.highlight {
       circle {
-        stroke: #000;
-        stroke-width: 3;
         filter: drop-shadow(0 0 5px rgba(0,0,0,0.3));
       }
     }
     &:hover {
       circle {
-        stroke: #000;
-        stroke-width: 2;
+        filter: brightness(1.1);
+        transform: scale(1.05);
       }
     }
     &.selected {
@@ -137,6 +137,31 @@
   svg {
     outline: none;
     user-select: none;
+    marker {
+      &#arrowhead-goal {
+        fill: $tol-red;
+        stroke: darken($tol-red, 10%);
+        stroke-width: $stroke-arrow;
+      }
+      
+      &#arrowhead-user {
+        fill: $tol-blue;
+        stroke: darken($tol-blue, 10%);
+        stroke-width: $stroke-arrow;
+      }
+      
+      &#arrowhead-successor {
+        fill: $tol-purple;
+        stroke: darken($tol-purple, 10%);
+        stroke-width: $stroke-arrow;
+      }
+      
+      &#arrowhead-adjacent {
+        fill: $tol-blue;
+        stroke: darken($tol-blue, 10%);
+        stroke-width: $stroke-arrow;
+      }
+    }
   }
   
   .zoom-level-indicator {
@@ -152,52 +177,56 @@
       stroke-opacity: 1;
       
       &.goal-path {
-        stroke: #f1c40f;
-        stroke-width: 8;
+        stroke: $tol-red;
+        stroke-width: $stroke-goal-path;
         stroke-dasharray: none;
       }
       
       &.user-path {
         &.adjacent {
-          stroke: #2ecc71;
-          stroke-width: 4;
-          stroke-dasharray: 8,8;
+          stroke: $tol-blue;
+          stroke-width: $stroke-user-adjacent;
+          stroke-dasharray: $dash-user-adjacent;
         }
         
         &.successor {
-          stroke: #3498db;
-          stroke-width: 5;
+          stroke: $tol-purple;
+          stroke-width: $stroke-user-successor;
           stroke-dasharray: none;
         }
       }
       
       &.regular-path {
         &.adjacent {
-          stroke-dasharray: 8,8;
-          stroke-width: 4;
+          stroke: $tol-blue;
+          stroke-width: $stroke-regular-adjacent;
+          stroke-dasharray: $dash-regular-adjacent;
+          stroke-opacity: $opacity-regular-path;
         }
         
         &.successor {
+          stroke: $tol-purple;
+          stroke-width: $stroke-regular-successor;
           stroke-dasharray: none;
-          stroke-width: 5;
+          stroke-opacity: $opacity-regular-path;
         }
         
         // For regular paths (not from user career), add faded colors based on hop distance
         &.hop-0, &.hop-1, &.hop-2, &.hop-3 {
           &.adjacent {
-            // Green fade for adjacent connections
-            &.hop-0 { stroke: rgb(0, 199, 0); }
-            &.hop-1 { stroke: rgb(0, 153, 0); }
-            &.hop-2 { stroke: rgb(0, 107, 0); }
-            &.hop-3 { stroke: rgb(0, 61, 0); }
+            // Blue fade for adjacent connections
+            &.hop-0 { stroke: $tol-blue; }
+            &.hop-1 { stroke: darken($tol-blue, 10%); }
+            &.hop-2 { stroke: darken($tol-blue, 20%); }
+            &.hop-3 { stroke: darken($tol-blue, 30%); }
           }
           
           &.successor {
-            // Blue fade for successor connections
-            &.hop-0 { stroke: rgb(0, 0, 200); }
-            &.hop-1 { stroke: rgb(0, 0, 170); }
-            &.hop-2 { stroke: rgb(0, 0, 140); }
-            &.hop-3 { stroke: rgb(0, 0, 110); }
+            // Purple fade for successor connections
+            &.hop-0 { stroke: $tol-purple; }
+            &.hop-1 { stroke: darken($tol-purple, 10%); }
+            &.hop-2 { stroke: darken($tol-purple, 20%); }
+            &.hop-3 { stroke: darken($tol-purple, 30%); }
           }
         }
       }
@@ -208,37 +237,47 @@
   
   .nodes {
     .background-circle {
-      opacity: 0.5;
+      opacity: $opacity-background-circle;
       stroke: #666;
-      stroke-width: 0.5;
+      stroke-width: $stroke-node-outline;
       
       &.user {
-        fill: #2ecc71 !important;
+        fill: lighten($tol-green, 30%);
       }
       
       &.goal {
-        fill: #f1c40f !important;
+        fill: lighten($tol-yellow, 30%);
       }
     }
     
     .main-circle {
-      opacity: 0.7;
+      opacity: $opacity-main-circle;
       
       &.user {
-        fill: #2ecc71 !important;
-        stroke: #27ae60;
-        stroke-width: 3;
+        fill: $tol-green;
+        stroke: #333333;
+        stroke-width: 30;
+        stroke-dasharray: 100,50;
       }
-      
+
       &.goal {
-        fill: #f1c40f !important;
-        stroke: #f39c12;
-        stroke-width: 2;
+        fill: $tol-yellow;
+        stroke: #333333;
+        stroke-width: 20;
+      }
+    }
+    
+    .node-icon {
+      pointer-events: none;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.4));
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+      
+      &.user-icon {
+        font-size: 32px;
       }
       
-      &.regular {
-        stroke: #95a5a6;
-        stroke-width: 1;
+      &.goal-icon {
+        font-size: 28px;
       }
     }
     
@@ -247,7 +286,21 @@
       text-anchor: middle;
       dominant-baseline: middle;
       pointer-events: none;
+      transform: translateY(20px);
     }
+  }
+
+  .node-group:focus,
+  .career-node:focus {
+    outline: 3px solid $tol-blue;
+    outline-offset: 2px;
+    z-index: 10;
+  }
+  .node-group:focus .main-circle,
+  .career-node:focus .main-circle {
+    filter: drop-shadow(0 0 8px $tol-blue);
+    stroke: $tol-blue;
+    stroke-width: $stroke-node-focus;
   }
 }
 
@@ -338,4 +391,130 @@
     max-height: 50vh;
     overflow-y: auto;
   }
+}
+
+.career-node {
+  cursor: pointer;
+  outline: none;
+  
+  .main-circle {
+    transition: all 0.3s ease;
+    
+    &.user {
+      stroke: none;
+    }
+    
+    &.goal {
+      stroke: none;
+    }
+    
+    &.regular {
+      stroke: none;
+    }
+  }
+  
+  &:hover {
+    .main-circle {
+      filter: brightness(1.1) !important;
+      transform: scale(1.2);
+    }
+  }
+  
+  &:focus {
+    .main-circle {
+      filter: brightness(1.2) !important;
+      transform: scale(1.05);
+    }
+  }
+}
+
+.legend-container {
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+
+  .legend-node {
+    width: 24px;
+    height: 24px;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 5px;
+    border-radius: 50%;
+    border: 2px solid #333333;
+    position: relative;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+    &.current-career {
+      background-color: $tol-green;
+      &::after {
+        content: '';
+        position: absolute;
+        top: -4px;
+        left: -4px;
+        right: -4px;
+        bottom: -4px;
+        border: 2px dashed #222;
+        border-radius: 50%;
+      }
+    }
+
+    &.goal-career {
+      background-color: $tol-yellow;
+      &::after {
+        content: '';
+        position: absolute;
+        top: -4px;
+        left: -4px;
+        right: -4px;
+        bottom: -4px;
+        border: 2px solid #222;
+        border-radius: 50%;
+      }
+    }
+  }
+
+  .legend-line {
+    width: 40px;
+    height: 2px;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 5px;
+    background-color: $tol-blue;
+    position: relative;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+
+    &.adjacent {
+      border-top: 2px dashed $tol-blue;
+      background-color: transparent;
+    }
+
+    &.successor {
+      border-top: 2px solid $tol-purple;
+      background-color: transparent;
+    }
+
+    &.goal {
+      border-top: 2px solid $tol-red;
+      background-color: transparent;
+    }
+  }
+
+  .badge {
+    padding: 0.5em 0.8em;
+    font-weight: 500;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.graph-container {
+  height: 750px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.career-graph-container {
+  height: 100%;
+  width: 100%;
+  border: 1px solid #ddd;
+  background-color: #fff;
 } 

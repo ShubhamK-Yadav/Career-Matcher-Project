@@ -3,6 +3,7 @@
 # Careers Controller
 class CareersController < ApplicationController # rubocop:disable Metrics/ClassLength
   before_action :set_career, only: %i[show edit update destroy]
+  before_action :set_request_store_user_id
 
   authorize_resource
 
@@ -14,7 +15,8 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
   end
 
   def search # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
-    @careers = Career.with_industries.with_hop_distances_for_sort(current_user&.career_id).regroup_industries
+    @careers = Career.with_industries.with_hop_distances_for_sort(current_user&.career_id)
+                     .regroup_industries.with_job_counts
     if params[:search][:name].present?
       @careers = @careers.where('careers.name ILIKE ?',
                                 "%#{Career.sanitize_sql_like(params[:search][:name])}%")
@@ -36,6 +38,9 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
   # GET /careers/1
   def show
     @career = @career.decorate
+
+    matcher = CareerMatcherService.new(current_user)
+    @career_match = matcher.calculate_match(@career)
   end
 
   # GET /careers/new
@@ -116,11 +121,22 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
 
   private
 
+  def set_request_store_user_id
+    RequestStore.store[:current_user_id] = current_user&.career_id
+  end
+
   # Use callbacks to share common setup or constraints between actions.
   def set_career
-    @career = Career.find(params[:id])
-    # Add industry data separately to avoid issues with regroup_industries and hop_distance
-    @career = Career.with_industries.where(id: @career.id).regroup_industries.first
+    # First load the career with all its associations
+    @career = Career.where(id: params[:id]).with_industries.includes(
+      career_sfia_skills: :sfia_skill,
+      career_qualifications: :qualification
+    ).regroup_industries.first
+
+    # Load user qualifications if user is logged in
+    return unless current_user
+
+    @user_qualifications = current_user.user_qualifications.index_by(&:qualification_id)
   end
 
   def load_associations # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
@@ -144,9 +160,13 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
 
   # Only allow a list of trusted parameters through.
   def career_params
-    params.require(:career).permit(:name, :description, :career_type_id, :level, :salary_upper, :salary_lower,
-                                   career_sfia_skills_attributes: %i[id sfia_skill_id sfia_level _destroy],
-                                   career_qualifications_attributes: %i[id qualification_id min_grade _destroy])
+    params.require(:career).permit(
+      :name, :description, :career_type_id, :level, :salary_upper, :salary_lower,
+      career_sfia_skills_attributes: %i[id sfia_skill_id sfia_level _destroy],
+      career_qualifications_attributes: %i[
+        id qualification_id min_grade highly_recommended _destroy
+      ]
+    )
   end
 
   # fail safe when the dynamic removal of selected skills from the dropdown does not work
@@ -186,6 +206,8 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
       .with_industries
       .with_hop_distances_for_sort(current_user&.career_id)
       .regroup_industries
+      .with_job_counts
+      .left_joins(:hop_distances_as_a, :hop_distances_as_b)
       .ransack(query_params, auth_object: current_user&.id)
   end
 

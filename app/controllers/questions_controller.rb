@@ -25,12 +25,13 @@ class QuestionsController < ApplicationController
     if @question.save
       redirect_to questions_path, notice: 'Your question has been submitted!'
     else
-      redirect_to questions_path, notice: 'Error in creating question. Try later.'
+      render :new, status: :unprocessable_entity
     end
   end
 
   def like
-    @question.likes += 1
+    @question = Question.find(params[:id])
+    @question.increment!(:likes)
     if @question.save
       redirect_to questions_path, notice: 'Question was successfully liked.'
     else
@@ -39,7 +40,8 @@ class QuestionsController < ApplicationController
   end
 
   def dislike
-    @question.dislikes += 1
+    @question = Question.find(params[:id])
+    @question.increment!(:dislikes)
     if @question.save
       redirect_to questions_path, notice: 'Question was successfully disliked.'
     else

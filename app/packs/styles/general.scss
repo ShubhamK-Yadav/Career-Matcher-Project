@@ -1,13 +1,4 @@
-$primary:    #002B45;
-$secondary:  #006D77;
-$text:       #1A1A1A;
-$background: #ffffff;
-$success:    #157347;
-$warning:    #7a5200;
-$warning-light: #F4B400;
-$danger:     #911f1f;
-$info:       #1f6f90;
-
+@import "variables";
 /* General navbar styling */
 .navbar {
   width: 100%;
@@ -355,10 +346,13 @@ footer.bg-primary {
     display: block;
    } 
 }
+
 .payment-icon {
-    max-width: 50px;  /* Adjust the size as needed */
-    height: auto;
-  }
+  max-height: 40px;
+  width: auto;
+  margin: 0 10px;
+}
+
 
 
 /* Container styling */
@@ -412,13 +406,13 @@ h1 {
   color: #000;
 }
 
-.btn-warning-light {
-  background-color: $warning-light;
-  color: #1A1A1A; // Use dark text instead of white
+.btn.btn-warning-light {
+  background-color: $warning-light !important;
+  color: $text !important;// Use dark text instead of white
 }
 .btn-warning-light:hover {
-  background-color: darken($warning-light, 10%);
-  color: #000;
+  background-color: darken($warning-light, 10%) !important;
+  color: $text !important;
 }
 
 .btn-primary {

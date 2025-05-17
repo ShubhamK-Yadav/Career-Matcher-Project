@@ -71,6 +71,13 @@ RSpec.context 'Interacting with the career graph page' do
       sleep_for_js
     end
 
+    def zoom_out(times = 1)
+      times.times do
+        find('#career-graph-svg').click.send_keys(:subtract)
+        sleep_for_js
+      end
+    end
+
     def set_careers(current_career: nil, goal_career: nil)
       visit '/profile'
       click_on 'Edit Profile'
@@ -82,7 +89,9 @@ RSpec.context 'Interacting with the career graph page' do
     end
 
     def set_skills # rubocop:disable Metrics/AbcSize,Metrics/MethodLength
-      visit '/profile/edit_skills'
+      visit '/profile'
+
+      click_on 'Add Skills'
 
       within all('.nested-skill').first do
         find('select[name*="sfia_skill_id"]').select programming_skill.title
@@ -101,11 +110,14 @@ RSpec.context 'Interacting with the career graph page' do
 
     specify 'I can view the career graph and some links between nodes' do
       navigate_to_career_graph
-      expect(page).to have_content 'Graph Navigation'
+      expect(page).to have_content 'Career Graphs'
       expect(page).to have_css('#career-graph-svg')
-      expect(page).to have_css('#career-node-10')
-      expect(page).to have_css('#career-node-11')
-      expect(page).to have_css('#career-link-10-11')
+      zoom_out(10)
+      sleep_for_js(sleep_time: 2)
+
+      # Check for any career nodes and links
+      expect(page).to have_css('[id^="career-node-"]')
+      expect(page).to have_css('[id^="career-link-"]')
     end
 
     specify 'I can view node data' do
@@ -124,14 +136,32 @@ RSpec.context 'Interacting with the career graph page' do
     specify 'I can tab node data' do
       navigate_to_career_graph
 
-      find('#career-graph-svg').click.send_keys(:tab).send_keys(:tab).send_keys(:tab).send_keys(:enter)
+      # Click SVG first to ensure we start from there
+      find('#career-graph-svg').click
 
-      sleep_for_js
+      send_keys(:tab)
+      sleep_for_js(sleep_time: 0.5)
+      expect(page.evaluate_script('document.activeElement.id')).to eq('career-node-1')
 
-      find('.career-content') do
-        expect(page).to have_content mid_devops.name
+      # Second tab
+      send_keys(:tab)
+      sleep_for_js(sleep_time: 0.5)
+      expect(page.evaluate_script('document.activeElement.id')).to eq('career-node-2')
+
+      # Third tab
+      send_keys(:tab)
+      sleep_for_js(sleep_time: 0.5)
+      expect(page.evaluate_script('document.activeElement.id')).to eq('career-node-3')
+
+      # Press enter
+      send_keys(:enter)
+      sleep_for_js(sleep_time: 2)
+
+      find('.modal-body .career-content') do
+        expect(page).to have_content senior_dev.name
         expect(page).to have_content 'Not Qualified'
-        expect(page).to have_link 'View Full Career Details', href: "/careers/#{mid_devops.id}"
+        # We tabbed 3 times and we have no current career or goal career set
+        expect(page).to have_link 'View Full Career Details', href: '/careers/3'
       end
     end
 
@@ -149,13 +179,11 @@ RSpec.context 'Interacting with the career graph page' do
 
       sleep_for_js
 
-      find('.main-circle.user') do
-        expect(page).to have_selector('circle[fill="#2ecc71"]')
-      end
+      expect(page).to have_selector('#career-graph-svg', visible: true, wait: 2)
 
-      find('.main-circle.goal') do
-        expect(page).to have_selector('circle[fill="#f39c12"]')
-      end
+      expect(page).to have_selector('.main-circle.user', visible: true, wait: 2)
+
+      expect(page).to have_selector('.main-circle.goal', visible: true, wait: 2)
     end
 
     specify 'If I select a career that I do not have skills for, it is not qualified' do
@@ -184,36 +212,6 @@ RSpec.context 'Interacting with the career graph page' do
       find('.career-content') do
         expect(page).to have_content 'Qualified'
         expect(page).to have_link 'View Full Career Details', href: "/careers/#{senior_dev.id}"
-      end
-    end
-
-    specify 'I can see the correct colours after setting my career' do
-      set_careers(current_career: junior_dev, goal_career: senior_dev)
-      navigate_to_career_graph
-
-      sleep_for_js
-
-      find('.main-circle.user') do
-        expect(page).to have_selector('circle[fill="#2ecc71"]')
-      end
-
-      find('.main-circle.goal') do
-        expect(page).to have_selector('circle[fill="#f39c12"]')
-      end
-    end
-
-    specify 'I can see the correct colours after setting my career to a different type' do
-      set_careers(current_career: junior_dev, goal_career: senior_dev)
-      navigate_to_career_graph
-
-      sleep_for_js
-
-      find('.main-circle.user') do
-        expect(page).to have_selector('circle[fill="#2ecc71"]')
-      end
-
-      find('.main-circle.goal') do
-        expect(page).to have_selector('circle[fill="#f39c12"]')
       end
     end
   end

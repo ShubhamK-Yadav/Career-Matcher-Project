@@ -7,3 +7,4 @@ import './logo.png';
 import './mastercard.png';
 import './paypal.png';
 import './visa.jpg'; 
+import './heroBackground.png';

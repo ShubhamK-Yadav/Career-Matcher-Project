@@ -1,16 +1,31 @@
 %tr[sfia_skill]
   %td.align-middle= sfia_skill.title
   %td.align-middle= sfia_skill.acronym
-  %td.align-middle= link_to 'View', sfia_skill.link, target: '_blank', class: 'link-info text-decoration-underline'
-
+  %td.align-middle= truncate(sfia_skill.description, length: 100)
+  - if can?(:view_counts, SfiaSkill)
+    %td.align-middle.text-center
+      %span.badge.bg-info= @user_sfia_skills_count[sfia_skill.id] || 0
+    %td.align-middle.text-center
+      %span.badge.bg-success= @job_sfia_skills_count[sfia_skill.id] || 0
+  - if user_signed_in?
+    %td.align-middle.text-center
+      - if user_skill = @user_sfia_skills_hash[sfia_skill.id]
+        %span.badge.bg-primary Level #{user_skill.sfia_level}
+      - else
+        %span.badge.bg-secondary Not Added
   %td.align-middle.text-center
     .btn-toolbar.justify-content-center
+      = link_to sfia_skill.link, target: '_blank', class: 'btn btn-outline-info btn-sm me-1' do
+        %i.bi-globe.me-1
+        Visit SFIA Page
       = link_to sfia_skill_path(sfia_skill), class: 'btn btn-outline-info btn-sm me-1' do
         %i.bi-eye.me-1
         Show
-      = link_to edit_sfia_skill_path(sfia_skill), class: 'btn btn-outline-warning btn-sm me-1' do
-        %i.bi-pencil.me-1
-        Edit
-      = link_to sfia_skill_path(sfia_skill), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger btn-sm' do
-        %i.bi-trash.me-1
-        Delete
+      - if can?(:edit, SfiaSkill)
+        = link_to edit_sfia_skill_path(sfia_skill), class: 'btn btn-outline-warning btn-sm me-1' do
+          %i.bi-pencil.me-1
+          Edit
+      - if can?(:destroy, SfiaSkill)
+        = link_to sfia_skill_path(sfia_skill), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger btn-sm' do
+          %i.bi-trash.me-1
+          Delete

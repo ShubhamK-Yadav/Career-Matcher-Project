@@ -6,19 +6,19 @@
 #
 # Table name: career_qualifications
 #
-#  id               :bigint           not null, primary key
-#  grade_format     :integer
-#  min_grade        :integer
-#  optional         :boolean
-#  career_id        :bigint           not null
-#  qualification_id :bigint           not null
+#  id                 :bigint           not null, primary key
+#  grade_format       :integer
+#  highly_recommended :boolean
+#  min_grade          :integer
+#  career_id          :bigint           not null
+#  qualification_id   :bigint           not null
 #
 # Indexes
 #
 #  index_career_qualifications_on_career_id_and_qualification_id  (career_id,qualification_id)
 #  index_career_qualifications_on_grade_format_and_min_grade      (grade_format,min_grade)
+#  index_career_qualifications_on_highly_recommended              (highly_recommended)
 #  index_career_qualifications_on_min_grade                       (min_grade)
-#  index_career_qualifications_on_optional                        (optional)
 #
 FactoryBot.define do
   # rubocop:enable Metrics/BlockLength
@@ -26,7 +26,7 @@ FactoryBot.define do
   factory :career_qualification do
     association :career
     association :qualification
-    optional { false }
+    highly_recommended { true }
     grade_format { 1 }
     min_grade { 60 }
   end
@@ -35,7 +35,7 @@ FactoryBot.define do
   factory :software_engineer_gcse, class: 'CareerQualification' do
     association :career, factory: :career # Junior software engineer
     association :qualification, factory: :gcse
-    optional { false }
+    highly_recommended { true }
     grade_format { 1 }
     min_grade { 60 } # Grade B or above
   end
@@ -43,7 +43,7 @@ FactoryBot.define do
   factory :software_engineer_a_level, class: 'CareerQualification' do
     association :career, factory: :career # Junior software engineer
     association :qualification, factory: :a_level
-    optional { false }
+    highly_recommended { true }
     grade_format { 1 }
     min_grade { 70 } # Grade B or above
   end
@@ -52,7 +52,7 @@ FactoryBot.define do
   factory :software_engineer_degree, class: 'CareerQualification' do
     association :career, factory: :career # Junior software engineer
     association :qualification, factory: :bachelors_honours_degree
-    optional { false }
+    highly_recommended { true }
     grade_format { 1 }
     min_grade { 60 } # 2:1 equivalent
   end
@@ -61,16 +61,16 @@ FactoryBot.define do
   factory :data_scientist_degree, class: 'CareerQualification' do
     association :career, factory: :data_scientist_career
     association :qualification, factory: :bachelors_honours_degree
-    optional { false }
+    highly_recommended { true }
     grade_format { 1 }
     min_grade { 65 } # Higher requirement for data science
   end
 
-  # Optional certifications for cybersecurity
+  # highly_recommended certifications for cybersecurity
   factory :cybersecurity_cisco_certification, class: 'CareerQualification' do
     association :career, factory: :cybersecurity_career
     association :qualification, factory: :cisco_certification
-    optional { true }
+    highly_recommended { true }
     grade_format { 2 }
     min_grade { 70 }
   end
@@ -79,7 +79,7 @@ FactoryBot.define do
   factory :aws_certification_requirement, class: 'CareerQualification' do
     association :career, factory: :mid_level_career
     association :qualification, factory: :aws_certification
-    optional { false }
+    highly_recommended { true }
     grade_format { 2 }
     min_grade { 75 }
   end
@@ -88,7 +88,7 @@ FactoryBot.define do
   factory :senior_masters_requirement, class: 'CareerQualification' do
     association :career, factory: :senior_career
     association :qualification, factory: :masters_degree
-    optional { false }
+    highly_recommended { true }
     grade_format { 1 }
     min_grade { 65 }
   end
@@ -97,7 +97,7 @@ FactoryBot.define do
   factory :research_masters_requirement, class: 'CareerQualification' do
     association :career, factory: :researcher
     association :qualification, factory: :masters_degree
-    optional { false }
+    highly_recommended { true }
     grade_format { 1 }
     min_grade { 70 } # Higher requirement for research
   end
@@ -106,7 +106,7 @@ FactoryBot.define do
   factory :research_phd_requirement, class: 'CareerQualification' do
     association :career, factory: :researcher
     association :qualification, factory: :phd
-    optional { true } # Optional but preferred
+    highly_recommended { false } # highly_recommended but preferred
     grade_format { 1 }
     min_grade { 70 }
   end

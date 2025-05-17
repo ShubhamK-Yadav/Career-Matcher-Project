@@ -24,8 +24,10 @@ class ProfilesController < ApplicationController # rubocop:disable Metrics/Class
   end
 
   def edit_skills
+    @user = current_user
+    @user = User.find(@user.id)
     load_skills
-    @user.user_sfia_skills.build if @user.user_sfia_skills.empty?
+    @user.user_sfia_skills.build if @user.user_sfia_skills.blank?
   end
 
   def update_skills
@@ -35,13 +37,20 @@ class ProfilesController < ApplicationController # rubocop:disable Metrics/Class
       redirect_to profile_path, notice: 'Skills updated successfully!'
     else
       load_skills
-      render :edit, status: :unprocessable_entity
+      render :edit_skills, status: :unprocessable_entity
     end
   end
 
-  def edit_qualifications
+  def edit_qualifications # rubocop:disable Metrics/AbcSize
+    @user = current_user
+    @user = User.find(@user.id)
+
     load_qualifications
-    @user.user_qualifications.build if @user.user_qualifications.empty?
+    @user.user_qualifications.build if @user.user_qualifications.blank?
+
+    @qualifications = Qualification.order(:prefix, :title)
+    @qualification_grades_map = Qualification.pluck(:id, :grade_format).to_h
+    @qualifications_data = @qualifications.map { |q| { id: q.id, prefix: q.prefix, title: q.title } }.to_json
   end
 
   def update_qualifications
@@ -122,7 +131,7 @@ class ProfilesController < ApplicationController # rubocop:disable Metrics/Class
   end
 
   def user_qualifications_params
-    params.require(:user).permit(user_qualifications_attributes: %i[id qualification_id grade _destroy])
+    params.require(:user).permit(user_qualifications_attributes: %i[id qualification_id grade selected_prefix _destroy])
   end
 
   # fail safe when the dynamic removal of selected skills from the dropdown does not work

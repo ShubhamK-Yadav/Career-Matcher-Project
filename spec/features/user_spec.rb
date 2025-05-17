@@ -20,7 +20,11 @@ RSpec.feature 'User Registration' do
     fill_in 'Password confirmation', with: 'pass'
     click_button 'Sign Up'
 
-    expect(page).to have_content('Password is too short')
+    expect(page).to have_content(
+      'Password has previously appeared in a data breach and should never be used. ' \
+      'Please choose something harder to guess., is too short (minimum is 12 characters), ' \
+      'Password must contain at least one number, and Password must contain at least one uppercase letter'
+    )
   end
 end
 
@@ -194,23 +198,18 @@ RSpec.feature 'Product Owner' do
   specify 'I can delete a user', js: true do
     login_as owner
 
-    visit 'users/new_user'
+    # Wait for and visit the users page
+    visit users_path
+    expect(page).to have_selector('table', wait: 2)
 
-    fill_in 'Email', with: 'normal_user@example.com'
-    fill_in 'Password', with: 'passwordF123#'
-    select 'Normal', from: 'Role'
-    click_button 'New User'
-
-    expect(page).to have_content('normal_user@example.com')
-
-    row = find('tr', text: 'normal_user@example.com')
-    within(row) do
+    # Wait for and click the Destroy link for the user
+    expect(page).to have_link('Delete', wait: 2)
+    accept_confirm do
       click_link 'Delete'
     end
 
-    page.driver.browser.switch_to.alert.accept
-
-    expect(page).not_to have_content('normal_user@example.com')
+    # Wait for the user to be removed from the table
+    expect(page).not_to have_content(normal_user1.email, wait: 2)
   end
 
   specify 'I can delete a user', js: true do

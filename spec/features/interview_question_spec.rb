@@ -13,16 +13,13 @@ RSpec.context 'As any user' do
     login_as normal_user
   end
 
-  after do
-    InterviewQuestion.delete_all
-  end
-
   specify 'I can access interview questions fields page' do
     visit '/'
 
     expect(InterviewQuestion.all.count).not_to eq 0
 
     click_on 'Training'
+    click_on 'Interview Questions'
 
     expect(page).to have_content(InterviewQuestion.all_fields[0])
   end
@@ -34,7 +31,7 @@ RSpec.context 'As any user' do
     click_on 'Interview Questions'
     click_on 'Start'
 
-    expect(page).to_not have_content(interview_question1.answer)
+    expect(page).to_not have_content interview_question1.answer
     expect(page).to_not have_content interview_question2.answer
 
     click_on 'Show Example Answer'

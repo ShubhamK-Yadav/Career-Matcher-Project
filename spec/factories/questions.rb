@@ -18,7 +18,7 @@
 FactoryBot.define do
   factory :question do
     content { 'Test Question' }
-    email { 'Test Email' }
+    email { 'SomeDude@sheffield.ac.uk' }
     status { 'MyString' }
     archived { false }
     dislikes { 0 }

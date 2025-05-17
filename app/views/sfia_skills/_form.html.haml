@@ -21,3 +21,4 @@
     = f.input :acronym, wrapper_html: { class: 'mb-3' }
     = f.input :description, as: :text, wrapper_html: { class: 'mb-3' }
     = f.input :link, wrapper_html: { class: 'mb-3' }
+    = f.input :time_estimation_in_weeks, wrapper_html: { class: 'mb-3' }, hint: 'Amount of time to acquire this skill', input_html: { min: 2, step: 1 }

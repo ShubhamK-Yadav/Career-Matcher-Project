@@ -6,7 +6,6 @@
 #
 #  id             :bigint           not null, primary key
 #  description    :text
-#  job_count      :integer
 #  level          :integer
 #  name           :string
 #  salary_lower   :integer
@@ -102,7 +101,8 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
   end
 
   def self.ransackable_attributes(_auth_object = nil)
-    %w[created_at description id name career_type salary_lower salary_upper updated_at lower_name job_count]
+    %w[created_at description id name career_type salary_lower salary_upper updated_at lower_name job_count
+       hop_distance]
   end
 
   def self.ransackable_associations(_auth_object = nil)
@@ -135,74 +135,28 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
 
   scope :order_by_level, -> { order(level: :asc) }
   scope :with_level, ->(level) { where(level: level) }
-
-  # This scope code isn't ideal for using manual queries but it works for using two joins for same table
-  scope :with_hop_distances, lambda { |current_career_id|
-    if current_career_id
-      joins('LEFT JOIN career_hop_distances ON (careers.id = career_hop_distances.career_a_id AND ' \
-            'career_hop_distances.career_b_id = :current_id) OR (careers.id = career_hop_distances.career_b_id AND ' \
-            'career_hop_distances.career_a_id = :current_id)', current_id: current_career_id)
-        .select(
-          'careers.*',
-          # The coalesce basically returns the first non null value in the list,
-          # so we get the career_hop_distance which if null is replaced with -1
-          # This is done inside the SQL so we can reduce amount of queries
-          Arel::Nodes::NamedFunction.new('coalesce', [
-                                           Arel::Nodes::SqlLiteral.new('career_hop_distances.hop_distance'),
-                                           Arel::Nodes::SqlLiteral.new('-1')
-                                         ]).as('hop_distance')
-        )
-        .group('careers.id, career_hop_distances.hop_distance')
-    else
-      select('careers.*, -1 as hop_distance')
-    end
-  }
-
-  # Joins dont have parameters, so we dont use direct user intput so safe from sql injection
   scope :with_hop_distances_for_sort, lambda { |current_career_id|
-    # We can't sort hop distances without a current career id, otherwise we just get all careers
     if current_career_id
-      # Performs a left join between the career table and the career_hop_distances table,
-      # which joins with an or between two columns
-      # This is easier to write in SQL than in rails
       joins('LEFT JOIN career_hop_distances ON (careers.id = career_hop_distances.career_a_id AND ' \
             "career_hop_distances.career_b_id = #{current_career_id}) OR (careers.id = " \
             "career_hop_distances.career_b_id AND career_hop_distances.career_a_id = #{current_career_id})")
         .select(
           'careers.*',
-          # The coalesce basically returns the first non null value in the list,
-          # so we get the career_hop_distance which if null is replaced with -1
-          # This is done inside the SQL so we can reduce amount of queries
-          Arel::Nodes::NamedFunction.new('coalesce', [
-                                           Arel::Nodes::SqlLiteral.new('career_hop_distances.hop_distance'),
-                                           Arel::Nodes::SqlLiteral.new('-1')
-                                         ]).as('hop_distance')
+          "CASE WHEN careers.id = #{current_career_id} THEN 0 " \
+          'ELSE LEAST(careers.level, coalesce(career_hop_distances.hop_distance, careers.level)) ' \
+          'END as sort_hop_distance'
         )
         .group('careers.id, career_hop_distances.hop_distance')
     else
-      all
+      select(
+        'careers.*',
+        'careers.level as sort_hop_distance'
+      )
+        .group('careers.id, careers.level')
     end
   }
-
-  scope :sorted_by_hop_distance, lambda { |current_career_id, direction = 'asc'|
-    return all unless current_career_id
-
-    with_hop_distances(current_career_id)
-      .order(
-        # These case statements replace result values of -1 with 99999,
-        # and still allow us to perform the search without leaving SQL
-        Arel::Nodes::Case.new
-          .when(Arel::Nodes::SqlLiteral.new('hop_distance = -1'))
-          .then(Arel::Nodes::SqlLiteral.new('999999'))
-          .else(Arel::Nodes::SqlLiteral.new('hop_distance'))
-          .send(direction == 'desc' ? :desc : :asc)
-      )
-  }
-
   scope :with_job_counts, lambda {
-    select('careers.*, COUNT(jobs.id) as jobs_count')
-      .left_joins(:jobs)
-      .group('careers.id')
+    select('careers.*, (SELECT COUNT(jobs.id) FROM jobs WHERE jobs.career_id = careers.id) AS jobs_count')
   }
 
   def industry_objs
@@ -225,25 +179,11 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
     successors.where('level > ?', level)
   end
 
-  def job_count
-    if attributes['jobs_count'].present?
-      attributes['jobs_count']
+  ransacker :hop_distance, formatter: ->(v) { v }, type: :numeric do |_parent|
+    if RequestStore.store[:current_user_id].present?
+      Arel::Nodes::SqlLiteral.new('sort_hop_distance')
     else
-      Job.where(career_id: id).count
-    end
-  end
-
-  ransacker :hop_distance do |parent|
-    # Only apply hop distance sorting if there's a current user
-    if parent.table[:current_user_id].present?
-      # The cases are done to return the sort criteria which is hop_distance after some
-      # preconversion has occured. This is done in SQL so ransacker can be used same as other columns
-      Arel::Nodes::Case.new
-                       .when(Arel::Nodes::SqlLiteral.new('hop_distance = -1'))
-                       .then(Arel::Nodes::SqlLiteral.new('999999'))
-                       .else(Arel::Nodes::SqlLiteral.new('hop_distance'))
-    else
-      Arel::Nodes::SqlLiteral.new('0')
+      Arel::Nodes::SqlLiteral.new('hop_distance')
     end
   end
 
@@ -267,7 +207,7 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
     # Map to [career, sort_value] pairs for sorting
     sorted_pairs = careers_with_hops.map do |career|
       hop_distance = career.attributes['hop_distance'] || -1
-      sort_value = hop_distance == -1 ? Float::INFINITY : hop_distance
+      sort_value = hop_distance == -1 ? career.level : hop_distance
       [career, sort_value]
     end
 
@@ -276,6 +216,136 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
 
     # Extracts just the career objects in the sorted order
     sorted_pairs.map(&:first)
+  end
+
+  def self.with_matches_for_user(user)
+    return all unless user
+
+    careers = preload_career_associations
+    user_data = extract_user_data(user)
+
+    careers.map do |career|
+      add_match_data_to_career(career, user_data)
+    end
+  end
+
+  def self.preload_career_associations
+    includes(
+      *base_associations,
+      *graph_associations,
+      career_sfia_skills: :sfia_skill,
+      career_qualifications: :qualification
+    )
+  end
+
+  def self.base_associations
+    %i[career_type industries sfia_skills qualifications]
+  end
+
+  def self.graph_associations
+    %i[successors predecessors adjacent_careers hop_distances_as_a hop_distances_as_b]
+  end
+
+  def self.extract_user_data(user)
+    {
+      skills: user.sfia_skills.pluck(:id),
+      qualifications: user.qualifications.pluck(:id),
+      current_career_id: user.career_id
+    }
+  end
+
+  def self.add_match_data_to_career(career, user_data)
+    skill_matches = calculate_skill_matches(career, user_data[:skills])
+    qualification_matches = calculate_qualification_matches(career, user_data[:qualifications])
+    graph_data = calculate_graph_data(career, user_data[:current_career_id])
+
+    career.define_singleton_method(:match_data) do
+      create_match_data(skill_matches, qualification_matches, graph_data)
+    end
+
+    career
+  end
+
+  # rubocop:disable Metrics/MethodLength
+
+  def self.create_match_data(skill_matches, qualification_matches, graph_data)
+    {
+      **skill_match_data(skill_matches),
+      **qualification_match_data(qualification_matches),
+      match_percentage: calculate_match_percentage(
+        skill_matches[:matched].size,
+        skill_matches[:missing].size,
+        qualification_matches[:matched].size,
+        qualification_matches[:missing].size
+      ),
+      graph_data: graph_data
+    }
+  end
+
+  # rubocop:enable Metrics/MethodLength
+
+  def self.skill_match_data(skill_matches)
+    {
+      matched_skills: skill_matches[:matched],
+      missing_skills: skill_matches[:missing]
+    }
+  end
+
+  def self.qualification_match_data(qualification_matches)
+    {
+      matched_qualifications: qualification_matches[:matched],
+      missing_qualifications: qualification_matches[:missing]
+    }
+  end
+
+  def self.calculate_skill_matches(career, user_skills)
+    career_skills = career.career_sfia_skills
+    {
+      matched: career_skills.select { |cs| user_skills.include?(cs.sfia_skill_id) },
+      missing: career_skills.reject { |cs| user_skills.include?(cs.sfia_skill_id) }
+    }
+  end
+
+  def self.calculate_qualification_matches(career, user_qualifications)
+    career_quals = career.career_qualifications
+    {
+      matched: career_quals.select { |cq| user_qualifications.include?(cq.qualification_id) },
+      missing: career_quals.reject { |cq| user_qualifications.include?(cq.qualification_id) }
+    }
+  end
+
+  def self.calculate_graph_data(career, current_career_id)
+    return default_graph_data unless current_career_id
+
+    {
+      hop_distance: career.hop_distance_to(Career.find(current_career_id)),
+      **career_relationship_data(career, current_career_id)
+    }
+  end
+
+  def self.default_graph_data
+    {
+      hop_distance: -1,
+      is_successor: false,
+      is_predecessor: false,
+      is_adjacent: false
+    }
+  end
+
+  def self.career_relationship_data(career, current_career_id)
+    {
+      is_successor: career.predecessors.exists?(current_career_id),
+      is_predecessor: career.successors.exists?(current_career_id),
+      is_adjacent: career.adjacent_careers.exists?(current_career_id)
+    }
+  end
+
+  def self.calculate_match_percentage(matched_skills, missing_skills, matched_quals, missing_quals)
+    total_requirements = matched_skills + missing_skills + matched_quals + missing_quals
+    return 0 if total_requirements.zero?
+
+    total_matches = matched_skills + matched_quals
+    ((total_matches.to_f / total_requirements) * 100).round(2)
   end
 
   private

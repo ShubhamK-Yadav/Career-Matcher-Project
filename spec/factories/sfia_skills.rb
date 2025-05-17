@@ -14,15 +14,16 @@
 # Indexes
 #
 #  index_sfia_skills_on_acronym  (acronym)
+#  index_sfia_skills_on_link     (link) UNIQUE
 #  index_sfia_skills_on_title    (title)
 #
 FactoryBot.define do
   factory :sfia_skill do
-    sequence(:title) { |n| "SFIA Skill #{n}" }
-    sequence(:acronym) { |n| "SK#{n}" }
-    description { 'Description for SFIA skill' }
-    link { 'https://sfia-online.org/skills/example' }
-    time_estimation_in_weeks { 4 }
+    sequence(:title) { |n| "Skill #{n}" }
+    sequence(:acronym) { |n| n.to_s.rjust(4, '0').to_s }
+    sequence(:link) { |n| "https://sfia-online.org/en/skill_#{n}" }
+    time_estimation_in_weeks { rand(2..12) }
+    description { "Description for #{title}" }
   end
 
   # Programming/Development Skills

@@ -14,7 +14,7 @@
         {
           "type": "template",
           "name": "tool_and_techniques/index",
-          "line": 37,
+          "line": 38,
           "file": "app/views/tool_and_techniques/index.html.haml",
           "rendered": {
             "name": "tool_and_techniques/_tool_and_technique",
@@ -63,7 +63,7 @@
       "check_name": "SQL",
       "message": "Possible SQL injection",
       "file": "app/models/career.rb",
-      "line": 169,
+      "line": 141,
       "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
       "code": "joins(\"LEFT JOIN career_hop_distances ON (careers.id = career_hop_distances.career_a_id AND career_hop_distances.career_b_id = #{current_career_id}) OR (careers.id = career_hop_distances.career_b_id AND career_hop_distances.career_a_id = #{current_career_id})\")",
       "render_path": null,
@@ -78,40 +78,6 @@
         89
       ],
       "note": "We don't use user intput so no worry of sql injection"
-    },
-    {
-      "warning_type": "Cross-Site Scripting",
-      "warning_code": 4,
-      "fingerprint": "7d0bfe25544505735ae83e8e2605d50825d35839cc31ace6a3411265f67e8c17",
-      "check_name": "LinkToHref",
-      "message": "Potentially unsafe model attribute in `link_to` href",
-      "file": "app/views/sfia_skills/show.html.haml",
-      "line": 20,
-      "link": "https://brakemanscanner.org/docs/warning_types/link_to_href",
-      "code": "link_to(\"View More Information\", SfiaSkill.find(params[:id]).link, :target => \"_blank\", :rel => \"noopener\", :class => \"link-info\")",
-      "render_path": [
-        {
-          "type": "controller",
-          "class": "SfiaSkillsController",
-          "method": "show",
-          "line": 16,
-          "file": "app/controllers/sfia_skills_controller.rb",
-          "rendered": {
-            "name": "sfia_skills/show",
-            "file": "app/views/sfia_skills/show.html.haml"
-          }
-        }
-      ],
-      "location": {
-        "type": "template",
-        "template": "sfia_skills/show"
-      },
-      "user_input": "SfiaSkill.find(params[:id]).link",
-      "confidence": "Weak",
-      "cwe_id": [
-        79
-      ],
-      "note": "Link is only editable by owners no css"
     },
     {
       "warning_type": "Cross-Site Scripting",
@@ -150,18 +116,63 @@
     {
       "warning_type": "Cross-Site Scripting",
       "warning_code": 4,
-      "fingerprint": "8d600ae5ae7b30553b622af220b060f675363d4b35631896359031d5f178ec7f",
+      "fingerprint": "accc3e225e4a15f53c9e8353badce320ab9367d37c09b819f93f108bcfe97f23",
+      "check_name": "LinkToHref",
+      "message": "Potentially unsafe model attribute in `link_to` href",
+      "file": "app/views/sfia_skills/show.html.haml",
+      "line": 20,
+      "link": "https://brakemanscanner.org/docs/warning_types/link_to_href",
+      "code": "link_to(\"View More Information\", SfiaSkill.includes(:user_sfia_skills => :user, :job_sfia_skills => ({ :job => :industry })).find(params[:id]).link, :target => \"_blank\", :rel => \"noopener\", :class => \"link-info\")",
+      "render_path": [
+        {
+          "type": "controller",
+          "class": "SfiaSkillsController",
+          "method": "show",
+          "line": 21,
+          "file": "app/controllers/sfia_skills_controller.rb",
+          "rendered": {
+            "name": "sfia_skills/show",
+            "file": "app/views/sfia_skills/show.html.haml"
+          }
+        }
+      ],
+      "location": {
+        "type": "template",
+        "template": "sfia_skills/show"
+      },
+      "user_input": "SfiaSkill.includes(:user_sfia_skills => :user, :job_sfia_skills => ({ :job => :industry })).find(params[:id]).link",
+      "confidence": "Weak",
+      "cwe_id": [
+        79
+      ],
+      "note": "Only owners can make new sfia skills"
+    },
+    {
+      "warning_type": "Cross-Site Scripting",
+      "warning_code": 4,
+      "fingerprint": "d60229c67a9eb227028d0293ae1b983f76f85045e6b056ed13631f5b8ead4d3e",
       "check_name": "LinkToHref",
       "message": "Potentially unsafe model attribute in `link_to` href",
       "file": "app/views/sfia_skills/_sfia_skill.html.haml",
-      "line": 4,
+      "line": 18,
       "link": "https://brakemanscanner.org/docs/warning_types/link_to_href",
-      "code": "link_to(\"View\", (Unresolved Model).new.link, :target => \"_blank\", :class => \"link-info text-decoration-underline\")",
+      "code": "link_to((Unresolved Model).new.link, :target => \"_blank\", :class => \"btn btn-outline-info btn-sm me-1\")",
       "render_path": [
+        {
+          "type": "controller",
+          "class": "SfiaSkillsController",
+          "method": "index",
+          "line": 16,
+          "file": "app/controllers/sfia_skills_controller.rb",
+          "rendered": {
+            "name": "sfia_skills/index",
+            "file": "app/views/sfia_skills/index.html.haml"
+          }
+        },
         {
           "type": "template",
           "name": "sfia_skills/index",
-          "line": 42,
+          "line": 55,
           "file": "app/views/sfia_skills/index.html.haml",
           "rendered": {
             "name": "sfia_skills/_sfia_skill",
@@ -178,7 +189,7 @@
       "cwe_id": [
         79
       ],
-      "note": "Only editable by owner"
+      "note": "Only owners can make new sfia skills"
     },
     {
       "warning_type": "Unmaintained Dependency",

@@ -4,6 +4,7 @@ import "bootstrap";
 import { setupAddSkillButton } from "../scripts/add_skill_fields";
 import { setupAddQualificationButton } from "../scripts/add_qualification_fields";
 import { setupQualificationGradeFormats } from "../scripts/qualification_grade_formats";
+import { setupToggleVisibility } from "../scripts/password_toggle";
 
 // Turbo.session.drive = false
 Rails.start();
@@ -16,4 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupQualificationGradeFormats();
   console.log("setupQualificationGradeFormats() loaded and ready!");
 
+  // Setup password toggle functionality
+  setupToggleVisibility();
+  console.log("Password toggle functionality loaded and ready!");
 });
