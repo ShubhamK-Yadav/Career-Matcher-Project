@@ -13,7 +13,6 @@ RSpec.context 'As any user' do
     login_as normal_user
   end
 
-
   specify 'I can access interview questions fields page' do
     visit '/'
 
@@ -21,7 +20,6 @@ RSpec.context 'As any user' do
 
     click_on 'Training'
     click_on 'Interview Questions'
-
 
     expect(page).to have_content(InterviewQuestion.all_fields[0])
   end
@@ -32,8 +30,6 @@ RSpec.context 'As any user' do
     click_on 'Training'
     click_on 'Interview Questions'
     click_on 'Start'
-
-    save_and_open_page
 
     expect(page).to_not have_content(interview_question1.answer)
     expect(page).to_not have_content interview_question2.answer
