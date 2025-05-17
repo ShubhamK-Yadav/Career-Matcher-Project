@@ -135,57 +135,6 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
 
   scope :order_by_level, -> { order(level: :asc) }
   scope :with_level, ->(level) { where(level: level) }
-
-  # This scope code isn't ideal for using manual queries but it works for using two joins for same table
-  scope :with_hop_distances, lambda { |current_career_id|
-    if current_career_id
-      joins('LEFT JOIN career_hop_distances ON (careers.id = career_hop_distances.career_a_id AND ' \
-            'career_hop_distances.career_b_id = :current_id) OR (careers.id = career_hop_distances.career_b_id AND ' \
-            'career_hop_distances.career_a_id = :current_id)', current_id: current_career_id)
-        .select(
-          'careers.*',
-          # Use CASE to set hop_distance to career level -1 when distance > 4
-          Arel::Nodes::NamedFunction.new('coalesce', [
-                                           Arel::Nodes::Case.new
-                                             .when(Arel::Nodes::SqlLiteral.new('career_hop_distances.hop_distance > 4'))
-                                             .then(Arel::Nodes::SqlLiteral.new('careers.level'))
-                                             .else(Arel::Nodes::SqlLiteral.new('career_hop_distances.hop_distance')),
-                                           Arel::Nodes::SqlLiteral.new('-1')
-                                         ]).as('hop_distance')
-        )
-        .group('careers.id, career_hop_distances.hop_distance')
-    else
-      select('careers.*, careers.level as hop_distance')
-        .group('careers.id, hop_distance')
-    end
-  }
-
-  # Joins dont have parameters, so we dont use direct user intput so safe from sql injection
-  # scope :with_hop_distances_for_sort, lambda { |current_career_id|
-  #   # We can't sort hop distances without a current career id, otherwise we just get all careers
-  #   if current_career_id
-  #     # Performs a left join between the career table and the career_hop_distances table,
-  #     # which joins with an or between two columns
-  #     # This is easier to write in SQL than in rails
-  #     joins('LEFT JOIN career_hop_distances ON (careers.id = career_hop_distances.career_a_id AND ' \
-  #           "career_hop_distances.career_b_id = #{current_career_id}) OR (careers.id = " \
-  #           "career_hop_distances.career_b_id AND career_hop_distances.career_a_id = #{current_career_id})")
-  #       .select(
-  #         'careers.*',
-  #         # The coalesce basically returns the first non null value in the list,
-  #         # so we get the career_hop_distance which if null is replaced with -1
-  #         # This is done inside the SQL so we can reduce amount of queries
-  #         Arel::Nodes::NamedFunction.new('coalesce', [
-  #                                          Arel::Nodes::SqlLiteral.new('career_hop_distances.hop_distance'),
-  #                                          Arel::Nodes::SqlLiteral.new('-1')
-  #                                        ]).as('hop_distance')
-  #       )
-  #       .group('careers.id, career_hop_distances.hop_distance')
-  #   else
-  #     select('careers.*, -1 as hop_distance').group('careers.id, hop_distance')
-  #   end
-  # }
-
   scope :with_hop_distances_for_sort, lambda { |current_career_id|
     if current_career_id
       joins('LEFT JOIN career_hop_distances ON (careers.id = career_hop_distances.career_a_id AND ' \
@@ -193,12 +142,17 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
             "career_hop_distances.career_b_id AND career_hop_distances.career_a_id = #{current_career_id})")
         .select(
           'careers.*',
-          'coalesce(career_hop_distances.hop_distance, -1) as hop_distance'
+          "CASE WHEN careers.id = #{current_career_id} THEN 0 " \
+          'WHEN careers.level = 0 THEN 1 ' \
+          'ELSE coalesce(career_hop_distances.hop_distance, careers.level) END as hop_distance'
         )
-        .group('careers.id, career_hop_distances.hop_distance')
+        .group('career_hop_distances.hop_distance, careers.id')
     else
-      select('careers.*, -1 as hop_distance')
-        .group('careers.id')
+      select(
+        'careers.*',
+        'CASE WHEN careers.level = 0 THEN 1 ELSE careers.level END as hop_distance'
+      )
+        .group('careers.id, career_hop_distances.hop_distance')
     end
   }
 
@@ -277,7 +231,7 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
     # Map to [career, sort_value] pairs for sorting
     sorted_pairs = careers_with_hops.map do |career|
       hop_distance = career.attributes['hop_distance'] || -1
-      sort_value = hop_distance == -1 ? Float::INFINITY : hop_distance
+      sort_value = hop_distance == -1 ? career.level : hop_distance
       [career, sort_value]
     end
 

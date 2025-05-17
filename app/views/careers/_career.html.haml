@@ -21,15 +21,11 @@
         Graph Hops: 
         .fw-medium
         - if current_user&.career.present?
-          - distance = career.attributes['hop_distance'] || -1
+          - distance = career.attributes['hop_distance']
           - if distance == 0
             %span.badge.bg-success Current career
-          - elsif distance == -1
-            %span.badge.bg-secondary #{career.level} hops
           - else
             %span.badge.bg-primary= "#{distance} #{'hop'.pluralize(distance)}"
-        - else
-          %span.badge.bg-secondary #{career.level} hops
     
     .card-footer
       .d-flex.justify-content-center
