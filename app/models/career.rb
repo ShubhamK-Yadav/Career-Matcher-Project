@@ -156,9 +156,7 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
     end
   }
   scope :with_job_counts, lambda {
-    select('careers.*, COUNT(jobs.id) as jobs_count')
-      .left_joins(:jobs)
-      .group('careers.id')
+    select('careers.*, (SELECT COUNT(jobs.id) FROM jobs WHERE jobs.career_id = careers.id) AS jobs_count')
   }
 
   def industry_objs
@@ -179,10 +177,6 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
 
   def next_level_careers
     successors.where('level > ?', level)
-  end
-
-  def job_count
-    Job.where(career_id: id).count
   end
 
   ransacker :hop_distance, formatter: ->(v) { v }, type: :numeric do |_parent|

@@ -160,7 +160,7 @@ careers.each_with_index do |career, i|
   next unless industry
 
   seniority = ['Junior', 'Mid-Level', 'Senior'].sample
-  title = "#{seniority} #{career_type_title} – #{industry.name}"
+  title = "#{career_type_title} – #{industry.name}"
 
   career_skills = career.sfia_skills.to_a
   selected_skills = career_skills.sample(4)
