@@ -65,7 +65,11 @@ class User < ApplicationRecord
   has_many :bookmarks, dependent: :destroy
   has_many :bookmarked_careers, through: :bookmarks, source: :career
 
-  validates :email, presence: true, uniqueness: true
+  validates :email,
+  presence: true,
+  uniqueness: { case_sensitive: false },
+  format: { with: URI::MailTo::EMAIL_REGEXP, message: "must be a valid email address" }
+
   belongs_to :current_career, class_name: 'Career', optional: true
   belongs_to :career_goal, class_name: 'Career', optional: true
 

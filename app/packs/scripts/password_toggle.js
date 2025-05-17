@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const input = document.getElementById(inputId);
 
     if (input) {
+      console.log(`Toggle set up for input: #${inputId}`);
       toggle.addEventListener('click', () => {
         const icon = toggle.querySelector('i');
         const isPassword = input.type === 'password';

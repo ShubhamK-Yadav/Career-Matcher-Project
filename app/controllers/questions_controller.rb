@@ -30,7 +30,8 @@ class QuestionsController < ApplicationController
   end
 
   def like
-    @question.likes += 1
+    @question = Question.find(params[:id])
+    @question.increment!(:likes)
     if @question.save
       redirect_to questions_path, notice: 'Question was successfully liked.'
     else
@@ -39,7 +40,8 @@ class QuestionsController < ApplicationController
   end
 
   def dislike
-    @question.dislikes += 1
+    @question = Question.find(params[:id])
+    @question.increment!(:dislikes)
     if @question.save
       redirect_to questions_path, notice: 'Question was successfully disliked.'
     else
