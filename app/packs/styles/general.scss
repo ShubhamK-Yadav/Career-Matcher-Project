@@ -346,10 +346,13 @@ footer.bg-primary {
     display: block;
    } 
 }
+
 .payment-icon {
-    max-width: 50px;  /* Adjust the size as needed */
-    height: auto;
-  }
+  max-height: 40px;
+  width: auto;
+  margin: 0 10px;
+}
+
 
 
 /* Container styling */
