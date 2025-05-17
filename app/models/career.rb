@@ -143,7 +143,8 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
         .select(
           'careers.*',
           "CASE WHEN careers.id = #{current_career_id} THEN 0 " \
-          'ELSE LEAST(careers.level, coalesce(career_hop_distances.hop_distance, careers.level)) END as sort_hop_distance'
+          'ELSE LEAST(careers.level, coalesce(career_hop_distances.hop_distance, careers.level)) ' \
+          'END as sort_hop_distance'
         )
         .group('careers.id, career_hop_distances.hop_distance')
     else
