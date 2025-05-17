@@ -102,7 +102,8 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
   end
 
   def self.ransackable_attributes(_auth_object = nil)
-    %w[created_at description id name career_type salary_lower salary_upper updated_at lower_name job_count hop_distance]
+    %w[created_at description id name career_type salary_lower salary_upper updated_at lower_name job_count
+       hop_distance]
   end
 
   def self.ransackable_associations(_auth_object = nil)
@@ -146,12 +147,12 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
           'careers.*',
           # Use CASE to set hop_distance to career level -1 when distance > 4
           Arel::Nodes::NamedFunction.new('coalesce', [
-            Arel::Nodes::Case.new
-              .when(Arel::Nodes::SqlLiteral.new('career_hop_distances.hop_distance > 4'))
-              .then(Arel::Nodes::SqlLiteral.new('careers.level'))
-              .else(Arel::Nodes::SqlLiteral.new('career_hop_distances.hop_distance')),
-            Arel::Nodes::SqlLiteral.new('-1')
-          ]).as('hop_distance')
+                                           Arel::Nodes::Case.new
+                                             .when(Arel::Nodes::SqlLiteral.new('career_hop_distances.hop_distance > 4'))
+                                             .then(Arel::Nodes::SqlLiteral.new('careers.level'))
+                                             .else(Arel::Nodes::SqlLiteral.new('career_hop_distances.hop_distance')),
+                                           Arel::Nodes::SqlLiteral.new('-1')
+                                         ]).as('hop_distance')
         )
         .group('careers.id, career_hop_distances.hop_distance')
     else

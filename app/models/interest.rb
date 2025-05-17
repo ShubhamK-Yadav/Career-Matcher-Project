@@ -25,7 +25,7 @@ class Interest < ApplicationRecord
   belongs_to :plan
 
   validates :email,
-  presence: true,
-  uniqueness: { case_sensitive: false },
-  format: { with: URI::MailTo::EMAIL_REGEXP, message: "must be a valid email address" }
+            presence: true,
+            uniqueness: { case_sensitive: false },
+            format: { with: URI::MailTo::EMAIL_REGEXP, message: 'must be a valid email address' }
 end

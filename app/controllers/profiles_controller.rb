@@ -45,13 +45,13 @@ class ProfilesController < ApplicationController # rubocop:disable Metrics/Class
     end
   end
 
-  def edit_qualifications
+  def edit_qualifications # rubocop:disable Metrics/AbcSize
     @user = current_user
     @user = User.includes(user_qualifications: :qualification).find(@user.id)
 
     load_qualifications
     @user.user_qualifications.build if @user.user_qualifications.blank?
-    
+
     @qualifications = Qualification.order(:prefix, :title)
     @qualification_grades_map = Qualification.pluck(:id, :grade_format).to_h
     @qualifications_data = @qualifications.map { |q| { id: q.id, prefix: q.prefix, title: q.title } }.to_json
