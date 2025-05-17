@@ -26,6 +26,7 @@ require 'rails_helper'
 RSpec.describe Interest, type: :model do
   before do
     @plan_name = 'Test Plan Name'
+    @email = 'MyEmail@gmail.com'
     @new_plan = Plan.create!(name: @plan_name)
 
     @name = 'Name LastName'
@@ -37,7 +38,7 @@ RSpec.describe Interest, type: :model do
   end
 
   it 'create answer' do
-    @new_interest = Interest.create!(name: @name, plan: @new_plan)
+    @new_interest = Interest.create!(name: @name, email:@email, plan: @new_plan)
     expect(Interest.all.count).to_not eq 0
 
     saved = Interest.where(id: @new_plan.id).first
@@ -47,7 +48,7 @@ RSpec.describe Interest, type: :model do
   end
 
   it 'edit answer' do
-    @new_interest = Interest.create!(name: @name, plan: @new_plan)
+    @new_interest = Interest.create!(name: @name, email:@email, plan: @new_plan)
 
     saved = Interest.where(id: @new_interest.id).first
     expect(saved.name).to eq @name
@@ -61,7 +62,7 @@ RSpec.describe Interest, type: :model do
   end
 
   it 'delete answer' do
-    @new_interest = Interest.create!(name: @name, plan: @new_plan)
+    @new_interest = Interest.create!(name: @name, email:@email, plan: @new_plan)
 
     saved = Interest.where(id: @new_interest.id).first
     expect(saved).to_not eq nil

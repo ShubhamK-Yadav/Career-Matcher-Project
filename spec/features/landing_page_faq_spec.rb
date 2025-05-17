@@ -172,7 +172,7 @@ RSpec.context 'Interacting with the FAQ page as a user -' do
 
       click_on 'Add a Question'
       fill_in 'Your Question', with: 'Test Question'
-      fill_in 'Your Email', with: 'Test Email'
+      fill_in 'Your Email', with: 'MyEmail@gmail.com'
       click_on 'Submit Question'
 
       within(:css, '.card-body') do
@@ -193,7 +193,7 @@ RSpec.context 'Interacting with the FAQ page as a user -' do
 
       click_on 'Add a Question'
       fill_in 'Your Question', with: 'Test Question'
-      fill_in 'Your Email', with: 'Test Email'
+      fill_in 'Your Email', with: 'MyEmail@gmail.com'
       click_on 'Submit Question'
 
       within(:css, '.card-body') do

@@ -79,7 +79,7 @@ RSpec.context 'FAQ page security tests' do
 
     click_on 'Add a Question'
     fill_in 'Your Question', with: 'Test Content'
-    fill_in 'Your Email', with: 'Test Email'
+    fill_in 'Your Email', with: 'MyEmail@gmail.com'
     click_on 'Submit Question'
 
     within(:css, '.card-body') do

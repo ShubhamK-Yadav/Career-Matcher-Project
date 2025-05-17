@@ -158,7 +158,7 @@ RSpec.context 'Interacting with the career graph page' do
       sleep_for_js(sleep_time: 2)
 
       find('.modal-body .career-content') do
-        expect(page).to have_content mid_devops.name
+        expect(page).to have_content senior_dev.name
         expect(page).to have_content 'Not Qualified'
         # We tabbed 3 times and we have no current career or goal career set
         expect(page).to have_link 'View Full Career Details', href: '/careers/3'
