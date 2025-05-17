@@ -59,20 +59,16 @@ class UsersController < ApplicationController
     render :index
   end
 
-    def career_skills
+  def career_skills # rubocop:disable Metrics/AbcSize
     matcher = CareerMatcherService.new(current_user)
 
-    if current_user.career
-      current_career = Career.includes(career_sfia_skills: :sfia_skill).find(current_user.career&.id)
-    else 
-      current_career = nil
-    end
+    current_career = if current_user.career
+                       Career.includes(career_sfia_skills: :sfia_skill).find(current_user.career&.id)
+                     end
 
-    if current_user.career_goal
-      career_goal = Career.includes(career_sfia_skills: :sfia_skill).find(current_user.career_goal&.id)
-    else 
-      career_goal = nil
-    end
+    career_goal = if current_user.career_goal
+                    Career.includes(career_sfia_skills: :sfia_skill).find(current_user.career_goal&.id)
+                  end
 
     @career_match = matcher.calculate_match(current_career)
     @career_goal_match = matcher.calculate_match(career_goal)
