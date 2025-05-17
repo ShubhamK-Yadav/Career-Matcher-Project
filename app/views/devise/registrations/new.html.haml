@@ -35,37 +35,37 @@
                   required: true,
                   autocomplete: 'new-password'
 
-        .card-footer.border-top
+        .mt-2
           = button_tag type:'submit', class: 'btn btn-primary btn-lg w-100' do
             %i.bi-person-plus-fill.me-2
             Sign Up
 
-          .mt-3= render "devise/shared/links"
-          .mt-2.text-center.pb-1
-            = link_to "#", class: "text-muted", data: { bs_toggle: "modal", bs_target: "#passwordGuidelines" } do
-              %i.bi.bi-info-circle-fill.me-1
-              Password Guidelines
+        .mt-2= render "devise/shared/links"
+        .mt-2.text-center.mb-2
+          = link_to "#", class: "text-muted", data: { bs_toggle: "modal", bs_target: "#passwordGuidelines" } do
+            %i.bi.bi-info-circle-fill.me-1
+            Password Guidelines
 
-          #passwordGuidelines.modal.fade{ tabindex: "-1", aria: { labelledby: "passwordGuidelinesLabel", hidden: "true" } }
-            .modal-dialog.modal-dialog-centered.modal-md
-              .modal-content
-                .modal-header.border-0
-                  %h5#passwordGuidelinesLabel.modal-title.text-center Password Requirements
-                  %button.btn-close{ type: "button", data: { bs_dismiss: "modal" }, aria: { label: "Close" } }
+        #passwordGuidelines.modal.fade{ tabindex: "-1", aria: { labelledby: "passwordGuidelinesLabel", hidden: "true" } }
+          .modal-dialog.modal-dialog-centered.modal-md
+            .modal-content
+              .modal-header.border-0
+                %h5#passwordGuidelinesLabel.modal-title.text-center Password Requirements
+                %button.btn-close{ type: "button", data: { bs_dismiss: "modal" }, aria: { label: "Close" } }
 
-                .modal-body.text-start
-                  %p.text-muted.mb-3 Your password must meet the following requirements:
-                  %ul.list-unstyled.mb-0
-                    %li.mb-2
-                      %i.bi.bi-shield-check.text-success.me-2
-                      At least 8 characters long
-                    %li.mb-2
-                      %i.bi.bi-shield-check.text-success.me-2
-                      At least one uppercase letter
-                    %li.mb-2
-                      %i.bi.bi-shield-check.text-success.me-2
-                      At least one lowercase letter
-                    %li
-                      %i.bi.bi-shield-check.text-success.me-2
-                      At least one number
+              .modal-body.text-start
+                %p.text-muted.mb-3 Your password must meet the following requirements:
+                %ul.list-unstyled.mb-0
+                  %li.mb-2
+                    %i.bi.bi-shield-check.text-success.me-2
+                    At least 8 characters long
+                  %li.mb-2
+                    %i.bi.bi-shield-check.text-success.me-2
+                    At least one uppercase letter
+                  %li.mb-2
+                    %i.bi.bi-shield-check.text-success.me-2
+                    At least one lowercase letter
+                  %li
+                    %i.bi.bi-shield-check.text-success.me-2
+                    At least one number
 
