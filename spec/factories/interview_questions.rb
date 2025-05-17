@@ -15,6 +15,6 @@ FactoryBot.define do
   factory :interview_question do
     content { 'Q1' }
     answer { 'A1' }
-    field { '' }
+    field { 'Programming' }
   end
 end
