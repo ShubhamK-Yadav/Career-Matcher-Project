@@ -155,9 +155,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const calculateSizeMultiplier = hop => {
-    if (hop === maxHopDistance + 1) return 0.3;
-    if (hop === maxHopDistance) return 0.3;
-    const size = Math.max(1.2 * Math.exp(-0.6 * hop), 0.3);
+    const size = Math.max(1.5 * Math.exp(-0.6 * hop), 0.2)/1.5;
     console.log(`Hop ${hop}: size multiplier = ${size}`);
     return size;
   };
@@ -180,10 +178,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const height = graphElement.clientHeight;
   const centerX = width / 2;
   const centerY = height / 2;
-  const baseRadius = Math.min(width, height) * 0.3;
-  const baseSize = Math.min(width, height) / 2;
-  const nodeRadius = baseSize * 0.5;
-  const fontSize = baseSize * 0.08;
+  const baseRadius = Math.min(width, height) * 0.6;
+  const baseSize = Math.min(width, height);
+  const nodeRadius = baseSize * 1.0;
+  const fontSize = baseSize * 0.16;
 
   const nodesByHop = {};
   graphData.nodes.forEach(node => {
@@ -237,6 +235,11 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
   svg.call(zoomBehavior);
+  
+  // Set initial zoom level to 10% with a smooth transition
+  svg.transition()
+    .duration(2000)
+    .call(zoomBehavior.scaleTo, 0.2);
 
   // Add zoom level indicator in top left corner
   const zoomLevelIndicator = svg.append("text")
@@ -420,14 +423,13 @@ document.addEventListener("DOMContentLoaded", () => {
     })
     .attr("r", d => {
       const hop = getHopDistance(d);
-      if (isUserNode(d)) return nodeRadius * 1.4;
-      if (isCareerGoalNode(d)) return nodeRadius * 0.8;
-      if (hop === maxHopDistance) return 45;
-      return nodeRadius * calculateSizeMultiplier(hop);
+      if (isUserNode(d)) return nodeRadius * 1.1;
+      if (isCareerGoalNode(d)) return nodeRadius * 0.5;
+      return nodeRadius * calculateSizeMultiplier(hop) * 1.1;
     })
     .attr("fill", d => {
-      if (isUserNode(d)) return COLORS.USER_DARK; // Darker green for user's halo
-      if (isCareerGoalNode(d)) return COLORS.GOAL_DARK; // Darker gold for goal's halo
+      if (isUserNode(d)) return COLORS.USER_DARK;
+      if (isCareerGoalNode(d)) return COLORS.GOAL_DARK;
       
       const hop = getHopDistance(d);
       const fadeFactor = Math.max(0, 1 - (hop * 0.3));
@@ -435,7 +437,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const gray = Math.round(122 + (199 - 122) * fadeFactor);
       return `rgb(${gray}, ${gray}, ${blue})`;
     })
-    .style("opacity", 0.7);
+    .style("opacity", 0.5);
 
   // Create main circle (foreground)
   node.append("circle")
@@ -448,10 +450,9 @@ document.addEventListener("DOMContentLoaded", () => {
     })
     .attr("r", d => {
       if (isUserNode(d)) return nodeRadius * 1.5;
-      if (isCareerGoalNode(d)) return nodeRadius * 1.2;
+      if (isCareerGoalNode(d)) return nodeRadius * 0.7;
       const hop = getHopDistance(d);
-      if (hop === maxHopDistance) return 45;
-      return nodeRadius * calculateSizeMultiplier(hop);
+      return nodeRadius * calculateSizeMultiplier(hop) * 0.9;
     })
     .attr("fill", d => {
       const hop = getHopDistance(d);
@@ -468,15 +469,13 @@ document.addEventListener("DOMContentLoaded", () => {
     .text(d => d.name)
     .attr("font-size", d => {
       if (isUserNode(d)) {
-        return fontSize * 1.5; // Make text larger for user node
+        return fontSize * 1.5;
       }
       if (isCareerGoalNode(d)) {
-        return fontSize * 1.3; // Make text larger for goal node
+        return fontSize * 0.6;
       }
       const hop = getHopDistance(d);
-      // Use hop distance to identify managing roles
-      if (hop === maxHopDistance) return 24;
-      return fontSize * calculateSizeMultiplier(hop);
+      return fontSize * calculateSizeMultiplier(hop) * 0.8;
     })
     .attr("text-anchor", "middle")
     .attr("dominant-baseline", "middle")
@@ -488,21 +487,20 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
   const simulation = forceSimulation(graphData.nodes)
-    .force("link", forceLink(graphData.links).id(d => d.id).distance(300).strength(0.2))
-    .force("charge", forceManyBody().strength(-8000))
+    .force("link", forceLink(graphData.links).id(d => d.id).distance(400).strength(0.2))
+    .force("charge", forceManyBody().strength(-12000))
     .force("center", forceCenter(centerX, centerY))
-    .force("x", forceX(centerX).strength(0.03))
-    .force("y", forceY(centerY).strength(0.03))
+    .force("x", forceX(centerX).strength(0.06))
+    .force("y", forceY(centerY).strength(0.06))
     .force("collision", forceCollide().radius(d => {
-      if (isUserNode(d)) return nodeRadius * 1.5 + 20;
+      if (isUserNode(d)) return nodeRadius * 1.5 + 40;
       const hop = getHopDistance(d);
-      if (hop === maxHopDistance + 1) return nodeRadius * 0.3 + 15;
-      return nodeRadius * calculateSizeMultiplier(hop) + 15;
-    }))
-    .alpha(1)
-    .alphaDecay(0.005)
+      return nodeRadius * calculateSizeMultiplier(hop) * 1.5;
+    }).strength(1))
+    .alpha(0.5)
+    .alphaDecay(0.01)
     .alphaMin(0.001)
-    .velocityDecay(0.1);
+    .velocityDecay(0.4);
 
   // =============================================
   // Drag Event Handlers
@@ -532,7 +530,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const generateCareerStatus = (career) => {
     if (isUserNode(career)) {
       return generateBadge('bg-primary', 'Current Role');
-    } else if (isCareerGoalNode(career)) {
+    } else if (isCareerGoalNode(career)) {  
       return generateBadge('bg-warning text-dark', 'Desired Goal');
     } else if (career.accessible_with_skills) {
       return generateBadge('bg-success', 'Qualified');

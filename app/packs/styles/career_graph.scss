@@ -141,25 +141,25 @@
       &#arrowhead-goal {
         fill: $tol-red;
         stroke: darken($tol-red, 10%);
-        stroke-width: 1;
+        stroke-width: $stroke-arrow;
       }
       
       &#arrowhead-user {
         fill: $tol-blue;
         stroke: darken($tol-blue, 10%);
-        stroke-width: 1;
+        stroke-width: $stroke-arrow;
       }
       
       &#arrowhead-successor {
         fill: $tol-purple;
         stroke: darken($tol-purple, 10%);
-        stroke-width: 1;
+        stroke-width: $stroke-arrow;
       }
       
       &#arrowhead-adjacent {
         fill: $tol-blue;
         stroke: darken($tol-blue, 10%);
-        stroke-width: 1;
+        stroke-width: $stroke-arrow;
       }
     }
   }
@@ -178,20 +178,20 @@
       
       &.goal-path {
         stroke: $tol-red;
-        stroke-width: 12;
+        stroke-width: $stroke-goal-path;
         stroke-dasharray: none;
       }
       
       &.user-path {
         &.adjacent {
           stroke: $tol-blue;
-          stroke-width: 4;
-          stroke-dasharray: 8,8;
+          stroke-width: $stroke-user-adjacent;
+          stroke-dasharray: $dash-user-adjacent;
         }
         
         &.successor {
           stroke: $tol-purple;
-          stroke-width: 5;
+          stroke-width: $stroke-user-successor;
           stroke-dasharray: none;
         }
       }
@@ -199,16 +199,16 @@
       &.regular-path {
         &.adjacent {
           stroke: $tol-blue;
-          stroke-width: 2;
-          stroke-dasharray: 5,5;
-          stroke-opacity: 0.7;
+          stroke-width: $stroke-regular-adjacent;
+          stroke-dasharray: $dash-regular-adjacent;
+          stroke-opacity: $opacity-regular-path;
         }
         
         &.successor {
           stroke: $tol-purple;
-          stroke-width: 2;
+          stroke-width: $stroke-regular-successor;
           stroke-dasharray: none;
-          stroke-opacity: 0.7;
+          stroke-opacity: $opacity-regular-path;
         }
         
         // For regular paths (not from user career), add faded colors based on hop distance
@@ -237,9 +237,9 @@
   
   .nodes {
     .background-circle {
-      opacity: 0.5;
+      opacity: $opacity-background-circle;
       stroke: #666;
-      stroke-width: 0.5;
+      stroke-width: $stroke-node-outline;
       
       &.user {
         fill: lighten($tol-green, 30%);
@@ -251,7 +251,7 @@
     }
     
     .main-circle {
-      opacity: 0.7;
+      opacity: $opacity-main-circle;
       
       &.user {
         fill: $tol-green;
@@ -300,7 +300,7 @@
   .career-node:focus .main-circle {
     filter: drop-shadow(0 0 8px $tol-blue);
     stroke: $tol-blue;
-    stroke-width: 4px;
+    stroke-width: $stroke-node-focus;
   }
 }
 

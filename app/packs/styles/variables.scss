@@ -7,6 +7,25 @@ $tol-cyan: #66CCEE;
 $tol-purple: #AA3377;
 $tol-grey: #BBBBBB; 
 
+// Career Graph Stroke Widths
+$stroke-arrow: 4;
+$stroke-goal-path: 25;
+$stroke-user-adjacent: 12;
+$stroke-user-successor: 14;
+$stroke-regular-adjacent: 6;
+$stroke-regular-successor: 6;
+$stroke-node-outline: 0.5;
+$stroke-node-focus: 4;
+
+// Career Graph Opacities
+$opacity-background-circle: 0.5;
+$opacity-main-circle: 0.7;
+$opacity-regular-path: 0.7;
+
+// Career Graph Dash Patterns
+$dash-user-adjacent: 8,8;
+$dash-regular-adjacent: 5,5;
+
 // Webpages colours
 
 
