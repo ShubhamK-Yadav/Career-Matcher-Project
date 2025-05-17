@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_05_14_181617) do
+ActiveRecord::Schema[7.0].define(version: 2025_05_17_103432) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -117,7 +117,6 @@ ActiveRecord::Schema[7.0].define(version: 2025_05_14_181617) do
     t.datetime "updated_at", null: false
     t.integer "level"
     t.bigint "career_type_id", null: false
-    t.integer "job_count"
     t.index ["career_type_id"], name: "index_careers_on_career_type_id"
     t.index ["level"], name: "index_careers_on_level"
   end

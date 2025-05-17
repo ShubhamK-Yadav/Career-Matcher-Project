@@ -384,7 +384,7 @@ RSpec.context 'Interacting with the career page' do
       end
 
       click_on 'Sort by'
-      click_on 'Most First'
+      click_on 'Job Count'
 
       expect(page.body.index(career.name)).to be < page.body.index(mid_level_career.name)
       expect(page.body.index(mid_level_career.name)).to be < page.body.index(senior_career.name)
@@ -397,7 +397,8 @@ RSpec.context 'Interacting with the career page' do
       end
 
       click_on 'Sort by'
-      click_on 'Least First'
+      click_on 'Job Count'
+      click_on 'Job Count'
 
       expect(page.body.index(senior_career.name)).to be < page.body.index(mid_level_career.name)
       expect(page.body.index(mid_level_career.name)).to be < page.body.index(career.name)

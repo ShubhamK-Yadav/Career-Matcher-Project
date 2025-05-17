@@ -35,7 +35,7 @@ class SfiaSkill < ApplicationRecord
   validates :link,
             presence: true,
             format: {
-              with: %r{\Ahttps://sfia-online\.org/en/},
+              with: %r{\Ahttps://sfia-online\.org/en/.*\z},
               message: 'must start with https://sfia-online.org/en/'
             },
             uniqueness: { case_sensitive: false, message: 'has already been taken' }
