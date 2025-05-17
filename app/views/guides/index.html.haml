@@ -1,11 +1,20 @@
-.container.mt-5
-    %h1 Guides
-    %h5 contains a range of guides with how to use CareerTree services and to support your career aspirations.
-    
-    %ul 
-        %li 
-            = link_to 'Pre-interview Preparations', guides_pre_interview_path
-        %li 
-            = link_to 'On the Day of the Interview', guides_in_interview_path
-    %ul
+.container.mt-4
+  .row.justify-content-center
+    .col-sm-10.col-md-10.col-lg-12
+      .card.shadow.border-0
+        .card-header.bg-primary.text-white.text-center.py-3
+          %h4.mb-1.fw-bold
+            %i.bi-journal-bookmark.me-2
+            Guides
+          %p.mb-0.small
+            Contains a range of guides for using CareerTree and supporting your career journey.
 
+        .card-body.text-center
+          .d-grid.gap-3
+            = link_to guides_pre_interview_path, class: 'btn btn-outline-secondary btn-sm px-4 py-2', aria: { label: 'Pre-interview Preparations' } do
+              %i.bi-clipboard-check.me-1
+              Pre-interview Preparations
+
+            = link_to guides_in_interview_path, class: 'btn btn-outline-secondary btn-sm px-4 py-2', aria: { label: 'On the Day of the Interview' } do
+              %i.bi-person-badge.me-1
+              On the Day of the Interview

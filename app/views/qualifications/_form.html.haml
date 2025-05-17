@@ -1,0 +1,7 @@
+.mb4
+  = f.input :title, wrapper_html: { class: 'mb-3' }
+  = f.input :prefix, wrapper_html: { class: 'mb-3' }
+  = f.input :description, as: :text, wrapper_html: { class: 'mb-3' }
+  = f.input :education_level, collection: (1..8).map { |level| ["Level #{level}", level] }, wrapper_html: { class: 'mb-3' }
+  = f.input :grade_format, collection: [['Percentage', 0], ['GCSE 9-1', 1], ['GCSE/A-Level', 2], ['BTEC', 3], ['Pass/Fail', 4], ['Degree', 5]], wrapper_html: { class: 'mb-3' }
+ 

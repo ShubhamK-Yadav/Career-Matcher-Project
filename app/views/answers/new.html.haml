@@ -1,12 +1,22 @@
-%h1.text-center.mb-4.font-weight-bold Provide an Answer
+- footer = link_to question_path(@question), class: 'btn btn-outline-secondary btn-sm' do
+  %i.bi-arrow-left.me-1
+  Back
 
-%p
-  Question:
-  = sanitize @question.title
+= render 'shared/card_page', title: 'Provide an Answer', icon: 'chat-dots', footer: footer do
+  %p.fw-semibold.mb-3
+    %i.bi-question-circle.me-2
+    Question:
+    = sanitize @question.title
 
-= simple_form_for [@question, @answer], local: true do |f|
-  .form-group
-    = f.input :content, as: :text, label: 'Your Answer', required: true, input_html: { rows: 4, class: 'form-control' }
+  = simple_form_for [@question, @answer], local: true do |f|
+    .mb-4
+      = f.input :content,
+        as: :text,
+        label: 'Your Answer',
+        required: true,
+        input_html: { rows: 4, class: 'form-control' }
 
-  .form-group.text-center.mt-4
-    = f.button :submit, 'Submit Answer', class: 'btn btn-primary btn-lg'
+    .text-center.mt-4
+      = f.button :submit, class: 'btn btn-primary btn-lg px-4' do
+        %i.bi-send-fill.me-2
+        Submit Answer

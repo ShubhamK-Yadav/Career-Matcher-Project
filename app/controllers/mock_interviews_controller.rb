@@ -8,9 +8,22 @@ class MockInterviewsController < ApplicationController
 
   def index
     @mock_interviews = MockInterview.accessible_by(current_ability)
+                                    .includes(:mock_replies).order(sorted_mock)
   end
 
-  def show; end
+  def sorted_mock
+    sort_param = params[:sort].presence_in(%w[created_at replies]) || 'created_at'
+    case sort_param
+    when 'replies'
+      Arel.sql('(SELECT COUNT(*) FROM mock_replies WHERE mock_replies.mock_interview_id = mock_interviews.id) DESC')
+    else
+      'created_at DESC'
+    end
+  end
+
+  def show
+    @mock_replies = MockReply.where(mock_interview_id: params[:id]).includes(:user)
+  end
 
   def create
     default_question = 'What is recent problem you had and how did you fix it?'

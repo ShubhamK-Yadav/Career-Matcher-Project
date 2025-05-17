@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # Jobs Controller
-class JobsController < ApplicationController
+class JobsController < ApplicationController # rubocop:disable Metrics/ClassLength
   include JobFilters
   include JobsHelper
 
@@ -31,7 +31,7 @@ class JobsController < ApplicationController
     @job.career_type = @job.career&.career_type
 
     if @job.save
-      redirect_to @job, notice: 'Job was successfully created.'
+      redirect_to @job, notice: 'Vacancy was successfully created.'
     else
       load_associations
       render :new, status: :unprocessable_entity
@@ -45,11 +45,12 @@ class JobsController < ApplicationController
 
   def update
     deduplicate_skills
+    deduplicate_qualifications
     @job.assign_attributes(job_params)
     @job.career_type = @job.career&.career_type
 
     if @job.save
-      redirect_to @job, notice: 'Job was successfully updated.', status: :see_other
+      redirect_to @job, notice: 'Vacancy was successfully updated.', status: :see_other
     else
       load_associations
       render :edit, status: :unprocessable_entity
@@ -58,7 +59,7 @@ class JobsController < ApplicationController
 
   def destroy
     @job.destroy
-    redirect_to jobs_path, notice: 'Job was successfully deleted.', status: :see_other
+    redirect_to jobs_path, notice: 'Vacancy was successfully deleted.', status: :see_other
   end
 
   private
@@ -67,11 +68,20 @@ class JobsController < ApplicationController
     @job = Job.find(params[:id])
   end
 
-  def load_associations
+  def load_associations # rubocop:disable Metrics/AbcSize,Metrics/MethodLength
     @industries = Industry.order(:name)
     @careers = Career.order(:name)
     load_skills
     @job.job_sfia_skills.build if @job.job_sfia_skills.empty?
+
+    @qualifications = Qualification.order(:prefix, :title)
+    @qualification_grades_map = {}
+    @qualifications.each do |qual|
+      @qualification_grades_map[qual.id] = qual.grade_format
+    end
+    @grade_formats = Qualification::GRADE_FORMATS
+    @education_levels = (1..8).map { |grade| ["Grade #{grade}", grade] }
+    @job.job_qualifications.build if @job.job_qualifications.empty?
   end
 
   def load_skills
@@ -85,15 +95,11 @@ class JobsController < ApplicationController
       :description,
       :industry_id,
       :career_id,
-      job_sfia_skills_attributes: %i[id sfia_skill_id sfia_level _destroy]
+      job_sfia_skills_attributes: %i[id sfia_skill_id sfia_level _destroy],
+      job_qualifications_attributes: %i[id qualification_id min_grade _destroy]
     )
   end
 
-  def job_skills_params
-    params.require(:job).permit(job_sfia_skills_attributes: %i[id sfia_skill_id sfia_level _destroy])
-  end
-
-  # fail safe when the dynamic removal of selected skills from the dropdown does not work
   def deduplicate_skills
     return unless params[:job] && params[:job][:job_sfia_skills_attributes]
 
@@ -104,6 +110,22 @@ class JobsController < ApplicationController
       seen << key
       dup
     end
+  end
+
+  def deduplicate_qualifications
+    return unless params[:career] && params[:career][:career_qualifications_attributes]
+
+    seen = Set.new
+    params[:career][:career_qualifications_attributes].reject! do |_, skill_attrs|
+      key = skill_attrs[:qualification_id]
+      dup = seen.include?(key)
+      seen << key
+      dup
+    end
+  end
+
+  def job_skills_params
+    params.require(:job).permit(job_sfia_skills_attributes: %i[id sfia_skill_id sfia_level _destroy])
   end
 
   def increment_views_count

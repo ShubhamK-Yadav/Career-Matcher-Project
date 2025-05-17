@@ -1,26 +1,47 @@
-= link_to 'Back', guides_path, class: 'btn btn-link ms-auto'
+.row.justify-content-center
+  .col-sm-10.col-lg-8
+    .card.shadow.border-0
+      .card-header.bg-primary.text-white.text-center.py-3
+        %h4.mb-0.fw-bold
+          %i.bi-person-badge.me-1
+          On the Day of the Interview
 
-%h1 On the Day of the Interview
+      .card-body
+        .list-group.list-group-flush
+          .list-group-item
+            %h5.fw-semibold.mb-2.text-primary Dress Professionally
+            %p.mb-0
+              If you are unsure about the dress code for the company's interviews, dressing more formal is always a safer bet.
 
-%h5 Dress professionally
-%p If you are unsure about the dress code for the company's interviews, dressing more formal is always a safer bet.
+          .list-group-item
+            %h5.fw-semibold.mb-2.text-primary Be Early
+            %p.mb-0
+              Arrive early for the interview—about 10 to 15 minutes beforehand is ideal.
 
-%h5 Be early
-%p Arrive early for the interview: about 10 to 15 minutes earlier.
+          .list-group-item
+            %h5.fw-semibold.mb-2.text-primary Bring the Essentials
+            %p.mb-2
+              Make sure to bring the following:
+            %ul
+              %li Printed copies of your resume
+              %li A notebook and pen
 
-%h5 Bring the essentials
-%p Make sure to bring the essentials 
-%ul 
-    %li Printed copies of your resume.
-    %li A notebook and pen.
-%br 
+          .list-group-item
+            %h5.fw-semibold.mb-2.text-primary Make a Strong First Impression
+            %p.mb-0
+              Offer a firm handshake, maintain eye contact, and greet with a confident smile.
 
-%h5 Make a Strong First Impression
-%p When you are in the interview, make sure to deliver a firm handshake, eye contact, and a confident smile.
+          .list-group-item
+            %h5.fw-semibold.mb-2.text-primary Be Structured and Concise
+            %p.mb-0
+              Get to the point when answering questions. Elaborate only if asked or if it adds clarity.
 
-%h5 Be structured and concise on your responses
-%p Get to the point when asked, and elaborate further when instructed.
+          .list-group-item
+            %h5.fw-semibold.mb-2.text-primary Be Mindful of Your Body Language
+            %p.mb-0
+              Maintain good posture and eye contact, and try to avoid fidgeting.
 
-%h5 Be mindful about your body language
-%p Your posture, eye contact matters, and try to avoid fidgeting. 
-    
+      .card-footer.bg-white.border-top-0.text-end
+        = link_to guides_path, class: 'btn btn-outline-secondary btn-sm' do
+          %i.bi-arrow-left.me-1
+          Back

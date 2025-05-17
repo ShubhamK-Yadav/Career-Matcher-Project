@@ -13,7 +13,8 @@ class Ability
     can :share, :feature
 
     if user.normal?
-      can %i[read search match potential_career_match], Career
+
+      can %i[read search match potential_career_match graph], Career
       can %i[read search], Industry
       can %i[read create destroy], Bookmark, user: user
       can %i[read], InterviewQuestion
@@ -22,9 +23,11 @@ class Ability
       can %i[read create], MockInterview, user: user
       can %i[create], MockReply
       can %i[read update], :profile
+      can [:read], PracticeProject
       can [:read], Job
       can %i[career_skills career_histories], User
       can :read, CareerHistory, user_id: user.id
+      can %i[read user_tools], ToolAndTechnique
     end
 
     if user.reporter?
@@ -48,6 +51,7 @@ class Ability
     can [:manage], InterviewQuestion
     can [:manage], CareerType
     can [:manage], SfiaSkill
+    can [:manage], Qualification
     can [:manage], Job
     can %i[read update career_histories], :profile
     can [:manage], MockInterview
@@ -55,5 +59,6 @@ class Ability
     can [:manage], InterviewQuestion
     can [:manage], Certificate
     can [:manage], PracticeProject
+    can [:manage], ToolAndTechnique
   end
 end

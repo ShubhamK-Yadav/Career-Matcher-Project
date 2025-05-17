@@ -1,5 +1,15 @@
-.row.justify-content-center
-  .col-sm-8.col-lg-6
-    .card
-      .card-header New Career
-      = render 'form'
+- footer_buttons = capture do
+  .d-flex.justify-content-end.gap-2
+    = button_tag type: 'submit', class: 'btn btn-success btn-sm' do
+      %i.bi-check-circle.me-1
+      Create Career
+    = link_to careers_path, class: 'btn btn-outline-secondary btn-sm' do
+      %i.bi-arrow-left.me-1
+      Back
+
+= simple_form_for @career do |f|
+  = render 'shared/card_page',
+    title: 'New Career',
+    icon: 'briefcase',
+    footer: footer_buttons do
+    = render 'form', f: f

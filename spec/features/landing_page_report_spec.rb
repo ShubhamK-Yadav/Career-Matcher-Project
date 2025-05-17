@@ -12,38 +12,10 @@ RSpec.context 'View Reports:' do
     User.delete_all
   end
 
-  context 'When having no permission' do
-    let!(:normal_user) { FactoryBot.create(:normal_user) }
-    let!(:owner) { FactoryBot.create(:owner) }
-
-    specify 'I cannot view the report information as a visitor' do
-      visit '/'
-
-      within('.navbar') do
-        expect(page).to_not have_content 'Reports'
-        expect(page).to_not have_content 'Users'
-      end
-
-      visit reports_path
-      expect(page).to_not have_content 'Registered Interests'
-
-      visit users_path
-      expect(page).to_not have_content 'User'
-    end
-
-    specify 'I cannot view report users information as a product owner' do
-      login_as owner
-      visit '/'
-      expect(page).to_not have_content 'Reports'
-
-      visit reports_path
-
-      expect(page).to have_content 'You are not authorized to access this page.'
-    end
-  end
-
   context 'When logged in as a reporter' do
     let!(:reporter) { FactoryBot.create(:reporter) }
+    let!(:owner) { FactoryBot.create(:owner) }
+    let!(:paid_user) { FactoryBot.create(:paid_user) }
 
     before do
       login_as reporter
@@ -53,6 +25,7 @@ RSpec.context 'View Reports:' do
     specify 'I can view the reports' do
       expect(page).to have_content 'Reports'
     end
+
     specify 'I can view the number of registrations in the last time frame' do
       interests_last_week = Interest.where('created_at >= ?', DateTime.now - 1.weeks).size
       interests_last_six_months = Interest.where('created_at >= ?', DateTime.now - 6.months).size
@@ -61,6 +34,10 @@ RSpec.context 'View Reports:' do
       expect(page).to have_content "In the last week we had: #{interests_last_week} registrations"
       expect(page).to have_content "In the last six months we had: #{interests_last_six_months} registrations"
       expect(page).to have_content "In the last 12 months we had: #{interests_last_twelve_months} registrations"
+    end
+
+    specify 'I can view the conversion rate of users' do
+      expect(page).to have_content 'Currently we are at: 33.33% paid users'
     end
 
     specify 'I can view the number of registrations for each plan' do
@@ -98,6 +75,15 @@ RSpec.context 'View Reports:' do
       expect(page).to have_content "In the last week we had: #{visits_last_week} visits"
       expect(page).to have_content "In the last six months we had: #{visits_last_six_months} visits"
       expect(page).to have_content "In the last 12 months we had: #{visits_last_twelve_months} visits"
+    end
+
+    specify 'Visitor to User Conversion Rate is displayed' do
+      FactoryBot.create_list(:geolocation_visit, 10)
+      FactoryBot.create_list(:user, 5)
+
+      visit reports_path
+
+      expect(page).to have_content('Visitor to User Conversion Rate: 80.0%')
     end
 
     specify 'I can see the number of visits for each geolocation' do

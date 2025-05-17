@@ -40,11 +40,11 @@ class ApplicationController < ActionController::Base
 
   def landing_page_visit
     logger.info("Log Geolocation: request.remote_ip#{request.remote_ip}")
-    country = Geolocation.get_location_with_ip(request.remote_ip)
+    country = GeolocationService.get_location_with_ip(request.remote_ip)
     logger.info("Log Geolocation: country#{country}")
 
     return if country.nil?
 
-    Geolocation.add_geolocation_visit(country)
+    GeolocationService.add_geolocation_visit(country)
   end
 end

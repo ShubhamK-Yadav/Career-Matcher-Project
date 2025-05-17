@@ -1,0 +1,41 @@
+- content_for :title, 'Sign Up'
+
+.row.justify-content-center.mt-5
+  .col-sm-10.col-md-8.col-lg-5
+    .card.shadow.border-0
+      .card-header.bg-primary.text-white.text-center
+        %h4.mb-0.fw-bold
+          %i.bi-person-plus-fill.me-2
+          Sign Up
+
+      = simple_form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: 'px-4 pt-3' }) do |f|
+        .card-body
+          = f.error_notification
+
+          .mb-3
+            = f.input :email,
+              required: true,
+              autofocus: true,
+              input_html: { autocomplete: "email", class: 'form-control' }
+
+          .mb-3
+            = f.input :password,
+              required: true,
+              hint: ("#{@minimum_password_length} characters minimum" if @minimum_password_length),
+              input_html: { autocomplete: "new-password", class: 'form-control' }
+
+          .mb-3
+            = f.input :password_confirmation,
+              required: true,
+              input_html: { autocomplete: "new-password", class: 'form-control' }
+
+        .card-footer.border-top
+          = button_tag type:'submit', class: 'btn btn-primary btn-lg w-100' do
+            %i.bi-person-plus-fill.me-2
+            Sign Up
+
+          .text-center.my-3
+            %div.mb-2
+              = link_to 'Already have an account? Log in', new_session_path(resource_name), class: 'text-decoration-none small text-muted'
+            %div
+              = link_to 'Forgot your password?', new_password_path(resource_name), class: 'text-decoration-none small fw-semibold'

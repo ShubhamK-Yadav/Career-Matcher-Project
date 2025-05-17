@@ -1,0 +1,4 @@
+%tr[bookmark]
+  %td= link_to bookmark.career.name.to_s, career_path(bookmark.career), class: 'link-info link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover'
+  %td= bookmark.created_at.strftime('%d %B %Y at %I:%M %p')
+  %td= button_to "Remove Bookmark", career_bookmark_path(bookmark.career), method: :delete, params: { career_id: bookmark.career.id }, class: 'btn btn-danger btn-sm'

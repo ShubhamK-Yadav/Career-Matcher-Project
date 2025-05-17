@@ -1,30 +1,51 @@
-%h2= @job.title
+- footer_buttons = capture do
+  .d-flex.justify-content-between.flex-wrap.gap-2
+    - if can?(:edit, @job)
+      = link_to edit_job_path(@job), class: 'btn btn-outline-warning btn-sm' do
+        %i.bi-pencil.me-1
+        Edit
 
-%p
-  %strong Industry:
-  = @job.industry.name
+    = link_to jobs_path, class: 'btn btn-outline-secondary btn-sm' do
+      %i.bi-arrow-left.me-1
+      Back
 
-- if @job.career_type
-  %p
-    %strong Career Type:
-    = @job.career_type.title
+= render 'shared/card_page',
+         title: @job.title,
+         icon: 'tools',
+         footer: footer_buttons do
 
-%p
-  %strong Description:
-  = @job.description
+  .mb-3
+    %p.mb-1.text-muted.fw-semibold Industry
+    %span.badge.bg-info.text-white.py-2.px-3.fw-semibold.fs-6= @job.industry.name
+  
+  .mb-3
+    %p.mb-1.text-muted.fw-semibold Description
+    = simple_format(@job.description)
 
-%p
-  %strong Required Skills:
-  - if @job.job_sfia_skills.any?
-    %ul
-      - @job.job_sfia_skills.each do |skill|
-        %li= "#{skill.sfia_skill.title} (Level #{skill.sfia_level})"
-  - else
-    %em No skills listed.
+  - if @job.career_type
+    .mb-3
+      %p.mb-1.text-muted.fw-semibold Career Type
+      %p= @job.career_type.title
 
-- if viewing_own_job?(current_user, @job)
-  %p
-    %strong Views:
-    = @job.views_count
+  .mb-3
+    %p.mb-1.text-muted.fw-semibold Required Skills
+    - if @job.job_sfia_skills.any?
+      %div.d-flex.flex-wrap.gap-2
+        - @job.job_sfia_skills.each do |skill|
+          %span.badge.bg-danger.text-white.py-2.px-3.fw-semibold.fs-6= "#{skill.sfia_skill.title} (L#{skill.sfia_level})"
+    - else
+      %span.text-muted No skills listed.
 
-= link_to 'Back to Jobs', jobs_path, class: 'btn btn-outline-secondary mt-3'
+  .mb-3
+    %p.mb-1.text-muted.fw-semibold Required Qualifications
+    - if @job.qualifications.any?
+      %ul
+        - @job.job_qualifications.includes(:qualification).each do |jq|
+          %li= "#{jq.qualification.title} (Min Grade #{jq.qualification.grade_text(jq.min_grade) || 'N/A'})"
+    - else
+      %span.text-muted No qualifications listed.
+
+  - if viewing_own_job?(current_user, @job)
+    .mt-4
+      %p.mb-1.text-muted.fw-semibold Views
+      %p= @job.views_count || 0

@@ -1,29 +1,44 @@
-.card
-  = simple_form_for :search, url: search_practice_projects_path, method: :post do |f|
-    .row.p-3
-      .col-md-4
-        = f.input :search_field
-      .col-md-4.d-flex.align-items-end
-        .btn-group
-          = f.submit 'Search', class: 'btn btn-outline-secondary'
-          = link_to 'Reset', practice_projects_path, class: 'btn btn-outline-secondary'
-          - if can?(:manage, PracticeProject)
-            = link_to 'Create New', new_practice_project_path, class: 'btn btn-link ms-auto'
+.row.justify-content-center
+  .col-sm-10.col-lg-10
+    .card.shadow.border-0
+      .card-header.bg-primary.text-white.d-flex.align-items-center.justify-content-between
+        %h5.mb-0.fw-bold
+          %i.bi-hammer.me-2
+          Practice Projects
 
-  %table.table
-    %thead
-      %tr
-        %th Name
-        %th Related Skills
-    %tbody
-      - @projects.each do |p|
-        %tr 
-          %td= link_to p.name, practice_project_path(p), class: 'btn btn-outline-secondary btn-sm'
-          %td
-            - if p.sfia_skills.any?
-              = p.sfia_skills.map{ |skill| "#{skill.title} (#{skill.acronym})"}.join(', ')
-            - else
-              No skills
+        - if can?(:manage, PracticeProject)
+          = link_to new_practice_project_path, class: 'btn btn-outline-light btn-sm' do
+            %i.bi-plus-circle.me-1
+            Create New
 
-            
+      .card-body
+        = simple_form_for :search, url: search_practice_projects_path, method: :post, html: { class: 'mb-4' } do |f|
+          .row.g-3
+            .col-md-6
+              = f.input :search_field, label: 'Search by Name', input_html: { class: 'form-control shadow-sm' }
 
+            .col-md-6.align-self-end.text-end
+              .btn-group.mt-2
+                = button_tag type:'submit', class: 'btn btn-primary shadow-sm' do
+                  %i.bi-search.me-1
+                  Search
+
+                = link_to users_path, class: 'btn btn-outline-secondary shadow-sm' do
+                  %i.bi-arrow-counterclockwise.me-1
+                  Reset
+
+        - if @projects.any?
+          %table.table.table-hover.table-striped.border.shadow-sm
+            %thead.text-white.bg-secondary
+              %tr
+                %th Name
+                %th Related Skills
+                %th.text-center Actions
+
+            %tbody
+              = render partial: 'practice_project', collection: @projects
+
+        - else
+          .alert.alert-info.text-center
+            %i.bi-info-circle.me-2
+            No practice projects found.

@@ -1,36 +1,46 @@
-.card
-  .card-header.d-flex.align-items-center
-    %p User Management  
-    %p  There are #{@users.size} users
+.row.justify-content-center
+  .col-sm-10.col-lg-10
+    .card.shadow.border-0
+      .card-header.bg-primary.text-white.d-flex.align-items-center.justify-content-between
+        %h5.mb-0.fw-bold
+          %i.bi-people.me-2
+          User Management
 
-    - if can?(:create, User)
-      = link_to 'New User', users_new_user_path, class: 'btn btn-outline-secondary ms-auto'
+        - if can?(:create, User)
+          = link_to users_new_user_path, class: 'btn btn-outline-light btn-sm' do
+            %i.bi-plus-circle.me-1
+            New User
 
-  = simple_form_for :search, url: search_users_path, method: :post do |f|
-    .row.p-3
-      .col-md-4
-        = f.input :email
-      .col-md-2.mt-auto
-        = f.submit 'Search', class: 'btn btn-outline-secondary'
-        = link_to 'Reset', users_path, class: 'btn btn-outline-secondary'
+      .card-body
+        %p.text-muted.mb-4= "There are #{@users.size} users"
 
-  %table.table
-    %thead
-      %tr
-        %th Email
-        %th Role
-        %th
-    %tbody
-      - @users.each do |user|
-        %tr
-          %td= sanitize user.email
-          %td= sanitize user.role 
-          %td
-            .btn-toolbar.float-end
-              -# = link_to 'Show', user, class: 'btn btn-outline-secondary btn-sm'
-              
-              - if can?(:edit, User)
-                = link_to 'Edit', edit_user_path(user), class: 'btn btn-outline-secondary ms-1 btn-sm'
-              
-              - if can?(:destroy, User)
-                = link_to 'Destroy', user, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'
+        = simple_form_for :search, url: search_users_path, method: :post, html: { class: 'mb-4' } do |f|
+          .row.g-3
+            .col-md-6
+              = f.input :email, label: 'Search by Email', input_html: { class: 'form-control shadow-sm' }
+
+            .col-md-6.align-self-end.text-end
+              .btn-group.mt-2
+                = button_tag type:'submit', class: 'btn btn-primary shadow-sm' do
+                  %i.bi-search.me-1
+                  Search
+
+                = link_to users_path, class: 'btn btn-outline-secondary shadow-sm' do
+                  %i.bi-arrow-counterclockwise.me-1
+                  Reset
+
+        - if @users.any?
+          %table.table.table-hover.table-striped.border.shadow-sm
+            %thead.text-white.bg-secondary
+              %tr
+                %th Email
+                %th Role
+                %th.text-center Actions
+
+            %tbody
+              = render partial: 'user', collection: @users
+          .text-center.mt-4
+            = will_paginate @users
+        - else
+          .alert.alert-info.text-center.mt-4
+            No users found.

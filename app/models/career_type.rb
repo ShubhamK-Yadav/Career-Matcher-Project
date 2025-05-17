@@ -20,6 +20,8 @@ class CareerType < ApplicationRecord
   has_many :reverse_career_adjacencies, foreign_key: :adjacent_id, class_name: 'CareerAdjacency', dependent: :destroy
   has_many :career_types, through: :career_adjacencies, source: :adjacent
 
+  has_and_belongs_to_many :tool_and_techniques
+
   validates :title, presence: true, uniqueness: true
 
   def adjacent_career_types

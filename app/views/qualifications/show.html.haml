@@ -1,0 +1,27 @@
+-# frozen_string_literal: true
+
+- footer = capture do
+  - if can? :update, @qualification
+    = link_to edit_qualification_path(@qualification), class: 'btn btn-outline-warning btn-sm me-1' do
+      %i.bi-pencil.me-1
+      Edit
+  = link_to qualifications_path, class: 'btn btn-outline-secondary btn-sm' do
+    %i.bi-arrow-left.me-1
+    Back
+
+= render 'shared/card_page',
+         title: @qualification.title,
+         icon: 'mortarboard',
+         footer: footer do
+
+  .mb-3
+    %p.mb-1.text-muted.fw-semibold Prefix
+    %p= @qualification.prefix
+
+  .mb-3
+    %p.mb-1.text-muted.fw-semibold Education Level
+    %p= @qualification.education_level
+
+  .mb-3
+    %p.mb-1.text-muted.fw-semibold Grade Format
+    %p= @qualification.grade_format

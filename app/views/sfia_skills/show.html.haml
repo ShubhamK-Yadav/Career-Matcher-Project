@@ -1,15 +1,28 @@
 -# frozen_string_literal: true
-%h1= @sfia_skill.title
 
-%dl
-  %dt Acronym
-  %dd= @sfia_skill.acronym
+.row.justify-content-center
+  .col-sm-10.col-md-8.col-lg-6
+    .card.shadow.border-0
+      .card-header.bg-primary.text-white.text-center.py-3
+        %h4.mb-0.fw-bold
+          %i.bi-lightbulb.me-2
+          = @sfia_skill.title
 
-  %dt Description
-  %dd= @sfia_skill.description
+      .card-body
+        %dl.row
+          %dt.col-sm-4.text-muted Acronym
+          %dd.col-sm-8= @sfia_skill.acronym
 
-  %dt Link
-  %dd= link_to @sfia_skill.link, @sfia_skill.link, target: '_blank'
+          %dt.col-sm-4.text-muted Description
+          %dd.col-sm-8= @sfia_skill.description
 
-= link_to 'Edit', edit_sfia_skill_path(@sfia_skill), class: 'btn btn-warning me-2'
-= link_to 'Back', sfia_skills_path, class: 'btn btn-secondary'
+          %dt.col-sm-4.text-muted Link
+          %dd.col-sm-8= link_to "View More Information", @sfia_skill.link, target: '_blank', rel: 'noopener', class: 'link-info'
+
+      .card-footer.d-flex.justify-content-end.gap-2
+        = link_to edit_sfia_skill_path(@sfia_skill), class: 'btn btn-outline-warning btn-sm' do
+          %i.bi-pencil.me-1
+          Edit
+        = link_to sfia_skills_path, class: 'btn btn-outline-secondary btn-sm' do
+          %i.bi-arrow-left.me-1
+          Back

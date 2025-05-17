@@ -1,0 +1,16 @@
+.container-fluid.flash-messages.p-0
+  - flash.each do |type, message|
+    - if type.to_sym == :notice
+      - alert_class = 'alert-info'
+    - elsif [:alert, :error].include?(type.to_sym)
+      - alert_class = 'alert-danger'
+    - elsif type.to_sym == :success
+      - alert_class = 'alert-success'
+    - elsif type.to_sym == :warning
+      - alert_class = 'alert-warning'
+    - else
+      - alert_class = 'alert-info'
+
+    .alert.alert-dismissible.fade.show.no-gap-alert{ class: alert_class, role: "alert" }
+      = message
+      %button.btn-close{ "aria-label" => "Close", "data-bs-dismiss" => "alert", type: "button" }

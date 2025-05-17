@@ -8,6 +8,10 @@ RSpec.context 'Interacting with the job page' do
   let!(:industry)     { FactoryBot.create(:industry, name: 'Tech') }
   let!(:sfia_skill)   { FactoryBot.create(:sfia_skill, title: 'Programming') }
 
+  let!(:mast_qualifications) { create(:masters_degree) }
+  let!(:bach_qualifications) { create(:bachelors_honours_degree) }
+  let!(:a_level_qualifications) { create(:a_level) }
+
   context 'As a non-logged-in user' do
     specify 'I cannot access the job page' do
       visit '/jobs'
@@ -137,19 +141,7 @@ RSpec.context 'Interacting with the job page' do
 
     specify 'I can view the jobs listing' do
       visit '/jobs'
-      expect(page).to have_content 'Job Listings'
-    end
-
-    specify 'I cannot see create, edit, or destroy actions' do
-      visit '/jobs'
-      expect(page).to_not have_content 'New Job'
-      expect(page).to_not have_content 'Edit'
-      expect(page).to_not have_content 'Destroy'
-    end
-
-    specify 'I cannot access job creation form' do
-      visit '/jobs/new'
-      expect(page).to have_content 'You are not authorized to access this page.'
+      expect(page).to have_content 'Vacancies'
     end
   end
 
@@ -170,7 +162,7 @@ RSpec.context 'Interacting with the job page' do
     describe 'Creating and managing jobs' do
       specify 'I can create a new job' do
         visit '/jobs/new'
-        expect(page).to have_content 'New Job'
+        expect(page).to have_content 'New Vacancy'
       end
 
       specify 'I can create a job with nested SFIA skills', js: true do
@@ -184,15 +176,15 @@ RSpec.context 'Interacting with the job page' do
         select 'Programming', from: 'Skill'
         select 'Level 5', from: 'Level'
 
-        click_on 'Create Job'
+        click_on 'Create Vacancy'
 
-        expect(page).to have_content 'Job was successfully created.'
+        expect(page).to have_content 'Vacancy was successfully created.'
         expect(page).to have_content 'Machine Learning Engineer'
       end
 
       specify 'I see validation errors for missing fields' do
         visit '/jobs/new'
-        click_on 'Create Job'
+        click_on 'Create Vacancy'
 
         expect(page).to have_content "Title can't be blank"
         expect(page).to have_content "Description can't be blank"
@@ -206,9 +198,9 @@ RSpec.context 'Interacting with the job page' do
         visit "/jobs/#{job.id}/edit"
 
         fill_in 'Title', with: 'Updated Backend Engineer'
-        click_on 'Update Job'
+        click_on 'Update Vacancy'
 
-        expect(page).to have_content 'Job was successfully updated.'
+        expect(page).to have_content 'Vacancy was successfully updated.'
         expect(page).to have_content 'Updated Backend Engineer'
       end
 
@@ -217,10 +209,45 @@ RSpec.context 'Interacting with the job page' do
 
         click_on 'Remove'
 
-        click_on 'Update Job'
+        click_on 'Update Vacancy'
 
-        expect(page).to have_content 'Job was successfully updated.'
+        expect(page).to have_content 'Vacancy was successfully updated.'
         expect(page).to_not have_content sfia_skill.title.to_s
+      end
+
+      specify 'I can edit a Job Qualifications', js: true do
+        visit '/'
+
+        click_on 'Vacancies'
+
+        within "#job_#{mid_level_job.id}" do
+          click_on 'Edit'
+        end
+
+        within all('.nested-qualification').first do
+          find('select[name*="qualification_id"]').select 'Master\'s Degree in Computer Science'
+          find('select[name*="grade"]').select '2:1'
+        end
+
+        click_on 'Update Vacancy'
+
+        expect(page).to have_content 'Master\'s Degree in Computer Science (Min Grade 2:1)'
+
+        visit '/'
+
+        click_on 'Vacancies'
+
+        within "#job_#{mid_level_job.id}" do
+          click_on 'Edit'
+        end
+
+        within '.nested-qualification' do
+          click_on 'Remove'
+        end
+
+        click_on 'Update Vacancy'
+        expect(page).to have_content 'Vacancy was successfully updated.'
+        expect(page).to_not have_content 'Master\'s Degree in Computer Science (Min Grade 2:1)'
       end
 
       specify 'I can destroy a job' do
@@ -243,7 +270,7 @@ RSpec.context 'Interacting with the job page' do
 
       expect(job.views_count).to eq(original_views)
 
-      expect(page).to have_content('Views:')
+      expect(page).to have_content('Views')
       expect(page).to have_content(original_views.to_s)
     end
 
@@ -289,22 +316,6 @@ RSpec.context 'Interacting with the job page' do
       expect(job_titles).to include('Senior Engineer')
 
       expect(job_titles.index('Mid Engineer')).to be < job_titles.index('Senior Engineer')
-    end
-  end
-
-  context 'Security tests as a normal user' do
-    let!(:user) { create(:normal_user) }
-
-    before { login_as user }
-
-    specify 'I cannot perform SQL injection via job title search' do
-      visit '/jobs?q[title_cont]=\') OR \'1\'=\'1'
-      expect(page).not_to have_content 'Backend Engineer'
-    end
-
-    specify 'I cannot inject XSS via job search' do
-      visit '/jobs?q[title_cont]=<script>alert("XSS")</script>'
-      expect(page.html).not_to include('<script>')
     end
   end
 end

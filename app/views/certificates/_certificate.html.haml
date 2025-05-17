@@ -1,0 +1,17 @@
+%tr[certificate]
+  %td.align-middle
+    = link_to certificate.name, certificate_path(certificate), class: 'fw-semibold text-decoration-none text-primary'
+  %td.align-middle= certificate.related_areas
+  %td.align-middle= certificate.category
+  %td.align-middle.text-center
+    .btn-toolbar.justify-content-center.gap-2
+      = link_to certificate_path(certificate), class: 'btn btn-outline-info btn-sm', aria: { label: "Show #{certificate.name}" } do
+        %i.bi-eye.me-1
+        Show
+      - if can?(:manage, Certificate)
+        = link_to edit_certificate_path(certificate), class: 'btn btn-outline-warning btn-sm' do
+          %i.bi-pencil.me-1
+          Edit
+        = link_to certificate_path(certificate), method: :delete, data: { confirm: 'Are you sure you want to delete this certificate?' }, class: 'btn btn-outline-danger btn-sm' do
+          %i.bi-trash.me-1
+          Delete

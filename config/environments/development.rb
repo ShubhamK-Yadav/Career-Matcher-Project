@@ -15,7 +15,7 @@ Rails.application.configure do
 
   # Show full error reports.
   config.consider_all_requests_local = true
-
+  # config.action_dispatch.show_exceptions = false
   # Enable server timing
   config.server_timing = true
 
@@ -80,4 +80,13 @@ Rails.application.configure do
 
   # Make sure we know about it if params haven't been whitelisted
   config.action_controller.action_on_unpermitted_parameters = :raise
+
+  #Enable bullet in your application
+  config.after_initialize do
+    
+    Bullet.enable = true
+    Bullet.alert = true
+    Bullet.console = true
+    Bullet.bullet_logger = true
+  end
 end

@@ -1,15 +1,26 @@
-.container.mt-5
-  %p Click on the field you want to get practice on: 
+.container.mt-4
+  .row.justify-content-center
+    .col-md-10.col-lg-12
+      .card.shadow.border-0
+        .card-header.bg-primary.text-white.text-center.py-3
+          %h4.mb-0.fw-bold
+            %i.bi-question-circle.me-2
+            Choose a Practice Field
 
-  %table.table.table-hover.table-bordered.shadow-sm
-    %thead.table-light
-      %tr
-        %th Field
-        %th.text-center Action
-    %tbody
-      - @fields.each do |f|
-        - field_name = f.present? ? f : 'General Training'
-        %tr
-          %td= field_name
-          %td.text-center
-            = link_to 'Start', interview_questions_start_path(field: f), class: 'btn btn-primary btn-sm'
+        .card-body
+          %p.text-muted.mb-4 Click on the field you want to get practice on:
+
+          %table.table.table-hover.table-bordered.shadow-sm
+            %thead.table-secondary
+              %tr
+                %th Field
+                %th.text-center Action
+            %tbody
+              - @fields.each do |f|
+                - field_name = f.present? ? f : 'General Training'
+                %tr
+                  %td.align-middle= field_name
+                  %td.text-center
+                    = link_to interview_questions_start_path(field: f), class: 'btn btn-outline-primary btn-sm', aria: { label: "Start practice for #{field_name}" } do
+                      %i.bi-play-circle.me-1
+                      Start

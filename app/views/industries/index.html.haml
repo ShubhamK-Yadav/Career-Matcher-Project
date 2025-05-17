@@ -1,33 +1,40 @@
-.card
-  .card-header.d-flex.align-items-center
-    %span Listing Industries
-    
-    - if can?(:manage, Industry)
-      = link_to 'New Industry', new_industry_path, class: 'btn btn-outline-secondary ms-auto'
-    
-  = simple_form_for :search, url: search_industries_path, method: :post do |f|
-    .row.p-3
-      .col-md-4
-        = f.input :name
-      .col-md-4.d-flex.align-items-end
-        .btn-group
-          = f.submit 'Search', class: 'btn btn-outline-secondary'
-          = link_to 'Reset', industries_path, class: 'btn btn-outline-secondary'
+.row.justify-content-center
+  .col-sm-10.col-lg-8
+    .card.shadow.border-0
+      .card-header.bg-primary.text-white.d-flex.align-items-center.justify-content-between
+        %h5.mb-0.fw-bold
+          %i.bi-diagram-3.me-2
+          Listing Industries
 
-  %table.table
-    %thead
-      %tr
-        %th Id
-        %th Name
-        %th
-    %tbody
-      - @industries.each do |industry|
-        %tr[industry]
-          %td= industry.id
-          %td= industry.name
-          %td
-            .btn-toolbar.float-end
-              = link_to 'Show', industry, class: 'btn btn-outline-secondary btn-sm'
-              - if can?(:manage, Career)
-                = link_to 'Edit', edit_industry_path(industry), class: 'btn btn-outline-secondary ms-1 btn-sm'
-                = link_to 'Destroy', industry, data: { turbo: true, turbo_confirm: 'Are you sure you want to delete this industry?', turbo_method: :delete }, class: 'btn btn-outline-danger ms-1 btn-sm'
+        - if can?(:manage, Industry)
+          = link_to new_industry_path, class: 'btn btn-outline-light btn-sm' do
+            %i.bi-plus-circle.me-1
+            New Industry
+
+      .card-body
+        = simple_form_for :search, url: search_industries_path, method: :post, html: { class: 'mb-4' } do |f|
+          .row.g-3
+            .col-md-6
+              = f.input :name, label: 'Search by Name', input_html: { class: 'form-control shadow-sm' }
+
+            .col-md-6.align-self-end.text-end
+              .btn-group.mt-2
+                = button_tag type: 'submit', class: 'btn btn-primary shadow-sm' do
+                  %i.bi-search.me-1
+                  Search
+
+                = link_to industries_path, class: 'btn btn-outline-secondary shadow-sm' do
+                  %i.bi-arrow-counterclockwise.me-1
+                  Reset
+
+        - if @industries.any?
+          %table.table.table-hover.table-striped.border.shadow-sm
+            %thead.text-white.bg-secondary
+              %tr
+                %th Name
+                %th.text-center Actions
+            %tbody
+              = render partial: 'industry', collection: @industries
+        - else
+          .alert.alert-info.mt-4.text-center
+            No industries found.

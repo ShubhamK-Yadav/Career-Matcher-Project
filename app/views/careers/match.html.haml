@@ -1,42 +1,71 @@
-.card
-  .card-header.d-flex.align-items-center
-    %h4.mb-0.flex-grow-1 Skills Matched Careers (Ranked)
+- back_footer = link_to careers_path, class: 'btn btn-outline-secondary btn-sm' do
+  %i.bi-arrow-left.me-1
+  Back to Careers
 
-  .card-body
-    - if @matches.present?
-      %ul.list-group
-        - @matches.each do |match|
-          %li.list-group-item.mb-3
-            .d-flex.justify-content-between.align-items-center
-              %h5.mb-0= link_to match.career.name, career_path(match.career)
-              %span.badge.bg-primary= "#{match.match_percent}% match"
+.row.justify-content-center
+  .col-sm-10.col-lg-10
+    = render 'shared/card_page',
+      title: 'Skills Matched Careers (Ranked)',
+      icon: 'stars',
+      footer: back_footer do
 
-            - industries = match.career.industry_names
-            %p.mb-1.text-muted
-              %strong Industries:
-              = industries.any? ? industries.to_sentence : "N/A"
+      - if current_user.user_sfia_skills.empty?
+        .alert.alert-warning.text-center{ role: "alert" }
+          %i.bi-exclamation-triangle.me-2
+          You haven't added any SFIA skills yet. Add your skills in your profile to see relevant career matches.
+          %br
+          = link_to profile_path, class: "btn btn-warning-light mt-3" do 
+            %i.bi-person-circle
+            Go to Profile
 
-            %p.mb-1.text-muted
-              %strong Salary Range:
-              = match.career.salary_combined
+      - elsif @matches.present?
+        %ul.list-group.list-group-flush
+          - @matches.each do |match|
+            %li.list-group-item.mb-3.border.rounded.shadow-sm.p-3
+              .d-flex.justify-content-between.align-items-center.mb-2
+                %h5.mb-0.text-primary.fw-semibold
+                  = link_to match.career.name, career_path(match.career), class: 'text-decoration-none'
+                %span.badge.bg-success.fs-6= "#{match.match_percent}% Match"
 
-            - if match.matched_skills.any?
-              %p.mb-1.text-success
-                %strong Matched Skills:
-                = match.matched_skills.map { |ms| "#{ms.sfia_skill.title} (Level #{ms.sfia_level})" }.to_sentence
+              - industries = match.career.industry_names
+              .mb-2
+                %span.fw-semibold.text-muted.me-2 Industries:
+                - if industries.any?
+                  %div.d-flex.flex-wrap.gap-2.mt-1
+                    - industries.each do |industry|
+                      %span.badge.bg-info.text-white.py-1.px-2.fw-semibold= industry
+                - else
+                  %span.text-muted N/A
 
-            - if match.underleveled_skills.any?
-              %p.mb-1.text-warning
-                %strong Skills Below Required Level:
-                = match.underleveled_skills.map { |us| "#{us.sfia_skill.title} (Level #{us.sfia_level})" }.to_sentence
+              .mb-2
+                %span.fw-semibold.text-muted.me-2 Salary Range:
+                = match.career.salary_combined
 
-            - if match.missing_skills.any?
-              %p.mb-1.text-danger
-                %strong Missing Skills:
-                = match.missing_skills.map { |ms| "#{ms.sfia_skill.title} (Level #{ms.sfia_level})" }.to_sentence
+              - if match.matched_skills.any?
+                .mb-2
+                  %span.fw-semibold.text-success.me-2 Matched Skills:
+                  %div.d-flex.flex-wrap.gap-2.mt-1
+                    - match.matched_skills.each do |ms|
+                      %span.badge.bg-success.text-white.py-1.px-2.fw-semibold= "#{ms.sfia_skill.title} (L#{ms.sfia_level})"
 
+              - if match.underleveled_skills.any?
+                .mb-2
+                  %span.fw-semibold.text-warning.me-2 Skills Below Required Level:
+                  %div.d-flex.flex-wrap.gap-2.mt-1
+                    - match.underleveled_skills.each do |us|
+                      %span.badge.bg-warning.text-dark.py-1.px-2.fw-semibold= "#{us.sfia_skill.title} (L#{us.sfia_level})"
 
-            - if match.career.description.present?
-              %p.mt-2= truncate(match.career.description, length: 160)
-    - else
-      %p.text-muted No partial matches found with the current skills.
+              - if match.missing_skills.any?
+                .mb-2
+                  %span.fw-semibold.text-danger.me-2 Missing Skills:
+                  %div.d-flex.flex-wrap.gap-2.mt-1
+                    - match.missing_skills.each do |ms|
+                      %span.badge.bg-danger.text-white.py-1.px-2.fw-semibold= "#{ms.sfia_skill.title} (L#{ms.sfia_level})"
+
+              - if match.career.description.present?
+                %p.mt-3.mb-0.text-muted= truncate(match.career.description, length: 160)
+
+      - else
+        .alert.alert-info.text-center.mt-4
+          %i.bi-info-circle.me-2
+          No partial matches found with your current skills.

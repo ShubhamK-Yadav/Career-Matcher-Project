@@ -7,4 +7,6 @@ class PortfoliosController < ApplicationController
   def professional; end
 
   def industry_specific; end
+
+  def index; end
 end

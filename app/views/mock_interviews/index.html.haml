@@ -1,11 +1,31 @@
-%h2.mb-4 My Mock Interviews
-= button_to "Create New Mock Interview", mock_interviews_path, method: :post, class: "btn btn-primary mb-3"
+.row.justify-content-center
+  .col-sm-10.col-lg-8
+    .card.shadow.border-0
+      .card-header.bg-primary.text-white.text-center.py-3
+        %h4.mb-0.fw-bold
+          %i.bi-mic.me-2
+          My Mock Interviews
 
-- if @mock_interviews.any?
-  %ul.list-group
-    - @mock_interviews.each do |interview|
-      %li.list-group-item
-        = link_to interview.question, mock_interview_path(interview)
-        %span.badge.bg-primary.rounded-pill Replies: #{interview.mock_replies.count}
-- else
-  %p.text-muted No mock interviews yet.
+      .card-body
+        .d-flex.justify-content-between.align-items-center.mb-3
+          %h5.fw-semibold.mb-0.text-secondary My Interviews
+          = form_with url: mock_interviews_path, method: :get, local: true, class: 'd-inline-flex align-items-center gap-2' do
+            = select_tag :sort,
+                options_for_select([['Newest First', 'created_at'], ['Most Replies', 'replies']], params[:sort]),
+                class: 'form-select form-select-sm'
+            = button_tag type:'submit', class: 'btn btn-outline-secondary btn-md' do
+              %i.bi-filter.me-1
+              Sort
+
+        - if @mock_interviews.any?
+          .list-group
+            = render partial: 'mock_interview', collection: @mock_interviews
+        - else
+          .alert.alert-info.text-center
+            %i.bi-info-circle.me-2
+            No mock interviews yet.
+
+        .text-end.mb-1
+          = button_to mock_interviews_path, method: :post, class: "btn btn-success btn-sm" do
+            %i.bi-plus-circle.me-1
+            Create New

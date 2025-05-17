@@ -8,7 +8,7 @@ class UsersController < ApplicationController
 
   # GET /users
   def index
-    @users = User.all
+    @users = User.order(:email).paginate(page: params[:page], per_page: 10)
   end
 
   # GET /users/1
@@ -55,14 +55,14 @@ class UsersController < ApplicationController
       @users = @users.where('email LIKE ?',
                             "%#{User.sanitize_sql_like(params[:search][:email])}%")
     end
-
+    @users = @users.paginate(page: params[:page], per_page: 10)
     render :index
   end
 
   def career_skills
-    matcher = CareerMatcher.new(current_user)
+    matcher = CareerMatcherService.new(current_user)
 
-    @current_career_match = matcher.calculate_match(current_user.current_career)
+    @career_match = matcher.calculate_match(current_user.career)
     @career_goal_match = matcher.calculate_match(current_user.career_goal)
 
     render :career_skills
@@ -71,7 +71,7 @@ class UsersController < ApplicationController
   def career_histories
     @q = CareerHistory.accessible_by(current_ability).order(changed_at: :desc).ransack(params[:q])
     @career_histories = @q.result
-    @career_histories = @career_histories.page(params[:page]).per_page(10).includes(:career).decorate
+    @career_histories = @career_histories.page(params[:page]).per_page(10).decorate
   end
 
   private

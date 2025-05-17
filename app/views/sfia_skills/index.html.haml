@@ -1,40 +1,48 @@
--# frozen_string_literal: true
-%h1 Skills
-= form_with url: sfia_skills_path, method: :get, local: true, class: 'row g-3 mb-4' do |f|
-  .col-md-4
-    = label_tag :search_title, 'Search by Title'
-    = text_field_tag 'search[title]', params.dig(:search, :title), class: 'form-control'
+.row.justify-content-center
+  .col-sm-10.col-lg-10
+    .card.shadow.border-0
+      .card-header.bg-primary.text-white.d-flex.align-items-center.justify-content-between
+        %h5.mb-0.fw-bold
+          %i.bi-lightbulb.me-2
+          SFIA Skills
 
-  .col-md-4
-    = label_tag :search_acronym, 'Search by Acronym'
-    = text_field_tag 'search[acronym]', params.dig(:search, :acronym), class: 'form-control'
+        = link_to new_sfia_skill_path, class: 'btn btn-outline-light btn-sm' do
+          %i.bi-plus-circle.me-1
+          New SFIA Skill
 
-  .col-md-4.align-self-end
-    .d-flex.gap-2
-      = submit_tag 'Search', class: 'btn btn-primary'
-      = link_to 'Reset', sfia_skills_path, class: 'btn btn-outline-secondary'
-      = link_to 'New SFIA Skill', new_sfia_skill_path, class: 'btn btn-success'
+      .card-body
+        = form_with url: sfia_skills_path, method: :get, local: true, class: 'row g-3 mb-4' do
+          .col-md-4
+            = label_tag :search_title, 'Search by Title', class: 'form-label fw-semibold text-secondary'
+            = text_field_tag 'search[title]', params.dig(:search, :title), class: 'form-control shadow-sm'
 
-%table.table.table-bordered.table-striped
-  %thead
-    %tr
-      %th Title
-      %th Acronym
-      %th Link
-      %th Actions
-  %tbody
-    - @sfia_skills.each do |skill|
-      %tr
-        %td= skill.title
-        %td= skill.acronym
-        %td= link_to 'View', skill.link, target: '_blank'
-        %td
-          = link_to 'Show', sfia_skill_path(skill), class: 'btn btn-outline-secondary btn-sm'
-          = link_to 'Edit', edit_sfia_skill_path(skill), class: 'btn btn-outline-secondary ms-1 btn-sm'
-          = link_to 'Destroy', sfia_skill_path(skill),
-                    method: :delete,
-                    data: { confirm: 'Are you sure?' },
-                    class: 'btn btn-outline-danger ms-1 btn-sm'
+          .col-md-3
+            = label_tag :search_acronym, 'Search by Acronym', class: 'form-label fw-semibold text-secondary'
+            = text_field_tag 'search[acronym]', params.dig(:search, :acronym), class: 'form-control shadow-sm'
 
-.text-center.mt-4
-  = will_paginate @sfia_skills, renderer: BootstrapPagination::Rails
+          .col-md-5.d-flex.align-items-end.justify-content-end.gap-2
+            .btn-group.mt-2
+              = button_tag type:'submit', class: 'btn btn-primary shadow-sm' do
+                %i.bi-search.me-1
+                Search
+
+              = link_to users_path, class: 'btn btn-outline-secondary shadow-sm' do
+                %i.bi-arrow-counterclockwise.me-1
+                Reset
+
+        - if @sfia_skills.any?
+          %table.table.table-hover.table-striped.border.shadow-sm
+            %thead.text-white.bg-secondary
+              %tr
+                %th Title
+                %th Acronym
+                %th Link
+                %th.text-center Actions
+            %tbody
+              = render partial: 'sfia_skill', collection: @sfia_skills
+        - else
+          .alert.alert-info.text-center.mt-4
+            No SFIA skills found.
+
+    .text-center.mt-4
+      = will_paginate @sfia_skills

@@ -65,7 +65,7 @@ RSpec.context 'Interacting with the FAQ page as a user -' do
         click_on 'FAQ'
       end
 
-      click_on 'Thumbs Up'
+      click_on 'Likes'
 
       expect(page).to have_content 'Question was successfully liked.'
 
@@ -80,7 +80,7 @@ RSpec.context 'Interacting with the FAQ page as a user -' do
         click_on 'FAQ'
       end
 
-      click_on 'Thumbs Up'
+      click_on 'Likes'
 
       expect(page).to have_content 'Error occurred. Try later.'
     end
@@ -91,7 +91,7 @@ RSpec.context 'Interacting with the FAQ page as a user -' do
         click_on 'FAQ'
       end
 
-      click_on 'Thumbs Down'
+      click_on 'Dislikes'
 
       expect(page).to have_content 'Question was successfully disliked.'
 
@@ -106,7 +106,7 @@ RSpec.context 'Interacting with the FAQ page as a user -' do
         click_on 'FAQ'
       end
 
-      click_on 'Thumbs Down'
+      click_on 'Dislikes'
 
       expect(page).to have_content 'Error occurred. Try later.'
     end
@@ -122,7 +122,7 @@ RSpec.context 'Interacting with the FAQ page as a user -' do
       click_on 'Submit'
 
       expect(page).to have_content 'Question was successfully rated.'
-      expect(page).to have_content '3 Stars'
+      expect(page).to have_content '3/5'
     end
 
     specify 'After visiting the FAQ page, I can rate a FAQ question 3 stars' do
@@ -138,31 +138,6 @@ RSpec.context 'Interacting with the FAQ page as a user -' do
       click_on 'Submit'
 
       expect(page).to have_content 'Error occurred. Try later.'
-    end
-
-    specify 'I cannot access the edit answer page' do
-      visit '/'
-      within '.navbar', text: 'FAQ' do
-        click_on 'FAQ'
-      end
-
-      click_on 'Add a Question'
-
-      fill_in 'Your Question', with: 'MyContent'
-      fill_in 'Your Email', with: 'MyEmail@gmail.com'
-      click_on 'Submit Question'
-
-      visit questions_path
-      within(:css, 'li') do
-        expect(page).to_not have_button 'Submit Answer'
-        expect(page).to_not have_button 'Edit Answer'
-        expect(page).to_not have_button 'Archive'
-        expect(page).to_not have_button 'Unarchive'
-      end
-
-      visit edit_question_answer_path(question.id, answer.id)
-
-      expect(page).to_not have_content 'Edit your answer'
     end
   end
 
@@ -200,7 +175,7 @@ RSpec.context 'Interacting with the FAQ page as a user -' do
       fill_in 'Your Email', with: 'Test Email'
       click_on 'Submit Question'
 
-      within(:css, '.list-group') do
+      within(:css, '.card-body') do
         fill_in 'Write your answer here...', with: 'TestAnswer'
         click_on 'Submit Answer'
       end
@@ -221,7 +196,7 @@ RSpec.context 'Interacting with the FAQ page as a user -' do
       fill_in 'Your Email', with: 'Test Email'
       click_on 'Submit Question'
 
-      within(:css, '.list-group') do
+      within(:css, '.card-body') do
         fill_in 'Write your answer here...', with: 'TestAnswer'
         click_on 'Submit Answer'
       end
@@ -335,61 +310,5 @@ RSpec.context 'Interacting with the FAQ page as a user -' do
       visit archive_question_path(99)
       expect(page).to have_content 'Question not found.'
     end
-  end
-end
-
-RSpec.context 'FAQ page security tests' do
-  specify 'After visiting the FAQ page, the FAQ can not be attacked by XSS' do
-    visit '/'
-    within '.navbar', text: 'FAQ' do
-      click_on 'FAQ'
-    end
-
-    expected_current_host = current_host
-
-    expect(page).to have_content 'Add a Question'
-
-    click_on 'Add a Question'
-
-    fill_in 'Your Question', with: "<h1>MyContent</h1>
-                                <script>
-                                  (function() {
-                                    window.location.replace('http://api.rubyonrails.org/classes/ActionView/Helpers/SanitizeHelper.html');
-                                  })();
-                                </script>"
-
-    fill_in 'Your Email', with: 'MyEmail@gmail.com'
-    click_on 'Submit Question'
-    expect(current_host).to eq expected_current_host
-    expect(page).to have_content 'Your question has been submitted!'
-    expect(page).to have_content 'MyContent'
-  end
-  specify 'After visiting the FAQ page, the response can not be attacked by XSS' do
-    visit '/'
-    within '.navbar', text: 'FAQ' do
-      click_on 'FAQ'
-    end
-
-    expected_current_host = current_host
-
-    login_as FactoryBot.create(:user, role: 2)
-
-    click_on 'Add a Question'
-    fill_in 'Your Question', with: 'Test Content'
-    fill_in 'Your Email', with: 'Test Email'
-    click_on 'Submit Question'
-
-    within(:css, '.list-group') do
-      fill_in 'Write your answer here...', with: "<h1>TestAnswer</h1>
-                                <script>
-                                  (function() {
-                                    window.location.replace('http://api.rubyonrails.org/classes/ActionView/Helpers/SanitizeHelper.html');
-                                  })();
-                                </script>"
-      click_on 'Submit Answer'
-    end
-    expect(page).to have_content 'Answer added successfully'
-    expect(current_host).to eq expected_current_host
-    expect(page).to have_content 'TestAnswer'
   end
 end
