@@ -8,7 +8,7 @@ class IndustriesController < ApplicationController
 
   # GET /industries
   def index
-    @industries = Industry.all
+    @industries = Industry.order(:name)
   end
 
   def search
