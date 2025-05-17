@@ -38,7 +38,6 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
   # GET /careers/1
   def show
     @career = @career.decorate
-    return unless current_user
 
     matcher = CareerMatcherService.new(current_user)
     @career_match = matcher.calculate_match(@career)

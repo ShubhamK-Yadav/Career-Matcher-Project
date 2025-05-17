@@ -1,36 +1,26 @@
-%h2.pt-4.text-primary Career Progression
-.card.mb-4
-  .card-header.bg-light
-    %h5.mb-0 Successors
-  .card-body
-    - if @career.successors.exists?
-      %ul.list-group
-        - @career.successors.each do |successor|
-          %li.list-group-item
-            = link_to successor.name, career_path(successor), class: 'link-info link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover'
-    - else
-      %p.text-muted No successors available.
+%h5.text-secondary.fw-semibold.mb-2 Successors
+- if @career.successors.exists?
+  %div.d-flex.flex-wrap.gap-2.py-1
+    - @career.successors.each do |successor|
+      = link_to successor.name, career_path(successor),
+        class: 'badge bg-primary text-white py-2 px-3 fw-semibold fs-6 text-decoration-none'
+- else
+  %p.text-muted No successors
 
-.card.mb-4
-  .card-header.bg-light
-    %h5.mb-0 Predecessors
-  .card-body
-    - if @career.predecessors.exists?
-      %ul.list-group
-        - @career.predecessors.each do |predecessor|
-          %li.list-group-item
-            = link_to predecessor.name, career_path(predecessor), class: 'link-info link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover'
-    - else
-      %p.text-muted No predecessors available.
+%h5.text-secondary.fw-semibold.mb-2 Predecessors
+- if @career.predecessors.exists?
+  %div.d-flex.flex-wrap.gap-2.py-1
+    - @career.predecessors.each do |predecessor|
+      = link_to predecessor.name, career_path(predecessor),
+        class: 'badge bg-secondary text-white py-2 px-3 fw-semibold fs-6 text-decoration-none'
+- else
+  %p.text-muted No predecessors
 
-.card.mb-4
-  .card-header.bg-light
-    %h5.mb-0 Similar Level Adjacent Careers
-  .card-body
-    - if !@career.similar_level_adjacent_careers.empty?
-      %ul.list-group
-        - @career.similar_level_adjacent_careers.each do |adjacent|
-          %li.list-group-item
-            = link_to adjacent.name, career_path(adjacent), class: 'link-info link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover'
-    - else
-      %p.text-muted No adjacent careers available. 
+%h5.text-secondary.fw-semibold.mb-2 Adjacents
+- if @career.similar_level_adjacent_careers.any?
+  %div.d-flex.flex-wrap.gap-2.py-1
+    - @career.similar_level_adjacent_careers.each do |adjacent|
+      = link_to adjacent.name, career_path(adjacent),
+        class: 'badge bg-warning text-white py-2 px-3 fw-semibold fs-6 text-decoration-none'
+- else
+  %p.text-muted No adjacent careers

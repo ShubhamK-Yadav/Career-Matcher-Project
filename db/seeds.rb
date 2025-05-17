@@ -424,7 +424,7 @@ subject_career_mapping_data.each do |subject, career_mappings|
         CareerQualification.create!(
           career: career,
           qualification: qualification,
-          highly_recommended: !is_required,
+          highly_recommended: is_required,
           min_grade: min_grade
         )
       end
