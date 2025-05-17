@@ -6,7 +6,6 @@
 #
 #  id             :bigint           not null, primary key
 #  description    :text
-#  job_count      :integer
 #  level          :integer
 #  name           :string
 #  salary_lower   :integer
@@ -223,12 +222,6 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
       .group('careers.id')
   }
 
-  scope :with_job_counts, lambda {
-    select('careers.*, COUNT(jobs.id) as jobs_count')
-      .left_joins(:jobs)
-      .group('careers.id')
-  }
-
   def industry_objs
     attributes['industries'] || []
   end
@@ -250,11 +243,7 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
   end
 
   def job_count
-    if attributes['jobs_count'].present?
-      attributes['jobs_count']
-    else
-      Job.where(career_id: id).count
-    end
+    Job.where(career_id: id).count
   end
 
   ransacker :hop_distance, formatter: ->(v) { v }, type: :numeric do |_parent|

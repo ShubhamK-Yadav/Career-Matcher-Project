@@ -6,7 +6,6 @@
 #
 #  id             :bigint           not null, primary key
 #  description    :text
-#  job_count      :integer
 #  level          :integer
 #  name           :string
 #  salary_lower   :integer
