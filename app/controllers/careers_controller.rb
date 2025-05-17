@@ -129,12 +129,8 @@ class CareersController < ApplicationController # rubocop:disable Metrics/ClassL
   def set_career
     # First load the career with all its associations
     @career = Career.where(id: params[:id]).with_industries.includes(
-      :career_type,
       career_sfia_skills: :sfia_skill,
       career_qualifications: :qualification,
-      successors: [],
-      predecessors: [],
-      adjacent_careers: []
     ).regroup_industries.first
 
     # Load user qualifications if user is logged in

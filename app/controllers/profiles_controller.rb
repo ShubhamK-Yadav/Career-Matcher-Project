@@ -25,7 +25,7 @@ class ProfilesController < ApplicationController # rubocop:disable Metrics/Class
 
   def edit_skills
     @user = current_user
-    @user = User.includes(user_sfia_skills: :sfia_skill).find(@user.id)
+    @user = User.find(@user.id)
     load_skills
     @user.user_sfia_skills.build if @user.user_sfia_skills.blank?
   end
@@ -43,7 +43,7 @@ class ProfilesController < ApplicationController # rubocop:disable Metrics/Class
 
   def edit_qualifications # rubocop:disable Metrics/AbcSize
     @user = current_user
-    @user = User.includes(user_qualifications: :qualification).find(@user.id)
+    @user = User.find(@user.id)
 
     load_qualifications
     @user.user_qualifications.build if @user.user_qualifications.blank?

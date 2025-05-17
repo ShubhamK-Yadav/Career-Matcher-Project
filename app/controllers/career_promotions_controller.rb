@@ -12,7 +12,7 @@ class CareerPromotionsController < ApplicationController
                                            successor_id: params[:career_promotion][:successor_id])
 
     if career_promotion.save
-      redirect_to @career, notice: 'Career successor was successfully added.'
+      redirect_to @career, notice: 'Career successor was successfully added. It may take some time to update the Career Graph'
     else
       redirect_to edit_career_path(@career), alert: 'Career successor failed to be added.'
     end
