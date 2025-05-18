@@ -71,7 +71,7 @@ class UsersController < ApplicationController
   end
 
   def career_histories
-    @q = CareerHistory.accessible_by(current_ability).order(changed_at: :desc).ransack(params[:q])
+    @q = CareerHistory.accessible_by(current_ability).includes(:career).order(changed_at: :desc).ransack(params[:q])
     @career_histories = @q.result
     @career_histories = @career_histories.page(params[:page]).per_page(10).decorate
     @page_title = 'Career History'

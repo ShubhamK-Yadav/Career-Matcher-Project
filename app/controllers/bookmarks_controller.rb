@@ -2,7 +2,10 @@
 
 # BookmarksController
 class BookmarksController < ApplicationController
-  def index; end
+  def index
+    @bookmarks = Bookmark.includes(:career).where(user_id: current_user.id)
+    @bookmarks = @bookmarks.page(params[:page]).per_page(10)
+  end
 
   def create
     career = Career.find(params[:career_id])
