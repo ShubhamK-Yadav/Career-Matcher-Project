@@ -180,11 +180,7 @@ class Career < ApplicationRecord # rubocop:disable Metrics/ClassLength
   end
 
   ransacker :hop_distance, formatter: ->(v) { v }, type: :numeric do |_parent|
-    if RequestStore.store[:current_user_id].present?
-      Arel::Nodes::SqlLiteral.new('sort_hop_distance')
-    else
-      Arel::Nodes::SqlLiteral.new('hop_distance')
-    end
+    Arel::Nodes::SqlLiteral.new('sort_hop_distance')
   end
 
   after_save :enqueue_hop_distance_update
