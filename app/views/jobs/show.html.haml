@@ -38,13 +38,13 @@
 
   .mb-3
     %p.mb-1.text-muted.fw-semibold Required Qualifications:
-    - if @job.qualifications.any?
+    - if @job.job_qualifications.any?
       %ul
         - @job.job_qualifications.includes(:qualification).each do |jq|
           %li
             = "#{jq.qualification.title} (Min Grade #{jq.qualification.grade_text(jq.min_grade) || 'N/A'})"
     - else
-      %em No qualifications listed.
+      %span.text-muted No qualifications listed.
 
   - if viewing_own_job?(current_user, @job)
     .mb-3

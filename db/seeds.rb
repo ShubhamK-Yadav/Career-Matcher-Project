@@ -431,6 +431,24 @@ subject_career_mapping_data.each do |subject, career_mappings|
     end
   end
 end
+
+# Create JobQualifications for each job
+Job.all.each do |job|
+  # Get the qualifications for the career type of this job
+  career_qualifications = CareerQualification.where(career_id: job.career_id).distinct
+  
+  # For each qualification, create a JobQualification
+  career_qualifications.each do |career_qualification|
+    JobQualification.create!(
+      job: job,
+      qualification: career_qualification.qualification,
+      grade_format: career_qualification.qualification.grade_format,
+      min_grade: career_qualification.min_grade,
+      optional: [true, false].sample
+    )
+  end
+end
+
 # Tools and Techniques seed
 recruiter = CareerType.find_by(title: "Recruiter")
 recruiter_tools = [

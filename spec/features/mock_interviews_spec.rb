@@ -139,7 +139,7 @@ RSpec.context 'Interacting with the career page' do
         click_on 'Mock Interviews'
       end
 
-      expect(page).to have_content 'My Mock Interviews'
+      expect(page).to have_content 'All Mock Interviews'
     end
 
     specify 'I can see both of the mock interview page' do
