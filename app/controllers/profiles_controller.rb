@@ -14,7 +14,12 @@ class ProfilesController < ApplicationController # rubocop:disable Metrics/Class
 
   def update
     if profile_params[:career_id].present? && @user.career_id != profile_params[:career_id]
-      CareerHistory.create!(user: @user, career_id: profile_params[:career_id], changed_at: Time.current)
+      if Career.exists?(profile_params[:career_id])
+        CareerHistory.create!(user: @user, career_id: profile_params[:career_id], changed_at: Time.current)
+      else
+        flash.now[:alert] = 'Selected career does not exist.'
+        return render :edit, status: :unprocessable_entity
+      end
     end
 
     if @user.update(profile_params)
