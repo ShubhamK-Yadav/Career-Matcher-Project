@@ -40,6 +40,7 @@ RSpec.context 'Using the Practice Project page' do
     before do
       login_as owner
     end
+
     after do
       PracticeProject.delete_all
     end

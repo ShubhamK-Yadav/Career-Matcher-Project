@@ -4,7 +4,12 @@ require 'rails_helper'
 
 RSpec.context 'Using the Certificates page' do
   context 'as any user' do
+    let!(:normal_user) { FactoryBot.create(:normal_user) }
     let!(:certificate) { FactoryBot.create(:certificate) }
+
+    before do
+      login_as normal_user
+    end
 
     specify 'I can access the Certificates page' do
       visit certificates_path

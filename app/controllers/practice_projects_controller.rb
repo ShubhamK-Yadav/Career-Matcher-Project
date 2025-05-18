@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class PracticeProjectsController < ApplicationController # rubocop:disable Style/Documentation
-  before_action :authenticate_user!, only: %i[new create edit]
+  before_action :authenticate_user!
   before_action :set_page_title
   authorize_resource
 

@@ -5,13 +5,7 @@ user = User.where(email:'normal@sheffield.ac.uk').first_or_create!(password:'Gen
 
 t1 = Time.now
 
-# number_of_records = 1_000
-number_of_records = 2_000
-# number_of_records = 3_000
-# number_of_records = 5_000
-# number_of_records = 7_000
-# number_of_records = 8_000
-# number_of_records = 10_000
+number_of_records = 10_000
 
 career_attrs = []
 bookmark_attrs = []
