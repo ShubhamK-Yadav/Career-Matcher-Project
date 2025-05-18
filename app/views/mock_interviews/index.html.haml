@@ -4,12 +4,22 @@
       .card-header.bg-primary.text-white.d-flex.align-items-center.justify-content-between
         %h5.mb-0.fw-bold
           %i.bi-mic.me-2
-          My Mock Interviews
+          - if can?(:manage, MockInterview)
+            All Mock Interviews
+          - else
+            My Mock Interviews
+        
         = button_to mock_interviews_path, method: :post, class: "btn btn-outline-light btn" do
           %i.bi-plus-circle.me-1
           Create New
 
       .card-body
+        .alert.alert-info
+          %i.bi-lightbulb.me-2
+          You can create a practice mock interview here.
+          After you post your answer, someone will reply simulating a forum.
+          %br
+          Only computer science questions will be asked for now.
         .d-flex.justify-content-between.align-items-center.mb-3
           %h5.fw-semibold.mb-0.text-secondary My Interviews
           = form_with url: mock_interviews_path, method: :get, local: true, class: 'd-inline-flex align-items-center gap-2' do
