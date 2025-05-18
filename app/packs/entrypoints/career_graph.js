@@ -600,10 +600,10 @@ document.addEventListener("DOMContentLoaded", () => {
     html += '<ul class="list-unstyled small mb-2">';
     matchingSkills.forEach(skill => {
       const icon = skill.hasRequiredLevel ? 
-        '<i class="fas fa-check-circle text-success me-1"></i>' : 
-        '<i class="fas fa-exclamation-circle text-warning me-1"></i>';
+        '<i class="bi-check-circle text-success me-1"></i>' : 
+        '<i class="bi-exclamation-circle text-warning me-1"></i>';
       const skillLink = skill.link ? 
-        `<a href="${skill.link}" target="_blank" class="text-decoration-none" title="View SFIA skill details"><i class="fas fa-external-link-alt me-1"></i>${skill.title}</a>` :
+        `<a href="${skill.link}" target="_blank" class="text-decoration-none" title="View SFIA skill details"><i class="bi-box-arrow-up-right me-1"></i>${skill.title}</a>` :
         skill.title;
       html += `<li>${icon}${skillLink} (Your Level: ${skill.userLevel}, Required: ${skill.requiredLevel})</li>`;
     });
@@ -620,12 +620,12 @@ document.addEventListener("DOMContentLoaded", () => {
     
     missingSkills.forEach(skill => {
       const skillLink = skill.link ? 
-        `<a href="${skill.link}" target="_blank" class="text-decoration-none" title="View SFIA skill details"><i class="fas fa-external-link-alt me-1"></i>${skill.title}</a>` :
+        `<a href="${skill.link}" target="_blank" class="text-decoration-none" title="View SFIA skill details"><i class="bi-box-arrow-up-right me-1"></i>${skill.title}</a>` :
         skill.title;
       const timeEstimation = skill.time_estimation_in_weeks ? 
         `<span class="text-muted"> (${skill.time_estimation_in_weeks} weeks to acquire)</span>` : '';
       totalTimeToAcquire += skill.time_estimation_in_weeks || 0;
-      html += `<li><i class="fas fa-times-circle text-danger me-1"></i>${skillLink} (Level ${skill.level})${timeEstimation}</li>`;
+      html += `<li><i class="bi-x-circle text-danger me-1"></i>${skillLink} (Level ${skill.level})${timeEstimation}</li>`;
     });
     html += '</ul>';
     
@@ -650,7 +650,7 @@ document.addEventListener("DOMContentLoaded", () => {
       timeEstimationText += `${remainingWeeks} week${remainingWeeks > 1 ? 's' : ''}`;
     }
     
-    return `<div class="alert alert-info mt-2 mb-3"><i class="fas fa-clock me-2"></i>Estimated time to acquire all missing skills: ${timeEstimationText}</div>`;
+    return `<div class="alert alert-info mt-2 mb-3"><i class="bi-clock me-2"></i>Estimated time to acquire all missing skills: ${timeEstimationText}</div>`;
   };
 
   const generateSkillsSummary = (career, matchingSkills, missingSkills) => {
@@ -788,7 +788,7 @@ document.addEventListener("DOMContentLoaded", () => {
                   ${quals.sort((a, b) => a.prefix.localeCompare(b.prefix))
                     .map(qual => `
                       <li>
-                        <i class="fas fa-star text-warning me-1"></i>
+                        <i class="bi-star text-warning me-1"></i>
                         <span class="badge bg-secondary me-2">${qual.prefix}</span>
                         ${qual.title}
                       </li>
