@@ -8,9 +8,9 @@
             Vacancies
 
           - if can?(:manage, Job)
-            = link_to new_job_path, class: 'btn btn-outline-light btn-sm' do
+            = link_to new_job_path, class: 'btn btn-outline-light btn' do
               %i.bi-plus-circle.me-1
-              New Job
+              New Vacancies
 
       .card-body
         = form_with url: jobs_path, method: :get, local: true, html: { class: 'mb-4' } do
@@ -57,6 +57,6 @@
 
         - else
           .alert.alert-info.mt-4.text-center
-            No jobs found.
+            No vacancies found.
 
     = will_paginate @jobs

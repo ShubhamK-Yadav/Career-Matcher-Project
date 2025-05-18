@@ -3,11 +3,11 @@
     .card.shadow.border-0
       .card-header.bg-primary.text-white.d-flex.align-items-center.justify-content-between
         %h5.mb-0.fw-bold
-          %i.bi-diagram-3.me-2
+          %i.bi-tools.me-2
           Listing Tools and Technique
           
         - if can?(:manage, ToolAndTechnique)
-          = link_to new_tool_and_technique_path, class: 'btn btn-outline-light btn-sm' do
+          = link_to new_tool_and_technique_path, class: 'btn btn-outline-light btn' do
             %i.bi-plus-circle.me-1
             New Tool
       .card-body
