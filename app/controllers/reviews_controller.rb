@@ -5,7 +5,7 @@ class ReviewsController < ApplicationController
   before_action :landing_page_journey
   before_action :set_review, only: %i[show edit update destroy]
   before_action :set_review_like_dislike, only: %i[like dislike archive]
-  skip_before_action :authenticate_user!, only: %i[index new create like dislike]
+  skip_before_action :authenticate_user!, only: %i[index show new create like dislike]
   before_action :set_page_title
   authorize_resource
 

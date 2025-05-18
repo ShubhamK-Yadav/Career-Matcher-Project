@@ -1,8 +1,8 @@
-- footer = link_to new_question_path, class: 'btn btn-success btn-md', aria: { label: 'Add a new question' } do
+- header_action = link_to new_question_path, class: 'btn btn-outline-light btn', aria: { label: 'Add a new question' } do
   %i.bi-plus-circle.me-1
   Add a Question
 
-= render 'shared/card_page', title: 'Frequently Asked Questions', icon: 'question-circle', footer: footer do
+= render 'shared/card_page', title: 'Frequently Asked Questions', icon: 'question-circle', header_action: header_action do
   - if @questions.any?
     - @questions.each do |question|
       .card.shadow-sm.mb-4
