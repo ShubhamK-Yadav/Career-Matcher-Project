@@ -1,12 +1,13 @@
 # frozen_string_literal: true
 
 class PracticeProjectsController < ApplicationController # rubocop:disable Style/Documentation
-  before_action :authenticate_user!, only: %i[new create edit]
+  before_action :authenticate_user!
   before_action :set_page_title
   authorize_resource
 
   def index
     @projects = PracticeProject.includes(:sfia_skills).all
+    @projects = @projects.page(params[:page]).per_page(10)
   end
 
   def search # rubocop:disable Metrics/AbcSize,Metrics/MethodLength
@@ -24,6 +25,7 @@ class PracticeProjectsController < ApplicationController # rubocop:disable Style
       @projects = @by_name.or(@by_skill).distinct
     end
 
+    @projects = @projects.page(params[:page]).per_page(10)
     render :index
   end
 

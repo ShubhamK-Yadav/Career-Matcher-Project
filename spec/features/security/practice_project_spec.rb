@@ -5,6 +5,10 @@ require 'rails_helper'
 RSpec.feature 'Practice project paths authorisation' do
   let!(:normal_user) { User.create(email: 'test@example.com', password: 'passwordF123#') }
 
+  before do
+    login_as normal_user
+  end
+
   specify 'I cannot access certain certificate paths as normal user' do
     visit new_practice_project_path
     expect(page).not_to have_content('New Certificate')
@@ -18,7 +22,11 @@ end
 
 RSpec.feature 'Practice project paths securities' do
   let!(:normal_user) { User.create(email: 'test@example.com', password: 'passwordF123#') }
-  let!(:certificate) { FactoryBot.create(:certificate) }
+  let!(:practice_project) { FactoryBot.create(:practice_project) }
+
+  before do
+    login_as normal_user
+  end
 
   it 'escapes script tags to prevent XSS' do
     visit practice_projects_path
@@ -36,7 +44,7 @@ RSpec.feature 'Practice project paths securities' do
     click_button 'Search'
 
     within(:css, '.card-body') do
-      expect(page).not_to have_content(certificate.name)
+      expect(page).not_to have_content(practice_project.name)
     end
   end
 end

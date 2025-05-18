@@ -10,6 +10,7 @@ class IndustriesController < ApplicationController
   # GET /industries
   def index
     @industries = Industry.order(:name)
+    @industries = @industries.page(params[:page]).per_page(10)
   end
 
   def search
@@ -18,7 +19,7 @@ class IndustriesController < ApplicationController
       @industries = @industries.where('name ILIKE ?',
                                       "%#{Industry.sanitize_sql_like(params[:search][:name])}%")
     end
-
+    @industries = @industries.page(params[:page]).per_page(10)
     render :index
   end
 

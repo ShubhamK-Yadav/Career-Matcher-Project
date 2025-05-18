@@ -7,7 +7,7 @@
           Your Bookmarks
 
       .card-body
-        - if current_user.bookmarks.any?
+        - if @bookmarks.any?
           %table.table.table-striped.text-center
             %thead
               %tr
@@ -15,8 +15,11 @@
                 %th Created at
                 %th
             %tbody
-              = render partial: 'bookmark', collection: current_user.bookmarks
+              = render partial: 'bookmark', collection: @bookmarks
         - else
           .text-center.text-muted.fst-italic.py-4
             %i.bi-bookmark-x-fill.me-2
             You haven't bookmarked any careers yet.
+
+    .card-footer.d-flex.justify-content-center.py-3
+      = will_paginate @bookmarks

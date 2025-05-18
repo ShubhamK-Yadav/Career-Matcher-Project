@@ -3,7 +3,12 @@
 require 'rails_helper'
 
 RSpec.feature 'Certificates paths authorisation' do
-  let!(:normal_user) { User.create(email: 'test@example.com', password: 'passwordF123#') }
+  let!(:normal_user) { FactoryBot.create(:normal_user) }
+  let!(:certificate) { FactoryBot.create(:certificate) }
+
+  before do
+    login_as normal_user
+  end
 
   specify 'I cannot access certain certificate paths as normal user' do
     visit new_certificate_path
@@ -19,6 +24,10 @@ end
 RSpec.feature 'Certificates paths securities' do
   let!(:normal_user) { User.create(email: 'test@example.com', password: 'passwordF123#') }
   let!(:certificate) { FactoryBot.create(:certificate) }
+
+  before do
+    login_as normal_user
+  end
 
   it 'escapes script tags to prevent XSS' do
     visit certificates_path
