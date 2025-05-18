@@ -16,14 +16,13 @@
         = simple_form_for :search, url: search_careers_path, method: :get do |f|
           .row.p-3.justify-content-start
             .col-md-4
-              = f.input :name,  label: 'Search by Title', label_html: {class: 'fw-bold text-secondary'}, placeholder: 'e.g. Software Engineer'
+              = f.input :name,  label: 'Search by Title', label_html: {class: 'fw-bold text-secondary'}, placeholder: 'e.g. Software Engineer', input_html: { value: params.dig(:search, :name) }
             .col-md-3
-              = f.input :industry_id, collection: Industry.order(:name), label_method: :name, value_method: :id, prompt: "Select an Industry",
-              label_html: {class: 'fw-bold text-secondary'}
+              = f.input :industry_id, collection: Industry.order(:name), label_method: :name, value_method: :id, prompt: "Select an Industry", label_html: {class: 'fw-bold text-secondary'}, input_html: { value: params.dig(:search, :industry_id) }
             .col-md-2.mx-auto
-              = f.input :min_salary, as: :integer, input_html: { min: 0, step: 5000 }, label_html: {class: 'fw-bold text-secondary'}
+              = f.input :min_salary, as: :integer, input_html: { min: 0, step: 5000, value: params.dig(:search, :min_salary) }, label_html: {class: 'fw-bold text-secondary'}
             .col-md-2
-              = f.input :max_salary, as: :integer, input_html: { min: 0, step: 5000 }, label_html: {class: 'fw-bold text-secondary'}
+              = f.input :max_salary, as: :integer, input_html: { min: 0, step: 5000, value: params.dig(:search, :max_salary) }, label_html: {class: 'fw-bold text-secondary'}
           
           .row.px-3.justify-content-between.align-items-end
             .col-md-6
@@ -72,7 +71,7 @@
                     Lowest First
                 %li
                   %hr.dropdown-divider
-                %li.dropdown-header Jobs
+                %li.dropdown-header Vacancies
                 %li
                   = sort_link(@q, :job_count, class: 'dropdown-item', default_order: :desc) do
                     %i.bi.bi-briefcase.me-1
