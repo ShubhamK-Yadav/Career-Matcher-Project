@@ -57,6 +57,10 @@
 
               - if match.career.description.present?
                 %p.mt-3.mb-0.text-muted= truncate(match.career.description, length: 160)
+              .my-3
+                = link_to career_path(match.career), class: 'btn btn-outline-info btn-sm me-1' do
+                  %i.bi-eye.me-1
+                  Read More
 
       - else
         .alert.alert-info.text-center.mt-4
