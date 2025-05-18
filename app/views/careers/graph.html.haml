@@ -7,59 +7,59 @@
       .card.shadow-sm
         .card-body.p-3
           %h5.card-title.mb-3.text-primary{ id: "graph-controls-title" }
-            %i.fas.fa-info-circle.me-2
+            %i.bi-info-circle.me-2
             Career Graphs
           .row
             .col-md-4
               %h6.text-secondary.mb-3{ id: "mouse-controls" }
-                %i.fas.fa-mouse-pointer.me-2
+                %i.bi-mouse.me-2
                 Mouse Controls
               .legend-container.p-3.bg-light.rounded.shadow-sm
                 %ul.list-unstyled.mb-0
                   %li.mb-2
-                    %i.fas.fa-hand-pointer.text-primary.me-2
+                    %i.bi-hand-index.text-primary.me-2
                     %span.sr-only Move nodes:
                     %span.text-dark Click and drag nodes to move them
                   %li.mb-2
-                    %i.fas.fa-search-plus.text-primary.me-2
+                    %i.bi-zoom-in.text-primary.me-2
                     %span.sr-only Zoom:
                     %span.text-dark Scroll to zoom in/out
                   %li.mb-2
-                    %i.fas.fa-hand-paper.text-primary.me-2
+                    %i.bi-arrows-move.text-primary.me-2
                     %span.sr-only Pan:
                     %span.text-dark Click and drag empty space to pan
                   %li
-                    %i.fas.fa-mouse-pointer.text-primary.me-2
+                    %i.bi-mouse.text-primary.me-2
                     %span.sr-only Select:
                     %span.text-dark Click on nodes to view career details
             .col-md-4
               %h6.text-secondary.mb-3{ id: "keyboard-controls" }
-                %i.fas.fa-keyboard.me-2
+                %i.bi-keyboard.me-2
                 Keyboard Controls
               .legend-container.p-3.bg-light.rounded.shadow-sm
                 %ul.list-unstyled.mb-0
                   %li.mb-2
-                    %i.fas.fa-arrows-alt.text-primary.me-2
+                    %i.bi-arrows-move.text-primary.me-2
                     %span.sr-only Navigate:
                     %span.text-dark
                       %kbd Tab
                       to navigate between nodes
                   %li.mb-2
-                    %i.fas.fa-search-plus.text-primary.me-2
-                    %i.fas.fa-search-minus.text-primary.me-2
+                    %i.bi-zoom-in.text-primary.me-2
+                    %i.bi-zoom-out.text-primary.me-2
                     %span.sr-only Zoom:
                     %span.text-dark
                       %kbd +
                       %kbd -
                       to zoom in/out
                   %li.mb-2
-                    %i.fas.fa-crosshairs.text-primary.me-2
+                    %i.bi-bullseye.text-primary.me-2
                     %span.sr-only Focus:
                     %span.text-dark
                       %kbd Enter
                       to focus first node
                   %li.mb-2
-                    %i.fas.fa-arrow-left.text-primary.me-2
+                    %i.bi-arrow-left.text-primary.me-2
                     %span.sr-only Back:
                     %span.text-dark
                       %kbd Shift
@@ -68,7 +68,7 @@
                       to go back to previous node
             .col-md-4 
               %h6.text-secondary.mb-3
-                %i.fas.fa-map-signs.me-2
+                %i.bi-signpost.me-2
                 Graph Legend
               .legend-container.p-3.bg-light.rounded.shadow-sm
                 %ul.list-unstyled.mb-0
@@ -123,11 +123,11 @@
           .career-requirements.mb-3
             .qualifications-section.mb-4
               %h6.text-primary.mb-3
-                %i.fas.fa-graduation-cap.me-2
+                %i.bi-mortarboard.me-2
               .qualifications-list
             .skills-section.mb-4
               %h6.text-primary.mb-3
-                %i.fas.fa-tools.me-2
+                %i.bi-tools.me-2
               .skills-list
           .career-link.mb-0
             = link_to "View Full Career Details", "#", class: "btn btn-primary career-page-link"
